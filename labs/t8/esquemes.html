@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T8 · Esquemes · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>
+body{background:radial-gradient(circle at 50% -10%,#0f3a35,var(--bg) 60%)}
+h1{font-size:clamp(28px,5vw,42px);margin:4px 0 6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.tabs button{border:1px solid var(--bd);background:var(--pa);color:var(--tx);border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button.on{background:var(--te);color:#032a26;border-color:var(--te);font-weight:700}
+.tabs button i{width:10px;height:10px;border-radius:50%;border:1px solid currentColor}
+.tabs button.fet i{background:var(--gr);border-color:var(--gr)}
+.map{display:flex;flex-direction:column;align-items:center;gap:0}
+.root{font-size:clamp(24px,4vw,34px);font-weight:700;padding:16px 28px;border-radius:20px;background:var(--te);color:#032a26;text-align:center;box-shadow:0 0 30px rgba(47,211,192,.35)}
+.stem{width:3px;height:26px;background:var(--te);opacity:.6}
+.l1row{display:flex;gap:16px;justify-content:center;align-items:flex-start;width:100%;position:relative;padding-top:22px;border-top:3px solid rgba(47,211,192,.6);flex-wrap:wrap}
+.col{flex:1 1 220px;max-width:330px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.nd{border-radius:16px;padding:14px 16px;cursor:pointer;transition:transform .15s,opacity .3s;border:2px solid;position:relative;text-align:left;font-family:inherit;color:var(--tx);background:#0a2226}
+.nd:hover{transform:translateY(-2px)}
+.nd.l1{font-size:20px;font-weight:700;text-align:center}
+.nd.l2{font-size:16px;font-weight:600;margin-left:14px}
+.nd.l2::before{content:'';position:absolute;left:-16px;top:50%;width:14px;height:2px;background:currentColor;opacity:.5}
+.nd .d{display:block;font-weight:400;font-size:14px;color:#cfe6e2;margin-top:5px;line-height:1.4}
+.nd .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.nd .ch span{font-size:13px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:500}
+.nd.hid{background:repeating-linear-gradient(45deg,#0a2226,#0a2226 10px,#0d292d 10px,#0d292d 20px)}
+.nd.hid .d,.nd.hid .ch{display:none}
+.nd.hid .lbl{filter:blur(6px);opacity:.6}
+.nd.hid::after{content:'Toca per descobrir';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mu);font-weight:500}
+.nd.hid.l1::after{font-size:14px}
+.kids{display:flex;flex-direction:column;gap:10px;border-left:2px solid;margin-left:14px;padding-left:0}
+.kids.off{display:none}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.chain .nd{min-width:130px;text-align:center}
+.chain .ar{font-size:26px;color:var(--te)}
+.foot{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px;flex-wrap:wrap}
+.foot .rec{flex:1;min-width:260px}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T8 · Els animals vertebrats</a><div class="ttl pn"><b>Esquemes</b><small>Toca cada caixa per descobrir-la</small></div></div>
+<div class="page">
+  <div class="k">T8 · Els animals vertebrats</div>
+  <h1>Esquemes</h1>
+  <p style="color:var(--mu);margin:0">Descobreix totes les caixes dels quatre esquemes per guanyar el segell Esquemes.</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="map"></div>
+  <div class="foot"><div class="rec" id="rec"></div><button class="btn" id="all">Mostra-ho tot</button></div>
+</div>
+<script type="module">
+import { $, toast } from '../../lib/ui.js';
+import { get, put, posaSegell } from '../../lib/bio.js';
+const C = { te: '#2fd3c0', gr: '#3ddc97', bl: '#5aaeff', vi: '#a99bff', or: '#ff9a5c', am: '#ffc65c', pk: '#ff7fbf' };
+const MAPS = [
+  { id: 'ver', nom: 'Els vertebrats', root: 'Vertebrats', c: [
+    { t: 'Esquelet intern', col: C.am, d: 'Endosquelet d\'os o cartílag', c: [ { t: 'Columna vertebral', d: 'Protegeix la medul·la' }, { t: 'Crani', d: 'Protegeix l\'encèfal' } ] },
+    { t: 'Temperatura', col: C.or, d: 'Com la regulen', c: [ { t: 'Ectoterms', d: 'Depenen de l\'ambient', ch: ['Peixos', 'Amfibis', 'Rèptils'] }, { t: 'Homeoterms', d: 'Temperatura constant', ch: ['Ocells', 'Mamífers'] } ] } ],
+    rec: 'Els vertebrats són només el <b>5 %</b> de les espècies animals.' },
+  { id: 'aq', nom: 'Peixos i amfibis', root: 'Lligats a l\'aigua', c: [
+    { t: 'Peixos', col: C.bl, d: 'Aletes, escates, brànquies', c: [ { t: 'Ossis', d: 'Opercle i bufeta natatòria' }, { t: 'Cartilaginosos', d: 'Taurons i rajades' } ] },
+    { t: 'Amfibis', col: C.gr, d: 'Pell nua i humida', c: [ { t: 'Metamorfosi', ch: ['Ou', 'Capgròs', 'Adult'] }, { t: 'Respiren per pulmons i pell' }, { t: 'Grups', ch: ['Anurs: granota', 'Urodels: salamandra'] } ] } ],
+    rec: 'L\'ou de granota <b>no té closca</b>: s\'ha de pondre a l\'aigua.' },
+  { id: 'ter', nom: 'Rèptils, ocells i mamífers', root: 'Fora de l\'aigua', c: [
+    { t: 'Rèptils', col: C.am, d: 'Escates i pulmons', c: [ { t: 'Ous amb closca' }, { t: 'Grups', ch: ['Ofidis', 'Saures', 'Quelonis', 'Cocodrils'] } ] },
+    { t: 'Ocells', col: C.or, d: 'Plomes i bec', c: [ { t: 'Ossos pneumàtics' }, { t: 'Sacs aeris' }, { t: 'Ous amb closca' } ] },
+    { t: 'Mamífers', col: C.pk, d: 'Pèl i glàndules mamàries', c: [ { t: 'Placentaris', d: 'Placenta' }, { t: 'Marsupials', d: 'Marsupi' }, { t: 'Monotremes', d: 'Ponen ous: ornitorinc' } ] } ],
+    rec: 'El ratpenat vola però és un <b>mamífer</b>; el dofí neda però també.' },
+  { id: 'cla', nom: 'Classificar vertebrats', chain: [
+    { t: 'Pell', d: 'Escates, nua, plomes o pèl?' }, { t: 'Respiració', d: 'Brànquies o pulmons?' }, { t: 'Reproducció', d: 'Ous amb closca, sense, o vivípar?' }, { t: 'Temperatura', d: 'Ectoterm o homeoterm?' }, { t: 'Grup', d: 'Peix, amfibi, rèptil, ocell o mamífer' } ],
+    rec: 'Formes semblants (tauró i dofí) poden ser de <b>grups diferents</b>: adaptació al mateix medi.' },
+];
+let cur = 0;
+const seen = get('t8_esq', {});
+function count(m) { if (m.chain) return m.chain.length; let n = 0; m.c.forEach(a => { n++; n += a.c.length; }); return n; }
+function tabs() { $('tabs').innerHTML = MAPS.map((m, i) => `<button class="${i === cur ? 'on' : ''} ${(seen[m.id] || []).length >= count(m) ? 'fet' : ''}" data-i="${i}"><i></i>${m.nom}</button>`).join(''); $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.i; draw(); }); }
+function nd(id, n, lvl, col) {
+  const s = (seen[MAPS[cur].id] || []).includes(id);
+  return `<button class="nd l${lvl} ${s ? '' : 'hid'}" data-id="${id}" style="border-color:${col};color:${col}"><span class="lbl" style="color:${lvl === 1 ? col : 'var(--tx)'}">${n.t}</span>${n.d ? `<span class="d">${n.d}</span>` : ''}${n.ch ? `<span class="ch">${n.ch.map(c => `<span>${c}</span>`).join('')}</span>` : ''}</button>`;
+}
+function draw() {
+  const m = MAPS[cur]; tabs();
+  if (m.chain) $('map').innerHTML = `<div class="map"><div class="root">${m.nom}</div><div class="stem"></div><div class="chain">${m.chain.map((n, i) => (i ? '<span class="ar">→</span>' : '') + nd('c' + i, n, 1, C.te)).join('')}</div></div>`;
+  else $('map').innerHTML = `<div class="map"><div class="root">${m.root}</div><div class="stem"></div><div class="l1row">${m.c.map((a, i) => `<div class="col">${nd('a' + i, a, 1, a.col)}<div class="kids" style="border-color:${a.col}55">${a.c.map((b, k) => nd('a' + i + 'b' + k, b, 2, a.col)).join('')}</div></div>`).join('')}</div></div>`;
+  $('rec').innerHTML = `<b>Recorda:</b> ${m.rec}`;
+  $('map').querySelectorAll('.nd').forEach(b => b.onclick = () => reveal(b.dataset.id));
+}
+function reveal(id) {
+  const m = MAPS[cur], l = seen[m.id] = seen[m.id] || [];
+  if (!l.includes(id)) { l.push(id); put('t8_esq', seen); }
+  draw(); check();
+}
+function check() {
+  const all = MAPS.every(m => (seen[m.id] || []).length >= count(m));
+  if (all && posaSegell('t8', 'esq')) toast('Has guanyat el segell <b>Esquemes</b> del T8!', 4000);
+  else if ((seen[MAPS[cur].id] || []).length === count(MAPS[cur])) toast(`Esquema «${MAPS[cur].nom}» complet`);
+}
+$('all').onclick = () => { const m = MAPS[cur]; const ids = m.chain ? m.chain.map((_, i) => 'c' + i) : m.c.flatMap((a, i) => ['a' + i, ...a.c.map((_, k) => 'a' + i + 'b' + k)]); seen[m.id] = ids; put('t8_esq', seen); draw(); check(); };
+draw();
+</script>
+</body>
+</html>

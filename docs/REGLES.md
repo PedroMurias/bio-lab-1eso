@@ -13,3 +13,12 @@ Estructura fija: portada con 4 tarjetas; fases Mira, Fes, Comprova (3 preguntas 
 Colores: turquesa = acción, amarillo = «Toca» o «Arrossega», verde = acierto, rojo = error.
 Moléculas de bolas y barras (C negro, O rojo, H blanco); flujos con flechas 3D animadas, nunca nubes de puntos; como máximo 4 etiquetas en pantalla.
 Errores siempre con el motivo concreto. Zona de toque de al menos 44 px. Enlaces con `?v=` nuevo.
+
+## Motor comú de sales (lib/room.js)
+
+Totes les sales noves (T1-T3, T5-T8) fan servir `room()`:
+- cada sala és `salaN.html` (generat amb `tools/mkhtml.py`) + `salaN.js`;
+- la sala defineix l'escena 3D, `INFO` de cada part i les llistes `R.mira`, `R.fes`, `R.quiz` i `R.obs`;
+- tipus de pas: `tap` (tocar parts), `sort` (arrossegar a safates), `drag` (portar un objecte a un lloc), `choice` (botons), `order` (tocar en ordre), `slider` (lliscador amb objectiu) i `custom`;
+- models compartits: `lib/microbes.js`, `lib/space.js`, `lib/geo.js`, `lib/plants.js`, `lib/animals.js`.
+- Esquemes: `tools/esq_data.py` + `tools/mkesq.py` (plantilla del T4).
