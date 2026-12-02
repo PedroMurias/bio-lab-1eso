@@ -1,6 +1,8 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
-import { sponge, jellyfish, starfish, butterfly, earthworm, snail } from '../../lib/animals.js';
+import { sponge, jellyfish, starfish, butterfly, earthworm, snail, crab, mussel, octopus, am } from '../../lib/animals.js';
+import { organic } from '../../lib/bio3d.js';
+import { hud, tapPick, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   esponja: { n: 'Esponja', g: 'Porífers', d: "L'animal més senzill: un sac ple de porus per on entra l'aigua amb l'aliment. Viu <b>fixada</b> a les roques (sèssil) i no té simetria.", col: '#e0a040', r: 1.6 },
@@ -46,12 +48,68 @@ R.mira = [
   { tap: ['papallona', 'cuc'], t: "Toca la papallona i el cuc.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
   { t: "Simetria <b>radial</b> (medusa, estrella) o <b>bilateral</b> (papallona, cuc, nosaltres). Les esponges no en tenen.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: gira el mirall fins que divideixi la papallona en dues meitats iguals.", cam: { t: V(.4, .3, .7), r: 1.8, dir: V(0, 1.2, 1) }, enter: () => { mirror.visible = true; setMirror(60); }, leave: () => { mirror.visible = false; },
+/* ── JOC: BUSCA A LA BASSA ── */
+const PX = 13;
+const pSand = mesh(null, organic(new THREE.CylinderGeometry(3.3, 3.5, .3, 80, 3), .03, 2), { map: sand, color: 0x9a8a70, roughness: 1, bumpMap: sand, bumpScale: 2 }); pSand.position.set(PX, -.15, 0);
+const pWater = new THREE.Mesh(new THREE.CircleGeometry(3.3, 64).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x3a9ab0, transparent: true, opacity: .16, roughness: .05, clearcoat: 1, depthWrite: false })); pWater.position.set(PX, .75, 0); W.add(pWater);
+{ const L = new THREE.DirectionalLight(0xfff4e0, 1.1); L.position.set(PX + 2, 6, 3); L.target.position.set(PX, 0, 0); L.castShadow = true; L.shadow.camera.left = L.shadow.camera.bottom = -4; L.shadow.camera.right = L.shadow.camera.top = 4; W.add(L, L.target); }
+const rockM = new THREE.MeshPhysicalMaterial({ color: 0x6a6a62, roughness: .85, bumpMap: grain, bumpScale: 3, flatShading: true });
+const weedM = new THREE.MeshPhysicalMaterial({ color: 0x4a7a2a, roughness: .6, side: THREE.DoubleSide });
+function anemone(col = 0xd04a6a) { const g = new THREE.Group(); const m = am(col, { roughness: .4, clearcoat: .6 }); const b = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, .14, 20).translate(0, .07, 0), m); g.add(b);
+  for (let k = 0; k < 22; k++) { const a = k / 22 * Math.PI * 2, r = .03 + (k % 2) * .04; const t = new THREE.Mesh(new THREE.CapsuleGeometry(.012, .12, 2, 6).translate(0, .06, 0), m); t.position.set(Math.cos(a) * r, .14, Math.sin(a) * r); t.rotation.set(Math.sin(a) * .7, 0, -Math.cos(a) * .7); t.userData.ph = k; g.add(t); } g.userData.tent = g.children.slice(1); return g; }
+const PK = { // tipus d'animal → [nom, simetria, fet]
+  esponja: ['Esponja', 'cap', 'Té porus i viu fixada.'], anemone: ['Anemone de mar', 'rad', 'És un cnidari amb tentacles urticants.'], estrella: ['Estrella de mar', 'rad', 'Equinoderm: cinc braços i espines.'],
+  cranc: ['Cranc', 'bil', 'Artròpode amb exosquelet.'], musclo: ['Musclo', 'bil', 'Mol·lusc bivalve, fixat a la roca.'], cargol: ['Cargol de mar', 'bil', 'Mol·lusc gasteròpode.'], cuc: ['Cuc marí', 'bil', 'Anèl·lid: cos en anells.'], pop: ['Pop', 'bil', 'Mol·lusc cefalòpode que s\'amaga als forats.'] };
+const MAKE = { esponja: () => { const o = sponge(); o.scale.setScalar(.45); return o; }, anemone: () => anemone(), estrella: () => starfish({ s: .55 }), cranc: () => { const o = crab(); o.scale.multiplyScalar(.6); return o; }, musclo: () => { const o = mussel({ open: .1 }); o.scale.setScalar(.5); return o; }, cargol: () => { const o = snail({ s: .55 }); return o; }, cuc: () => earthworm({ L: .45, col: 0xd08a5a }), pop: () => { const o = octopus({ col: 0x8a6a5a }); o.scale.setScalar(.35); return o; } };
+// [tipus, x, z, roca a sobre?, rotació]
+const LAYOUT = [['estrella', -1.6, .9, true], ['cranc', 1.2, 1.1, true], ['cuc', -.2, -1.6, true], ['pop', 2.0, -.6, true], ['esponja', -2.1, -.7, false], ['anemone', .4, .1, false], ['musclo', -.9, -.2, false], ['cargol', 1.0, -1.5, false], ['anemone', -1.0, 1.9, false], ['estrella', 2.2, 1.0, false]];
+const ROCKS = [], PAN = [];
+const rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
+LAYOUT.forEach(([k, x, z, under], i) => { const a = MAKE[k](); a.scale.multiplyScalar(1.35); a.position.set(PX + x, 0, z); a.rotation.y = rnd() * 6.28; a.traverse(m => { if (m.isMesh) m.castShadow = true; }); W.add(a); a.userData.kind = k; a.userData.found = false; PAN.push(a);
+  if (under) { const r = new THREE.Mesh(organic(new THREE.DodecahedronGeometry(.42, 1), .12, 3 + i), rockM); r.scale.set(1.2, .6, 1); r.position.set(PX + x, .18, z); r.castShadow = r.receiveShadow = true; W.add(r); r.userData.home = r.position.clone(); r.userData.cover = a; ROCKS.push(r); } });
+// roques decoratives i algues (algunes amaguen només sorra)
+for (let i = 0; i < 6; i++) { const a = i * 1.1 + .4, rr = 1.3 + (i % 3) * .55; const r = new THREE.Mesh(organic(new THREE.DodecahedronGeometry(.38, 1), .12, 20 + i), rockM); r.scale.set(1.2, .6, 1); r.position.set(PX + Math.cos(a) * rr, .16, Math.sin(a) * rr * .85 + .1); r.castShadow = r.receiveShadow = true; W.add(r); r.userData.home = r.position.clone(); r.userData.cover = null; ROCKS.push(r); }
+for (let i = 0; i < 26; i++) { const g = new THREE.Mesh(new THREE.PlaneGeometry(.06, .5).translate(0, .25, 0), weedM); const a = rnd() * 6.28, rr = .6 + rnd() * 2.4; g.position.set(PX + Math.cos(a) * rr, 0, Math.sin(a) * rr); g.rotation.y = rnd() * 3; g.userData.ph = rnd() * 6; W.add(g); PAN.push(g); g.userData.weed = true; }
+const flipped = new Set();
+function resetPool() { flipped.clear(); ROCKS.forEach(r => { r.position.copy(r.userData.home); r.rotation.set(0, 0, 0); }); PAN.forEach(a => { if (!a.userData.weed) { a.userData.found = false; } }); R.untag(true); }
+async function flipRock(r) { if (flipped.has(r)) return; flipped.add(r); const h = r.userData.home, dir = V(r.position.x - PX, 0, r.position.z).normalize();
+  await tween(450, k => { r.position.set(h.x + dir.x * .55 * k, h.y + Math.sin(k * Math.PI) * .35, h.z + dir.z * .55 * k); r.rotation.set(dir.z * k * 1.4, 0, -dir.x * k * 1.4); }); }
+R.on((dt, t) => { PAN.forEach(a => { if (a.userData.weed) a.rotation.z = Math.sin(t * 1.3 + a.userData.ph) * .15; else if (a.userData.tent) a.userData.tent.forEach(tn => tn.rotation.y = Math.sin(t * 2 + tn.userData.ph) * .3); }); pWater.material.opacity = .14 + Math.sin(t) * .03; });
+const PH = hud();
+const P = { on: false, mode: null, t: 0, found: 0, err: 0, clue: 0, flips: 0 };
+const CLUES = [
+  { q: "Té <b>simetria radial</b> i <b>tentacles urticants</b>.", ok: ['anemone'] },
+  { q: "Viu <b>fixada</b>, té <b>porus</b> i <b>no té simetria</b>.", ok: ['esponja'] },
+  { q: "Té <b>potes articulades</b> i un <b>exosquelet</b> dur.", ok: ['cranc'] },
+  { q: "Té el <b>cos tou</b> protegit per <b>dues valves</b>.", ok: ['musclo'] },
+  { q: "Té <b>cinc braços</b> i la pell amb espines.", ok: ['estrella'] },
+  { q: "Té el <b>cos en anells</b>. Busca sota les roques!", ok: ['cuc'] },
+];
+const CAM_P = { t: V(PX, .1, .35), r: 3.6, dir: V(0, 1.1, 1) };
+let P_STEP = null;
+function pHud() { PH.set(P.mode === 'cens' ? `<span>Animals trobats ${P.found}/10</span><span>⏱ ${Math.max(0, Math.ceil(P.t))} s</span>` : `<span>Pista ${Math.min(P.clue + 1, CLUES.length)}/${CLUES.length}</span><span>Errors ${P.err}</span>`); }
+function pEnd() { P.on = false; PH.hide(); retry(R, P_STEP);
+  if (P.mode === 'cens') { const st = P.found >= 10 ? 3 : P.found >= 8 ? 2 : P.found >= 5 ? 1 : 0; P_STEP.st.finish(`${stars(st)} · ${P.found} de 10 animals<br>Molts invertebrats de la bassa <b>s'amaguen sota les roques</b> o viuen <b>fixats</b> i semblen plantes o pedres. Recorda: <b>deixa les roques com estaven</b>!`); }
+  else { const st = P.err === 0 ? 3 : P.err <= 2 ? 2 : 1; P_STEP.st.finish(`${stars(st)} · ${P.err} errors<br>Has identificat cada animal per les seves <b>característiques</b>: simetria, cos, extremitats i on viu.`); } }
+tapPick(R, () => [...ROCKS.filter(r => !flipped.has(r)), ...PAN.filter(a => !a.userData.weed && !a.userData.found && !(ROCKS.find(r => r.userData.cover === a && !flipped.has(r))))], async (o) => {
+  if (ROCKS.includes(o)) { P.flips++; await flipRock(o); if (!o.userData.cover && P.mode === 'cens') R.say('Aquí només hi ha sorra.'); return; }
+  const k = o.userData.kind;
+  if (P.mode === 'cens') { o.userData.found = true; P.found++; R.tag(`✓ ${PK[k][0]}`, '#5ad06a', o, .35); R.say(`<b>${PK[k][0]}.</b> ${PK[k][2]}`); pHud(); if (P.found >= 10) pEnd(); return; }
+  const C = CLUES[P.clue]; if (C.ok.includes(k)) { o.userData.found = true; R.tag(`✓ ${PK[k][0]}`, '#5ad06a', o, .35); P.clue++; pHud(); if (P.clue >= CLUES.length) return pEnd(); R.say(`<b style="color:var(--gr)">✓ ${PK[k][0]}!</b> Següent pista: ${CLUES[P.clue].q}`); }
+  else { P.err++; pHud(); R.say(`<b style="color:var(--rd)">És ${PK[k][0].toLowerCase()}:</b> ${PK[k][2]} No encaixa. Pista: ${C.q}`); } }, () => P.on);
+R.on(dt => { if (P.on && P.mode === 'cens') { P.t -= dt; pHud(); if (P.t <= 0) pEnd(); } });
+function poolStep(mode) { const step = { t: mode === 'cens' ? "Repte 1 · <b>Cens de la bassa</b>: troba els <b>10 animals</b>. Alguns semblen pedres o plantes... i d'altres s'amaguen <b>sota les roques</b> (toca-les per girar-les)." : "Repte 2 · <b>Pistes</b>: llegeix la pista i toca l'animal que hi encaixa.", cam: CAM_P,
+  enter: () => resetPool(), leave: () => { P.on = false; PH.hide(); R.untag(true); },
+  custom: (R, St) => { step.st = St; P_STEP = step; Object.assign(P, { mode, on: false, t: 75, found: 0, err: 0, clue: 0, flips: 0 }); const chips = document.getElementById('chips');
+    chips.innerHTML = '<button class="ch" id="pstart" style="border-color:var(--am)">▶ Comença</button>';
+    document.getElementById('pstart').onclick = () => { chips.innerHTML = ''; P.on = true; PH.show(); pHud(); R.say(mode === 'cens' ? 'Pots girar la càmera per mirar des d\'un altre costat.' : `Pista: ${CLUES[0].q}`); }; } };
+  return step; }
+R.P = P; R.ROCKS = ROCKS; R.PAN = PAN;
+R.onReset(() => { P.on = false; PH.hide(); resetPool(); });
+R.fes = [ poolStep('cens'), poolStep('pistes'),
+  { t: "Repte 3: gira el mirall fins que divideixi la papallona en dues meitats iguals.", cam: { t: V(.4, .3, .7), r: 1.8, dir: V(0, 1.2, 1) }, enter: () => { mirror.visible = true; setMirror(60); }, leave: () => { mirror.visible = false; },
     slider: { min: -90, max: 90, step: 1, val: 60, fmt: v => `${v}°`, on: (R, v) => setMirror(v), goal: v => Math.abs(v) <= 4, ok: "<b>✓ Simetria bilateral!</b> Només hi ha un pla que la divideix en dues meitats iguals: el que va del cap a la cua." } },
-  { t: "Repte 2: arrossega cada animal segons la seva simetria.", cam: { t: V(0, .2, 2.6), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
-    sort: { y: 0, items: [{ k: 'sMed', ans: 'rad', why: 'La medusa és com un paraigua: simetria radial.' }, { k: 'sEst', ans: 'rad', why: "L'estrella té cinc braços al voltant d'un centre." }, { k: 'sPap', ans: 'bil', why: 'La papallona té costat dret i esquerre iguals.' }, { k: 'sCuc', ans: 'bil', why: 'El cuc té cap i cua: bilateral.' }, { k: 'sCar', ans: 'bil', why: 'El cargol té cap, cua i costats: bilateral (encara que la closca es cargoli).' }, { k: 'sEsp', ans: 'cap', why: "L'esponja creix sense forma fixa." }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - .5) * .7, .02, 0)) } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina característica tenen TOTS els animals?", o: ["Són heteròtrofs: s'alimenten d'altres éssers vius", 'Tenen esquelet', 'Es desplacen'], a: "Són heteròtrofs: s'alimenten d'altres éssers vius", e: "Les esponges no es desplacen i molts no tenen esquelet." },
     { q: "Què vol dir que un animal és «sèssil»?", o: ['Que viu fixat i no es desplaça', 'Que no menja', 'Que viu sol'], a: 'Que viu fixat i no es desplaça', e: "Com les esponges, els coralls o els musclos." },
     { q: "Un petit crustaci frega els tentacles d'una anemone de mar. Què passa?", o: ['Els cnidòcits disparen verí i el paralitzen', "L'anemone s'amaga", 'No passa res'], a: 'Els cnidòcits disparen verí i el paralitzen', e: "Les anemones són cnidaris, com les meduses." },
