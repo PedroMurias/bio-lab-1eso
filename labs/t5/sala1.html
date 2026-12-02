@@ -121,7 +121,7 @@ const VOL = being('volvox', g => {
 }, .3, .9);
 // bacteris (menjar per a l'ameba)
 const FOOD = [];
-for (let k = 0; k < 6; k++) { const m = mesh('menjar', new THREE.CapsuleGeometry(.04, .1, 6, 10).rotateZ(Math.PI / 2), { color: 0x6aa8e0, roughness: .3 }); m.position.set((Math.random() - .5) * 6, .3, (Math.random() - .5) * 6); m.userData.home = m.position.clone(); FOOD.push(m); }
+for (let k = 0; k < 10; k++) { const m = mesh('menjar', new THREE.CapsuleGeometry(.04, .1, 6, 10).rotateZ(Math.PI / 2), { color: 0x6aa8e0, roughness: .3 }); m.position.set((Math.random() - .5) * 6, .3, (Math.random() - .5) * 6); m.userData.home = m.position.clone(); FOOD.push(m); }
 INFO.menjar = { n: 'Bacteri (aliment)' };
 
 /* moviment de tots */
@@ -137,7 +137,7 @@ function swim(dt, t) {
   }
   // ameba: pseudòpodes que s'estiren
   { const p = ameData.geo.attributes.position, b = ameData.base, dir = new THREE.Vector3(1, 0, 0);
-    for (let i = 0; i < p.count; i++) { const x = b[i * 3], y = b[i * 3 + 1], z = b[i * 3 + 2], a = Math.atan2(z, x), lobe = Math.max(0, Math.sin(a * 3 + t * .9)) ** 3 * .35 + Math.max(0, Math.cos(a - t * .3)) ** 6 * .25; const s = 1 + lobe; p.setXYZ(i, x * s, y * (1 - lobe * .3), z * s); }
+    for (let i = 0; i < p.count; i++) { const x = b[i * 3], y = b[i * 3 + 1], z = b[i * 3 + 2], a = Math.atan2(z, x), lobe = HUNT.on ? Math.max(0, Math.sin(a * 3 + t * 1.6)) ** 3 * .12 + Math.max(0, Math.cos(a)) ** 4 * (.25 + HUNT.reach * .55) : Math.max(0, Math.sin(a * 3 + t * .9)) ** 3 * .35 + Math.max(0, Math.cos(a - t * .3)) ** 6 * .25; const s = 1 + lobe; p.setXYZ(i, x * s, y * (1 - lobe * .3), z * s); }
     p.needsUpdate = true; ameData.geo.computeVertexNormals(); }
   // cilis del parameci
   { const d = new THREE.Object3D(), cil = PARAM.userData.cil; PARAM.userData.pts.forEach(([x, a, r], k) => { const w = Math.sin(t * 14 - x * 9) * .6; d.position.set(x, Math.cos(a) * r, Math.sin(a) * r); d.rotation.set(a, 0, Math.PI / 2 + w); d.updateMatrix(); cil.setMatrixAt(k, d.matrix); }); cil.instanceMatrix.needsUpdate = true; PARAM.rotation.x = t * 2; }
@@ -145,7 +145,7 @@ function swim(dt, t) {
   { const d = new THREE.Object3D(), fl = EUG.userData.fl; for (let k = 0; k < 30; k++) { const u = k / 29; d.position.set(.5 + u * .7, Math.sin(t * 12 - u * 8) * .12 * u, Math.cos(t * 12 - u * 8) * .06 * u); d.updateMatrix(); fl.setMatrixAt(k, d.matrix); } fl.instanceMatrix.needsUpdate = true; }
   VOL.rotation.y += dt * .6; VOL.rotation.x += dt * .2;
   { const d = new THREE.Object3D(); motes.forEach((m, k) => { d.position.set(m[0] + Math.sin(t * .3 + m[3]) * .2, m[1] + Math.sin(t * .5 + m[3]) * .05, m[2] + Math.cos(t * .25 + m[3]) * .2); d.updateMatrix(); MOTES.setMatrixAt(k, d.matrix); }); MOTES.instanceMatrix.needsUpdate = true; }
-  FOOD.forEach((f, k) => { if (f.userData.eaten || drag?.o === f) return; f.position.x = f.userData.home.x + Math.sin(t * .4 + k) * .3; f.position.z = f.userData.home.z + Math.cos(t * .3 + k) * .3; f.rotation.y = t + k; });
+  if (!HUNT.on) FOOD.forEach((f, k) => { if (f.userData.eaten || drag?.o === f) return; f.position.x = f.userData.home.x + Math.sin(t * .4 + k) * .3; f.position.z = f.userData.home.z + Math.cos(t * .3 + k) * .3; f.rotation.y = t + k; });
 }
 
 /* ───────── càmera, etiquetes ───────── */
@@ -247,11 +247,47 @@ cb.onclick = stepClick;
 
 /* ───────── fase 2 · FES ───────── */
 const TASKS = [
-  { kind: 'sort', t: "Repte 1: atrapa'ls! Arrossega cada ésser al tub que toqui: <b style='color:#ff9a5c'>PROTOZOUS</b> o <b style='color:#6ccf4a'>ALGUES</b>." },
-  { kind: 'move', t: "Repte 2: mira com es mou cada un i tria com ho fa." },
-  { kind: 'size', t: "Repte 3: un parameci mesura 0,2 mm. Al microscopi de 100 augments, quant semblarà que fa?" },
+  { kind: 'hunt', t: "Repte 1: tens gana! Ara <b>ets l'ameba</b>. Mou el dit (o el ratolí) i caça <b>8 bacteris</b> abans de 30 segons." },
+  { kind: 'sort', t: "Repte 2: atrapa'ls! Arrossega cada ésser al tub que toqui: <b style='color:#ff9a5c'>PROTOZOUS</b> o <b style='color:#6ccf4a'>ALGUES</b>." },
+  { kind: 'move', t: "Repte 3: mira com es mou cada un i tria com ho fa." },
+  { kind: 'size', t: "Repte 4: un parameci mesura 0,2 mm. Al microscopi de 100 augments, quant semblarà que fa?" },
 ];
 let ti = 0, fesErr = 0, moveQ = [];
+const HUNT = { on: false, t0: 0, n: 0, goal: 8, dur: 30, tgt: new THREE.Vector3(), reach: 0, best: 0 };
+const hud = document.createElement('div'); hud.style.cssText = 'position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:9;display:none;gap:18px;padding:8px 18px;border-radius:14px;background:rgba(4,16,14,.85);border:2px solid var(--te);font-weight:700;font-size:18px;color:#e8fff9;pointer-events:none'; document.body.appendChild(hud);
+const huntPlane = new THREE.Plane(V(0, 1, 0), -.32);
+function startHunt() {
+  HUNT.on = true; HUNT.n = 0; HUNT.t0 = clock.getElapsedTime(); freeze = AMEBA; controls.enabled = false; controls.autoRotate = false;
+  for (const k in BEINGS) if (k !== 'ameba') BEINGS[k].visible = false;
+  AMEBA.position.set(0, .32, 0); HUNT.tgt.set(0, .32, 0);
+  FOOD.forEach((f, i) => { f.userData.eaten = false; f.visible = true; f.scale.setScalar(1.6); const a = i / FOOD.length * 6.28 + Math.random(), r = 2 + Math.random() * 1.8; f.position.set(Math.cos(a) * r, .32, Math.sin(a) * r); f.userData.v = V(Math.random() - .5, 0, Math.random() - .5).normalize(); });
+  camTo(V(0, .3, 0), fitDist(4.9), 900, V(0, 1, .35)); hud.style.display = 'flex'; say(''); cb.hidden = true;
+}
+function endHunt() {
+  HUNT.on = false; hud.style.display = 'none'; controls.enabled = true; freeze = null; for (const k in BEINGS) BEINGS[k].visible = true;
+  const left = Math.max(0, HUNT.dur - (clock.getElapsedTime() - HUNT.t0)), st = HUNT.n >= HUNT.goal ? (left > 12 ? 3 : 2) : HUNT.n >= 4 ? 1 : 0;
+  HUNT.best = Math.max(HUNT.best, st);
+  say(`<b style="font-size:22px;color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b><br>${HUNT.n >= HUNT.goal ? "<b>Fagocitosi completa!</b> Cada bacteri ha quedat tancat en un <b>vacúol digestiu</b>." : `Has caçat ${HUNT.n} de ${HUNT.goal}. Els bacteris fugen: un <b>protozou heteròtrof</b> ha de caçar el seu aliment.`}`);
+  chips.innerHTML = '<button class="ch" id="again">↻ Torna-ho a provar</button>'; $('again').onclick = () => { chips.innerHTML = ''; startHunt(); };
+  cb.hidden = false; cb.textContent = 'Següent repte →'; cb.onclick = nextTask;
+}
+function huntTick(dt, t) {
+  if (!HUNT.on) return;
+  const left = HUNT.dur - (t - HUNT.t0);
+  const A = AMEBA.position, d = HUNT.tgt.clone().sub(A); d.y = 0; const dist = d.length();
+  HUNT.reach += (Math.min(1, dist / 1.5) - HUNT.reach) * Math.min(1, dt * 4);
+  if (dist > .05) { AMEBA.rotation.y = -Math.atan2(d.z, d.x); A.addScaledVector(d.normalize(), Math.min(dist, dt * 1.25)); }
+  const rr = Math.hypot(A.x, A.z); if (rr > R - .8) { A.x *= (R - .8) / rr; A.z *= (R - .8) / rr; }
+  FOOD.forEach(f => { if (f.userData.eaten) return; const fx = f.position.x - A.x, fz = f.position.z - A.z, fd = Math.hypot(fx, fz);
+    if (fd < 1.4) { f.userData.v.lerp(V(fx, 0, fz).normalize(), dt * 4).normalize(); } else f.userData.v.applyAxisAngle(V(0, 1, 0), (Math.random() - .5) * dt * 3);
+    const sp = fd < 1.4 ? .95 : .35; f.position.addScaledVector(f.userData.v, sp * dt); f.rotation.y = -Math.atan2(f.userData.v.z, f.userData.v.x);
+    const fr = Math.hypot(f.position.x, f.position.z); if (fr > R - .6) { f.userData.v.set(-f.position.x, 0, -f.position.z).normalize(); f.position.multiplyScalar((R - .6) / fr); f.position.y = .32; }
+    if (fd < .62) { f.userData.eaten = true; HUNT.n++; const p0 = f.position.clone(); tween(500, k => { f.position.lerpVectors(p0, A.clone(), k); f.scale.setScalar(1.6 * (1 - k * .75)); }).then(() => { f.visible = false; }); } });
+  hud.innerHTML = `<span>Bacteris ${HUNT.n} / ${HUNT.goal}</span><span>${Math.max(0, Math.ceil(left))} s</span>`;
+  if (HUNT.n >= HUNT.goal || left <= 0) endHunt();
+}
+$('c').addEventListener('pointermove', e => { if (!HUNT.on) return; ray.setFromCamera(ndc(e), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(huntPlane, p)) HUNT.tgt.copy(p); });
+$('c').addEventListener('pointerdown', e => { if (!HUNT.on) return; e.stopImmediatePropagation(); ray.setFromCamera(ndc(e), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(huntPlane, p)) HUNT.tgt.copy(p); }, true);
 function startFes() { setPhase(1); card.style.display = ''; task(0); }
 function nextTask() { cb.onclick = stepClick; resetBeings(); if (ti < TASKS.length - 1) task(ti + 1); else { done.add(1); goPhase(2); } }
 function resetBeings() { for (const k in BEINGS) { const g = BEINGS[k]; g.userData.held = false; g.scale.setScalar(1); const a = Math.random() * 6.28, r = 1 + Math.random() * 2.5; g.position.set(Math.cos(a) * r, g.userData.y, Math.sin(a) * r); } for (const t in TUBES) { TUBES[t].g.visible = false; TUBES[t].n = 0; } dropTags(); freeze = null; follow = null; }
@@ -259,6 +295,7 @@ function task(i) {
   ti = i; const T = TASKS[i]; hidePin(); hideLbl(); cb.hidden = true; cb.onclick = stepClick; fesErr = 0; resetBeings();
   ck.textContent = `Fes · repte ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; say(''); chips.innerHTML = '';
   if (T.kind === 'sort') { for (const t in TUBES) { TUBES[t].g.visible = true; tag(TUBES[t].txt, '#' + TUBES[t].col.toString(16).padStart(6, '0'), TUBES[t].g, 1.75); } camTo(V(0, .3, .8), fitDist(portrait() ? 8.5 : 6.8), 1000, V(0, .85, .8)); say("Toca'n un per saber com es diu."); }
+  else if (T.kind === 'hunt') startHunt();
   else if (T.kind === 'move') { moveQ = shuffle(['ameba', 'parameci', 'euglena']); askMove(); }
   else {
     followB('parameci', 1.6);
@@ -319,7 +356,7 @@ $('olh').onclick = () => obs.classList.toggle('min');
 /* ───────── navegació ───────── */
 const done = new Set();
 function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
-function reset() { card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); hidePin(); hideLbl(); resetBeings(); FOOD.forEach(f => { f.userData.eaten = false; f.visible = true; f.scale.setScalar(1); }); controls.autoRotate = false; controls.enabled = true; busy = false; drag = null; cb.onclick = stepClick; controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); } }
+function reset() { if (HUNT.on) { HUNT.on = false; hud.style.display = 'none'; for (const k in BEINGS) BEINGS[k].visible = true; } card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); hidePin(); hideLbl(); resetBeings(); FOOD.forEach(f => { f.userData.eaten = false; f.visible = true; f.scale.setScalar(1); }); controls.autoRotate = false; controls.enabled = true; busy = false; drag = null; cb.onclick = stepClick; controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); } }
 function goPhase(p) { $('cover').classList.add('off'); reset(); if (p === 0) { card.style.display = ''; setPhase(0); step(0); } else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs(); }
 [0, 1, 2, 3].forEach(i => $('ph' + i).onclick = () => goPhase(i));
 document.querySelectorAll('#cover .how button').forEach(b => b.onclick = () => goPhase(+b.dataset.p));
@@ -328,7 +365,7 @@ $('go').onclick = () => goPhase(0);
 setPhase(0); controls.target.copy(VIEW.t); camera.position.copy(VIEW.t).addScaledVector(VIEW.dir.clone().normalize(), fitDist(VIEW.r) * 1.1); controls.autoRotate = true;
 const clock = new THREE.Clock(); let tp = 0;
 renderer.setAnimationLoop(() => {
-  const t = clock.getElapsedTime(), dt = Math.min(.05, t - tp); tp = t; run(); swim(dt, t);
+  const t = clock.getElapsedTime(), dt = Math.min(.05, t - tp); tp = t; run(); swim(dt, t); huntTick(dt, t);
   if (follow) { const d = follow.position.clone().sub(controls.target); controls.target.add(d); camera.position.add(d); }
   controls.update();
   if (pinObj) placeEl(pin, pinObj.position.clone().add(V(0, .55, 0)), camera);
@@ -336,7 +373,7 @@ renderer.setAnimationLoop(() => {
   for (const T of TAGS) { T.e.style.display = 'block'; placeEl(T.e, T.obj.position.clone().add(V(0, T.dy, 0)), camera); }
   composer.render();
 });
-window.lab = { goPhase, raw: i => step(i), task, tapped, B: BEINGS, scr: (o, to) => { const f = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; return [f(o.position), f(to)]; }, FOOD, AMEBA, TUBES };
+window.lab = { goPhase, raw: i => step(i), task, tapped, B: BEINGS, scr: (o, to) => { const f = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; return [f(o.position), f(to)]; }, FOOD, AMEBA, TUBES, HUNT, camera };
 </script>
 </body>
 </html>
