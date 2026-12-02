@@ -2,162 +2,534 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T4 · Sala 4 · L'arbre de la vida · Bio·Lab 1r ESO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T4 · Classificar la vida · Bio·Lab 1r ESO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../lib/ui.css">
-<link rel="stylesheet" href="../../lib/sala.css">
+<link rel="stylesheet" href="../../lib/guided.css">
 <style>
-@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
-.br{transition:stroke-width .3s,opacity .3s}
-.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yn .pill{font-size:20px;padding:14px}
-table.tx{width:100%;border-collapse:collapse;font-size:15px}table.tx td,table.tx th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
-table.tx th{color:var(--te)}table.tx tr.hot td{cursor:pointer}table.tx tr.hot:hover td{background:rgba(47,211,192,.08)}
-table.tx tr.ok td{background:rgba(61,220,151,.16)}table.tx tr.ko td{background:rgba(255,107,107,.12)}
+#cover{background:linear-gradient(to top,rgba(3,12,12,.97) 22%,rgba(3,12,12,.45) 62%,rgba(3,12,12,.15)),url(../../assets/img/t4_sala4.jpg) center/cover}
+.tag{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);padding:3px 10px;border-radius:9px;font-weight:700;font-size:15px;background:rgba(4,16,14,.85);border:2px solid;white-space:nowrap;display:none}
+.tag i{font-weight:500}
+#chips .ch{border:2px solid var(--bd);background:#0a1f22;color:var(--tx);border-radius:12px;padding:11px 18px;font-size:17px;font-weight:600;cursor:pointer}
+#chips .ch:hover{border-color:var(--te)}#chips .ch.ok{border-color:var(--gr);background:rgba(61,220,151,.15)}#chips .ch.no{border-color:var(--rd);background:rgba(255,107,107,.12)}
+#chips .ch i{font-style:italic}
+.fitxa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fitxa span{font-size:14px;padding:4px 10px;border-radius:8px;background:#0a1f22;border:1px solid var(--bd)}
+#otab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}#otab td{padding:5px 0;border-bottom:1px solid var(--bd);vertical-align:top}#otab td:first-child{color:var(--mu);width:42%;padding-right:8px}
 </style>
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
 </head>
-<body>
-<div id="cover" style="background-image:url(../../assets/img/t4_sala4.jpg)"><div class="in">
-  <div class="k">T4 · La biosfera · Sala 4</div>
-  <h1>L'arbre de la vida</h1>
-  <p>Tots els éssers vius es classifiquen en cinc regnes. Explora l'arbre, fes servir la clau dicotòmica per classificar organismes i descobreix com s'ordenen les espècies.</p>
-  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+<body class="full">
+<canvas id="c"></canvas>
+<div id="cover"><div class="in">
+  <div class="k">T4 · La biosfera</div>
+  <h1>Classificar la vida</h1>
+  <div class="how">
+    <button data-p="0"><b><i>1</i>Mira</b><small>Omple el museu: cada ésser viu a la seva vitrina.</small></button>
+    <button data-p="1"><b><i>2</i>Fes</b><small>Classifica sense ajuda, la clau i els noms científics.</small></button>
+    <button data-p="2"><b><i>3</i>Comprova</b><small>Tres preguntes per guanyar el segell.</small></button>
+    <button data-p="3"><b><i>4</i>Observa</b><small>Mode lliure: passeja pel museu dels cinc regnes.</small></button>
+  </div>
+  <button class="btn pri" id="go">Comença</button>
 </div></div>
-<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 4 · L'arbre de la vida</b><small>Classificació i cinc regnes</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
-<div id="modes" class="pn hide"><button data-m="arbre" class="on">L'arbre</button><button data-m="clau">Clau dicotòmica</button><button data-m="tax">Categories</button></div>
-<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 4</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
-<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+
+<a class="btn pn" id="back" href="index.html">← T4</a>
+<div id="phases" class="pn"><span id="ph0"><i>1</i>Mira</span><span id="ph1"><i>2</i>Fes</span><span id="ph2"><i>3</i>Comprova</span><span id="ph3"><i>4</i>Observa</span></div>
+
+<div id="pin" data-t="Toca"></div>
+<div id="lbl"></div>
+
+<div id="card" class="pn">
+  <div class="tx"><div id="ck"></div><div id="ct"></div><div id="cd"></div><div id="chips"></div></div>
+  <button class="btn pri" id="cb">Següent</button>
+</div>
+
+<div id="quiz"><div class="box pn"><div id="qbody"><div class="k" id="qk"></div><div id="qq"></div><div id="qo"></div><div id="qe"></div><button class="btn pri" id="qn">Següent</button></div><div id="qres"></div></div></div>
+
+<div id="obs" class="pn min">
+  <div id="oinfo"></div>
+  <button id="olh">Els regnes ▾</button>
+  <div id="olist"></div>
+</div>
+
 <script type="module">
-import { $, eyeToggle, sheet, toast, shuffle } from '../../lib/ui.js';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { stage } from '../../lib/stage.js';
 import { salaSuperada } from '../../lib/bio.js';
-eyeToggle($('eye')); sheet($('sh'));
-$('goIn').onclick = () => $('cover').classList.add('off');
-const sv = $('sv'); let mode = 'arbre';
-document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+import { $, shuffle } from '../../lib/ui.js';
 
-const T = { done: {}, vist: new Set(), enc: 0, tax: {} };
-const TASKS = [
-  { id: 'regnes', t: 'L\'arbre: obre els cinc regnes' },
-  { id: 'clau', t: 'Clau dicotòmica: classifica bé 5 organismes' },
-  { id: 'tax', t: 'Categories: troba què comparteixen les espècies' },
+/* ───────── escenari: el museu ───────── */
+const ST = stage($('c'), { bg: 0x0b1517, bloom: 0.22, fov: 40 });
+const { renderer, scene, camera, controls, composer, fitDist } = ST;
+ST.S.shiftX = 0; ST.S.shiftY = 0.12; ST.layout();
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMappingExposure = 0.9; scene.environmentIntensity = .5;
+controls.enablePan = false; controls.minDistance = 1.5; controls.maxDistance = 40;
+controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.45; controls.autoRotateSpeed = 0.5;
+const AZ = .9; controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
+const Q = new URLSearchParams(location.search);
+if (Q.get('fx') !== '0') {
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.updateGtaoMaterial({ radius: .25, distanceExponent: 1.2, thickness: .4, distanceFallOff: .6, scale: 1.1, samples: 16 });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
+  composer.insertPass(gtao, 1);
+  const r0 = gtao.render.bind(gtao); gtao.render = (...a) => { const bg = scene.background, hid = []; scene.background = null; scene.traverse(o => { if (o.visible && (o.isSprite || o.isLineSegments || (o.material && o.material.transparent))) { o.visible = false; hid.push(o); } }); r0(...a); scene.background = bg; hid.forEach(o => o.visible = true); };
+  ST.layout();
+  new RGBELoader().load('../../assets/hdr/venice_sunset_1k.hdr', t => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = t; });
+}
+{
+  const img = new Image(); img.src = '../../assets/img/t4_sala4.jpg';
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * img.height / img.width);
+    const g = cv.getContext('2d'); g.filter = 'blur(12px) brightness(.38) saturate(.8)'; g.drawImage(img, -20, -20, cv.width + 40, cv.height + 40);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+    const ia = img.width / img.height, fit = () => { const a = innerWidth / innerHeight; if (a > ia) { t.repeat.set(1, ia / a); t.offset.set(0, (1 - ia / a) / 2); } else { t.repeat.set(a / ia, 1); t.offset.set((1 - a / ia) / 2, 0); } };
+    fit(); addEventListener('resize', fit);
+  };
+}
+scene.add(new THREE.HemisphereLight(0xe6f4ff, 0x2a2420, .7)); scene.fog = new THREE.Fog(0x0b1517, 9, 24);
+const key = new THREE.DirectionalLight(0xfff0dc, 2.0); key.position.set(3, 8, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 }); key.shadow.bias = -0.0004; key.shadow.radius = 4; scene.add(key);
+const rim = new THREE.DirectionalLight(0x8fd8ff, 1.0); rim.position.set(-6, 4, -6); scene.add(rim);
+
+const W = new THREE.Group(); scene.add(W);
+const mats = {}, parts = {};
+const grain = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = 150 + Math.random() * 70; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; })();
+function M(part, o) { const m = new THREE.MeshPhysicalMaterial(Object.assign({ roughness: .45 }, o)); if (part) (mats[part] = mats[part] || []).push(m); return m; }
+function mesh(part, geo, o, parent = W) { const m = new THREE.Mesh(geo, o.isMaterial ? o : M(part, o)); m.castShadow = true; m.receiveShadow = true; m.userData.part = part; if (part) (parts[part] = parts[part] || []).push(m); parent.add(m); return m; }
+const nz = (x, y, z, s) => (Math.sin(x + s * 1.3) * Math.sin(y * 1.13 + s * 2.1) * Math.sin(z * .97 + s * .7) + .5 * Math.sin(x * 2.1 + y * 1.7 + s) * Math.sin(z * 2.3 - y * .9 + s * 1.9)) / 1.5;
+function organic(geo, amp = 0, f = 1, seed = 1) { geo.deleteAttribute('uv'); geo.deleteAttribute('normal'); geo = mergeVertices(geo); geo.computeVertexNormals(); const p = geo.attributes.position, n = geo.attributes.normal; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = amp * nz(x * f, y * f, z * f, seed); p.setXYZ(i, x + n.getX(i) * k, y + n.getY(i) * k, z + n.getZ(i) * k); } geo.computeVertexNormals(); return geo; }
+const V = (...a) => new THREE.Vector3(...a);
+
+// terra de fusta encerada
+{
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const g = cv.getContext('2d');
+  for (let y = 0; y < 512; y += 32) for (let x = -64; x < 512; x += 128) { const off = (y / 32) % 2 * 64, c = 70 + Math.random() * 25; g.fillStyle = `rgb(${c + 40},${c + 18},${c})`; g.fillRect(x + off, y, 126, 30); for (let k = 0; k < 6; k++) { g.strokeStyle = `rgba(40,20,10,${Math.random() * .25})`; g.beginPath(); g.moveTo(x + off, y + Math.random() * 30); g.lineTo(x + off + 126, y + Math.random() * 30); g.stroke(); } }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6);
+  const fl = mesh(null, new THREE.CircleGeometry(40, 64), { map: t, roughness: .35, clearcoat: .6, clearcoatRoughness: .25 }); fl.rotation.x = -Math.PI / 2; fl.castShadow = false;
+}
+
+/* ───────── els cinc regnes ───────── */
+const KINGS = [
+  { k: 'moneres', n: 'Moneres', col: 0x5aaeff, cs: '#5aaeff', cel: 'Procariota (sense nucli)', num: 'Unicel·lulars', nut: 'Autòtrofa o heteròtrofa', ex: 'Bacteris, cianobacteris' },
+  { k: 'protoctists', n: 'Protoctists', col: 0x3fd0c0, cs: '#3fd0c0', cel: 'Eucariota', num: 'Uni o pluricel·lulars, sense teixits', nut: 'Autòtrofa o heteròtrofa', ex: 'Ameba, parameci, algues' },
+  { k: 'fongs', n: 'Fongs', col: 0xe0a050, cs: '#e0a050', cel: 'Eucariota, amb paret de quitina', num: 'Uni o pluricel·lulars', nut: 'Heteròtrofa (per absorció)', ex: 'Llevats, floridures, bolets' },
+  { k: 'plantes', n: 'Plantes', col: 0x6ccf4a, cs: '#6ccf4a', cel: 'Eucariota, amb paret de cel·lulosa', num: 'Pluricel·lulars, amb teixits', nut: 'Autòtrofa (fotosíntesi)', ex: 'Alzina, garrofer, molsa' },
+  { k: 'animals', n: 'Animals', col: 0xff7a6a, cs: '#ff7a6a', cel: 'Eucariota, sense paret', num: 'Pluricel·lulars, amb teixits', nut: 'Heteròtrofa (per ingestió)', ex: 'Pop, guineu, abella' },
 ];
-function tick(id) {
-  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
-  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala4'); setTimeout(() => toast(`Sala 4 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
-  panel();
+const KI = Object.fromEntries(KINGS.map(k => [k.k, k]));
+const ARC_C = V(0, 0, 2.6), ARC_R = 4.8;
+const VIT = {};
+function plaque(text, cs) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; const g = cv.getContext('2d');
+  g.fillStyle = '#14100c'; g.fillRect(0, 0, 512, 128); g.fillStyle = cs; g.fillRect(0, 0, 512, 10);
+  g.fillStyle = '#f4ead8'; g.font = '700 58px "Space Grotesk", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text.toUpperCase(), 256, 72);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}${t.id === 'clau' && !T.done.clau ? ` (${T.enc} de 5)` : ''}</span></div>`).join('')}`;
+const wood = { color: 0x3a2618, roughness: .45, clearcoat: .7, roughnessMap: grain, bumpMap: grain, bumpScale: .3 };
+const glassM = { color: 0xe8f6ff, transparent: true, opacity: .14, roughness: .03, clearcoat: 1, depthWrite: false };
+const brass = { color: 0xd9b46a, metalness: 1, roughness: .25 };
+function vitrine(key, pos, rotY, label, cs, col) {
+  const g = new THREE.Group(); g.position.copy(pos); g.rotation.y = rotY; W.add(g);
+  mesh(key, new RoundedBoxGeometry(1.3, .9, 1.1, 3, .04), wood, g).position.y = .45;
+  const pl = mesh(key, new THREE.PlaneGeometry(1.0, .25), { map: plaque(label, cs), roughness: .5 }, g); pl.position.set(0, .55, .556);
+  const gl = mesh(key, new THREE.BoxGeometry(1.2, 1.15, 1.0), glassM, g); gl.position.y = 1.48; gl.castShadow = false;
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.2, 1.15, 1.0)), new THREE.LineBasicMaterial({ color: 0xd9b46a })); edges.position.y = 1.48; g.add(edges);
+  mesh(key, new RoundedBoxGeometry(1.3, .1, 1.1, 2, .03), wood, g).position.y = 2.1;
+  const lamp = mesh(null, new THREE.PlaneGeometry(1.0, .8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .35 }), g); lamp.rotation.x = Math.PI / 2; lamp.position.y = 2.04; lamp.castShadow = false;
+  const pd = mesh(key, new THREE.CylinderGeometry(.28, .32, .12, 40), { color: 0xe9e2d4, roughness: .3, clearcoat: .8 }, g); pd.position.y = .96;
+  const light = new THREE.PointLight(col, 4, 2.5, 1.5); light.position.y = 1.9; g.add(light);
+  const spot = V(0, 1.05, 0).applyMatrix4(new THREE.Matrix4().compose(pos, new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rotY, 0)), V(1, 1, 1)));
+  VIT[key] = { g, spot, label, cs, filled: [] };
+}
+KINGS.forEach((K, i) => { const th = (-2 + i) * .5; vitrine(K.k, V(ARC_C.x + ARC_R * Math.sin(th), 0, ARC_C.z - ARC_R * Math.cos(th)), -th, K.n, K.cs, K.col); });
+// pedestal apart per als virus
+{
+  const g = new THREE.Group(); g.position.set(4.3, 0, 2.9); g.rotation.y = -.9; W.add(g);
+  mesh('fora', new THREE.CylinderGeometry(.42, .5, .9, 40), { color: 0x2a2f33, roughness: .35, clearcoat: .8 }, g).position.y = .45;
+  const pl = mesh('fora', new THREE.PlaneGeometry(.8, .2), { map: plaque('Fora dels regnes', '#ff6b6b'), roughness: .5 }, g); pl.position.set(0, .62, .5);
+  const dome = mesh('fora', new THREE.SphereGeometry(.4, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), glassM, g); dome.position.y = .9; dome.castShadow = false;
+  VIT.fora = { g, spot: V(0, 1.05, 0).applyMatrix4(g.matrixWorld.compose(g.position, g.quaternion, g.scale)), label: 'Fora dels regnes', cs: '#ff6b6b', filled: [] };
+}
+// taula central d'on surten els organismes
+const TABLE = new THREE.Group(); TABLE.position.copy(ARC_C).add(V(0, 0, -.3)); W.add(TABLE);
+mesh(null, new THREE.CylinderGeometry(1.25, 1.35, .82, 64), wood, TABLE).position.y = .41;
+mesh(null, new THREE.CylinderGeometry(1.2, 1.2, .03, 64), { color: 0x1d2a2c, roughness: .3, clearcoat: 1 }, TABLE).position.y = .835;
+const TABLE_Y = .86;
 
-// ---------- regnes ----------
-const R = {
-  mon: { n: 'Moneres', col: '#ff7fbf', cel: 'Procariota (sense nucli)', num: 'Unicel·lulars', nut: 'Autòtrofa o heteròtrofa', ex: 'Bacteris, cianobacteris', u: 'T5', x: 150, y: 250 },
-  pro: { n: 'Protoctists', col: '#ffc65c', cel: 'Eucariota', num: 'Uni o pluricel·lulars, sense teixits', nut: 'Autòtrofa o heteròtrofa', ex: 'Ameba, parameci, algues', u: 'T5', x: 280, y: 165 },
-  fon: { n: 'Fongs', col: '#ff9a5c', cel: 'Eucariota, paret de quitina', num: 'Uni o pluricel·lulars', nut: 'Heteròtrofa (per absorció)', ex: 'Llevats, floridures, bolets', u: 'T5', x: 450, y: 130 },
-  pla: { n: 'Plantes', col: '#55d15a', cel: 'Eucariota, paret de cel·lulosa', num: 'Pluricel·lulars, amb teixits', nut: 'Autòtrofa (fotosíntesi)', ex: 'Alzina, garrofer, molsa', u: 'T6', x: 620, y: 165 },
-  ani: { n: 'Animals', col: '#5aaeff', cel: 'Eucariota, sense paret', num: 'Pluricel·lulars, amb teixits', nut: 'Heteròtrofa (per ingestió)', ex: 'Pop, guineu, abella', u: 'T7 i T8', x: 750, y: 250 },
-};
-const ICO = {
-  mon: c => `<rect x="-26" y="-12" width="52" height="24" rx="12" fill="${c}" opacity=".85"/><path d="M26 0 q8 -6 16 0 t16 0" stroke="${c}" stroke-width="3" fill="none"/>`,
-  pro: c => `<path d="M-24 -4 q6 -22 26 -16 q24 4 20 22 q-4 20 -26 16 q-24 -2 -20 -22z" fill="${c}" opacity=".85"/><circle r="6" fill="#3a2a00"/>`,
-  fon: c => `<path d="M-28 0 q28 -40 56 0z" fill="${c}"/><rect x="-7" y="0" width="14" height="24" rx="5" fill="#f3e0c8"/>`,
-  pla: c => `<ellipse cx="-10" cy="-4" rx="14" ry="24" transform="rotate(-30 -10 -4)" fill="${c}"/><ellipse cx="12" cy="-4" rx="14" ry="24" transform="rotate(30 12 -4)" fill="${c}"/><rect x="-3" y="4" width="6" height="22" fill="#3b8f3f"/>`,
-  ani: c => `<ellipse cy="4" rx="26" ry="14" fill="${c}"/><circle cx="24" cy="-8" r="10" fill="${c}"/><path d="M-26 4 l-14 -10 v20z" fill="${c}"/>`,
-};
-let open = null;
-const FS = () => innerWidth <= 820 ? 1.45 : 1;
-function arbre() {
-  const tr = `M450 560 C450 480 450 420 450 330`;
-  const br = Object.entries(R).map(([k, r]) => { const on = open === k; return `<path class="br" d="M450 340 C450 ${(340 + r.y) / 2 + 40} ${r.x} ${r.y + 80} ${r.x} ${r.y + 38}" stroke="${r.col}" stroke-width="${on ? 16 : 10}" fill="none" stroke-linecap="round" opacity="${open && !on ? .35 : .9}"/>`; }).join('');
-  const nodes = Object.entries(R).map(([k, r]) => { const on = open === k, rr = on ? 58 : 46; return `<g class="hot" data-k="${k}" transform="translate(${r.x} ${r.y})"><circle r="${rr + 8}" fill="${r.col}" opacity=".18" style="animation:glow 2.4s ease-in-out infinite"/><circle r="${rr}" fill="#0a2327" stroke="${r.col}" stroke-width="${on ? 6 : 4}"/><g transform="scale(${on ? 1.2 : 1})">${ICO[k](r.col)}</g><text y="${-rr - 16}" text-anchor="middle" font-size="${(on ? 26 : 21) * FS()}" font-weight="700" fill="${r.col}">${r.n}</text>${T.vist.has(k) ? `<circle cx="${rr - 6}" cy="${-rr + 6}" r="10" fill="#3ddc97"/>` : ''}</g>`; }).join('');
-  sv.innerHTML = `<path d="${tr}" stroke="#7a5a3c" stroke-width="34" stroke-linecap="round" fill="none"/><path d="M450 560 q-60 10 -100 30 M450 560 q60 10 100 30" stroke="#7a5a3c" stroke-width="14" fill="none" stroke-linecap="round"/>${br}${nodes}
-    <text x="450" y="595" text-anchor="middle" font-size="16" fill="#93b9b2">Tots els éssers vius estan fets de cèl·lules</text>
-    <g class="hot" id="vir" transform="translate(810 520)"><circle r="34" fill="none" stroke="#93b9b2" stroke-width="3" stroke-dasharray="6 5"/>${Array.from({ length: 10 }, (_, i) => `<line x1="${Math.cos(i * .63) * 18}" y1="${Math.sin(i * .63) * 18}" x2="${Math.cos(i * .63) * 28}" y2="${Math.sin(i * .63) * 28}" stroke="#93b9b2" stroke-width="3"/>`).join('')}<circle r="16" fill="#93b9b2" opacity=".6"/><text y="56" text-anchor="middle" font-size="16" fill="#93b9b2">Virus: fora de l'arbre</text></g>`;
-  sv.querySelectorAll('[data-k]').forEach(g => g.onclick = () => { open = g.dataset.k; T.vist.add(open); if (T.vist.size === 5) tick('regnes'); arbre(); panel(); });
-  $('vir').onclick = () => { open = 'vir'; arbre(); panel(); };
-}
-
-// ---------- clau dicotòmica ----------
-const ORG = [
-  { n: 'Bacteri del iogurt', d: 'Una sola cèl·lula sense nucli. Fermenta la llet.', nucli: 0, foto: 0, teix: 0, quit: 0, r: 'mon' },
-  { n: 'Ameba', d: 'Una cèl·lula amb nucli i sense paret. Captura l\'aliment amb pseudòpodes.', nucli: 1, foto: 0, teix: 0, quit: 0, r: 'pro' },
-  { n: 'Llevat', d: 'Una cèl·lula amb nucli i paret de quitina. Fa pujar el pa.', nucli: 1, foto: 0, teix: 0, quit: 1, r: 'fon' },
-  { n: 'Molsa', d: 'Moltes cèl·lules amb teixits. Fa la fotosíntesi.', nucli: 1, foto: 1, teix: 1, quit: 0, r: 'pla' },
-  { n: 'Pop', d: 'Moltes cèl·lules amb teixits. Menja altres animals. No té paret cel·lular.', nucli: 1, foto: 0, teix: 1, quit: 0, r: 'ani' },
-  { n: 'Floridura del pa', d: 'Filaments (hifes) amb nucli i paret de quitina. Absorbeix l\'aliment.', nucli: 1, foto: 0, teix: 0, quit: 1, r: 'fon' },
-  { n: 'Cianobacteri', d: 'Una cèl·lula sense nucli que fa la fotosíntesi.', nucli: 0, foto: 1, teix: 0, quit: 0, r: 'mon' },
-  { n: 'Alga verda unicel·lular', d: 'Una cèl·lula amb nucli i cloroplasts.', nucli: 1, foto: 1, teix: 0, quit: 0, r: 'pro' },
-  { n: 'Alzina', d: 'Arbre amb arrels, tija i fulles: teixits. Fa la fotosíntesi.', nucli: 1, foto: 1, teix: 1, quit: 0, r: 'pla' },
-  { n: 'Abella', d: 'Moltes cèl·lules sense paret, amb teixits. S\'alimenta de nèctar.', nucli: 1, foto: 0, teix: 1, quit: 0, r: 'ani' },
-];
-const KEY = {
-  1: { q: 'Les seves cèl·lules tenen nucli?', f: 'nucli', si: 2, no: 'mon' },
-  2: { q: 'Fa la fotosíntesi?', f: 'foto', si: 3, no: 4 },
-  3: { q: 'És pluricel·lular amb teixits?', f: 'teix', si: 'pla', no: 'pro' },
-  4: { q: 'Té paret cel·lular de quitina?', f: 'quit', si: 'fon', no: 5 },
-  5: { q: 'És pluricel·lular amb teixits?', f: 'teix', si: 'ani', no: 'pro' },
-};
-const C = { list: shuffle(ORG), i: 0, at: 1, path: [1], res: null, edges: [], leaf: null };
-function keyDiagram() {
-  const pos = { 1: [450, 70], 2: [300, 170], 3: [150, 280], 4: [480, 280], 5: [640, 390] };
-  const leaf = { mon: [670, 170], pla: [75, 390], pro_a: [225, 390], fon: [400, 390], ani: [560, 500], pro_b: [740, 500] };
-  const edges = [[1, 2, 'Sí'], [1, 'mon', 'No'], [2, 3, 'Sí'], [2, 4, 'No'], [3, 'pla', 'Sí'], [3, 'pro_a', 'No'], [4, 'fon', 'Sí'], [4, 5, 'No'], [5, 'ani', 'Sí'], [5, 'pro_b', 'No']];
-  const P = k => pos[k] || leaf[k];
-  const isOn = (a, b) => C.edges.some(e => e[0] === a && e[1] === b);
-  let s = edges.map(([a, b, l]) => { const [x1, y1] = P(a), [x2, y2] = P(b), on = isOn(a, b); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? '#ffc65c' : '#2e5e5a'}" stroke-width="${on ? 6 : 3}"/><text x="${(x1 + x2) / 2 + (l === 'Sí' ? -14 : 14)}" y="${(y1 + y2) / 2 - 4}" font-size="15" fill="${on ? '#ffc65c' : '#6f948d'}" text-anchor="middle">${l}</text>`; }).join('');
-  s += Object.entries(pos).map(([k, [x, y]]) => { const cur = C.at === +k && !C.res, pas = C.path.includes(+k); return `<g><rect x="${x - 115}" y="${y - 24}" width="230" height="48" rx="12" fill="${cur ? '#ffc65c' : '#0a2327'}" stroke="${cur ? '#ffc65c' : pas ? '#ffc65c' : '#2e5e5a'}" stroke-width="${cur ? 3 : 2}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="${cur ? 15 : 13}" font-weight="${cur ? 700 : 500}" fill="${cur ? '#2a1d00' : '#cfe6e2'}">${KEY[k].q.length > 31 ? KEY[k].q.slice(0, 30) + '…' : KEY[k].q}</text></g>`; }).join('');
-  s += Object.entries(leaf).map(([k, [x, y]]) => { const r = R[k.split('_')[0]], hit = C.leaf === k; return `<g><rect x="${x - 70}" y="${y - 22}" width="140" height="44" rx="22" fill="${hit ? r.col : '#0a2327'}" stroke="${r.col}" stroke-width="${hit ? 4 : 2}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${hit ? '#04110f' : r.col}">${r.n}</text></g>`; }).join('');
-  return s;
-}
-function clau() {
-  const o = C.list[C.i];
-  sv.innerHTML = `${keyDiagram()}<g transform="translate(40 470)"><rect width="330" height="110" rx="16" fill="#0b2a2d" stroke="#2fd3c0" stroke-width="2"/><text x="18" y="34" font-size="22" font-weight="700" fill="#e6f6f3">${o.n}</text><foreignObject x="18" y="44" width="300" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#cfe6e2;font-size:14px;line-height:1.35;font-family:Space Grotesk,sans-serif">${o.d}</div></foreignObject></g>`;
-}
-function answerKey(si) {
-  const n = KEY[C.at], nx = si ? n.si : n.no;
-  if (typeof nx === 'number') { C.edges.push([C.at, nx]); C.at = nx; C.path.push(nx); }
-  else { const lf = nx === 'pro' ? (C.at === 3 ? 'pro_a' : 'pro_b') : nx; C.edges.push([C.at, lf]); C.leaf = lf; C.res = nx; const o = C.list[C.i], ok = nx === o.r; if (ok) { T.enc++; if (T.enc >= 5) tick('clau'); } toast(ok ? `Correcte! ${o.n}: ${R[nx].n}` : `Hi ha un error: ${o.n} és del regne ${R[o.r].n}. Revisa el camí.`, 3000); }
-  clau(); panel();
-}
-function nextOrg() { C.i = (C.i + 1) % C.list.length; C.at = 1; C.path = [1]; C.res = null; C.edges = []; C.leaf = null; clau(); panel(); }
-
-// ---------- categories ----------
-const TX = [['Regne', 'Animals', 'Animals', 'Animals'], ['Fílum', 'Cordats', 'Cordats', 'Cordats'], ['Classe', 'Mamífers', 'Mamífers', 'Mamífers'], ['Ordre', 'Primats', 'Carnívors', 'Carnívors'], ['Família', 'Homínids', 'Fèlids', 'Fèlids'], ['Gènere', 'Homo', 'Panthera', 'Panthera'], ['Espècie', 'Homo sapiens', 'Panthera leo', 'Panthera tigris']];
-const QX = [{ id: 'hl', q: 'Quina és la categoria més concreta que comparteixen l\'ésser humà i el lleó?', a: 2 }, { id: 'lt', q: 'I el lleó i el tigre?', a: 5 }];
-function tax() {
-  const w = [180, 230, 230, 230];
-  let s = `<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">De més àmplia (a dalt) a més concreta (a baix)</text>`;
-  ['Categoria', 'Ésser humà', 'Lleó', 'Tigre'].forEach((h, j) => s += `<text x="${30 + w.slice(0, j).reduce((a, b) => a + b, 0) + w[j] / 2}" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#2fd3c0">${h}</text>`);
-  TX.forEach((r, i) => { const y = 92 + i * 68, wd = 860, x = 20; s += `<rect x="${x}" y="${y}" width="${wd}" height="58" rx="14" fill="#0b2a2d" stroke="#2e5e5a"/>`; r.forEach((c, j) => { const cx = 30 + w.slice(0, j).reduce((a, b) => a + b, 0) + w[j] / 2; const same = j > 0 && (j === 1 ? false : r[j] === r[j - 1]); s += `<text x="${cx}" y="${y + 36}" text-anchor="middle" font-size="${j === 0 ? 19 : 17}" font-weight="${j === 0 ? 700 : 500}" fill="${j === 0 ? '#e6f6f3' : r[1] === r[2] && r[2] === r[3] ? '#3ddc97' : r[2] === r[3] && j > 1 ? '#ffc65c' : '#cfe6e2'}" ${j > 0 && c.includes(' ') ? 'font-style="italic"' : ''}>${c}</text>`; }); });
-  sv.innerHTML = s;
-}
-
-// ---------- panell ----------
-function panel() {
-  const s = $('side');
-  if (mode === 'arbre') {
-    $('shT').textContent = 'Els cinc regnes';
-    if (!open) s.innerHTML = `<p class="big">Cinc regnes</p><p class="lead">Classifiquem els éssers vius segons el <b>tipus de cèl·lula</b>, el <b>nombre de cèl·lules</b> i la <b>nutrició</b>. Toca cada branca de l'arbre.</p>${tasksHtml()}`;
-    else if (open === 'vir') s.innerHTML = `<p class="big" style="color:#93b9b2">Virus</p><p class="lead">No són cèl·lules i no poden fer les funcions vitals pel seu compte: necessiten entrar dins d'una cèl·lula per multiplicar-se. Per això no són a cap regne.</p>${tasksHtml()}`;
-    else { const r = R[open]; s.innerHTML = `<p class="big" style="color:${r.col}">${r.n}</p><div class="rec" style="border-color:${r.col};background:transparent;font-size:16px;line-height:1.7"><b style="color:${r.col}">Cèl·lula:</b> ${r.cel}<br><b style="color:${r.col}">Nombre:</b> ${r.num}<br><b style="color:${r.col}">Nutrició:</b> ${r.nut}<br><b style="color:${r.col}">Exemples:</b> ${r.ex}</div><button class="btn" disabled title="Pròximament">Portal · ${r.u} (pròximament)</button>${tasksHtml()}`; }
-  } else if (mode === 'clau') {
-    $('shT').textContent = 'Clau dicotòmica';
-    const o = C.list[C.i];
-    s.innerHTML = `<div class="k">Organisme</div><p class="big">${o.n}</p><p class="lead">${o.d}</p>
-      ${C.res ? `<div class="rec" style="border-color:${C.res === o.r ? 'var(--gr)' : 'var(--rd)'}"><b style="color:${C.res === o.r ? 'var(--gr)' : 'var(--rd)'}">${C.res === o.r ? 'Correcte!' : 'Error'}</b> És del regne <b style="color:${R[o.r].col}">${R[o.r].n}</b>.</div><button class="btn pri" id="nx">Següent organisme</button>`
-        : `<div class="k">Pregunta ${C.path.length}</div><p class="lead" style="font-size:20px;font-weight:600">${KEY[C.at].q}</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill" id="no">No</button></div>`}
-      <div class="rec"><b>Recorda:</b> en una clau dicotòmica cada pas té dues opcions. Llegeix la descripció i respon pas a pas.</div>${tasksHtml()}`;
-    if (C.res) $('nx').onclick = nextOrg; else { $('si').onclick = () => answerKey(1); $('no').onclick = () => answerKey(0); }
-  } else {
-    $('shT').textContent = 'Categories taxonòmiques';
-    s.innerHTML = `<p class="lead">El nom científic té dues paraules en llatí: el <b>gènere</b> (amb majúscula) i l'<b>epítet</b> (en minúscula). Exemple: <i>Panthera leo</i>.</p>
-      ${QX.map(x => `<div class="k">${x.q}</div><table class="tx">${TX.map((r, i) => `<tr class="hot ${T.tax[x.id] != null ? (i === x.a ? 'ok' : T.tax[x.id] === i ? 'ko' : '') : ''}" data-q="${x.id}" data-i="${i}"><td>${r[0]}</td></tr>`).join('')}</table>`).join('')}
-      <div class="rec"><b>Recorda:</b> com més amunt és la categoria, més espècies inclou. Dues espècies del mateix gènere estan molt emparentades.</div>${tasksHtml()}`;
-    s.querySelectorAll('tr[data-q]').forEach(tr => tr.onclick = () => { const q = QX.find(x => x.id === tr.dataset.q); if (T.tax[q.id] != null) return; T.tax[q.id] = +tr.dataset.i; toast(+tr.dataset.i === q.a ? 'Correcte!' : `No: és ${TX[q.a][0].toLowerCase()}.`); if (QX.every(x => T.tax[x.id] === x.a)) tick('tax'); else if (QX.every(x => T.tax[x.id] != null)) setTimeout(() => { T.tax = {}; panel(); toast('Torna-ho a provar: mira on deixen de coincidir les columnes'); }, 1800); panel(); });
+/* ───────── organismes (models 3D) ───────── */
+function org(kind) {
+  const g = new THREE.Group(); g.userData.kind = kind;
+  const P = (geo, o) => mesh(kind, geo, o, g);
+  if (kind === 'bacteri' || kind === 'iogurt') {
+    const b = P(organic(new THREE.CapsuleGeometry(.1, .28, 10, 24).rotateZ(Math.PI / 2), .008, 9, 2), { color: kind === 'bacteri' ? 0x7fb8e8 : 0xb9d6f0, roughness: .3, clearcoat: 1 }); b.position.y = .12;
+    const fl = []; for (let i = 0; i <= 40; i++) { const u = i / 40; fl.push(V(-.24 - u * .35, .12 + .04 * Math.sin(u * 18), .04 * Math.cos(u * 18))); }
+    P(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fl), 60, .012, 5), { color: 0xe0c48e });
+    g.scale.setScalar(1.4);
+  } else if (kind === 'ciano') {
+    for (let k = 0; k < 8; k++) { const s = P(new THREE.SphereGeometry(.07, 20, 14), { color: 0x3fa46a, roughness: .35, clearcoat: .8 }); s.position.set(-.3 + k * .085, .12 + Math.sin(k) * .03, Math.cos(k * 1.3) * .03); }
+    g.scale.setScalar(1.3);
+  } else if (kind === 'ameba') {
+    P(organic(new THREE.IcosahedronGeometry(.18, 6), .07, 7, 4).scale(1.5, .45, 1.2), { color: 0xa9c8d8, transparent: true, opacity: .75, roughness: .2, clearcoat: 1 }).position.y = .08;
+    P(new THREE.SphereGeometry(.05, 16, 12), { color: 0x6a5a9a }).position.set(.03, .09, 0);
+    g.scale.setScalar(1.3);
+  } else if (kind === 'alga') {
+    for (let k = 0; k < 7; k++) { const s = P(new THREE.CylinderGeometry(.05, .05, .1, 16).rotateZ(Math.PI / 2), { color: 0x45b03a, transparent: true, opacity: .9, roughness: .3, clearcoat: .8 }); s.position.set(-.3 + k * .1, .08 + Math.sin(k * .8) * .05, 0); }
+    g.scale.setScalar(1.4);
+  } else if (kind === 'bolet') {
+    P(new THREE.CylinderGeometry(.05, .07, .26, 20), { color: 0xf0d6b0, roughness: .6 }).position.y = .13;
+    const cap = P(organic(new THREE.SphereGeometry(.19, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), .01, 10, 3).scale(1, .55, 1), { color: 0xd8692a, roughness: .45, clearcoat: .5 }); cap.position.y = .25;
+    const gills = P(new THREE.CylinderGeometry(.185, .06, .03, 40, 1, true), { color: 0xf3c89a, side: THREE.DoubleSide, roughness: .7 }); gills.position.y = .245;
+    g.scale.setScalar(1.3);
+  } else if (kind === 'llevat') {
+    for (let k = 0; k < 6; k++) { const r = .06 + (k % 3) * .015, s = P(new THREE.SphereGeometry(r, 20, 14), { color: 0xf0e0b8, roughness: .5, clearcoat: .5 }); s.position.set(Math.cos(k * 1.1) * .1, .08 + (k % 2) * .06, Math.sin(k * 1.1) * .08); }
+    g.scale.setScalar(1.4);
+  } else if (kind === 'alzina') {
+    P(new THREE.CylinderGeometry(.03, .05, .3, 12), { color: 0x5a3e28, roughness: .9, bumpMap: grain, bumpScale: 2 }).position.y = .15;
+    for (let k = 0; k < 9; k++) { const s = P(organic(new THREE.IcosahedronGeometry(.11, 3), .02, 15, k), { color: 0x2e6b2a, roughness: .7, sheen: .5 }); const a = k * 2.3; s.position.set(Math.cos(a) * .12 * (k % 3 ? 1 : .2), .38 + (k % 3) * .06, Math.sin(a) * .1); }
+    g.scale.setScalar(1.25);
+  } else if (kind === 'falguera') {
+    for (let k = 0; k < 7; k++) { const fr = new THREE.Group(); fr.rotation.y = k * .9; g.add(fr); const pts = []; for (let i = 0; i <= 10; i++) pts.push(V(i * .035, .04 + Math.sin(i / 10 * 2.2) * .22, 0)); P(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, .006, 4), { color: 0x3f7f2a }).removeFromParent(); const tb = mesh('falguera', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, .006, 4), { color: 0x3f7f2a }, fr);
+      for (let i = 1; i < 10; i++) for (const s of [-1, 1]) { const l = mesh('falguera', new THREE.SphereGeometry(.03, 10, 6).scale(.5, .15, 1.2), { color: 0x4fa03a, roughness: .5 }, fr); const p = pts[i]; l.position.set(p.x, p.y, s * .035 * (1 - i / 12)); } }
+    g.scale.setScalar(1.4);
+  } else if (kind === 'marieta') {
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = '#d4231d'; c.fillRect(0, 0, 256, 128); c.fillStyle = '#111';
+    for (const [x, y, r] of [[40, 40, 14], [90, 30, 12], [150, 45, 13], [210, 35, 12], [70, 85, 12], [180, 90, 13], [128, 20, 10]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    P(new THREE.SphereGeometry(.17, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, .75, 1.15), { map: t, roughness: .2, clearcoat: 1 }).position.y = .05;
+    P(new THREE.SphereGeometry(.08, 20, 14).scale(1.1, .8, 1), { color: 0x111111, roughness: .3 }).position.set(0, .07, .18);
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const l = P(new THREE.CylinderGeometry(.008, .008, .14, 6), { color: 0x111 }); l.position.set(s * .16, .03, -.08 + k * .08); l.rotation.z = s * 1.0; }
+    g.scale.setScalar(1.2);
+  } else if (kind === 'cargol') {
+    const pts = []; for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 6, r = .14 * (1 - i / 140); pts.push(V(Math.cos(a) * r * .9, .2 + Math.sin(a) * r, -i / 120 * .1)); }
+    P(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, .055, 12).scale(1, 1, 1), { color: 0xb07a3e, roughness: .3, clearcoat: .8, bumpMap: grain, bumpScale: .5 });
+    const body = P(new THREE.CapsuleGeometry(.05, .36, 8, 16).rotateZ(Math.PI / 2), { color: 0xa89a80, roughness: .35, clearcoat: .9 }); body.position.set(.05, .05, -.05);
+    for (const s of [-1, 1]) { const t = P(new THREE.CylinderGeometry(.008, .01, .12, 6), { color: 0x8a7c62 }); t.position.set(.27, .12, -.05 + s * .025); t.rotation.z = -.6; }
+    g.scale.setScalar(1.2);
+  } else if (kind === 'virus' || kind === 'virus2') {
+    P(new THREE.IcosahedronGeometry(.14, 0), { color: kind === 'virus' ? 0xc06080 : 0x8a7ad8, roughness: .3, clearcoat: 1, flatShading: true }).position.y = .2;
+    const ic = new THREE.IcosahedronGeometry(.14, 0), p = ic.attributes.position, seen = new Set();
+    for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)), key = v.toArray().map(x => x.toFixed(2)).join(); if (seen.has(key)) continue; seen.add(key); const d = v.clone().normalize(); const sp = P(new THREE.CylinderGeometry(.008, .008, .1, 6), { color: 0xeeeeee }); sp.position.copy(d.clone().multiplyScalar(.18)).add(V(0, .2, 0)); sp.quaternion.setFromUnitVectors(V(0, 1, 0), d); const k = P(new THREE.SphereGeometry(.018, 10, 8), { color: 0xffe08a }); k.position.copy(d.clone().multiplyScalar(.23)).add(V(0, .2, 0)); }
+    g.scale.setScalar(1.3);
   }
+  return g;
 }
-function draw() { if (mode === 'arbre') arbre(); else if (mode === 'clau') clau(); else tax(); panel(); }
-draw();
+const ONAME = { bacteri: 'Bacteri', iogurt: 'Bacteri del iogurt', ciano: 'Cianobacteri', ameba: 'Ameba', alga: 'Alga verda', bolet: 'Rovelló', llevat: 'Llevat', alzina: 'Alzina', falguera: 'Falguera', marieta: 'Marieta', cargol: 'Cargol', virus: 'Virus de la grip', virus2: 'Virus del refredat' };
+const ODEST = { bacteri: 'moneres', iogurt: 'moneres', ciano: 'moneres', ameba: 'protoctists', alga: 'protoctists', bolet: 'fongs', llevat: 'fongs', alzina: 'plantes', falguera: 'plantes', marieta: 'animals', cargol: 'animals', virus: 'fora', virus2: 'fora' };
+const OWHY = {
+  bacteri: "És una sola cèl·lula sense nucli (procariota): és una monera.",
+  iogurt: "Els bacteris són procariotes: no tenen nucli. Van a les moneres.",
+  ciano: "Fa la fotosíntesi, però no té nucli: és un bacteri, una monera.",
+  ameba: "Té nucli però és una sola cèl·lula sense teixits ni paret: és un protoctist.",
+  alga: "Fa la fotosíntesi, però no té teixits ni òrgans de veritat: és un protoctist.",
+  bolet: "No fa la fotosíntesi i té paret de quitina: és un fong, no una planta.",
+  llevat: "És unicel·lular, no fa la fotosíntesi i té paret de quitina: és un fong.",
+  alzina: "Pluricel·lular amb teixits i fa la fotosíntesi: és una planta.",
+  falguera: "Té teixits, arrels i fulles i fa la fotosíntesi: és una planta.",
+  marieta: "Pluricel·lular, amb teixits, sense paret i s'alimenta menjant: és un animal.",
+  cargol: "Es mou, menja altres éssers vius i té teixits: és un animal.",
+  virus: "No és una cèl·lula i no pot viure sol: no entra a cap dels cinc regnes.",
+  virus2: "Els virus no són cèl·lules: necessiten una cèl·lula per reproduir-se. Fora dels regnes.",
+};
+const TRAITS = { // per a la clau dicotòmica
+  iogurt: { nucli: false }, ciano: { nucli: false, foto: true }, alga: { nucli: true, foto: true, teixits: false }, falguera: { nucli: true, foto: true, teixits: true },
+  llevat: { nucli: true, foto: false, quitina: true }, cargol: { nucli: true, foto: false, quitina: false, teixits: true }, ameba: { nucli: true, foto: false, quitina: false, teixits: false },
+};
+
+/* ───────── animació, càmera, etiquetes ───────── */
+const tw = [];
+const ease = k => 1 - Math.pow(1 - k, 3), back = k => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function tween(ms, fn, e = ease) { return new Promise(res => tw.push({ t0: performance.now(), ms, fn, e, res })); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function camTo(target, dist, ms = 1000, dir) { const t0 = controls.target.clone(), p0 = camera.position.clone(); const d = (dir || camera.position.clone().sub(controls.target)).clone().normalize(); const p1 = target.clone().addScaledVector(d, dist); return tween(ms, k => { controls.target.lerpVectors(t0, target, k); camera.position.lerpVectors(p0, p1, k); }); }
+const portrait = () => innerWidth < innerHeight;
+const VIEW = { t: V(0, .75, .9), r: 4.1, dir: V(0, .5, 1) };
+const viewAll = (ms = 1000) => camTo(VIEW.t, fitDist(VIEW.r) * (portrait() ? 1.05 : 1), ms, VIEW.dir);
+function viewVit(k, ms = 900) { const s = VIT[k].spot, d = s.clone().sub(ARC_C).setY(0).normalize().negate().add(V(0, .35, 0)); return camTo(s.clone().add(V(0, .1, 0)), fitDist(1.1), ms, d); }
+const pin = $('pin'), lbl = $('lbl');
+let pinAt = null, pinObj = null, lblAt = null;
+function showPinAt(p, txt = 'Arrossega', obj = null) { pinAt = p; pinObj = obj; pin.dataset.t = txt; pin.style.pointerEvents = 'none'; pin.style.display = 'block'; }
+function hidePin() { pinAt = null; pinObj = null; pin.style.display = 'none'; }
+function showLbl(text, at) { lblAt = at; lbl.innerHTML = text; lbl.style.display = 'block'; }
+function hideLbl() { lblAt = null; lbl.style.display = 'none'; }
+function place(el, p) { const v = p.clone().project(camera); if (v.z > 1 || Math.abs(v.x) > 1.2 || Math.abs(v.y) > 1.2) { el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible'; el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; }
+const TAGS = [];
+function tag(html, col, at) { const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); const T = { e, at }; TAGS.push(T); return T; }
+function dropTag(T) { T.e.remove(); TAGS.splice(TAGS.indexOf(T), 1); }
+const ring = new THREE.Mesh(new THREE.TorusGeometry(.42, .03, 10, 48), new THREE.MeshBasicMaterial({ color: 0xffc65c })); ring.rotation.x = Math.PI / 2; ring.visible = false; W.add(ring);
+
+/* ───────── organismes a la taula i arrossegar ───────── */
+let ITEMS = [];
+function clearItems() { ITEMS.forEach(o => { W.remove(o); o.userData.tag && dropTag(o.userData.tag); }); ITEMS = []; for (const k in VIT) { VIT[k].filled.forEach(o => { W.remove(o); o.userData.tag && dropTag(o.userData.tag); }); VIT[k].filled = []; } }
+function putOnTable(kinds) {
+  kinds.forEach((k, i) => {
+    const o = org(k), x = (i - (kinds.length - 1) / 2) * .4;
+    o.position.set(TABLE.position.x + x, TABLE_Y, TABLE.position.z + .3 - Math.abs(x) * .35); o.userData.home = o.position.clone(); o.userData.drag = true; o.userData.ty = i % 2 ? .78 : .5; // etiquetes a dues alçades
+    o.userData.tag = tag(ONAME[k], '#e6f6f3', null); W.add(o); ITEMS.push(o);
+  });
+}
+function hitItem(e) { ray.setFromCamera(ndc(e), camera); let best = null; for (const o of ITEMS) { if (!o.userData.drag) continue; const c = o.position.clone().add(V(0, .15, 0)), d = ray.ray.distanceToPoint(c); if (d < .3 && (!best || d < best.d)) best = { o, d }; } return best && best.o; }
+const ray = new THREE.Raycaster(), ndc = e => new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+const floorP = new THREE.Plane(V(0, 1, 0), 0), hp = new THREE.Vector3();
+let drag = null, down = null, hoverO = null;
+function nearestVit(p) { let best = null; for (const k in VIT) { const s = VIT[k].spot, d = Math.hypot(p.x - s.x, p.z - s.z); if (d < .85 && (!best || d < best.d)) best = { k, d }; } return best && best.k; }
+$('c').addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false;
+  if (busy || !dragOn()) return; const o = hitItem(e); if (!o) return;
+  e.stopImmediatePropagation(); e.preventDefault(); controls.enabled = false; $('c').setPointerCapture(e.pointerId);
+  floorP.constant = -1.1; ray.setFromCamera(ndc(e), camera); ray.ray.intersectPlane(floorP, hp); // pla a l'altura de les vitrines
+  drag = { o, off: o.position.clone().setY(0).sub(hp.setY(0)) }; hidePin(); hoverO = null;
+}, true);
+$('c').addEventListener('pointermove', e => {
+  if (!drag) { if (dragOn() && e.pointerType === 'mouse') hoverO = hitItem(e); return; } ray.setFromCamera(ndc(e), camera); if (!ray.ray.intersectPlane(floorP, hp)) return;
+  const p = hp.clone().add(drag.off); drag.o.position.set(p.x, 1.25, p.z);
+  const k = nearestVit(p); ring.visible = !!k; if (k) { ring.position.copy(VIT[k].spot).setY(1.02); ring.material.color.set(0x3ddc97); }
+});
+$('c').addEventListener('pointerup', async e => {
+  if (drag) { e.stopImmediatePropagation(); controls.enabled = true; const o = drag.o; drag = null; ring.visible = false; const k = nearestVit(o.position); busy = true; await dropOn(o, k); busy = false; return; }
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { down = null; return; }
+  down = null; ray.setFromCamera(ndc(e), camera);
+  const h = ray.intersectObject(W, true).find(h => h.object.userData.part);
+  if (h) tapped(h.object.userData.part, h.point.clone(), h.object);
+}, true);
+async function goHome(o) { const p0 = o.position.clone(); await tween(450, k => { o.position.lerpVectors(p0, o.userData.home, k); o.position.y += Math.sin(k * Math.PI) * .3; }); }
+async function intoVit(o, k) {
+  const V0 = VIT[k], n = V0.filled.length, slot = V0.spot.clone().add(V([0, -.34, .34, -.17, .17][n % 5], 0, 0).applyAxisAngle(V(0, 1, 0), V0.g.rotation.y));
+  o.userData.drag = false; ITEMS.splice(ITEMS.indexOf(o), 1); V0.filled.push(o);
+  const p0 = o.position.clone(); await tween(600, e => { o.position.lerpVectors(p0, slot, e); o.position.y += Math.sin(e * Math.PI) * .25; });
+  o.rotation.y = V0.g.rotation.y;
+}
+// què passa quan es deixa anar un organisme
+async function dropOn(o, k) {
+  const kind = o.userData.kind, good = ODEST[kind];
+  if (!k) { await goHome(o); return say(`Deixa-la anar a sobre d'una vitrina.`); }
+  if (k !== good) {
+    await goHome(o);
+    if (phase === 0) return say(kind === 'virus' ? `<b style="color:var(--rd)">✗</b> ${OWHY.virus} Busca un lloc fora de les vitrines.` : `<b style="color:var(--rd)">✗</b> Aquesta vitrina no. Porta'l a la del cercle groc.`);
+    fesErr++; return say(`<b style="color:var(--rd)">✗ No va a ${VIT[k].label}.</b> ${OWHY[kind]}`);
+  }
+  await intoVit(o, k);
+  say(`<b>✓ ${ONAME[kind]} → ${VIT[k].label}.</b> ${OWHY[kind]}`);
+  if (phase === 0) { cb.hidden = false; cb.textContent = 'Següent'; setGlow(null); }
+  if (phase === 1 && ITEMS.length === 0) { say(`<b>✓ Museu complet${fesErr ? '' : ' sense cap error'}!</b> Has classificat els sis éssers vius.`); cb.hidden = false; cb.textContent = 'Següent repte →'; cb.onclick = nextTask; }
+  if (phase === 1) chips.innerHTML = `<span>${6 - ITEMS.length} de 6 classificats</span>`;
+}
+function say(h) { cd.innerHTML = h; cd.className = h ? 'on' : ''; }
+let glowK = null;
+function setGlow(k) { if (glowK) (mats[glowK] || []).forEach(m => { if (m.emissive) { m.emissive.setHex(0); m.emissiveIntensity = 1; } }); glowK = k; }
+
+/* ───────── capses taxonòmiques (marieta) ───────── */
+const TAXO = [['Regne', 'Animals'], ['Fílum', 'Artròpodes'], ['Classe', 'Insectes'], ['Ordre', 'Coleòpters'], ['Família', 'Coccinèl·lids'], ['Gènere', 'Coccinella'], ['Espècie', 'Coccinella septempunctata']];
+const TAXN = ['Tots els animals: més d\'un milió d\'espècies.', 'Animals amb potes articulades i esquelet per fora: insectes, aranyes, crancs…', 'Sis potes i el cos en tres parts: formigues, abelles, papallones…', 'Escarabats: les ales de davant són dures i protegeixen les de darrere.', 'Les marietes: unes 6.000 espècies.', 'Un grup d\'espècies de marietes molt semblants.', 'Només aquesta: la marieta de set punts.'];
+let BOXES = [], boxI = 0, boxOrg = null, boxTag = null;
+function buildBoxes() {
+  clearBoxes(); const c = TABLE.position.clone().setY(TABLE_Y);
+  boxOrg = org('marieta'); boxOrg.position.copy(c); W.add(boxOrg);
+  TAXO.forEach((t, i) => {
+    const s = 1.7 - i * .2, g = new THREE.Group(); g.position.copy(c).add(V(0, s / 2 - .02, 0)); W.add(g);
+    const col = new THREE.Color().setHSL(.45 - i * .06, .65, .55);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshPhysicalMaterial({ color: col, transparent: true, opacity: .07 + i * .012, roughness: .1, depthWrite: false, side: THREE.DoubleSide })); g.add(m);
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s, s, s)), new THREE.LineBasicMaterial({ color: col, transparent: true }))); BOXES.push(g);
+  });
+  boxI = 0; boxTag = tag('', '#ffc65c', null); updBoxTag();
+}
+function updBoxTag() { if (!boxTag) return; if (boxI >= BOXES.length) { boxTag.at = null; return; } const s = 1.7 - boxI * .2; boxTag.e.innerHTML = `${TAXO[boxI][0].toUpperCase()} · <i>${TAXO[boxI][1]}</i>`; boxTag.at = BOXES[boxI].position.clone().add(V(0, s / 2 + .12, 0)); }
+async function openBox() {
+  const g = BOXES[boxI]; boxI++; updBoxTag();
+  await tween(600, k => { g.position.y += .03; g.children.forEach(c => { c.material.opacity = (c.isLineSegments ? 1 : .1) * (1 - k); }); });
+  g.visible = false;
+}
+function clearBoxes() { BOXES.forEach(g => W.remove(g)); BOXES = []; if (boxOrg) W.remove(boxOrg); boxOrg = null; if (boxTag) dropTag(boxTag); boxTag = null; }
+
+/* ───────── fase 1 · MIRA ───────── */
+const STEPS = [
+  { t: "Es coneixen gairebé 2 milions d'espècies d'éssers vius.", d: "Per estudiar-les, els científics les classifiquen en <b>cinc regnes</b>. Omplirem el museu!", btn: 'Comencem', intro: true },
+  { org: 'bacteri', t: "Arrossega el bacteri fins a la vitrina de les <b style='color:#5aaeff'>MONERES</b>." },
+  { org: 'ameba', t: "Ara l'ameba: porta-la als <b style='color:#3fd0c0'>PROTOCTISTS</b>." },
+  { org: 'bolet', t: "El rovelló és un bolet. Porta'l als <b style='color:#e0a050'>FONGS</b>." },
+  { org: 'alzina', t: "L'alzina va a les <b style='color:#6ccf4a'>PLANTES</b>." },
+  { org: 'marieta', t: "I la marieta, als <b style='color:#ff7a6a'>ANIMALS</b>." },
+  { org: 'virus', t: "I el virus de la grip? Arrossega'l on creguis que va." },
+  { boxes: true, t: "Dins de cada regne hi ha grups més petits, com capses dins de capses.", d: "Obre les capses fins a trobar la marieta." },
+  { t: "Cada espècie té un <b>nom científic</b> de dues paraules en llatí: <i>Coccinella septempunctata</i>.", d: "Ho va inventar <b>Linné</b>. La primera paraula és el <b>gènere</b>, amb majúscula; la segona, l'espècie, en minúscula.", btn: 'Següent' },
+  { t: "Ja tens el museu dels cinc regnes!", d: "Ara et toca classificar sense ajuda.", btn: 'Anem a classificar →', act: () => { done.add(0); goPhase(1); } },
+];
+let phase = 0, si = 0, busy = false, boxesDone = false;
+const card = $('card'), ck = $('ck'), ct = $('ct'), cd = $('cd'), chips = $('chips'), cb = $('cb');
+const dragOn = () => (phase === 0 && STEPS[si].org) || (phase === 1 && TASKS[ti].kind === 'sort');
+function step(i) {
+  si = i; const s = STEPS[i]; hidePin(); hideLbl(); chips.innerHTML = ''; cb.hidden = true; boxesDone = false; glowDest = null; ring.visible = false;
+  ck.textContent = `Mira · pas ${i + 1} de ${STEPS.length}`; ct.innerHTML = s.t; say(s.d || '');
+  if (s.org) {
+    putOnTable([s.org]); const o = ITEMS[ITEMS.length - 1];
+    viewAll(900); showPinAt(o.position.clone().add(V(0, .3, 0)), 'Arrossega', o);
+    const dest = ODEST[s.org]; if (dest !== 'fora') { ring.visible = false; glowDest = dest; } else glowDest = null;
+  } else if (s.boxes) {
+    camTo(TABLE.position.clone().setY(1.4), fitDist(1.4), 1000, V(0, .45, 1)); buildBoxes();
+    cb.hidden = false; cb.textContent = `Obre la capsa (1 de 7)`;
+  } else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; if (i === 8) { clearBoxes(); viewVit('animals'); } else if (i === 0) viewAll(); }
+}
+let glowDest = null;
+async function tapped(part, at, obj) {
+  if (phase === 3) return obsTap(part, at);
+  if (ONAME[part]) return showLbl(ONAME[part], at.clone().add(V(0, .25, 0)));
+  if (KI[part] || part === 'fora') showLbl(VIT[part].label, VIT[part].spot.clone().add(V(0, 1.15, 0)));
+}
+const stepClick = async () => {
+  const s = STEPS[si]; if (busy) return;
+  if (s.boxes && !boxesDone) {
+    busy = true; await openBox(); busy = false; say(`<b>${TAXO[boxI - 1][0]}: ${TAXO[boxI - 1][1]}.</b> ${TAXN[boxI - 1]}`);
+    if (boxI < BOXES.length) { cb.textContent = `Obre la capsa (${boxI + 1} de 7)`; return; }
+    say(`<b>Espècie: <i>Coccinella septempunctata</i>.</b> Com més petita la capsa, menys espècies hi caben i més s'assemblen entre si.`); boxesDone = true; cb.textContent = 'Següent'; return;
+  }
+  cb.disabled = true; if (s.act) await s.act(); cb.disabled = false;
+  if (phase === 0 && si < STEPS.length - 1) step(si + 1);
+};
+cb.onclick = stepClick;
+
+/* ───────── fase 2 · FES ───────── */
+const TASKS = [
+  { kind: 'sort', t: "Repte 1: classifica aquests sis éssers vius. Ara sense pistes: arrossega cadascun a la seva vitrina. Toca'n un per saber com es diu." },
+  { kind: 'key', t: "Repte 2: la clau dicotòmica. Respon les preguntes mirant la fitxa de cada ésser viu." },
+  { kind: 'name', t: "Repte 3: quin nom científic està ben escrit?" },
+];
+const KEYQ = { nucli: 'Les seves cèl·lules tenen nucli?', foto: 'Fa la fotosíntesi?', teixits: 'És pluricel·lular amb teixits?', quitina: 'Té paret cel·lular de quitina?' };
+let ti = 0, fesErr = 0, keyList = [], keyNode = null, nameI = 0;
+function startFes() { setPhase(1); card.style.display = ''; task(0); }
+function task(i) {
+  ti = i; const T = TASKS[i]; hidePin(); hideLbl(); cb.hidden = true; cb.onclick = stepClick; clearItems(); clearBoxes(); fesErr = 0;
+  ck.textContent = `Fes · repte ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; say(''); chips.innerHTML = '';
+  if (T.kind === 'sort') { putOnTable(shuffle(['iogurt', 'alga', 'llevat', 'falguera', 'cargol', 'virus2'])); chips.innerHTML = '<span>0 de 6 classificats</span>'; viewAll(); }
+  else if (T.kind === 'key') { keyList = ['ciano', 'llevat', 'alga']; nextKey(); }
+  else { nameI = 0; askName(); }
+}
+function nextTask() { cb.onclick = stepClick; if (ti < TASKS.length - 1) task(ti + 1); else { done.add(1); goPhase(2); } }
+function nextKey() {
+  clearItems(); const k = keyList[0]; putOnTable([k]); const o = ITEMS[0]; o.userData.drag = false; o.position.copy(TABLE.position).setY(TABLE_Y);
+  camTo(TABLE.position.clone().setY(1.1), fitDist(1.0), 900, V(0, .5, 1)); keyNode = 'nucli';
+  const T = TRAITS[k], f = [T.nucli !== undefined && `Nucli: ${T.nucli ? 'sí' : 'no'}`, T.foto !== undefined && `Fotosíntesi: ${T.foto ? 'sí' : 'no'}`, T.teixits !== undefined && `Teixits: ${T.teixits ? 'sí' : 'no'}`, T.quitina !== undefined && `Paret de quitina: ${T.quitina ? 'sí' : 'no'}`].filter(Boolean);
+  ct.innerHTML = `Repte 2 · ${ONAME[k]} <small style="color:var(--mu);font-weight:500">(${4 - keyList.length} de 3)</small><div class="fitxa">${f.map(x => `<span>${x}</span>`).join('')}</div>`; askKey();
+}
+function askKey() {
+  say(`<b style="color:var(--am)">${KEYQ[keyNode]}</b>`);
+  chips.innerHTML = ['Sí', 'No'].map(x => `<button class="ch" data-a="${x}">${x}</button>`).join('');
+  chips.querySelectorAll('.ch').forEach(b => b.onclick = () => answerKey(b.dataset.a === 'Sí', b));
+}
+async function answerKey(yes, b) {
+  const k = keyList[0], T = TRAITS[k];
+  if (T[keyNode] !== yes) { b.classList.add('no'); say(`<b style="color:var(--rd)">✗</b> Mira la fitxa: ${KEYQ[keyNode].toLowerCase()} → <b>${T[keyNode] ? 'sí' : 'no'}</b>.`); setTimeout(askKey, 1400); return; }
+  let dest = null;
+  if (keyNode === 'nucli') yes ? keyNode = 'foto' : dest = 'moneres';
+  else if (keyNode === 'foto') yes ? keyNode = 'teixits' : keyNode = 'quitina';
+  else if (keyNode === 'teixits') dest = T.foto ? (yes ? 'plantes' : 'protoctists') : (yes ? 'animals' : 'protoctists');
+  else if (keyNode === 'quitina') yes ? dest = 'fongs' : keyNode = 'teixits';
+  if (!dest) return askKey();
+  chips.innerHTML = ''; const o = ITEMS[0]; await viewAll(700); await intoVit(o, dest); say(`<b>✓ ${ONAME[k]} → ${VIT[dest].label}.</b> ${OWHY[k]}`);
+  keyList.shift(); cb.hidden = false; cb.textContent = keyList.length ? 'Següent ésser viu →' : 'Següent repte →';
+  cb.onclick = () => { cb.hidden = true; if (keyList.length) nextKey(); else nextTask(); };
+}
+const NAMES = [
+  { who: "L'alzina", ok: 'Quercus ilex', bad: ['quercus ilex', 'Quercus Ilex', 'QUERCUS ILEX'], e: "Gènere amb majúscula i espècie en minúscula, en cursiva: <i>Quercus ilex</i>." },
+  { who: "L'ésser humà", ok: 'Homo sapiens', bad: ['Homo Sapiens', 'homo sapiens', 'Sapiens homo'], e: "Primer el gènere (<i>Homo</i>), amb majúscula, i després l'espècie (<i>sapiens</i>), en minúscula." },
+];
+function askName() {
+  const N = NAMES[nameI]; viewAll(700);
+  ct.innerHTML = `Repte 3 · ${N.who}: quin nom científic està ben escrit? <small style="color:var(--mu);font-weight:500">(${nameI + 1} de 2)</small>`; say('');
+  chips.innerHTML = shuffle([N.ok, ...N.bad]).map(x => `<button class="ch" data-x="${x}"><i>${x}</i></button>`).join('');
+  chips.querySelectorAll('.ch').forEach(b => b.onclick = () => {
+    const ok = b.dataset.x === N.ok; chips.querySelectorAll('.ch').forEach(x => { x.disabled = true; if (x.dataset.x === N.ok) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
+    say(`<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No.'}</b> ${N.e}`);
+    cb.hidden = false; cb.textContent = nameI < NAMES.length - 1 ? 'Següent nom →' : 'Anem a comprovar →';
+    cb.onclick = () => { cb.hidden = true; if (nameI < NAMES.length - 1) { nameI++; askName(); } else nextTask(); };
+  });
+}
+
+/* ───────── fase 3 · COMPROVA ───────── */
+const QS = [
+  { q: "A quin regne pertany un bolet com el rovelló?", o: ["Fongs", "Plantes", "Protoctists", "Moneres"], a: 0, e: "Els bolets no tenen clorofil·la, són heteròtrofs i tenen paret de quitina." },
+  { q: "Vertader o fals: els virus no pertanyen a cap dels cinc regnes.", o: ["Vertader", "Fals"], a: 0, e: "No són cèl·lules i no fan les funcions vitals pel seu compte: necessiten una cèl·lula." },
+  { q: "En el nom científic de l'alzina, Quercus ilex, què indica la paraula Quercus?", o: ["El gènere", "L'espècie", "La família", "El regne"], a: 0, e: "La primera paraula és el gènere, amb majúscula; la segona, l'epítet específic." },
+];
+let qi = 0, score = 0;
+function startQuiz() { setPhase(2); viewAll(800); controls.autoRotate = true; $('quiz').classList.add('on'); $('qbody').style.display = ''; $('qres').style.display = 'none'; qi = 0; score = 0; ask(); }
+function ask() {
+  const Q = QS[qi]; $('qk').textContent = `Comprova · pregunta ${qi + 1} de ${QS.length}`; $('qq').textContent = Q.q; $('qe').style.display = 'none'; $('qn').style.display = 'none';
+  $('qo').innerHTML = Q.o.map((t, i) => `<button data-i="${i}">${t}</button>`).join('');
+  $('qo').querySelectorAll('button').forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === Q.a; if (ok) score++; $('qo').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === Q.a) x.classList.add('ok'); }); if (!ok) b.classList.add('no'); $('qe').innerHTML = `<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No és ben bé així.'}</b> ${Q.e}`; $('qe').style.display = 'block'; $('qn').style.display = 'inline-block'; $('qn').textContent = qi < QS.length - 1 ? 'Següent' : 'Veure el resultat'; });
+}
+$('qn').onclick = () => { if (qi < QS.length - 1) { qi++; ask(); } else end(); };
+function end() {
+  const ok = score >= 2; let extra = '';
+  if (ok) { done.add(2); setPhase(2); const r = salaSuperada('t4', 'sala4'); extra = r.nou ? '<p style="color:var(--am);font-weight:700">Has guanyat el segell Lab 3D del T4!</p>' : ''; }
+  $('qbody').style.display = 'none'; const q = $('qres'); q.style.display = 'block';
+  q.innerHTML = `<div style="text-align:center">${ok ? '<div class="seal">✓</div>' : ''}<div class="k">Resultat</div><h2 style="margin:6px 0;font-size:28px">${score} de ${QS.length} encerts</h2><p style="color:#d7eeea;font-size:17px;margin:0 0 14px">${ok ? 'Repte de classificar la vida superat.' : 'Necessites 2 encerts. Torna-ho a provar!'}</p>${extra}<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="rq">Torna-ho a provar</button><button class="btn" id="ro">Observa lliurement</button><a class="btn pri" style="text-decoration:none" href="index.html">Tornar al T4</a></div></div>`;
+  $('rq').onclick = () => goPhase(2); $('ro').onclick = () => goPhase(3);
+}
+
+/* ───────── fase 4 · OBSERVA ───────── */
+const obs = $('obs');
+const OEX = { moneres: ['bacteri', 'ciano'], protoctists: ['ameba', 'alga'], fongs: ['bolet', 'llevat'], plantes: ['alzina', 'falguera'], animals: ['marieta', 'cargol'], fora: ['virus'] };
+function startObs() {
+  setPhase(3); obs.classList.add('on'); obs.classList.toggle('min', innerWidth <= 820);
+  controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
+  if (innerWidth > 820) { ST.S.shiftX = 170; ST.layout(); }
+  clearItems(); for (const k in OEX) OEX[k].forEach(o => { const m = org(o); m.position.copy(VIT[k].spot); W.add(m); ITEMS.push(m); m.userData.drag = false; }); ITEMS.forEach(o => { const k = ODEST[o.userData.kind]; const n = VIT[k].filled.length; o.position.copy(VIT[k].spot).add(V((n ? .18 : -.18), 0, 0).applyAxisAngle(V(0, 1, 0), VIT[k].g.rotation.y)); VIT[k].filled.push(o); }); ITEMS = [];
+  $('olist').innerHTML = [...KINGS.map(K => [K.k, K.n, K.cs]), ['fora', 'Virus (fora dels regnes)', '#ff6b6b']].map(([k, n, c]) => `<button data-k="${k}"><span class="sw" style="background:${c}"></span>${n}</button>`).join('');
+  $('olist').querySelectorAll('button').forEach(b => b.onclick = () => obsTap(b.dataset.k));
+  $('oinfo').innerHTML = `<h3>El museu dels cinc regnes</h3><p>Passeja pel museu i toca una vitrina per veure'n la fitxa.</p>`;
+  viewAll(900);
+}
+function obsTap(k) {
+  if (!VIT[k]) return;
+  $('olist').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  const K = KI[k];
+  $('oinfo').innerHTML = K ? `<h3 style="color:${K.cs}">${K.n}</h3><table id="otab"><tr><td>Cèl·lula</td><td>${K.cel}</td></tr><tr><td>Nombre de cèl·lules</td><td>${K.num}</td></tr><tr><td>Nutrició</td><td>${K.nut}</td></tr><tr><td>Exemples</td><td>${K.ex}</td></tr></table>`
+    : `<h3 style="color:#ff6b6b">Virus</h3><p>No són cèl·lules: només tenen material genètic dins d'una càpsula. Per reproduir-se han d'entrar en una cèl·lula. Per això no són de cap regne.</p>`;
+  showLbl(VIT[k].label, VIT[k].spot.clone().add(V(0, 1.15, 0))); viewVit(k);
+  if (innerWidth <= 820) obs.classList.add('min');
+}
+$('olh').onclick = () => obs.classList.toggle('min');
+
+/* ───────── navegació ───────── */
+const done = new Set();
+function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
+function reset() {
+  card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); hidePin(); hideLbl(); clearItems(); clearBoxes(); ring.visible = false;
+  controls.autoRotate = false; controls.enabled = true; busy = false; drag = null; cb.onclick = stepClick;
+  controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ; if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
+}
+function goPhase(p) {
+  $('cover').classList.add('off'); reset();
+  if (p === 0) { card.style.display = ''; setPhase(0); step(0); controls.autoRotate = true; }
+  else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs();
+}
+[0, 1, 2, 3].forEach(i => $('ph' + i).onclick = () => goPhase(i));
+document.querySelectorAll('#cover .how button').forEach(b => b.onclick = () => goPhase(+b.dataset.p));
+$('go').onclick = () => goPhase(0);
+
+/* ───────── inici ───────── */
+setPhase(0); controls.target.copy(VIEW.t); camera.position.copy(VIEW.t).addScaledVector(V(.4, .5, 1).normalize(), fitDist(VIEW.r) * 1.1); controls.autoRotate = true;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), now = performance.now();
+  for (const w of [...tw]) { const k = Math.min(1, (now - w.t0) / w.ms); w.fn(w.e(k)); if (k >= 1) { tw.splice(tw.indexOf(w), 1); w.res(); } }
+  for (const k in VIT) for (const o of VIT[k].filled) o.rotation.y += .006;
+  if (glowDest && phase === 0 && STEPS[si].org && !drag) { ring.visible = true; ring.position.copy(VIT[glowDest].spot).setY(1.02); ring.material.color.set(0xffc65c); ring.scale.setScalar(1 + .08 * Math.sin(t * 5)); }
+  controls.update();
+  if (pinObj) pinAt = pinObj.position.clone().add(V(0, .3, 0));
+  if (pinAt && pinObj && !pinObj.userData.drag) hidePin();
+  if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
+  for (const o of ITEMS) if (o.userData.tag) o.userData.tag.at = (ITEMS.length <= 2 || (drag && drag.o === o) || hoverO === o) ? o.position.clone().add(V(0, .5, 0)) : null; // màxim 1-2 etiquetes a la vegada
+  { const d = camera.position.distanceTo(controls.target); scene.fog.near = d * .9; scene.fog.far = d * 3; } // la boira segueix la càmera
+  for (const T of TAGS) { T.e.style.display = T.at ? 'block' : 'none'; if (T.at) place(T.e, T.at); }
+  composer.render();
+});
+window.lab = { goPhase, raw: i => step(i), task, scr: (kind, dest) => { const f = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; const o = ITEMS.find(o => o.userData.kind === kind); return o ? [f(o.position.clone().add(V(0, .15, 0))), f(VIT[dest].spot.clone().setY(1.1))] : null; }, get items() { return ITEMS.map(o => o.userData.kind); } };
 </script>
 </body>
 </html>
