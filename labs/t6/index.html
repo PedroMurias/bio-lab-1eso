@@ -23,7 +23,6 @@ body{background:linear-gradient(to bottom,rgba(4,16,15,.55),var(--bg) 520px),rad
 .step .ic svg{width:26px;height:26px}
 .lab{grid-column:1/-1}
 .step.soon{opacity:.55;pointer-events:none}
-.lab{opacity:.75}
 .salas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
 .sala{display:block;text-decoration:none;color:inherit;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#06171a;transition:transform .15s,border-color .15s}
 .sala:hover{transform:translateY(-3px);border-color:var(--te)}
@@ -53,7 +52,13 @@ body{background:linear-gradient(to bottom,rgba(4,16,15,.55),var(--bg) 520px),rad
     <div class="step lab"><span class="n">3</span>
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></div>
       <h2>Laboratori 3D</h2><p>Cinc sales per experimentar. Supera el repte de cada sala; amb 3 de 5 aconsegueixes el segell.</p><span class="seg" id="s-lab"><i></i>Segell Lab 3D</span>
-      <p style="color:var(--am);margin:10px 0 0">Les sales 3D d'aquest tema s'estan construint.</p>
+      <div class="salas" style="margin-top:14px">
+        <a class="sala" id="rs1" href="sala1.html"><img src="../../assets/img/t6_sala1.jpg" alt=""><div><b>1 · Què és una planta?</b><small>Parts i funcions</small></div></a>
+        <a class="sala" id="rs2" href="sala2.html"><img src="../../assets/img/t6_sala2.jpg" alt=""><div><b>2 · La nutrició</b><small>Saba, estomes i fotosíntesi</small></div></a>
+        <a class="sala" id="rs3" href="sala3.html"><img src="../../assets/img/t6_sala3.jpg" alt=""><div><b>3 · La flor i el fruit</b><small>Pol·linització i fecundació</small></div></a>
+        <a class="sala" id="rs4" href="sala4.html"><img src="../../assets/img/t6_sala4.jpg" alt=""><div><b>4 · De la llavor a la plàntula</b><small>Germinació i experiment</small></div></a>
+        <a class="sala" id="rs5" href="sala5.html"><img src="../../assets/img/t6_sala5.jpg" alt=""><div><b>5 · Classifiquem plantes</b><small>Molses, falgueres, gimnospermes i angiospermes</small></div></a>
+      </div>
     </div>
   </div>
 </div>
@@ -63,6 +68,7 @@ import { $ } from '../../lib/ui.js';
 for (const p of ['esq', 'jocs', 'lab']) if (teSegell('t6', p)) $('s-' + p).classList.add('on');
 $('segs').innerHTML = ['Esquemes', 'Jocs', 'Lab 3D'].map((n, i) => `<span class="seg ${teSegell('t6', ['esq', 'jocs', 'lab'][i]) ? 'on' : ''}"><i></i>${n}</span>`).join('');
 const j = get('t6_jocs', {}); const fetes = Object.values(j).filter(x => x >= 70).length; $('jinfo').textContent = fetes ? `${fetes} de 12 estacions superades` : '';
+const rr = get('t6_reptes', {}); for (let i = 1; i <= 5; i++) if (rr['sala' + i]) { $('rs' + i).classList.add('done'); $('rs' + i).querySelector('small').textContent = 'Repte superat'; }
 </script>
 </body>
 </html>
