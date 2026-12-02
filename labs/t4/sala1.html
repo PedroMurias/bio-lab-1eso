@@ -2,167 +2,616 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T4 · Sala 1 · El microscopi · Bio·Lab 1r ESO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T4 · El microscopi · Bio·Lab 1r ESO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../lib/ui.css">
-<link rel="stylesheet" href="../../lib/sala.css">
+<link rel="stylesheet" href="../../lib/guided.css">
 <style>
-.lvl{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;transform-origin:600px 300px}
-.lvl.in{opacity:0;transform:scale(.35)}
-.step{cursor:pointer}
-input[type=range]{width:100%;accent-color:#2fd3c0;height:28px}
-.readout{font-size:15px;color:var(--mu)}
+#cover{background:linear-gradient(to top,rgba(3,12,12,.97) 22%,rgba(3,12,12,.45) 62%,rgba(3,12,12,.15)),url(../../assets/img/t4_sala1.jpg) center/cover}
+/* vista per l'ocular */
+#eye{position:fixed;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 40%,rgba(2,6,7,.55),rgba(2,6,7,.94) 70%)}
+#eye.on{display:flex}
+#eyew{position:relative;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #0c0f10,0 0 0 13px #2b3133,0 24px 80px rgba(0,0,0,.8);touch-action:none;cursor:grab}
+#ev{width:100%;height:100%;display:block;transition:filter .12s}
+#eyew::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 70px 24px rgba(10,8,0,.55);pointer-events:none}
+#mag{max-width:calc(100vw - 24px);margin-top:14px;font-size:16px;color:#d7eeea;text-align:center}#mag b{color:var(--am);font-size:19px}
+/* controls del microscopi */
+#ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;width:min(760px,calc(100vw - 24px));padding:14px 16px;display:none}
+#ctl.on{display:block}
+#ctl .hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+#ctl .hd .tx{flex:1;min-width:0}
+#ctl h3{margin:2px 0 0;font-size:21px;line-height:1.2}
+#cmsg{font-size:16px;line-height:1.4;color:#d7eeea;margin:6px 0 0;min-height:22px}
+#cmsg.bad{color:#ffb3b3}#cmsg.ok{color:var(--gr)}
+#fst{padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;border:2px solid var(--bd);color:var(--mu)}
+#fst.near{border-color:var(--am);color:var(--am)}#fst.ok{border-color:var(--gr);color:var(--gr);background:rgba(61,220,151,.12)}
+.crow{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px;align-items:end}
+.crow label{display:block;font-size:13px;color:var(--mu);font-weight:600;margin-bottom:6px}
+#objs{display:flex;gap:4px;background:#06171a;padding:4px;border-radius:12px}
+#objs button{border:0;background:transparent;color:var(--tx);padding:10px 14px;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+#objs button i{width:10px;height:10px;border-radius:50%;display:block}
+#objs button.on{background:var(--te);color:#032a26}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:6px;background:#173236;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--te);border:3px solid #032a26;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--te);border:3px solid #032a26;cursor:pointer}
+#mi::-webkit-slider-thumb{background:var(--am)}#mi::-moz-range-thumb{background:var(--am)}
+#cnext{margin-top:10px;width:100%;font-size:18px;padding:13px;display:none}
+#cseg{margin-bottom:10px;display:none}
+@media (max-width:820px){
+  #ctl{bottom:10px;padding:12px}#ctl h3{font-size:17px}#cmsg{font-size:14px}
+  .crow{grid-template-columns:1fr 1fr;gap:4px 12px}.crow>div:first-child{grid-column:1/-1}
+  #objs button{flex:1;justify-content:center;padding:9px 6px;font-size:15px}
+  #mag{font-size:14px;margin-top:10px}#mag b{font-size:16px}
+}
 </style>
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
 </head>
-<body>
-<div id="cover" style="background-image:url(../../assets/img/t4_sala1.jpg)"><div class="in">
-  <div class="k">T4 · La biosfera · Sala 1</div>
+<body class="full">
+<canvas id="c"></canvas>
+<div id="cover"><div class="in">
+  <div class="k">T4 · La biosfera</div>
   <h1>El microscopi</h1>
-  <p>Fes zoom des d'un organisme sencer fins a una sola cèl·lula, i fes servir un microscopi virtual per observar cèl·lules de ceba, de la boca i d'aigua de bassa.</p>
-  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+  <div class="how">
+    <button data-p="0"><b><i>1</i>Mira</b><small>Coneix les parts i fes una preparació de ceba.</small></button>
+    <button data-p="1"><b><i>2</i>Fes</b><small>Enfoca tu les mostres a 100 i a 400 augments.</small></button>
+    <button data-p="2"><b><i>3</i>Comprova</b><small>Tres preguntes per guanyar el segell.</small></button>
+    <button data-p="3"><b><i>4</i>Observa</b><small>Mode lliure: el microscopi i les mostres.</small></button>
+  </div>
+  <button class="btn pri" id="go">Comença</button>
 </div></div>
-<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 1 · El microscopi</b><small>Nivells d'organització i observació</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
-<div id="modes" class="pn hide"><button data-m="zoom" class="on">Viatge de zoom</button><button data-m="mic">Microscopi virtual</button></div>
-<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 1</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
-<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+
+<a class="btn pn" id="back" href="index.html">← T4</a>
+<div id="phases" class="pn"><span id="ph0"><i>1</i>Mira</span><span id="ph1"><i>2</i>Fes</span><span id="ph2"><i>3</i>Comprova</span><span id="ph3"><i>4</i>Observa</span></div>
+
+<div id="pin"></div>
+<div id="lbl"></div>
+
+<div id="card" class="pn">
+  <div class="tx"><div id="ck"></div><div id="ct"></div><div id="cd"></div><div id="chips"></div></div>
+  <button class="btn pri" id="cb">Següent</button>
+</div>
+
+<div id="eye"><div id="eyew"><canvas id="ev" width="900" height="900"></canvas></div><div id="mag"></div></div>
+
+<div id="ctl" class="pn">
+  <div class="seg3" id="cseg"></div>
+  <div class="hd"><div class="tx"><div class="k" id="tk"></div><h3 id="th"></h3><div id="cmsg"></div></div><span id="fst">Borrós</span></div>
+  <div class="crow">
+    <div><label>Objectiu</label><div id="objs"><button data-o="0"><i style="background:#e04848"></i>4×</button><button data-o="1"><i style="background:#f0c020"></i>10×</button><button data-o="2"><i style="background:#4a8ae8"></i>40×</button></div></div>
+    <div><label>Cargol macromètric</label><input type="range" id="ma" min="0" max="100" step="2" value="20"></div>
+    <div><label>Cargol micromètric</label><input type="range" id="mi" min="-6" max="6" step="0.1" value="0"></div>
+  </div>
+  <button class="btn pri" id="cnext">Següent</button>
+</div>
+
+<div id="quiz"><div class="box pn"><div id="qbody"><div class="k" id="qk"></div><div id="qq"></div><div id="qo"></div><div id="qe"></div><button class="btn pri" id="qn">Següent</button></div><div id="qres"></div></div></div>
+
+<div id="obs" class="pn min">
+  <div class="oh"><div class="seg3" id="oseg"></div></div>
+  <div id="oinfo"></div>
+  <button id="olh">Llista de parts ▾</button>
+  <div id="olist"></div>
+</div>
+
 <script type="module">
-import { $, eyeToggle, sheet, toast } from '../../lib/ui.js';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { stage } from '../../lib/stage.js';
 import { salaSuperada } from '../../lib/bio.js';
-eyeToggle($('eye')); const SH = sheet($('sh'));
-$('goIn').onclick = () => $('cover').classList.add('off');
-const sv = $('sv');
-let mode = 'zoom';
-document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+import { $ } from '../../lib/ui.js';
 
-// ---------- repte ----------
-const T = { nivells: new Set(), done: {} };
-const TASKS = [
-  { id: 'nivells', t: 'Viatge de zoom: visita els 5 nivells d\'organització' },
-  { id: 'ceba40', t: 'Microscopi: posa la mostra de ceba amb l\'objectiu de 40×' },
-  { id: 'focus', t: 'Enfoca la mostra fins que es vegi nítida' },
-  { id: 'tint', t: 'Tenyeix la mostra amb blau de metilè per veure el nucli' },
-  { id: 'diaf', t: 'Toca al microscopi la peça que regula la llum' },
-];
-function tick(id) {
-  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
-  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala1'); setTimeout(() => toast(`Sala 1 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
-  panel();
-}
-const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}</span></div>`).join('')}`;
+/* ───────── escenari: laboratori ───────── */
+const ST = stage($('c'), { bg: 0x0b1517, bloom: 0.14, fov: 38 });
+const { renderer, scene, camera, controls, composer, fitDist } = ST;
+ST.S.shiftX = 0; ST.S.shiftY = 0.2; ST.layout();
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMappingExposure = 0.85; scene.environmentIntensity = .55;
+controls.enablePan = false; controls.minDistance = 2; controls.maxDistance = 16;
+controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.5; controls.autoRotateSpeed = 0.7;
+const AZ = 1.3; controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
 
-// ---------- 1 · viatge de zoom ----------
-const LV = [
-  { n: 'Organisme', d: "L'ésser viu sencer, format per diversos sistemes que treballen coordinats.", ex: 'Una persona' },
-  { n: 'Sistema o aparell', d: 'Conjunt d\'òrgans que treballen junts en una mateixa funció.', ex: 'El sistema circulatori' },
-  { n: 'Òrgan', d: 'Estructura formada per diversos teixits que fa una funció concreta.', ex: 'El cor (teixit muscular, nerviós i connectiu)' },
-  { n: 'Teixit', d: 'Conjunt de cèl·lules semblants que fan la mateixa funció.', ex: 'El teixit muscular del cor' },
-  { n: 'Cèl·lula', d: 'La unitat més petita amb vida. En un pluricel·lular, cada cèl·lula està especialitzada.', ex: 'Una cèl·lula muscular' },
-];
-let lv = 0;
-const heart = (x, y, s, f = '#e0485c') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 30 C-40 0 -38 -36 -12 -38 C2 -39 0 -26 0 -22 C0 -26 -2 -39 12 -38 C38 -36 40 0 0 30z" fill="${f}" stroke="#ff9aa8" stroke-width="${2 / s}"/></g>`;
-function drawLevel(i) {
-  const cx = 600, cy = 300;
-  if (i === 0) return `<g><circle cx="${cx}" cy="105" r="42" fill="#d9b38c"/><rect x="${cx - 55}" y="150" width="110" height="170" rx="40" fill="#5aaeff"/><rect x="${cx - 95}" y="160" width="32" height="150" rx="16" fill="#d9b38c"/><rect x="${cx + 63}" y="160" width="32" height="150" rx="16" fill="#d9b38c"/><rect x="${cx - 48}" y="315" width="40" height="190" rx="18" fill="#2c4a6b"/><rect x="${cx + 8}" y="315" width="40" height="190" rx="18" fill="#2c4a6b"/>${heart(cx + 18, 205, .45)}<rect x="${cx - 6}" y="178" width="50" height="52" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`;
-  if (i === 1) { let v = ''; const pts = [[-1, -1], [1, -1], [-1.3, .2], [1.3, .2], [-.6, 1.4], [.6, 1.4], [0, -1.6]]; pts.forEach(([a, b], k) => { v += `<path d="M${cx} ${cy} Q${cx + a * 90} ${cy + b * 40} ${cx + a * 190} ${cy + b * 150}" stroke="${k % 2 ? '#5a7dff' : '#ff4d63'}" stroke-width="9" fill="none" stroke-linecap="round"/>`; }); return `<g><ellipse cx="${cx}" cy="${cy}" rx="230" ry="250" fill="#5aaeff" opacity=".08" stroke="#5aaeff" stroke-opacity=".3"/>${v}${heart(cx, cy - 6, 1.6)}<rect x="${cx - 70}" y="${cy - 70}" width="140" height="120" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`; }
-  if (i === 2) return `<g><path d="M${cx - 30} ${cy - 150} q-10 -60 40 -70 q60 -5 60 50" stroke="#ff4d63" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M${cx + 40} ${cy - 150} q30 -40 70 -30" stroke="#5a7dff" stroke-width="22" fill="none" stroke-linecap="round"/>${heart(cx, cy + 10, 5.2)}<path d="M${cx - 60} ${cy - 60} q40 60 0 150" stroke="#ff9aa8" stroke-width="4" fill="none" opacity=".7"/><rect x="${cx + 30}" y="${cy + 10}" width="90" height="70" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`;
-  if (i === 3) { let f = ''; for (let r = 0; r < 7; r++) { const y = 120 + r * 56; f += `<rect x="370" y="${y}" width="470" height="44" rx="22" fill="#c94a5c" stroke="#ff9aa8" stroke-width="2"/>`; for (let s = 0; s < 22; s++) f += `<line x1="${390 + s * 20}" y1="${y + 6}" x2="${390 + s * 20}" y2="${y + 38}" stroke="#ffb3bd" stroke-width="2" opacity=".5"/>`; f += `<ellipse cx="${450 + (r * 97) % 330}" cy="${y + 22}" rx="16" ry="9" fill="#5a3fd6"/>`; } return `<g>${f}<rect x="470" y="232" width="250" height="56" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`; }
-  return `<g><rect x="330" y="200" width="540" height="200" rx="100" fill="#d4566a" stroke="#ffb3bd" stroke-width="4"/>${Array.from({ length: 30 }, (_, s) => `<line x1="${360 + s * 17}" y1="212" x2="${360 + s * 17}" y2="388" stroke="#ffc4cc" stroke-width="3" opacity=".45"/>`).join('')}<ellipse cx="480" cy="300" rx="34" ry="20" fill="#6b4ff0" stroke="#c9bcff" stroke-width="3"/><ellipse cx="700" cy="290" rx="34" ry="20" fill="#6b4ff0" stroke="#c9bcff" stroke-width="3"/>${[[560, 250], [620, 345], [780, 330], [420, 340]].map(([x, y]) => `<rect x="${x - 22}" y="${y - 10}" width="44" height="20" rx="10" fill="#ff9a5c"/>`).join('')}<text x="480" y="345" fill="#c9bcff" font-size="18" text-anchor="middle">nucli</text><text x="560" y="230" fill="#ffc08a" font-size="18" text-anchor="middle">mitocondri</text></g>`;
+{ // fons: la foto del laboratori, desenfocada i fosca
+  const img = new Image(); img.src = '../../assets/img/t4_sala1.jpg';
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * img.height / img.width);
+    const g = cv.getContext('2d'); g.filter = 'blur(10px) brightness(.42) saturate(.8)'; g.drawImage(img, -20, -20, cv.width + 40, cv.height + 40);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+    const ia = img.width / img.height, fit = () => { const a = innerWidth / innerHeight; if (a > ia) { t.repeat.set(1, ia / a); t.offset.set(0, (1 - ia / a) / 2); } else { t.repeat.set(a / ia, 1); t.offset.set((1 - a / ia) / 2, 0); } };
+    fit(); addEventListener('resize', fit);
+  };
+  scene.add(new THREE.HemisphereLight(0xd6f3ff, 0x2a3432, .8));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 7, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 }); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x6fe0ff, 1.4); rim.position.set(-5, 3, -5); scene.add(rim);
 }
-function zoom(anim) {
-  const steps = LV.map((l, i) => { const on = i === lv, y = 70 + i * 100, w = on ? 220 : 180, h = on ? 74 : 56; return `<g class="step" data-i="${i}"><rect x="${on ? 24 : 44}" y="${y - h / 2 + 20}" width="${w}" height="${h}" rx="16" fill="${on ? '#2fd3c0' : '#0b2427'}" stroke="${on ? '#2fd3c0' : '#2e5e5a'}" stroke-width="2"/><text x="${on ? 134 : 134}" y="${y + 27}" text-anchor="middle" font-size="${on ? 24 : 18}" font-weight="${on ? 700 : 500}" fill="${on ? '#032a26' : '#cfe6e2'}">${l.n}</text>${i < 4 ? `<text x="134" y="${y + 80}" text-anchor="middle" font-size="22" fill="#2fd3c0">▼</text>` : ''}</g>`; }).join('');
-  sv.innerHTML = `${steps}<g class="lvl ${anim ? 'in' : ''}" id="lv">${drawLevel(lv)}</g><g class="hot" id="zin"><rect x="700" y="540" width="190" height="50" rx="14" fill="#2fd3c0"/><text x="795" y="572" text-anchor="middle" font-size="20" font-weight="700" fill="#032a26">${lv < 4 ? 'Fes zoom +' : 'Torna a començar'}</text></g>`;
-  if (anim) requestAnimationFrame(() => requestAnimationFrame(() => $('lv').classList.remove('in')));
-  sv.querySelectorAll('.step').forEach(s => s.onclick = () => go(+s.dataset.i));
-  $('zin').onclick = () => go(lv < 4 ? lv + 1 : 0);
+const W = new THREE.Group(); scene.add(W);
+const mats = {}, parts = {};
+function M(part, o) {
+  const m = new THREE.MeshPhysicalMaterial(Object.assign({ roughness: .4 }, o));
+  if (part) (mats[part] = mats[part] || []).push(m); return m;
 }
-function go(i) { lv = i; T.nivells.add(i); if (T.nivells.size === 5) tick('nivells'); zoom(true); panel(); }
+function mesh(part, geo, o, parent = W) {
+  const m = new THREE.Mesh(geo, o.isMaterial ? o : M(part, o)); m.castShadow = true; m.receiveShadow = true;
+  m.userData.part = part; if (part) (parts[part] = parts[part] || []).push(m); parent.add(m); return m;
+}
+const PAINT = { color: 0xf0f2f1, roughness: .32, clearcoat: .9, clearcoatRoughness: .2 };
+const BLACK = { color: 0x16191b, roughness: .55, clearcoat: .15 };
+const CHROME = { color: 0xe4e9ed, metalness: 1, roughness: .16 };
+function knurl(r, h) { // cargol amb estries
+  const g = new THREE.CylinderGeometry(r, r, h, 96, 1); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), rr = Math.hypot(x, z); if (rr > r * .98) { const a = Math.atan2(z, x), k = 1 + .045 * (Math.sin(a * 40) > 0 ? 1 : 0); p.setX(i, x * k); p.setZ(i, z * k); } }
+  g.computeVertexNormals(); return g.rotateZ(Math.PI / 2);
+}
 
-// ---------- 2 · microscopi virtual ----------
-const OBJ = [{ o: 4, d: 4500 }, { o: 10, d: 1800 }, { o: 40, d: 450 }, { o: 100, d: 180 }];
-const M = { mostra: 'ceba', obj: 1, focus: 30, target: 62, tint: false, part: null };
-const PARTS = {
-  ocular: { n: 'Ocular', d: 'Lent per on mira l\'ull. Normalment augmenta 10 vegades (10×).' },
-  objectiu: { n: 'Objectius', d: 'Lents a prop de la mostra. Es canvien girant el revòlver: 4×, 10×, 40× o 100×.' },
-  platina: { n: 'Platina', d: 'Plataforma on es col·loca la preparació (portaobjectes).' },
-  diafragma: { n: 'Diafragma i focus de llum', d: 'Regula la quantitat de llum que travessa la mostra.' },
-  macro: { n: 'Cargol macromètric', d: 'Enfoca de manera ràpida. Es fa servir amb pocs augments.' },
-  micro: { n: 'Cargol micromètric', d: 'Enfoca amb precisió. A molts augments, fes servir només aquest.' },
+/* taula */
+const bench = mesh(null, new RoundedBoxGeometry(16, .4, 7, 3, .06), { color: 0x39413f, roughness: .45, clearcoat: .5, clearcoatRoughness: .3 }); bench.position.set(0, -.2, .4); bench.castShadow = false;
+mesh(null, new THREE.BoxGeometry(16, .06, .1), { color: 0x2a2f31 }).position.set(0, -.04, 3.92);
+
+/* ───────── microscopi ───────── */
+const MS = new THREE.Group(); W.add(MS);
+mesh('peu', new RoundedBoxGeometry(1.7, .3, 2.1, 4, .12), PAINT, MS).position.set(0, .15, .05);
+mesh('peu', new THREE.CylinderGeometry(.05, .05, .02, 16), BLACK, MS).position.set(.6, .01, .9);
+mesh('focus', new THREE.CylinderGeometry(.24, .27, .12, 40), BLACK, MS).position.set(0, .36, .3);
+mesh('focus', new THREE.CylinderGeometry(.17, .17, .025, 40), { color: 0xfff4d0, emissive: 0xffe9b0, emissiveIntensity: 1.2, roughness: .1 }, MS).position.set(0, .43, .3);
+{ // braç corbat
+  const s = new THREE.Shape();
+  s.moveTo(.95, .3); s.lineTo(.95, 1.95); s.quadraticCurveTo(.95, 2.72, .2, 2.76); s.lineTo(.2, 2.36); s.quadraticCurveTo(.52, 2.36, .55, 1.9); s.lineTo(.55, .3); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: .44, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 5, curveSegments: 32 });
+  g.translate(0, 0, -.22); g.rotateY(Math.PI / 2);
+  mesh('brac', g, PAINT, MS);
+  mesh('brac', new RoundedBoxGeometry(.5, .22, .5, 3, .05), PAINT, MS).position.set(0, 1.54, -.48);
+}
+mesh('tub', new RoundedBoxGeometry(.56, .46, .95, 4, .12), PAINT, MS).position.set(0, 2.72, -.06);
+const EP = new THREE.Group(); EP.position.set(0, 2.98, .16); EP.rotation.x = .72; MS.add(EP);
+mesh('tub', new THREE.CylinderGeometry(.12, .14, .62, 40), BLACK, EP);
+mesh('ocular', new THREE.CylinderGeometry(.145, .145, .32, 40), BLACK, EP).position.y = .46;
+mesh('ocular', new THREE.TorusGeometry(.13, .035, 12, 40), { color: 0x0e1012, roughness: .8 }, EP).position.y = .63;
+mesh('ocular', new THREE.CylinderGeometry(.1, .1, .01, 32), { color: 0x2a4a5a, metalness: .6, roughness: .05 }, EP).position.y = .625;
+EP.children.at(-1).rotation.x = 0; EP.children.at(-2).rotation.x = Math.PI / 2;
+// revòlver amb 3 objectius
+const RV = new THREE.Group(); RV.position.set(0, 2.42, -.05); MS.add(RV);
+mesh('revolver', new THREE.CylinderGeometry(.27, .33, .14, 64), CHROME, RV);
+const OBJ = [{ len: .3, col: 0xd93a3a, x: 4 }, { len: .4, col: 0xf0c020, x: 10 }, { len: .52, col: 0x3a7ad9, x: 40 }];
+OBJ.forEach((o, k) => {
+  const g = new THREE.Group(), a = k * Math.PI * 2 / 3; g.position.set(Math.sin(a) * .17, -.07, Math.cos(a) * .17); RV.add(g);
+  mesh('objectius', new THREE.CylinderGeometry(.07, .095, o.len, 40), CHROME, g).position.y = -o.len / 2;
+  mesh('objectius', new THREE.CylinderGeometry(.099, .099, .035, 40), { color: o.col, roughness: .3, clearcoat: 1 }, g).position.y = -.08;
+  mesh('objectius', new THREE.CylinderGeometry(.045, .05, .03, 24), { color: 0x0f1213, roughness: .3 }, g).position.y = -o.len - .01;
+});
+// platina (es mou amunt i avall amb els cargols)
+const STG = new THREE.Group(); MS.add(STG);
+mesh('platina', new RoundedBoxGeometry(1.15, .08, 1.05, 3, .03), BLACK, STG).position.set(0, 1.62, .12);
+mesh('platina', new THREE.CylinderGeometry(.11, .11, .084, 32), { color: 0xd8d0b8, emissive: 0xffe2a0, emissiveIntensity: .25 }, STG).position.set(0, 1.62, .12);
+for (const x of [-.3, .3]) { const c = mesh('pinces', new THREE.BoxGeometry(.05, .025, .5), CHROME, STG); c.position.set(x, 1.685, .3); c.rotation.y = x * .4; mesh('pinces', new THREE.CylinderGeometry(.04, .04, .05, 16), CHROME, STG).position.set(x, 1.685, .07); }
+mesh('condensador', new THREE.CylinderGeometry(.16, .13, .28, 40), BLACK, MS).position.set(0, 1.4, .12);
+mesh('condensador', new THREE.BoxGeometry(.22, .025, .04), CHROME, MS).position.set(.2, 1.33, .2);
+// cargols
+const KN = [];
+for (const s of [-1, 1]) {
+  const ma = mesh('macro', knurl(.27, .12), BLACK, MS); ma.position.set(s * .36, 1.0, -.72);
+  const mi = mesh('micro', knurl(.15, .1), { color: 0x2c3236, roughness: .45, clearcoat: .4 }, MS); mi.position.set(s * .48, 1.0, -.72);
+  mesh('macro', new THREE.CylinderGeometry(.05, .05, .24, 16).rotateZ(Math.PI / 2), CHROME, MS).position.set(s * .3, 1.0, -.72);
+  KN.push(ma, mi);
+}
+/* portaobjectes (comença sobre la taula) */
+const SL = new THREE.Group(); W.add(SL);
+const glass = { color: 0xe8f6ff, transparent: true, opacity: .35, roughness: .05, clearcoat: 1, depthWrite: false };
+mesh('porta', new THREE.BoxGeometry(.75, .02, .26), glass, SL);
+const layer = mesh('porta', new THREE.BoxGeometry(.2, .006, .2), { color: 0xf3ead2, transparent: true, opacity: .0, roughness: .6 }, SL); layer.position.y = .014;
+const cover = mesh('porta', new THREE.BoxGeometry(.26, .006, .26), glass, SL); cover.position.y = .02; cover.visible = false;
+const SL_BENCH = new THREE.Vector3(1.7, .012, 1.55), SL_STAGE = new THREE.Vector3(0, 1.672, .12);
+SL.position.copy(SL_BENCH);
+
+/* estris de la preparació */
+{ // ceba tallada
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+  g.fillStyle = '#f2e6c8'; g.fillRect(0, 0, 256, 256);
+  for (let r = 120; r > 6; r -= 13) { g.beginPath(); g.ellipse(128, 128, r, r * .95, 0, 0, 7); g.strokeStyle = `rgba(190,160,90,${.5 + Math.random() * .3})`; g.lineWidth = 3; g.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  const on = new THREE.Group(); on.position.set(2.5, 0, .55); W.add(on);
+  const b = mesh('ceba', new THREE.SphereGeometry(.48, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), { color: 0xc9893d, roughness: .45, clearcoat: .6, sheen: .6, sheenColor: 0xffd08a }, on); b.rotation.x = Math.PI; b.scale.y = .9; b.position.y = .432;
+  const top = mesh('ceba', new THREE.CircleGeometry(.48, 48), { map: t, roughness: .5, clearcoat: .5 }, on); top.rotation.x = -Math.PI / 2; top.position.y = .432;
+}
+const DR = new THREE.Group(); DR.position.set(3.25, 0, .1); W.add(DR); // blau de metilè
+mesh('colorant', new THREE.CylinderGeometry(.17, .19, .5, 40), { color: 0x8fa9c0, transparent: true, opacity: .45, roughness: .05, clearcoat: 1, depthWrite: false }, DR).position.y = .25;
+mesh('colorant', new THREE.CylinderGeometry(.15, .17, .36, 40), { color: 0x1d4fd0, roughness: .2, transparent: true, opacity: .9 }, DR).position.y = .19;
+mesh('colorant', new THREE.CylinderGeometry(.1, .12, .14, 32), BLACK, DR).position.y = .57;
+mesh('colorant', new THREE.CylinderGeometry(.06, .07, .22, 24), { color: 0x2b2f33, roughness: .7 }, DR).position.y = .74;
+mesh('colorant', new THREE.BoxGeometry(.2, .14, .005), { color: 0xffffff, roughness: .8 }, DR).position.set(0, .26, .19);
+const CB = new THREE.Group(); CB.position.set(3.0, 0, 1.25); W.add(CB); // capsa de cobreobjectes
+mesh('cobre', new RoundedBoxGeometry(.5, .1, .5, 2, .02), { color: 0xcfe6f2, transparent: true, opacity: .55, roughness: .1, clearcoat: 1, depthWrite: false }, CB).position.y = .05;
+for (let k = 0; k < 4; k++) mesh('cobre', new THREE.BoxGeometry(.34, .004, .34), glass, CB).position.set(0, .03 + k * .012, 0);
+const SW = new THREE.Group(); SW.position.set(-2.2, .03, 1.2); SW.rotation.y = .5; W.add(SW); // bastonet
+mesh('bastonet', new THREE.CylinderGeometry(.018, .018, .9, 12).rotateZ(Math.PI / 2), { color: 0xf4f4f0 }, SW);
+for (const x of [-.47, .47]) mesh('bastonet', new THREE.SphereGeometry(.05, 16, 12).scale(1.6, 1, 1), { color: 0xffffff, roughness: 1, sheen: 1 }, SW).position.x = x;
+const PD = new THREE.Group(); PD.position.set(-2.6, 0, -.1); W.add(PD); // placa de Petri
+mesh(null, new THREE.CylinderGeometry(.5, .5, .1, 48, 1, true), glass, PD).position.y = .05;
+mesh(null, new THREE.CylinderGeometry(.48, .48, .02, 48), { color: 0xd98a8a, transparent: true, opacity: .7 }, PD).position.y = .015;
+
+/* informació de les parts */
+const INFO = {
+  ocular: { n: 'Ocular', d: "La lent per on mires. Normalment augmenta 10 vegades (10×)." },
+  tub: { n: 'Tub', d: "Porta la imatge des de l'objectiu fins a l'ocular." },
+  revolver: { n: 'Revòlver', d: "La peça que gira per canviar d'objectiu." },
+  objectius: { n: 'Objectius', d: "Les lents que s'acosten a la mostra: 4×, 10× i 40×. Com més llarg, més augmenta." },
+  platina: { n: 'Platina', d: "La plataforma on poses la preparació. Té un forat perquè hi passi la llum." },
+  pinces: { n: 'Pinces', d: "Subjecten el portaobjectes perquè no es mogui." },
+  condensador: { n: 'Condensador i diafragma', d: "Concentren la llum sobre la mostra. Amb el diafragma regules quanta llum hi passa." },
+  focus: { n: 'Focus de llum', d: "Il·lumina la mostra des de sota: la llum la travessa i arriba als teus ulls." },
+  macro: { n: 'Cargol macromètric', d: "El cargol gran: mou la platina molt. Serveix per enfocar a pocs augments." },
+  micro: { n: 'Cargol micromètric', d: "El cargol petit: mou la platina molt poc. Serveix per afinar, sobretot a 400 augments." },
+  brac: { n: 'Braç', d: "Uneix totes les peces. Per aquí agafes el microscopi, amb l'altra mà sota el peu." },
+  peu: { n: 'Peu', d: "La base pesada que el manté estable sobre la taula." },
+  ceba: { n: 'Ceba', d: "En separem una pel·lícula molt fina, gairebé transparent." },
+  colorant: { n: 'Blau de metilè', d: "Un colorant: tenyeix el nucli perquè es vegi, perquè les cèl·lules són gairebé transparents." },
+  cobre: { n: 'Cobreobjectes', d: "Un vidre molt prim que cobreix la mostra i l'aplana." },
+  porta: { n: 'Portaobjectes', d: "El vidre rectangular on es posa la mostra." },
+  bastonet: { n: 'Bastonet de cotó', d: "Per agafar cèl·lules de la boca fregant suaument l'interior de la galta." },
 };
-function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-function field() {
-  const R = 210, D = OBJ[M.obj].d, s = 2 * R / D, cx = 0, cy = 0; let g = '';
-  const blur = Math.abs(M.focus - M.target) / 12;
-  const r = rng(7 + M.obj);
-  const tint = M.tint;
-  if (M.mostra === 'ceba') {
-    const L = 260, W = 75;
-    for (let y = -D / 2 - W; y < D / 2 + W; y += W) for (let x = -D / 2 - L + ((y / W) % 2 ? L / 2 : 0); x < D / 2 + L; x += L) {
-      const px = x * s, py = y * s, w = L * s, h = W * s; if (Math.hypot(px + w / 2, py + h / 2) > R + w) continue;
-      g += `<rect x="${px}" y="${py}" width="${w}" height="${h}" fill="${tint ? '#8fb4e8' : '#e8f0d8'}" fill-opacity="${tint ? .55 : .25}" stroke="${tint ? '#2a4f9e' : '#b6c4a0'}" stroke-width="${Math.max(1, 3 * s)}"/>`;
-      g += `<ellipse cx="${px + w * (.3 + r() * .4)}" cy="${py + h / 2}" rx="${11 * s}" ry="${9 * s}" fill="${tint ? '#1f3a8a' : '#d7dec8'}" opacity="${tint ? .95 : .35}"/>`;
-    }
-  } else if (M.mostra === 'boca') {
-    for (let i = 0; i < 90; i++) { const x = (r() - .5) * 1100, y = (r() - .5) * 1100, rr = 30 + r() * 10; const px = x * s, py = y * s, rs = rr * s; if (Math.hypot(px, py) > R + rs) continue; const pts = Array.from({ length: 7 }, (_, k) => { const a = k / 7 * Math.PI * 2, q = rs * (.8 + r() * .35); return `${px + Math.cos(a) * q},${py + Math.sin(a) * q}`; }).join(' '); g += `<polygon points="${pts}" fill="${tint ? '#9fb8ef' : '#f1e6e0'}" fill-opacity="${tint ? .6 : .3}" stroke="${tint ? '#2a4f9e' : '#cbbab0'}" stroke-width="${Math.max(1, 2 * s)}"/><circle cx="${px}" cy="${py}" r="${5 * s}" fill="${tint ? '#1f3a8a' : '#cbbab0'}" opacity="${tint ? .95 : .4}"/>`; }
-  } else {
-    for (let i = 0; i < 14; i++) { const x = (r() - .5) * 2600, y = (r() - .5) * 2600, a = r() * 180, para = i % 3; const px = x * s, py = y * s; if (Math.hypot(px, py) > R + 80) continue; const Lm = (para ? 200 : 60) * s, Wm = (para ? 60 : 18) * s;
-      g += `<g transform="translate(${px} ${py}) rotate(${a})"><ellipse rx="${Lm / 2}" ry="${Wm / 2}" fill="${para ? '#cfe3d8' : '#6fd17a'}" fill-opacity=".55" stroke="${para ? '#8fb8a5' : '#3f9e4b'}" stroke-width="${Math.max(1, 2 * s)}" ${para ? `stroke-dasharray="${2 * s} ${2 * s}"` : ''}/><circle r="${(para ? 14 : 5) * s}" fill="${tint ? '#1f3a8a' : '#7c9a8a'}"/>${para ? '' : `<path d="M${Lm / 2} 0 q${20 * s} ${-10 * s} ${40 * s} 0" stroke="#3f9e4b" fill="none" stroke-width="${Math.max(1, 1.5 * s)}"/>`}</g>`; }
-  }
-  return `<defs><clipPath id="cp"><circle r="${R}"/></clipPath><filter id="bl"><feGaussianBlur stdDeviation="${blur.toFixed(2)}"/></filter></defs><circle r="${R + 10}" fill="#111"/><circle r="${R}" fill="${tint ? '#dbe6f7' : '#f4f2e6'}"/><g clip-path="url(#cp)"><g filter="url(#bl)">${g}</g></g><circle r="${R}" fill="none" stroke="#000" stroke-width="16" opacity=".5"/>`;
-}
-function micDraw() {
-  const o = OBJ[M.obj];
-  const hl = p => M.part === p ? 'stroke="#ffc65c" stroke-width="4"' : 'stroke="#9fb2bd" stroke-width="2"';
-  const mic = `<g transform="translate(40 40)">
-    <rect x="60" y="480" width="230" height="34" rx="10" fill="#3c4c57"/>
-    <path d="M220 482 L220 300 Q220 175 160 150" stroke="#d5dee4" stroke-width="36" fill="none" stroke-linecap="round"/>
-    <line x1="178" y1="242" x2="132" y2="112" stroke="#e8eef2" stroke-width="34" stroke-linecap="round"/>
-    <g class="hot" data-p="ocular"><line x1="128" y1="100" x2="112" y2="52" stroke="#2f3d47" stroke-width="24" stroke-linecap="round" ${hl('ocular').replace('stroke=','data-x=')}/>${M.part === 'ocular' ? '<circle cx="120" cy="76" r="34" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
-    <g class="hot" data-p="objectiu"><ellipse cx="178" cy="250" rx="40" ry="12" fill="#5a6b77"/><rect x="152" y="254" width="14" height="38" rx="3" fill="#c0c9cf"/><rect x="171" y="254" width="15" height="48" rx="3" fill="#d9a441"/><rect x="191" y="254" width="14" height="32" rx="3" fill="#c0c9cf"/>${M.part === 'objectiu' ? '<rect x="134" y="234" width="88" height="76" rx="10" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
-    <rect class="hot" data-p="platina" x="88" y="322" width="190" height="16" rx="4" fill="#3c4c57" ${hl('platina')}/>
-    <rect x="160" y="318" width="40" height="6" fill="#bde3ff" opacity=".8"/>
-    <g class="hot" data-p="diafragma"><rect x="150" y="352" width="56" height="18" rx="5" fill="#9aa8b2"/><circle cx="178" cy="420" r="20" fill="#ffd76a"/><path d="M178 400 L178 372" stroke="#ffd76a" stroke-width="6" opacity=".6"/>${M.part === 'diafragma' ? '<rect x="140" y="345" width="76" height="102" rx="10" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
-    <circle class="hot" data-p="macro" cx="240" cy="372" r="22" fill="#6c7f8c" ${hl('macro')}/>
-    <circle class="hot" data-p="micro" cx="240" cy="418" r="13" fill="#8597a3" ${hl('micro')}/>
-    <text x="150" y="545" text-anchor="middle" font-size="16" fill="#93b9b2">Toca les parts</text></g>`;
-  sv.innerHTML = `${mic}<g transform="translate(610 285)">${field()}</g>
-    <text x="610" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f6f3">10 × ${o.o} = <tspan fill="#2fd3c0">${10 * o.o} augments</tspan></text>
-    <text x="610" y="560" text-anchor="middle" font-size="16" fill="#93b9b2">Diàmetre del camp: ${o.d.toLocaleString('ca')} µm · ${({ ceba: 'Epidermis de ceba', boca: 'Mucosa bucal', bassa: 'Aigua de bassa' })[M.mostra]}</text>`;
-  sv.querySelectorAll('.hot[data-p]').forEach(h => h.onclick = () => { M.part = h.dataset.p; if (M.part === 'diafragma') tick('diaf'); micDraw(); panel(); });
+const COL = { ocular: '#5aaeff', tub: '#93b9b2', revolver: '#cfd8dc', objectius: '#f0c020', platina: '#a99bff', pinces: '#cfd8dc', condensador: '#7fc8ff', focus: '#ffe08a', macro: '#ff8a5c', micro: '#ffc65c', brac: '#e6f6f3', peu: '#b0c4c0' };
+const MPARTS = ['ocular', 'tub', 'revolver', 'objectius', 'platina', 'pinces', 'condensador', 'focus', 'macro', 'micro', 'brac', 'peu'];
+const V = a => new THREE.Vector3(...a);
+function anchorOf(part) {
+  W.updateMatrixWorld(true);
+  if (part === 'objectius') { const v = new THREE.Vector3(); parts.objectius[3 * curObj].getWorldPosition(v); return v.add(new THREE.Vector3(0, 0, .12)); }
+  const b = new THREE.Box3(); for (const m of parts[part]) b.expandByObject(m);
+  const c = b.getCenter(new THREE.Vector3());
+  if (part === 'macro' || part === 'micro') c.x = part === 'macro' ? .42 : .55;
+  if (part === 'brac') c.set(0, 2.2, -.82);
+  return c;
 }
 
-// ---------- panell ----------
-function panel() {
-  const s = $('side');
-  if (mode === 'zoom') {
-    const l = LV[lv]; $('shT').textContent = 'Nivells d\'organització';
-    s.innerHTML = `<div class="k">Nivell ${lv + 1} de 5</div><p class="big">${l.n}</p><p class="lead">${l.d}</p><div class="rec"><b>Exemple:</b> ${l.ex}</div>
-      <div class="row"><button class="btn" id="up" ${lv === 0 ? 'disabled' : ''}>Zoom −</button><button class="btn pri" id="dn">${lv < 4 ? 'Zoom +' : 'Torna a començar'}</button></div>
-      <div class="rec"><b>Recorda:</b> cèl·lula → teixit → òrgan → sistema → organisme. Cada nivell està format pel nivell anterior.</div>${tasksHtml()}`;
-    $('up').onclick = () => lv > 0 && go(lv - 1); $('dn').onclick = () => go(lv < 4 ? lv + 1 : 0);
-  } else {
-    $('shT').textContent = 'Microscopi virtual';
-    const p = M.part ? PARTS[M.part] : null;
-    s.innerHTML = `${p ? `<div class="rec" style="border-color:var(--te);background:rgba(47,211,192,.08)"><b style="color:var(--te)">${p.n}</b><br>${p.d}</div>` : ''}
-      <div class="k">1 · Mostra</div><div class="row">${[['ceba', 'Ceba'], ['boca', 'Mucosa bucal'], ['bassa', 'Aigua de bassa']].map(([k, n]) => `<button class="pill ${M.mostra === k ? 'on' : ''}" data-ms="${k}">${n}</button>`).join('')}</div>
-      <div class="k">2 · Objectiu (l'ocular és de 10×)</div><div class="row">${OBJ.map((o, i) => `<button class="pill ${M.obj === i ? 'on' : ''}" data-ob="${i}">${o.o}×</button>`).join('')}</div>
-      <div class="k">3 · Enfoca</div><input type="range" id="fc" min="0" max="100" value="${M.focus}"><div class="readout" id="fcr">${Math.abs(M.focus - M.target) < 6 ? 'Imatge nítida' : 'Encara està borrós: mou el cargol'}</div>
-      <div class="k">4 · Tenyeix</div><button class="pill ${M.tint ? 'on' : ''}" id="tn">${M.tint ? 'Tenyit amb blau de metilè' : 'Afegeix blau de metilè'}</button>
-      <div class="rec"><b>Recorda:</b> augments totals = ocular × objectiu. Com més augments, més petit és el camp que veus.</div>${tasksHtml()}`;
-    s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => { M.mostra = b.dataset.ms; M.target = 40 + Math.random() * 40; check(); micDraw(); panel(); });
-    s.querySelectorAll('[data-ob]').forEach(b => b.onclick = () => { M.obj = +b.dataset.ob; M.target = 40 + Math.random() * 40; check(); micDraw(); panel(); });
-    $('fc').oninput = e => { M.focus = +e.target.value; $('fcr').textContent = Math.abs(M.focus - M.target) < 6 ? 'Imatge nítida' : 'Encara està borrós: mou el cargol'; check(); micDraw(); };
-    $('tn').onclick = () => { M.tint = !M.tint; check(); micDraw(); panel(); };
+/* ───────── animació i càmera ───────── */
+const tw = [];
+const ease = k => 1 - Math.pow(1 - k, 3);
+function tween(ms, fn, e = ease) { return new Promise(res => tw.push({ t0: performance.now(), ms, fn, e, res })); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function camTo(target, dist, ms = 1000, dir) {
+  const t0 = controls.target.clone(), p0 = camera.position.clone();
+  const d = (dir || camera.position.clone().sub(controls.target)).clone().normalize();
+  const p1 = target.clone().addScaledVector(d, dist);
+  return tween(ms, k => { controls.target.lerpVectors(t0, target, k); camera.position.lerpVectors(p0, p1, k); });
+}
+const VIEW_MS = { t: new THREE.Vector3(0, 1.55, 0), r: 1.95, dir: new THREE.Vector3(.55, .32, 1) };
+const VIEW_BENCH = { t: new THREE.Vector3(2.35, -.25, 1.05), r: 1.75, dir: new THREE.Vector3(-.2, .95, 1) };
+const viewMS = (ms = 1000) => camTo(VIEW_MS.t, fitDist(VIEW_MS.r), ms, VIEW_MS.dir);
+async function fly(obj, to, ms = 900, h = .6) {
+  const p0 = obj.position.clone();
+  await tween(ms, k => { obj.position.lerpVectors(p0, to, k); obj.position.y += Math.sin(k * Math.PI) * h; });
+}
+
+/* etiquetes */
+const pin = $('pin'), lbl = $('lbl');
+let pinAt = null, pinPart = null, lblAt = null;
+function showPin(part) { pinPart = part; pinAt = anchorOf(part); pin.style.display = 'block'; }
+function hidePin() { pinAt = null; pinPart = null; pin.style.display = 'none'; }
+function showLbl(part, at) { lblAt = at || anchorOf(part); lbl.textContent = INFO[part].n; lbl.style.display = 'block'; }
+function hideLbl() { lblAt = null; lbl.style.display = 'none'; }
+function place(el, p) {
+  const v = p.clone().project(camera);
+  if (v.z > 1) { el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
+  el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+}
+pin.onclick = () => pinPart && tapped(pinPart, pinAt);
+let glow = null;
+function setGlow(part) {
+  if (glow) for (const m of glow) { m.emissive.copy(m.userData.e0); m.emissiveIntensity = m.userData.i0; }
+  glow = part ? mats[part] || [] : null;
+  if (glow) for (const m of glow) { m.userData.e0 = m.userData.e0 || m.emissive.clone(); m.userData.i0 = m.userData.i0 ?? m.emissiveIntensity; m.emissive.set(0xffc65c); }
+}
+const ray = new THREE.Raycaster(); let down = null;
+$('c').addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; });
+$('c').addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { down = null; return; }
+  down = null;
+  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), camera);
+  const h = ray.intersectObject(W, true).find(h => h.object.userData.part && INFO[h.object.userData.part]);
+  if (h) tapped(h.object.userData.part, h.point.clone());
+});
+
+/* ───────── vista per l'ocular (mostres reals simulades) ───────── */
+const TEX = 2048, PXUM = TEX / 1500; // la textura representa 1,5 mm
+const FIELD = [4500, 1800, 450];      // diàmetre del camp (µm) amb ocular 10×
+const TOL = [6, 3, .45], BLUR = [.35, .8, 2.6];
+function sample(kind) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = TEX; const g = cv.getContext('2d'); const R = Math.random;
+  g.fillStyle = kind === 'ceba' ? '#dfe7f2' : '#ece9e0'; g.fillRect(0, 0, TEX, TEX);
+  const wrap = draw => { for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { g.save(); g.translate(dx, dy); draw(); g.restore(); } };
+  if (kind === 'ceba') { // cèl·lules allargades com maons
+    const rows = 29, rh = TEX / rows;
+    for (let r = 0; r < rows; r++) {
+      let ws = []; let s = 0; while (s < TEX) { const w = 260 + R() * 140; ws.push(w); s += w; } const f = TEX / s; ws = ws.map(w => w * f);
+      let x = (r % 2) * 120 + R() * 40;
+      for (const w of ws) {
+        const y = r * rh, j = () => (R() - .5) * 8, tp = 14 + R() * 10;
+        const pts = [[x + j(), y + rh / 2 + j()], [x + tp, y + j()], [x + w - tp, y + j()], [x + w + j(), y + rh / 2 + j()], [x + w - tp, y + rh + j()], [x + tp, y + rh + j()]];
+        const nx = x + w * (.25 + R() * .5), ny = y + rh * (.35 + R() * .3), tint = 180 + R() * 30;
+        wrap(() => {
+          g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath();
+          g.fillStyle = `rgba(110,150,${tint},.22)`; g.fill(); g.lineWidth = 5; g.strokeStyle = 'rgba(38,66,150,.78)'; g.stroke();
+          g.lineWidth = 1.5; g.strokeStyle = 'rgba(70,100,190,.35)'; g.stroke();
+          g.beginPath(); g.ellipse(nx, ny, 17, 12, R() * .6, 0, 7); g.fillStyle = 'rgba(28,46,140,.85)'; g.fill();
+          g.beginPath(); g.arc(nx + 3, ny - 2, 4, 0, 7); g.fillStyle = 'rgba(10,20,80,.9)'; g.fill();
+        });
+        x += w;
+      }
+    }
+  } else { // cèl·lules de la mucosa de la boca: planes i irregulars
+    const cells = [];
+    for (let k = 0; k < 230; k++) cells.push({ x: R() * TEX, y: R() * TEX, r: 48 + R() * 32, n: 9 + (R() * 4 | 0), a: R() * 6 });
+    for (const c of cells) {
+      const pts = []; for (let i = 0; i < c.n; i++) { const a = c.a + i / c.n * Math.PI * 2, rr = c.r * (.75 + R() * .4); pts.push([c.x + Math.cos(a) * rr, c.y + Math.sin(a) * rr]); }
+      const fold = [c.x + (R() - .5) * c.r, c.y + (R() - .5) * c.r];
+      wrap(() => {
+        g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath();
+        g.fillStyle = 'rgba(140,170,225,.3)'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = 'rgba(60,90,175,.55)'; g.stroke();
+        g.beginPath(); g.moveTo(...fold); g.quadraticCurveTo(c.x, c.y + c.r * .4, fold[0] + c.r * .5, fold[1] + 10); g.lineWidth = 1.2; g.strokeStyle = 'rgba(60,90,175,.3)'; g.stroke();
+        g.beginPath(); g.ellipse(c.x, c.y, 9, 7, c.a, 0, 7); g.fillStyle = 'rgba(30,45,140,.85)'; g.fill();
+      });
+    }
+    for (let k = 0; k < 500; k++) { const x = R() * TEX, y = R() * TEX; g.fillStyle = 'rgba(40,50,120,.6)'; g.fillRect(x, y, 3 + R() * 3, 2); }
+  }
+  for (let k = 0; k < 9000; k++) { g.fillStyle = `rgba(${R() < .5 ? '255,255,255' : '40,60,120'},${R() * .08})`; g.fillRect(R() * TEX, R() * TEX, 2, 2); }
+  return cv;
+}
+const SAMPLES = { ceba: sample('ceba'), boca: sample('boca') };
+const SINFO = {
+  ceba: { n: 'Epidermis de ceba', d: "Cèl·lules allargades com maons, amb la paret ben marcada i el nucli tenyit de blau. No tenen cloroplasts: el bulb no rep llum." },
+  boca: { n: 'Mucosa de la boca', d: "Cèl·lules planes i irregulars, sense paret, amb el nucli al mig. Els puntets foscos són bacteris." },
+};
+const ev = $('ev'), evx = ev.getContext('2d');
+let curObj = 0, smp = 'ceba', pat = null, pan = { x: 700, y: 700 }, target = 50, fUsed = false;
+const focusVal = () => +$('ma').value + +$('mi').value;
+function renderEye() {
+  const S = ev.width, F = FIELD[curObj] * PXUM, sc = S / F;
+  evx.fillStyle = '#f2efe4'; evx.fillRect(0, 0, S, S);
+  if (!pat || pat.k !== smp) pat = { k: smp, p: evx.createPattern(SAMPLES[smp], 'repeat') };
+  evx.save(); evx.translate(S / 2, S / 2); evx.scale(sc, sc); evx.translate(-pan.x, -pan.y);
+  evx.fillStyle = pat.p; evx.fillRect(pan.x - F, pan.y - F, F * 2, F * 2); evx.restore();
+  const gr = evx.createRadialGradient(S / 2, S / 2, S * .2, S / 2, S / 2, S * .5); gr.addColorStop(0, 'rgba(255,250,235,0)'); gr.addColorStop(1, 'rgba(120,100,60,.25)');
+  evx.fillStyle = gr; evx.fillRect(0, 0, S, S);
+  const err = Math.abs(focusVal() - target);
+  ev.style.filter = `blur(${Math.min(22, err * BLUR[curObj] * S / 900 * (ev.clientWidth / S || 1))}px)`;
+  const st = $('fst'); st.className = err < TOL[curObj] ? 'ok' : err < TOL[curObj] * 3 ? 'near' : ''; st.textContent = err < TOL[curObj] ? 'Enfocat ✓' : err < TOL[curObj] * 3 ? 'Gairebé…' : 'Borrós';
+  $('mag').innerHTML = `Ocular 10× · objectiu ${OBJ[curObj].x}× → <b>${10 * OBJ[curObj].x} augments</b> · el camp fa ${FIELD[curObj].toLocaleString('ca')} µm`;
+  return err < TOL[curObj];
+}
+function eyeLayout() {
+  const top = innerWidth <= 820 ? 64 : 70, bot = $('ctl').offsetHeight + 70;
+  const s = Math.max(180, Math.min(innerWidth * .86, innerHeight - top - bot, 620));
+  const w = $('eyew'); w.style.width = w.style.height = s + 'px'; $('eye').style.paddingTop = top + 'px';
+}
+addEventListener('resize', () => $('eye').classList.contains('on') && eyeLayout());
+{ // arrossegar la preparació
+  let d = null; const w = $('eyew');
+  w.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY }; w.setPointerCapture(e.pointerId); });
+  w.addEventListener('pointermove', e => { if (!d) return; const sc = w.clientWidth / (FIELD[curObj] * PXUM); pan.x -= (e.clientX - d.x) / sc; pan.y -= (e.clientY - d.y) / sc; d = { x: e.clientX, y: e.clientY }; renderEye(); });
+  w.addEventListener('pointerup', () => d = null);
+}
+function setObj(i, anim = true) {
+  const prev = curObj; curObj = i;
+  document.querySelectorAll('#objs button').forEach(b => b.classList.toggle('on', +b.dataset.o === i));
+  const r0 = RV.rotation.y, r1 = -i * Math.PI * 2 / 3;
+  if (anim) tween(500, k => RV.rotation.y = r0 + (r1 - r0) * k); else RV.rotation.y = r1;
+  if (prev !== i && anim) { // canviar d'objectiu desenfoca una mica
+    target += (Math.random() < .5 ? -1 : 1) * (1.2 + Math.random() * 1.5);
+    if (i === 2) target = 2 * Math.round(target / 2) + 1 + (Math.random() - .5) * .4; // a 40× cal el micromètric
+  }
+  onFocus();
+}
+document.querySelectorAll('#objs button').forEach(b => b.onclick = () => setObj(+b.dataset.o));
+function syncKnobs() { const f = focusVal(); KN.forEach((k, i) => k.rotation.x = f * (i % 2 ? .25 : .05)); STG.position.y = (f - 50) * .0016; SL.userData.onStage && (SL.position.y = SL_STAGE.y + STG.position.y); }
+$('ma').addEventListener('input', () => { if (curObj === 2 && phase === 1 && !fUsed) { fUsed = true; msg("Compte! A 400 augments el macromètric mou massa i podries trencar la preparació. Fes servir el micromètric.", 'bad'); } onFocus(); });
+$('mi').addEventListener('input', onFocus);
+function msg(t, c = '') { const m = $('cmsg'); m.className = c; m.innerHTML = t; }
+function onFocus() { syncKnobs(); const ok = renderEye(); if (phase === 1) checkTask(ok); }
+function openEye(kind) {
+  smp = kind; pat = null; $('eye').classList.add('on'); $('ctl').classList.add('on'); eyeLayout(); renderEye();
+}
+function closeEye() { $('eye').classList.remove('on'); $('ctl').classList.remove('on'); }
+
+/* ───────── fase 1 · MIRA ───────── */
+const STEPS = [
+  { t: "Això és un microscopi òptic, com el del laboratori.", d: "Les cèl·lules són massa petites per veure-les a ull nu. El microscopi les fa fins a 400 vegades més grans.", btn: 'Comencem', act: () => viewMS(), intro: true },
+  { touch: 'ocular', t: "Toca l'ocular, on poses l'ull." },
+  { touch: 'objectius', t: "Toca els objectius, els tubs metàl·lics de sota." },
+  { touch: 'platina', t: "Toca la platina, la plataforma negra." },
+  { touch: 'focus', t: "Toca el focus de llum." },
+  { touch: 'macro', t: "Toca el cargol macromètric, el gran." },
+  { touch: 'micro', t: "Toca el cargol micromètric, el petit." },
+  { t: "Augments totals = ocular × objectiu.", d: "Ocular 10× i objectiu 40×: <b style='color:var(--am)'>10 × 40 = 400 augments</b>. Veus la mostra 400 vegades més gran.", btn: 'Fem una preparació', act: () => camTo(VIEW_BENCH.t, fitDist(VIEW_BENCH.r), 1100, VIEW_BENCH.dir) },
+  { seq: ['ceba', 'colorant', 'cobre'], t: "Prepara una mostra de ceba. Segueix l'ordre." },
+  { t: "La preparació ja és a la platina.", d: "Ara t'acostes a l'ocular i hi mires. Per enfocar, començaràs sempre pel 4×.", btn: 'Mira per l\'ocular →', act: () => { done.add(0); goPhase(1); } },
+];
+const SEQ_TXT = { ceba: "Separes una pel·lícula fina de la ceba i l'estens sobre el portaobjectes.", colorant: "Hi tires una gota de blau de metilè: tenyirà els nuclis.", cobre: "Hi poses el cobreobjectes amb compte perquè no quedin bombolles." };
+let phase = 0, si = 0, seqI = 0, busy = false;
+const card = $('card'), ck = $('ck'), ct = $('ct'), cd = $('cd'), chips = $('chips'), cb = $('cb');
+function step(i) {
+  si = i; const s = STEPS[i]; seqI = 0;
+  ck.textContent = `Mira · pas ${i + 1} de ${STEPS.length}`;
+  ct.innerHTML = s.t; cd.className = ''; cd.innerHTML = s.d || ''; if (s.d) cd.classList.add('on');
+  chips.innerHTML = s.seq ? s.seq.map((p, k) => `<span data-p="${p}">${k + 1} · ${INFO[p].n}</span>`).join('') : '';
+  hideLbl(); hidePin(); setGlow(null);
+  if (s.touch || s.seq) { cb.hidden = true; const p = s.touch || s.seq[0]; showPin(p); setGlow(p); }
+  else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; }
+  if (s.seq) camTo(VIEW_BENCH.t, fitDist(VIEW_BENCH.r), 1000, VIEW_BENCH.dir);
+  if (s.touch) { const a = anchorOf(s.touch); camTo(VIEW_MS.t.clone().lerp(a, .45), fitDist(VIEW_MS.r) * .78, 900, VIEW_MS.dir); }
+}
+async function tapped(part, at) {
+  if (phase === 3) { if (MPARTS.includes(part)) obsSelect(part, at); else showLbl(part, at); return; }
+  if (phase !== 0 || busy) { if (INFO[part]) showLbl(part, at); return; }
+  const s = STEPS[si]; showLbl(part, at);
+  if (s.touch === part) {
+    hidePin(); setGlow(null); cd.innerHTML = `<b>✓ ${INFO[part].n}.</b> ${INFO[part].d}`; cd.className = 'on'; cb.hidden = false; cb.textContent = 'Següent';
+  } else if (s.seq) {
+    if (part !== s.seq[seqI]) { if (s.seq.includes(part)) { cd.innerHTML = `Encara no! Primer: <b style="color:var(--am)">${INFO[s.seq[seqI]].n.toLowerCase()}</b>.`; cd.className = 'on'; } return; }
+    busy = true; hidePin(); setGlow(null);
+    chips.querySelector(`[data-p="${part}"]`).className = 'ok';
+    cd.innerHTML = `<b>✓ ${INFO[part].n}.</b> ${SEQ_TXT[part]}`; cd.className = 'on';
+    await prepAnim(part); seqI++;
+    if (seqI < s.seq.length) { showPin(s.seq[seqI]); setGlow(s.seq[seqI]); }
+    else {
+      hideLbl(); cd.innerHTML = "<b>✓ Preparació feta!</b> La portem a la platina i la subjectem amb les pinces."; await viewMS(900);
+      await fly(SL, SL_STAGE, 1100, .9); SL.userData.onStage = true; cb.hidden = false; cb.textContent = 'Següent';
+    }
+    busy = false;
+  } else if (s.touch) { cd.innerHTML = `Això és: <b style="color:var(--am)">${INFO[part].n}</b>. Busca la part que brilla.`; cd.className = 'on'; }
+}
+async function prepAnim(part) {
+  const top = SL_BENCH.clone().add(new THREE.Vector3(0, .02, 0));
+  if (part === 'ceba') {
+    const f = mesh(null, new THREE.PlaneGeometry(.22, .22, 8, 8), { color: 0xf6efd8, transparent: true, opacity: .8, side: THREE.DoubleSide, roughness: .5 });
+    f.position.set(2.5, .5, .55); f.rotation.x = -Math.PI / 2; await fly(f, top, 900, .5); W.remove(f); layer.material.opacity = .75;
+  } else if (part === 'colorant') {
+    const d = mesh(null, new THREE.SphereGeometry(.05, 16, 12), { color: 0x1d4fd0, roughness: .1, clearcoat: 1 }); d.position.set(3.25, .9, .1);
+    await fly(d, top, 800, .3); W.remove(d);
+    const c0 = layer.material.color.clone(), c1 = new THREE.Color(0x6f95e0); await tween(600, k => layer.material.color.lerpColors(c0, c1, k));
+  } else if (part === 'cobre') {
+    cover.visible = true; const p = new THREE.Vector3(0, .02, 0), from = new THREE.Vector3(3.0, .12, 1.25).sub(SL.position); await tween(800, k => { cover.position.lerpVectors(from, p, k); cover.position.y += Math.sin(k * Math.PI) * .4; });
   }
 }
-function check() {
-  if (M.mostra === 'ceba' && M.obj === 2) tick('ceba40');
-  if (Math.abs(M.focus - M.target) < 6 && T.done.ceba40) tick('focus');
-  if (M.tint && T.done.focus) tick('tint');
+cb.onclick = async () => {
+  const s = STEPS[si]; cb.disabled = true;
+  if (s.act) await s.act();
+  cb.disabled = false;
+  if (phase === 0 && si < STEPS.length - 1) step(si + 1);
+};
+
+/* ───────── fase 2 · FES ───────── */
+const TASKS = [
+  { s: 'ceba', o: 1, t: "Enfoca la ceba a 100 augments.", h: "Comença amb el 4×, mou el macromètric fins que es vegi nítid i després passa al 10×." },
+  { s: 'ceba', o: 2, t: "Ara passa a 400 augments i torna a enfocar.", h: "Posa l'objectiu de 40×. A tants augments, enfoca amb el micromètric." },
+  { s: 'boca', o: 2, t: "Nova mostra: cèl·lules de la boca. Enfoca-les a 400 augments.", h: "S'han tret fregant l'interior de la galta amb un bastonet i s'han tenyit. Comença pel 4×." },
+];
+let ti = 0, tDone = false;
+function startFes() {
+  setPhase(1); SL.position.copy(SL_STAGE); SL.userData.onStage = true; layer.material.opacity = .75; layer.material.color.set(0x6f95e0); cover.visible = true;
+  viewMS(800); task(0);
 }
-function draw() { if (mode === 'zoom') zoom(false); else micDraw(); panel(); }
-T.nivells.add(0); draw();
+function task(i) {
+  ti = i; tDone = false; fUsed = false; const T = TASKS[i];
+  $('cseg').style.display = 'none'; $('cnext').style.display = 'none';
+  $('tk').textContent = `Fes · repte ${i + 1} de ${TASKS.length}`; $('th').textContent = T.t; msg(T.h);
+  target = 2 * (14 + Math.floor(Math.random() * 18)) + 1 + .1;
+  if (i !== 1) { $('ma').value = 10 + Math.floor(Math.random() * 6) * 2; $('mi').value = 0; setObj(0, true); }
+  else { $('mi').value = 0; }
+  openEye(T.s); setObj(curObj, false);
+}
+function checkTask(ok) {
+  const T = TASKS[ti];
+  if (!ok || tDone) return;
+  if (curObj !== T.o) { if (curObj < T.o) msg(`Molt bé, enfocat a ${10 * OBJ[curObj].x} augments! Ara gira el revòlver a <b>${OBJ[T.o].x}×</b>.`, 'ok'); return; }
+  tDone = true; msg(`<b>✓ Enfocat a ${10 * OBJ[T.o].x} augments!</b> ${SINFO[T.s].d}`, 'ok');
+  const n = $('cnext'); n.style.display = 'block'; n.textContent = ti < TASKS.length - 1 ? 'Següent repte →' : 'Anem a comprovar →';
+  n.onclick = () => { if (ti < TASKS.length - 1) task(ti + 1); else { done.add(1); goPhase(2); } };
+  eyeLayout();
+}
+
+/* ───────── fase 3 · COMPROVA ───────── */
+const QS = [
+  { q: "L'ocular és de 10× i l'objectiu, de 40×. Quants augments té la imatge?", o: ["50 augments", "400 augments", "30 augments", "4.000 augments"], a: 1, e: "Augments totals = ocular × objectiu = 10 × 40 = 400." },
+  { q: "Vertader o fals: per enfocar a 400 augments, convé girar el cargol macromètric amb força.", o: ["Vertader", "Fals"], a: 1, e: "A molts augments s'enfoca amb el micromètric; el macromètric podria trencar la preparació." },
+  { q: "A la preparació de ceba veus cèl·lules amb paret i nucli, però cap cloroplast. Per què?", o: ["Són cèl·lules del bulb, que no rep llum i no fa la fotosíntesi", "Les cèl·lules vegetals no tenen mai cloroplasts", "El blau de metilè ha destruït els cloroplasts"], a: 0, e: "Sense llum no hi ha fotosíntesi, i aquestes cèl·lules no desenvolupen cloroplasts." },
+];
+let qi = 0, score = 0;
+function startQuiz() { setPhase(2); viewMS(800); controls.autoRotate = true; $('quiz').classList.add('on'); $('qbody').style.display = ''; $('qres').style.display = 'none'; qi = 0; score = 0; ask(); }
+function ask() {
+  const Q = QS[qi]; $('qk').textContent = `Comprova · pregunta ${qi + 1} de ${QS.length}`; $('qq').textContent = Q.q;
+  $('qe').style.display = 'none'; $('qn').style.display = 'none';
+  $('qo').innerHTML = Q.o.map((t, i) => `<button data-i="${i}">${t}</button>`).join('');
+  $('qo').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, ok = i === Q.a; if (ok) score++;
+    $('qo').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === Q.a) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    $('qe').innerHTML = `<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No és ben bé així.'}</b> ${Q.e}`; $('qe').style.display = 'block';
+    $('qn').style.display = 'inline-block'; $('qn').textContent = qi < QS.length - 1 ? 'Següent' : 'Veure el resultat';
+  });
+}
+$('qn').onclick = () => { if (qi < QS.length - 1) { qi++; ask(); } else end(); };
+function end() {
+  const ok = score >= 2; let extra = '';
+  if (ok) { done.add(2); setPhase(2); const r = salaSuperada('t4', 'sala1'); extra = r.nou ? '<p style="color:var(--am);font-weight:700">Has guanyat el segell Lab 3D del T4!</p>' : ''; }
+  $('qbody').style.display = 'none'; const q = $('qres'); q.style.display = 'block';
+  q.innerHTML = `<div style="text-align:center">${ok ? '<div class="seal">✓</div>' : ''}<div class="k">Resultat</div>
+    <h2 style="margin:6px 0;font-size:28px">${score} de ${QS.length} encerts</h2>
+    <p style="color:#d7eeea;font-size:17px;margin:0 0 14px">${ok ? 'Repte del microscopi superat.' : 'Necessites 2 encerts. Torna-ho a provar!'}</p>${extra}
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="rq">Torna-ho a provar</button><button class="btn" id="ro">Observa lliurement</button><a class="btn pri" style="text-decoration:none" href="index.html">Tornar al T4</a></div></div>`;
+  $('rq').onclick = () => goPhase(2); $('ro').onclick = () => goPhase(3);
+}
+
+/* ───────── fase 4 · OBSERVA ───────── */
+const OSEG = [['ms', 'Microscopi'], ['ceba', 'Ceba'], ['boca', 'Boca']];
+let obsSel = null, oMode = 'ms';
+const obs = $('obs');
+function segHTML() { return OSEG.map(([k, n]) => `<button data-m="${k}" class="${k === oMode ? 'on' : ''}">${n}</button>`).join(''); }
+function drawSegs() { for (const id of ['oseg', 'cseg']) { $(id).innerHTML = segHTML(); $(id).querySelectorAll('button').forEach(b => b.onclick = () => obsMode(b.dataset.m)); } }
+function startObs() {
+  setPhase(3); SL.position.copy(SL_STAGE); SL.userData.onStage = true; layer.material.opacity = .75; layer.material.color.set(0x6f95e0); cover.visible = true;
+  controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; obsMode('ms');
+}
+function obsMode(m) {
+  oMode = m; drawSegs(); obsSel = null; hideLbl(); setGlow(null);
+  if (m === 'ms') {
+    closeEye(); obs.classList.add('on'); obs.classList.toggle('min', innerWidth <= 820);
+    if (innerWidth > 820 && !ST.S.shiftX) { ST.S.shiftX = 170; ST.layout(); }
+    $('olist').innerHTML = MPARTS.map(k => `<button data-k="${k}"><span class="sw" style="background:${COL[k]}"></span>${INFO[k].n}</button>`).join('');
+    $('olist').querySelectorAll('button').forEach(b => b.onclick = () => obsSelect(b.dataset.k));
+    obsInfo(); viewMS(800);
+  } else {
+    obs.classList.remove('on'); if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
+    $('cseg').style.display = 'flex'; $('cnext').style.display = 'none';
+    $('tk').textContent = 'Observa · mode lliure'; $('th').textContent = SINFO[m].n; msg(SINFO[m].d + ' Arrossega la imatge per moure la preparació.');
+    target = 41.1; $('ma').value = 30; $('mi').value = 0; openEye(m); setObj(0, true);
+  }
+}
+function obsInfo() { $('oinfo').innerHTML = obsSel ? `<h3 style="color:${COL[obsSel]}">${INFO[obsSel].n}</h3><p>${INFO[obsSel].d}</p>` : `<h3>Microscopi òptic</h3><p>Gira'l amb el dit i toca qualsevol part, o tria-la de la llista.</p>`; }
+function obsSelect(k, at) {
+  obsSel = k; setGlow(k); showLbl(k, at); obsInfo();
+  $('olist').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (!at) camTo(VIEW_MS.t.clone().lerp(anchorOf(k), .45), fitDist(VIEW_MS.r) * .8, 800);
+  if (innerWidth <= 820) obs.classList.add('min');
+}
+$('olh').onclick = () => obs.classList.toggle('min');
+
+/* ───────── navegació entre fases ───────── */
+const done = new Set();
+function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
+function reset() {
+  card.style.display = 'none'; closeEye(); $('quiz').classList.remove('on'); obs.classList.remove('on');
+  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; busy = false;
+  controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
+  if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
+}
+function goPhase(p) {
+  $('cover').classList.add('off'); reset();
+  if (p === 0) {
+    card.style.display = ''; setPhase(0);
+    SL.position.copy(SL_BENCH); SL.userData.onStage = false; layer.material.opacity = 0; layer.material.color.set(0xf3ead2); cover.visible = false;
+    $('ma').value = 50; $('mi').value = 0; setObj(0, false); syncKnobs();
+    step(0); camTo(VIEW_MS.t, fitDist(VIEW_MS.r) * 1.25, 900, new THREE.Vector3(.9, .45, 1)); controls.autoRotate = true;
+  } else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs();
+}
+[0, 1, 2, 3].forEach(i => $('ph' + i).onclick = () => goPhase(i));
+document.querySelectorAll('#cover .how button').forEach(b => b.onclick = () => goPhase(+b.dataset.p));
+$('go').onclick = () => goPhase(0);
+
+/* ───────── inici ───────── */
+setPhase(0); setObj(0, false); syncKnobs();
+controls.target.copy(VIEW_MS.t); camera.position.copy(VIEW_MS.t).addScaledVector(new THREE.Vector3(.9, .45, 1).normalize(), fitDist(VIEW_MS.r) * 1.25);
+controls.autoRotate = true;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), now = performance.now();
+  for (let i = tw.length - 1; i >= 0; i--) { const w = tw[i], k = Math.min(1, (now - w.t0) / w.ms); w.fn(w.e(k)); if (k >= 1) { tw.splice(i, 1); w.res(); } }
+  if (glow) for (const m of glow) m.emissiveIntensity = .15 + .3 * (.5 + .5 * Math.sin(t * 5));
+  controls.update();
+  if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
+  composer.render();
+});
+window.lab = { goPhase, step: i => { goPhase(0); step(i); }, tapped, task, setObj, obsMode, obsSelect, focus: (m, mi) => { $('ma').value = m; $('mi').value = mi; onFocus(); }, get target() { return target; } };
 </script>
 </body>
 </html>
