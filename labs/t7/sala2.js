@@ -1,6 +1,8 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
-import { snail, mussel, octopus } from '../../lib/animals.js';
+import { snail, mussel, octopus, fish, crab } from '../../lib/animals.js';
+import { organic } from '../../lib/bio3d.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   cargol: { n: 'Cargol', g: 'Gasteròpode («peu al ventre»)', d: "Es desplaça arrossegant un gran <b>peu</b> musculós per sota. Té una closca en espiral i dos parells de tentacles (els ulls a la punta dels llargs).", col: '#b8a080', r: 1.3 },
@@ -48,11 +50,70 @@ R.mira = [
   { tap: 'pop', t: "Toca el pop.", ok: `<b>Pop.</b> ${INFO.pop.d}` },
   { t: "<b>Gasteròpodes</b> (peu al ventre), <b>bivalves</b> (dues valves) i <b>cefalòpodes</b> (peus al cap).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: classifica cada mol·lusc al seu grup.", cam: { t: V(0, .2, 2.7), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
+/* ── JOC: PILOTA EL POP ── */
+const OX = 15, OR = 3.6;
+const oSand = mesh(null, organic(new THREE.CylinderGeometry(OR, OR + .1, .3, 80, 3), .03, 2), { map: sand, color: 0xa89878, roughness: 1, bumpMap: sand, bumpScale: 2 }); oSand.position.set(OX, -.15, 0);
+{ const L = new THREE.DirectionalLight(0xe0f4ff, 1.2); L.position.set(OX + 1, 7, 2); L.target.position.set(OX, 0, 0); L.castShadow = true; L.shadow.camera.left = L.shadow.camera.bottom = -4.5; L.shadow.camera.right = L.shadow.camera.top = 4.5; W.add(L, L.target); }
+const oRockM = new THREE.MeshPhysicalMaterial({ color: 0x6a6660, roughness: .85, flatShading: true });
+const OROCKS = [[-2.2, -1.4, .6], [1.8, -2.0, .5], [2.4, 1.2, .55], [-1.6, 1.9, .5], [.2, .1, .45]].map(([x, z, r], i) => { const m = new THREE.Mesh(organic(new THREE.DodecahedronGeometry(r, 1), .12, 30 + i), oRockM); m.scale.set(1.2, .55, 1); m.position.set(OX + x, .1, z); m.castShadow = m.receiveShadow = true; W.add(m); return m; });
+const DEN = V(OX - 2.6, 0, .2); { const d = new THREE.Mesh(new THREE.TorusGeometry(.38, .14, 10, 24, Math.PI).rotateY(Math.PI / 2), oRockM); d.position.copy(DEN); d.castShadow = true; W.add(d); }
+const OP = octopus({ col: 0xc0504a }); OP.scale.setScalar(.7); W.add(OP); const opMats = new Set(); OP.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); opMats.add(m.material); } }); const opCol = new THREE.Color(0xc0504a), sandCol = new THREE.Color(0xa89878), rockCol = new THREE.Color(0x6a6660);
+const SH = fish({ s: 1, col: 0x6a7a88 }); SH.scale.setScalar(1.35); W.add(SH);
+const PREY = []; for (let i = 0; i < 6; i++) { const c = crab(); c.scale.multiplyScalar(.55); c.visible = false; W.add(c); PREY.push(c); }
+const OINK = new THREE.InstancedMesh(new THREE.SphereGeometry(.12, 10, 8), new THREE.MeshStandardMaterial({ color: 0x0a0a12, transparent: true, opacity: .75, depthWrite: false }), 30); OINK.visible = false; W.add(OINK);
+const OH = hud();
+const O = { on: false, t: 0, n: 0, lives: 3, tgt: null, vel: V(), boost: 0, boostCd: 0, ink: 3, inkT: 0, inkAt: V(), still: 0, camo: 0, sh: { p: V(), a: 0, mode: 'patrol', lost: 0 }, hit: 0, goal: 5, camoOn: true };
+let O_STEP = null;
+function oReset() { OP.position.set(DEN.x + .5, .02, DEN.z); OP.rotation.y = 0; Object.assign(O, { t: 60, n: 0, lives: 3, tgt: null, boost: 0, boostCd: 0, ink: 3, inkT: 0, still: 0, camo: 0, hit: 0 }); O.sh.p.set(OX + 2.5, .35, 0); O.sh.mode = 'patrol'; O.sh.lost = 0;
+  PREY.forEach((c, i) => { const a = i / 6 * Math.PI * 2 + 1, r = 1 + (i % 3) * .75; c.position.set(OX + Math.cos(a) * r, 0, Math.sin(a) * r); c.visible = true; }); OINK.visible = false; opMats.forEach(m => m.color.copy(opCol)); OP.visible = true; SH.visible = true; }
+function oHud() { OH.set(`<span>🦀 ${O.n}/${O.goal}</span><span>${'❤'.repeat(O.lives)}${'♡'.repeat(3 - O.lives)}</span><span>⏱ ${Math.max(0, Math.ceil(O.t))} s</span>${O.camo > .8 ? '<span style="color:#9ad8a0">camuflat</span>' : ''}`); }
+function hidden() { return O.camo > .8 || (O.inkT > 0 && OP.position.distanceTo(O.inkAt) < 1.3) || OP.position.distanceTo(DEN) < .5; }
+function oTick(dt, t) {
+  O.t -= dt; O.boost -= dt; O.boostCd -= dt; O.hit -= dt;
+  const p = OP.position; let moving = false;
+  if (O.tgt) { const d = V(O.tgt.x - p.x, 0, O.tgt.z - p.z); const L = d.length(); if (L > .08) { moving = true; const sp = O.boost > 0 ? 3.6 : 1.25; d.multiplyScalar(Math.min(L, sp * dt) / L); p.add(d); OP.rotation.y = -Math.atan2(d.z, d.x); } }
+  const rr = Math.hypot(p.x - OX, p.z); if (rr > OR - .3) { p.x = OX + (p.x - OX) * (OR - .3) / rr; p.z = p.z * (OR - .3) / rr; }
+  O.still = moving ? 0 : O.still + dt; O.camo = O.camoOn ? Math.max(0, Math.min(1, (O.still - .6) / .8)) : 0;
+  const onRock = OROCKS.some(r => Math.hypot(r.position.x - p.x, r.position.z - p.z) < .7); const bg = onRock ? rockCol : sandCol; opMats.forEach(m => m.color.copy(opCol).lerp(bg, O.camo));
+  OP.userData.arms.forEach((a, i) => a.rotation.y = Math.sin(t * (moving ? 8 : 1.5) + i) * (moving ? .18 : .05)); OP.scale.set(.7 * (O.boost > 0 ? 1.25 : 1), .7 * (O.boost > 0 ? .8 : 1), .7);
+  // presa
+  PREY.forEach(c => { if (c.visible && Math.hypot(c.position.x - p.x, c.position.z - p.z) < .38) { c.visible = false; O.n++; if (O.n >= O.goal) oEnd(true); } });
+  // tauró
+  const S = O.sh; const toO = V(p.x - S.p.x, 0, p.z - S.p.z); const dO = toO.length(); const sees = !hidden() && dO < 2.6;
+  if (sees) { S.mode = 'chase'; S.lost = 0; } else if (S.mode === 'chase') { S.lost += dt; if (S.lost > 1.2) S.mode = 'patrol'; }
+  let dir;
+  if (S.mode === 'chase' && !hidden()) dir = toO.normalize(); else { S.a += dt * .35; const tg = V(OX + Math.cos(S.a) * 2.3, 0, Math.sin(S.a * 1.3) * 2.0); dir = V(tg.x - S.p.x, 0, tg.z - S.p.z).normalize(); }
+  const sp = S.mode === 'chase' ? 1.55 : .9; const cur = V(Math.cos(-SH.rotation.y), 0, Math.sin(-SH.rotation.y)); cur.lerp(dir, Math.min(1, dt * 2.5)).normalize(); S.p.addScaledVector(cur, sp * dt); SH.rotation.y = -Math.atan2(cur.z, cur.x); SH.position.set(S.p.x, .35 + Math.sin(t * 2) * .04, S.p.z);
+  const tail = SH.userData.parts?.cua; if (tail) tail.rotation.y = Math.sin(t * (S.mode === 'chase' ? 12 : 5)) * .3;
+  if (dO < .55 && !hidden() && O.hit <= 0) { O.lives--; O.hit = 2; S.mode = 'patrol'; S.a += 2; R.say('<b style="color:var(--rd)">Atrapat!</b> El pop torna al cau.'); p.set(DEN.x + .5, .02, DEN.z); O.tgt = null; if (O.lives <= 0) return oEnd(false); }
+  // tinta
+  if (O.inkT > 0) { O.inkT -= dt; const d = new THREE.Object3D(); const k = 1 - O.inkT / 3.5; for (let i = 0; i < 30; i++) { d.position.copy(O.inkAt).add(V(Math.cos(i * 2.4) * k * (.4 + (i % 5) * .15), .2 + Math.sin(i * 1.7) * k * .3 + k * .2, Math.sin(i * 2.4) * k * (.4 + (i % 5) * .15))); d.scale.setScalar(.6 + k * 2.2); d.updateMatrix(); OINK.setMatrixAt(i, d.matrix); } OINK.instanceMatrix.needsUpdate = true; OINK.material.opacity = Math.min(.8, O.inkT * .35); if (O.inkT <= 0) OINK.visible = false; }
+  if (O.t <= 0) return oEnd(false);
+  oHud();
+}
+function oEnd(win) { O.on = false; OH.hide(); R.controls.enabled = true; retry(R, O_STEP); const st = win ? O.lives : 0;
+  O_STEP.st.finish(`${stars(st)} · ${O.n} crancs · ${O.lives} vides<br>${win ? '<b style="color:var(--gr)">El pop ha sopat i ha sobreviscut!</b> ' : ''}El pop no té closca: es defensa amb <b>tinta</b>, <b>propulsió a raig</b> (expulsa aigua pel sifó) i <b>camuflatge</b> (canvia de color en un instant).`, 'Següent →'); }
+R.on((dt, t) => { if (O.on) oTick(Math.min(dt, .05), t); });
+const ndcP = e => { const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), R.camera); const q = V(); return ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), 0), q) ? q : null; };
+let oDown = false; const cv = R.renderer.domElement;
+cv.addEventListener('pointerdown', e => { if (!O.on) return; e.stopImmediatePropagation(); oDown = true; O.tgt = ndcP(e); }, true);
+cv.addEventListener('pointermove', e => { if (O.on && oDown) O.tgt = ndcP(e); }, true);
+addEventListener('pointerup', () => { oDown = false; if (O.on) O.tgt = null; });
+function popStep() { const step = { t: "Repte 1 · <b>Pilota el pop.</b> Arrossega el dit per moure'l i menja <b>5 crancs</b>. Compte amb el <b>tauró</b>!", cam: { t: V(OX, 0, .4), r: 4.6, dir: V(0, 1.6, 1) },
+  enter: () => oReset(), leave: () => { O.on = false; OH.hide(); R.controls.enabled = true; },
+  custom: (R, St) => { step.st = St; O_STEP = step; oReset(); const chips = document.getElementById('chips');
+    const draw = () => { chips.innerHTML = O.on ? `<button class="ch" id="oboost">💨 Propulsió</button><button class="ch" id="oink">⚫ Tinta · ${O.ink}</button>` : '<button class="ch" id="ostart" style="border-color:var(--am)">▶ Comença</button>';
+      const b = document.getElementById('ostart'); if (b) b.onclick = () => { O.on = true; R.controls.enabled = false; OH.show(); R.say("Si et quedes <b>quiet</b> un moment, el pop es <b>camufla</b>. Al <b>cau</b> estàs segur."); draw(); };
+      const bo = document.getElementById('oboost'); if (bo) bo.onclick = () => { if (O.boostCd > 0) return; O.boost = .6; O.boostCd = 2.5; if (!O.tgt) { const f = V(Math.cos(-OP.rotation.y), 0, Math.sin(-OP.rotation.y)); O.tgt = OP.position.clone().addScaledVector(f, 2); setTimeout(() => { if (!oDown) O.tgt = null; }, 600); } };
+      const bi = document.getElementById('oink'); if (bi) bi.onclick = () => { if (O.ink <= 0) return; O.ink--; O.inkAt.copy(OP.position); O.inkT = 3.5; OINK.visible = true; O.sh.mode = 'patrol'; draw(); }; };
+    R.say("Tens tres trucs: <b>propulsió</b>, <b>tinta</b> i <b>camuflatge</b>."); draw(); } };
+  return step; }
+R.O = O; R.OP = OP; R.PREY = PREY;
+R.onReset(() => { O.on = false; OH.hide(); });
+R.fes = [ popStep(),
+  { t: "Repte 2: classifica cada mol·lusc al seu grup.", cam: { t: V(0, .2, 2.7), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
     sort: { y: 0, items: [{ k: 'sCar', ans: 'gas', why: 'El cargol camina sobre el peu: gasteròpode.' }, { k: 'sBav', ans: 'gas', why: 'El llimac és un gasteròpode sense closca.' }, { k: 'sMus', ans: 'biv', why: 'El musclo té dues valves.' }, { k: 'sClo', ans: 'biv', why: 'La cloïssa té dues valves.' }, { k: 'sPop', ans: 'cef', why: 'El pop té els braços al cap.' }, { k: 'sCal', ans: 'cef', why: 'El calamar té braços al cap i una closca interna (la ploma).' }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - .5) * .7, .02, 0)) } },
-  { t: "Repte 2: un tauró s'acosta al pop! Fes-lo escapar.", cam: { t: V(2.2, .4, 0), r: 2.6, dir: V(0, .5, 1) }, custom: (R, S) => R.btn('▶ Espanta el pop', async () => { await escape(); S.finish("<b>Tinta i propulsió:</b> el pop llança un núvol de tinta per amagar-se i expulsa aigua amb força per sortir disparat.", 'Següent repte →'); }) },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quin d'aquests animals NO és un mol·lusc?", o: ['La gamba', 'El calamar', 'La cloïssa', 'El llimac'], a: 'La gamba', e: "La gamba és un crustaci (artròpode)." },
     { q: "Un animal marí té el cos tou, braços al cap i una closca interna fina en forma de ploma. Què és?", o: ['Un calamar', 'Un pop', 'Un cargol'], a: 'Un calamar', e: "El pop no té closca; el calamar la té per dins." },
     { q: "Què significa «gasteròpode»?", o: ['Peu al ventre', 'Peus al cap', 'Dues closques'], a: 'Peu al ventre', e: "Gaster = ventre; podos = peu." },
