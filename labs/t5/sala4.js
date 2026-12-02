@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
 import { organic, grain } from '../../lib/bio3d.js';
 import { bolet, miceli, floridura, llevat, microMat } from '../../lib/microbes.js';
+import { detectiveSteps, microView } from '../../lib/games.js';
 
 const INFO = {
   barret: { n: 'Barret', d: "La part de dalt del bolet. El bolet és només el «fruit» del fong: serveix per fer <b>espores</b>.", col: '#b06a3a' },
@@ -100,16 +101,52 @@ R.mira = [
   { tap: 'llevat', cam: CAM_K, zoom: false, t: "Toca la pastilla de llevat de forner.", ok: `<b>Llevat.</b> ${INFO.llevat.d}`, onTap: () => { yeast.userData.cells.visible = true; } },
   { t: "Fongs <b>pluricel·lulars</b>: bolets i floridures. Fongs <b>unicel·lulars</b>: llevats. Tots són <b>heteròtrofs</b>.", btn: 'Anem als reptes →', act: () => { yeast.userData.cells.visible = false; } },
 ];
+/* ── DETECTIU DELS FONGS ── */
+const DX = -6;
+const dTable = mesh(null, new THREE.BoxGeometry(3.4, .12, 2.4), { color: 0x6a4a30, roughness: .6, clearcoat: .2, bumpMap: grain, bumpScale: 1 }); dTable.position.set(DX, -.06, 0);
+const SMP = {};
+SMP.taronja = (() => { const g = new THREE.Group(); const o = new THREE.Mesh(organic(new THREE.SphereGeometry(.42, 40, 24), .01, 12), microMat(0xe8862a, { bumpScale: 2 })); o.position.y = .42; g.add(o); const f = floridura({ n: 160, R: .3, col: 0x5a8a4a }); f.position.set(.08, .8, .12); f.rotation.x = -.35; f.scale.setScalar(.4); g.add(f); return g; })();
+SMP.llevat = (() => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(.42, .36, .2, 40), microMat(0xe8eef0, { bumpMap: null, roughness: .3 })); b.position.y = .1; g.add(b); const pw = new THREE.Mesh(organic(new THREE.SphereGeometry(.34, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), .02, 12), microMat(0xe0c890, { roughness: 1, bumpScale: 4 })); pw.position.y = .18; pw.scale.y = .35; g.add(pw); return g; })();
+SMP.bolet = (() => { const b = bolet({ s: .55, cut: false }); b.traverse(m => { if (m.material?.color && m.material.color.getHex() === 0xb06a3a) m.material = microMat(0xf2ece0); }); return b; })();
+for (const k in SMP) { SMP[k].position.set(DX, 0, 0); SMP[k].visible = false; W.add(SMP[k]); }
+const dBubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(.02, 8, 6), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: .8, roughness: 0, transparent: true }), 50); dBubbles.visible = false; W.add(dBubbles); let dbT = 0;
+R.on((dt, t) => { if (dbT > 0) { dbT -= dt; const d = new THREE.Object3D(); for (let i = 0; i < 50; i++) { const ph = (t * .6 + i * .31) % 1; d.position.set(DX + Math.cos(i * 2.4) * .3 * Math.sqrt(i / 50), .25 + ph * .3, Math.sin(i * 2.4) * .3 * Math.sqrt(i / 50)); d.scale.setScalar(.5 + ph); d.updateMatrix(); dBubbles.setMatrixAt(i, d.matrix); } dBubbles.instanceMatrix.needsUpdate = true; if (dbT <= 0) dBubbles.visible = false; } });
+const MV = microView();
+const DRAW = {
+  hifes: g => { g.strokeStyle = 'rgba(90,120,80,.8)'; g.lineWidth = 4; for (let i = 0; i < 14; i++) { g.beginPath(); let x = Math.random() * 320, y = Math.random() * 320; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (Math.random() - .5) * 120; y += (Math.random() - .5) * 120; g.lineTo(x, y); } g.stroke(); } for (let i = 0; i < 10; i++) { const x = 40 + Math.random() * 240, y = 40 + Math.random() * 240; g.fillStyle = '#4a7a3a'; for (let k = 0; k < 14; k++) { g.beginPath(); g.arc(x + Math.cos(k) * 12, y + Math.sin(k * 1.3) * 12, 5, 0, 7); g.fill(); } } },
+  llevats: g => { for (let i = 0; i < 26; i++) { const x = 30 + Math.random() * 260, y = 30 + Math.random() * 260; g.fillStyle = 'rgba(200,170,110,.85)'; g.strokeStyle = '#8a6a3a'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 16, 20, Math.random() * 3, 0, 7); g.fill(); g.stroke(); if (i % 3 === 0) { g.beginPath(); g.ellipse(x + 16, y - 18, 8, 9, 0, 0, 7); g.fill(); g.stroke(); } g.fillStyle = '#6a4a2a'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } },
+  espores: g => { g.fillStyle = '#f8f8f0'; g.fillRect(0, 0, 320, 320); g.strokeStyle = 'rgba(90,60,40,.75)'; g.lineWidth = 2; for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2; g.beginPath(); g.moveTo(160 + Math.cos(a) * 26, 160 + Math.sin(a) * 26); g.lineTo(160 + Math.cos(a) * 140, 160 + Math.sin(a) * 140); g.stroke(); } g.fillStyle = '#fff'; g.beginPath(); g.arc(160, 160, 24, 0, 7); g.fill(); },
+  lamines: g => { g.fillStyle = '#efe4d4'; g.fillRect(0, 0, 320, 320); g.strokeStyle = '#b89a7a'; g.lineWidth = 3; for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; g.beginPath(); g.moveTo(160 + Math.cos(a) * 30, 160 + Math.sin(a) * 30); g.lineTo(160 + Math.cos(a) * 150, 160 + Math.sin(a) * 150); g.stroke(); } },
+  miceli: g => { g.fillStyle = '#5a3a22'; g.fillRect(0, 0, 320, 320); g.strokeStyle = 'rgba(245,240,228,.9)'; g.lineWidth = 2; for (let i = 0; i < 30; i++) { g.beginPath(); let x = 160, y = 40; g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (Math.random() - .5) * 90; y += 30 + Math.random() * 20; g.lineTo(x, y); } g.stroke(); } },
+};
+const D_TESTS = [['lupa', 'Mirar amb la lupa'], ['micro', 'Microscopi'], ['sucre', 'Aigua tèbia i sucre'], ['tall', 'Tallar-lo'], ['espores', 'Deixar-lo sobre un paper'], ['terra', 'Mirar sota terra'], ['tastar', 'Tastar-lo']];
+const D_CASES = [
+  { id: 'taronja', story: "Cas 1 · Una taronja oblidada a la nevera té una taca verda i pelussosa. Què és?", opts: ['Floridura', 'Llevat', 'Bolet', 'Bacteris'], ans: 'Floridura', key: ['micro', 'lupa'],
+    R: { lupa: 'Pèls finíssims amb boletes verdes a la punta.', micro: 'Fils llargs (<b>hifes</b>) i munts d\'<b>espores</b>.', sucre: 'No passa res.', tall: 'La taronja està tova per dins.', espores: 'Deixa una pols verda.', terra: 'No és a terra.' },
+    win: "És una <b>floridura</b>: un fong pluricel·lular fet d'<b>hifes</b>. Algunes, com el <i>Penicillium</i>, fabriquen antibiòtics.", bad: { Bacteris: "Els bacteris no fan fils ni espores verdes visibles." } },
+  { id: 'llevat', story: "Cas 2 · Al forn de pa fan servir aquesta pols beix per fer la massa. Què hi ha a dins?", opts: ['Floridura', 'Llevat', 'Bolet', 'Bacteris'], ans: 'Llevat', key: ['micro', 'sucre'],
+    R: { lupa: 'Només es veu una pols.', micro: '<b>Cèl·lules ovalades soltes</b>, algunes amb una gemma (s\'estan reproduint).', sucre: '<b>Fa bombolles de CO₂!</b> Està viu i fermenta el sucre.', tall: 'És pols, no es pot tallar.', espores: 'No deixa cap dibuix.', terra: 'No ve de terra.' },
+    win: "És <b>llevat</b>, un fong <b>unicel·lular</b>. Fermenta el sucre i el CO₂ infla el pa.", bad: { Bacteris: "Les cèl·lules tenen nucli i fan gemmes: són fongs." } },
+  { id: 'bolet', story: "Cas 3 · Al bosc, la Laia troba això sota un pi. Vol saber què és abans de fer res.", opts: ['Floridura', 'Llevat', 'Bolet', 'Planta'], ans: 'Bolet', key: ['tall', 'espores', 'terra'],
+    R: { lupa: 'Barret, peu i làmines sota el barret.', micro: 'Fils (hifes) molt atapeïts.', sucre: 'No passa res.', tall: '<b>Làmines</b> sota el barret i un peu: és un cos fructífer.', espores: 'Deixa un dibuix d\'<b>espores</b> en forma d\'estrella.', terra: 'Sota terra hi ha una xarxa blanca: el <b>miceli</b>.' },
+    win: "És un <b>bolet</b>: el «fruit» d'un fong que viu sota terra com a miceli. I <b>no s'ha de tastar mai</b> si no el coneix un expert.", bad: { Planta: "No té fulles ni clorofil·la: no és una planta." } },
+];
+async function dAnim(k, c) {
+  const S = SMP[c.id];
+  if (k === 'lupa') { MV.hide(); await R.camTo(S.position.clone().add(V(0, .55, 0)), 1.25, 700, V(0, 1, .9)); return; }
+  if (k === 'micro') { MV.show(c.id === 'llevat' ? DRAW.llevats : DRAW.hifes, 'Microscopi · 400×'); await R.wait(400); return; }
+  if (k === 'sucre') { MV.hide(); if (c.id === 'llevat') { dBubbles.visible = true; dbT = 3.5; } await R.wait(1200); return; }
+  if (k === 'tall') { if (c.id === 'bolet') MV.show(DRAW.lamines, 'Sota el barret'); await R.wait(300); return; }
+  if (k === 'espores') { if (c.id === 'bolet') MV.show(DRAW.espores, 'Empremta d\'espores'); await R.wait(300); return; }
+  if (k === 'terra') { if (c.id === 'bolet') MV.show(DRAW.miceli, 'Sota terra'); await R.wait(300); return; }
+}
+const CAM_D = { t: V(DX, .45, 0), r: 1.6, dir: V(0, .45, 1) };
+R.onReset(() => { MV.hide(); for (const k in SMP) SMP[k].visible = false; });
 R.fes = [
-  { t: "Repte 1: fes pa. Arrossega el llevat dins de la massa.", cam: CAM_K, drag: { items: 'llevat', to: 'massa', r: .55, y: .06, lift: .4,
-    onDrop: async () => { await R.moveTo(yeast, bowl.position.clone().add(V(0, .35, 0)), 300); await tween(400, k => yeast.scale.setScalar(1 - k)); yeast.visible = false; yeast.scale.setScalar(1); yeastIn = true; setRise(.01); },
-    ok: "<b>✓ Llevat a la massa.</b> Ara deixa-la reposar en un lloc calentó." } },
-  { t: "Repte 2: deixa passar el temps fins que la massa dobli la mida.", cam: CAM_K, slider: { min: 0, max: 3, step: .1, val: 0, fmt: v => `${v.toFixed(1)} h`,
-    on: (R, v) => setRise(v / 2.5), goal: v => v >= 2, ok: "<b>✓ La massa s'ha inflat!</b> El llevat ha <b>fermentat</b> el sucre i ha desprès <b>CO₂</b>: són les bombolles que fan el pa esponjós." } },
-  { t: "Repte 3: arrossega cada fong a la safata del seu tipus.", cam: CAM_SORT, enter: () => { for (const k in CL) CL[k].visible = true; }, sort: {
-    y: .12, items: [{ k: 'cLlevat', ans: 'uni', why: 'El llevat no fa ni bolets ni floridura: és unicel·lular.' }, { k: 'cTaronja', ans: 'flor', why: 'Aquesta capa verda i pelussosa és floridura.' }, { k: 'cXamp', ans: 'bol', why: 'Té barret i peu: és un bolet.' }, { k: 'cRov', ans: 'bol', why: 'Té barret i peu: és un bolet.' }, { k: 'cPa', ans: 'flor', why: 'Això és floridura sobre el pa.' }],
-    bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - .5) * .6, .15, 0)) } },
-  { t: "Repte 4: decideix.", cam: CAM_K, choice: [
+  ...detectiveSteps(R, { cases: D_CASES, tests: D_TESTS, max: 3, cam: CAM_D, sample: c => SMP[c.id], sampleDy: 1.0,
+    forbidden: { tastar: "Tastar un fong desconegut? <b>Mai!</b> Alguns bolets són mortals. (−1 estrella)" },
+    enter: c => { MV.hide(); for (const k in SMP) SMP[k].visible = k === c.id; }, leave: () => { MV.hide(); for (const k in SMP) SMP[k].visible = false; }, anim: dAnim }),
+  { t: "Últim repte: decideix.", cam: CAM_K, choice: [
     { q: "Deixem una llesca de pa en un lloc humit i calent durant uns dies. Què passarà?", o: ['Hi creixerà floridura', 'Es tornarà més dur però net', 'Hi creixeran bolets'], a: 'Hi creixerà floridura', e: "Humitat + calor = condicions ideals per a les floridures." },
     { q: "Trobes floridura en un racó del pa de motlle. Què és més prudent?", o: ['Llençar tot el pa', 'Treure el racó i menjar la resta', 'Torrar-lo bé'], a: 'Llençar tot el pa', e: "Les <b>hifes</b> poden haver arribat a tot el pa encara que no es vegin." },
     { q: "Trobes bolets al bosc i no saps quins són.", o: ['No collir-los i consultar un expert', 'Tastar-ne un trosset', 'Si fan bona olor, són bons'], a: 'No collir-los i consultar un expert', e: "Hi ha bolets mortals molt semblants als comestibles." },
