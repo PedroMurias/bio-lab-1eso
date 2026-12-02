@@ -111,14 +111,74 @@ R.mira = [
   { tap: 'disc', cam: CAM_LAB, zoom: false, t: "I ara, el disc blanc.", ok: `<b>Antibiòtic.</b> ${INFO.disc.d}` },
   { t: "Resum: <b>vacuna</b> = prevenir. <b>Antibiòtic</b> = curar infeccions de <b>bacteris</b> (no de virus).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: posa un disc d'antibiòtic al mig de la placa amb <b>bacteris</b>.", cam: CAM_LAB, drag: { items: 'disc', to: 'placaB', r: .75, y: .02, lift: .3,
-    onDrop: async (R, k, ob) => { await R.moveTo(ob, V(ob.position.x, .085, ob.position.z), 250); const lp = pB.worldToLocal(ob.getWorldPosition(V())); haloAt = [256 + lp.x / .9 * 236, 256 + lp.z / .9 * 236]; R.say('Passen 24 hores...'); await tween(2200, k => { halo = k * 120; redrawB(); }, k => k); },
-    ok: "<b>✓ Al voltant del disc s'ha fet un cercle net:</b> l'antibiòtic ha matat els bacteris. Això és un <b>halo d'inhibició</b>." } },
-  { t: "Repte 2: i amb els <b>virus</b>? Posa l'altre disc a la placa de virus.", cam: CAM_LAB, drag: { items: 'disc2', to: 'placaV', r: .75, y: .02, lift: .3,
-    onDrop: async (R, k, ob) => { await R.moveTo(ob, V(ob.position.x, .085, ob.position.z), 250); R.say('Passen 24 hores...'); await wait(1600); },
-    ok: "<b>No ha canviat res!</b> Les cèl·lules continuen infectades (punts foscos). Els <b>antibiòtics no maten virus</b>: per això no serveixen per a la grip." } },
-  { t: "Repte 3: quin és el millor remei?", cam: CAM_LAB, choice: [
+/* ── JOC: defensa el cos ── */
+const GX = -14, GR = 3.2;
+const gFloor = new THREE.Mesh(organic(new THREE.CircleGeometry(GR + .3, 64).rotateX(-Math.PI / 2), 0), new THREE.MeshPhysicalMaterial({ map: floorT, roughness: .7, clearcoat: .4 })); gFloor.position.set(GX, 0, 0); gFloor.receiveShadow = true; W.add(gFloor);
+const gRing = new THREE.Mesh(new THREE.TorusGeometry(GR + .3, .05, 8, 96), new THREE.MeshBasicMaterial({ color: 0xff8a8a, transparent: true, opacity: .4 })); gRing.rotation.x = Math.PI / 2; gRing.position.set(GX, .02, 0); W.add(gRing);
+const CELLS = []; const cellGeo = organic(new THREE.IcosahedronGeometry(.28, 4), .03, 6, 2);
+for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + (i % 2) * .2, r = i % 3 === 0 ? .55 : 1.25; const m = new THREE.Mesh(cellGeo, microMat(0xf0a8a8, { roughness: .45 })); m.position.set(GX + Math.cos(a) * r, .25, Math.sin(a) * r); m.scale.y = .7; m.castShadow = true; const n = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), microMat(0x8a4a9a)); n.position.y = .1; m.add(n); m.visible = false; W.add(m); CELLS.push({ m, hp: 1, inf: 0, dead: false }); }
+const POOL = { bac: [], vir: [], leu: [], ab: [] };
+const take = (k, make) => { let o = POOL[k].find(o => !o.visible); if (!o) { o = make(); W.add(o); POOL[k].push(o); } o.visible = true; return o; };
+const mkB = () => { const b = bacil({ col: 0xd99a5a, L: .35, r: .08, flags: 1 }); b.scale.setScalar(.9); return b; };
+const mkV = () => virus({ r: .1 });
+const mkL = () => { const l = leucocit({ r: .3 }); return l; };
+const mkA = () => { const g = new THREE.Group(); const m = microMat(0x7ad0ff, { bumpMap: null }); const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .12, 5), m); g.add(st); for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, .09, 5), m); a.position.set(s * .03, .09, 0); a.rotation.z = -s * .6; g.add(a); } return g; };
+const AREA = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x7ad0ff, transparent: true, opacity: .25, depthWrite: false })); AREA.visible = false; W.add(AREA);
+const G = { on: false, tool: 'leu', energy: 6, spawned: 0, total: 0, kind: 'bac', vax: false, t: 0, next: 0, mic: [], leus: [], abs: [], areaT: 0, wasted: 0, msg: '' };
+const ghud = document.createElement('div'); ghud.style.cssText = 'position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:9;display:none;gap:16px;padding:8px 16px;border-radius:14px;background:rgba(4,16,14,.88);border:2px solid var(--te);font-weight:700;font-size:16px;color:#e8fff9;pointer-events:none;white-space:nowrap'; document.body.appendChild(ghud);
+const ROUNDS = {
+  r1: { t: "Repte 1 · Una <b>ferida</b> s'ha infectat de <b>bacteris</b>. Protegeix les cèl·lules! Tria una defensa i toca on la vols.", kind: 'bac', total: 16, tools: ['leu', 'anti'], vax: false },
+  r2: { t: "Repte 2 · Arriba la <b>grip</b>: són <b>virus</b>. Quina defensa funcionarà ara?", kind: 'vir', total: 10, tools: ['leu', 'anti'], vax: false },
+  r3: { t: "Repte 3 · Torna la grip... però aquest cop hi ha <b>vacuna</b>. Fes-la servir <b>abans</b> que arribin els virus.", kind: 'vir', total: 12, tools: ['vax', 'leu', 'anti'], vax: true },
+};
+const TOOL = { leu: ['Glòbul blanc', 3], anti: ['Antibiòtic', 4], vax: ['Vacuna', 0] };
+function cleanup() { for (const k in POOL) POOL[k].forEach(o => o.visible = false); G.mic = []; G.leus = []; G.abs = []; AREA.visible = false; }
+function startRound(R0) { cleanup(); Object.assign(G, { on: false, tool: R0.tools[0] === 'vax' ? 'vax' : 'leu', energy: 6, spawned: 0, total: R0.total, kind: R0.kind, vax: false, t: 0, next: 1.5, wasted: 0, R0 }); CELLS.forEach(c => { c.hp = 1; c.inf = 0; c.dead = false; c.m.visible = true; c.m.scale.set(1, .7, 1); c.m.material.color.set(0xf0a8a8); }); }
+const healthy = () => CELLS.filter(c => !c.dead && !c.inf).length;
+function spawn() { const a = Math.random() * Math.PI * 2; const o = take(G.kind, G.kind === 'bac' ? mkB : mkV); o.position.set(GX + Math.cos(a) * GR, .3, Math.sin(a) * GR); o.scale.setScalar(G.kind === 'bac' ? .9 : 1); o.userData.alive = true; o.userData.kind = G.kind; o.userData.age = 0; G.mic.push(o); G.spawned++;
+  if (G.vax && G.kind === 'vir') { const ab = take('ab', mkA); ab.position.set(GX, .3, 0); ab.userData.tgt = o; G.abs.push(ab); } }
+function kill(o) { o.userData.alive = false; const p0 = o.position.clone(); tween(400, k => o.scale.setScalar((o.userData.kind === 'bac' ? .9 : 1) * (1 - k))).then(() => { o.visible = false; }); }
+function nearestCell(p) { let b = null, bd = 9; CELLS.forEach(c => { if (c.dead || c.inf) return; const d = c.m.position.distanceTo(p); if (d < bd) { bd = d; b = c; } }); return b; }
+function tick(dt) {
+  if (!G.on) return; G.t += dt; G.energy = Math.min(10, G.energy + dt * .8);
+  if (G.spawned < G.total && G.t > G.next) { spawn(); G.next = G.t + (G.kind === 'bac' ? .9 : 1.4); }
+  for (const o of G.mic) { if (!o.userData.alive) continue; o.userData.age += dt; const c = nearestCell(o.position); if (!c) continue; const d = c.m.position.clone().sub(o.position); d.y = 0; const dist = d.length();
+    if (dist > .3) { o.position.addScaledVector(d.normalize(), dt * (o.userData.kind === 'bac' ? .45 : .6)); o.rotation.y += dt * 2; }
+    else if (o.userData.kind === 'bac') { c.hp -= dt * .35; if (c.hp <= 0) { c.dead = true; c.m.material.color.set(0x6a4a4a); c.m.scale.set(.8, .35, .8); } }
+    else { c.inf = .01; o.userData.alive = false; o.visible = false; c.m.material.color.set(0xa05ad0); } }
+  CELLS.forEach(c => { if (c.inf && !c.dead) { c.inf += dt; c.m.scale.setScalar(1 + c.inf * .08); c.m.scale.y = .7 + c.inf * .05; if (c.inf > 4.5) { c.dead = true; c.m.material.color.set(0x5a3a5a); c.m.scale.set(.8, .3, .8); for (let i = 0; i < 3; i++) { const v = take('vir', mkV); v.position.copy(c.m.position).add(V((Math.random() - .5) * .5, .1, (Math.random() - .5) * .5)); v.scale.setScalar(1); v.userData.alive = true; v.userData.kind = 'vir'; G.mic.push(v); if (G.vax) { const ab = take('ab', mkA); ab.position.copy(c.m.position); ab.userData.tgt = v; G.abs.push(ab); } } } } });
+  for (const l of G.leus) { if (!l.visible) continue; l.userData.life -= dt; if (l.userData.life <= 0) { l.visible = false; continue; } l.rotation.y += dt; if (l.userData.eat > 0) { l.userData.eat -= dt; continue; }
+    let best = null, bd = 1.6; for (const o of G.mic) { if (!o.userData.alive) continue; const d = o.position.distanceTo(l.position); if (d < bd) { bd = d; best = o; } }
+    if (best) { const d = best.position.clone().sub(l.position); d.y = 0; if (bd < .3) { kill(best); l.userData.eat = .5; } else l.position.addScaledVector(d.normalize(), dt * .9); } }
+  for (const a of G.abs) { if (!a.visible) continue; const t0 = a.userData.tgt; if (!t0 || !t0.userData.alive) { a.visible = false; continue; } const d = t0.position.clone().sub(a.position); if (d.length() < .12) { kill(t0); a.visible = false; } else a.position.addScaledVector(d.normalize(), dt * 2.2); a.rotation.y += dt * 4; }
+  if (G.areaT > 0) { G.areaT -= dt; AREA.material.opacity = .25 * Math.min(1, G.areaT); for (const o of G.mic) if (o.userData.alive && o.userData.kind === 'bac' && Math.hypot(o.position.x - AREA.position.x, o.position.z - AREA.position.z) < 1.1) kill(o); if (G.areaT <= 0) AREA.visible = false; }
+  const alive = G.mic.filter(o => o.userData.alive).length, infected = CELLS.some(c => c.inf && !c.dead);
+  ghud.innerHTML = `<span>Cèl·lules sanes ${healthy()}/12</span><span>Energia ${'▮'.repeat(Math.floor(G.energy))}${'▯'.repeat(10 - Math.floor(G.energy))}</span><span>${G.kind === 'bac' ? 'Bacteris' : 'Virus'} ${G.total - G.spawned + alive}</span>`;
+  if ((G.spawned >= G.total && !alive && !infected) || healthy() <= 3) endRound();
+}
+let ROUND_STEP = null;
+function endRound() { G.on = false; ghud.style.display = 'none'; R.controls.enabled = true; const h = healthy(), st = h >= 11 ? 3 : h >= 8 ? 2 : h >= 5 ? 1 : 0; const K = G.R0;
+  const lesson = K.kind === 'bac' ? "Contra els <b>bacteris</b>, l'<b>antibiòtic</b> és molt eficaç i els glòbuls blancs ajuden." : K.vax ? "Amb la <b>vacuna</b>, els <b>anticossos</b> ja estaven preparats i han neutralitzat cada virus de seguida." : `Contra els <b>virus</b>, l'antibiòtic <b>no fa res</b>${G.wasted ? ` (n'has gastat ${G.wasted} per res)` : ''}. Només et queden els glòbuls blancs... i els virus es multipliquen dins les cèl·lules.`;
+  document.getElementById('chips').innerHTML = '<button class="ch" id="again">↻ Torna-ho a provar</button>'; document.getElementById('again').onclick = () => R.runStep(R.fes.indexOf(ROUND_STEP));
+  ROUND_STEP.st.finish(`<b style="font-size:22px;color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b> · ${h} cèl·lules sanes de 12<br>${lesson}`); }
+function roundStep(id) {
+  const K = ROUNDS[id]; const step = { t: K.t, cam: { t: V(GX, 0, .9), r: 3.6, dir: V(0, 1.6, 1) },
+    enter: () => { startRound(K); }, leave: () => { G.on = false; ghud.style.display = 'none'; cleanup(); CELLS.forEach(c => c.m.visible = false); R.controls.enabled = true; },
+    custom: (R, St) => { step.st = St; ROUND_STEP = step; const chips = document.getElementById('chips');
+      const draw = () => { chips.innerHTML = K.tools.map(k => `<button class="ch sm ${G.tool === k ? 'pick' : ''}" data-t="${k}">${TOOL[k][0]}${TOOL[k][1] ? ` · ${TOOL[k][1]}⚡` : ''}</button>`).join('') + (G.on ? '' : '<button class="ch" id="gstart" style="border-color:var(--am)">▶ Comença</button>');
+        chips.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (b.dataset.t === 'vax') { if (G.on) { R.say('Massa tard: la vacuna s\'ha de posar <b>abans</b> de la infecció.'); return; } G.vax = true; R.ok("Vacunat! El sistema immunitari ja coneix aquest virus i té <b>anticossos</b> preparats."); G.tool = 'leu'; draw(); return; } G.tool = b.dataset.t; draw(); });
+        const go = document.getElementById('gstart'); if (go) go.onclick = () => { G.on = true; R.controls.enabled = false; ghud.style.display = 'flex'; R.say(K.vax && !G.vax ? 'Sense vacuna...' : ''); draw(); }; };
+      R.say(K.kind === 'bac' ? "Glòbul blanc: persegueix i es menja microbis. Antibiòtic: mata els bacteris d'una zona." : K.vax ? 'Pots vacunar ara, abans de començar.' : 'Pensa bé quina defensa serveix contra els virus.'); draw(); } };
+  return step;
+}
+R.renderer.domElement.addEventListener('pointerdown', e => { if (!G.on) return; e.stopImmediatePropagation(); const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), R.camera); const p = new THREE.Vector3(); if (!ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), 0), p)) return; if (Math.hypot(p.x - GX, p.z) > GR + .3) return;
+  const cost = TOOL[G.tool][1]; if (G.energy < cost) { R.say('<b style="color:var(--rd)">No tens prou energia.</b> Espera que es recarregui.'); return; } G.energy -= cost;
+  if (G.tool === 'leu') { const l = take('leu', mkL); l.position.set(p.x, .3, p.z); l.userData.life = 12; l.userData.eat = 0; l.scale.setScalar(.01); tween(300, k => l.scale.setScalar(k)); G.leus.push(l); }
+  else if (G.tool === 'anti') { AREA.position.set(p.x, .03, p.z); AREA.visible = true; G.areaT = 3; if (G.kind === 'vir') { G.wasted++; R.say("<b style=\"color:var(--rd)\">L'antibiòtic no fa res als virus!</b>"); } } }, true);
+R.on(tick); R.G = G;
+R.onReset(() => { G.on = false; ghud.style.display = 'none'; cleanup(); CELLS.forEach(c => c.m.visible = false); });
+R.fes = [ roundStep('r1'), roundStep('r2'), roundStep('r3'),
+  { t: "Últim repte: quin és el millor remei?", cam: CAM_LAB, choice: [
     { q: "La Marta té la grip (virus).", o: ['Repòs i el que digui el metge', 'Antibiòtics que sobraven a casa', 'Un antifúngic'], a: 'Repòs i el que digui el metge', e: "La grip és un virus: els antibiòtics no hi fan res. Es pot prevenir amb la vacuna." },
     { q: "En Pau té una infecció d'orella causada per bacteris.", o: ['Antibiòtic receptat pel metge', 'Antibiòtic que li va sobrar al germà', 'Res, els bacteris no fan mal'], a: 'Antibiòtic receptat pel metge', e: "Sempre el que recepta el metge, la dosi i els dies que diu: si no, els bacteris es poden tornar <b>resistents</b>." },
     { q: "En Joan té peu d'atleta (un fong).", o: ['Un antifúngic', 'Un antibiòtic', 'Una vacuna'], a: 'Un antifúngic', e: "Contra els fongs hi ha medicaments <b>antifúngics</b>." },
