@@ -98,6 +98,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { stage } from '../../lib/stage.js';
 import { salaSuperada } from '../../lib/bio.js';
 import { $ } from '../../lib/ui.js';
@@ -110,6 +113,31 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMappingExposure = 0.85; scene.environmentIntensity = .55;
 controls.enablePan = false; controls.minDistance = 2; controls.maxDistance = 16;
 controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.5; controls.autoRotateSpeed = 0.7;
+const Q = new URLSearchParams(location.search), FX = Q.get('fx') !== '0';
+let bokeh = null;
+if (FX) { // realisme: ombres de contacte (GTAO), llum d'una foto HDR i profunditat de camp
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.updateGtaoMaterial({ radius: +(Q.get('r') || .22), distanceExponent: 1.2, thickness: +(Q.get('th') || .35), distanceFallOff: .6, scale: 1.1, samples: 16 });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
+  gtao.blendIntensity = 1; if (Q.get('out')) gtao.output = GTAOPass.OUTPUT[Q.get('out')];
+  if (Q.get('ao') !== '0') composer.insertPass(gtao, 1);
+  bokeh = new BokehPass(scene, camera, { focus: 6, aperture: .0008, maxblur: .005 });
+  if (Q.get('dof') === '1') composer.insertPass(bokeh, composer.passes.length - 1); else bokeh = null;
+  // aquests passos no han de dibuixar la foto del fons als seus buffers interns
+  for (const p of [gtao, bokeh].filter(Boolean)) { const r0 = p.render.bind(p); p.render = (...a) => { const bg = scene.background; scene.background = null; r0(...a); scene.background = bg; }; }
+  ST.layout(); // mida correcta dels nous passos (inclou la densitat de píxels)
+  new RGBELoader().load('../../assets/hdr/' + (Q.get('env') || 'venice_sunset_1k') + '.hdr', t => {
+    t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = t;
+    scene.environmentRotation = new THREE.Euler(0, 1.2, 0);
+  });
+}
+// textura de microdetall (granulat de plàstic i pintura)
+const grain = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const g = cv.getContext('2d'), im = g.createImageData(512, 512);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 150 + Math.random() * 60; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(255,255,255,${Math.random() * .25})`; g.lineWidth = .6; g.beginPath(); const x = Math.random() * 512, y = Math.random() * 512; g.moveTo(x, y); g.lineTo(x + (Math.random() - .5) * 120, y + (Math.random() - .5) * 30); g.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+})();
 const AZ = 1.3; controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
 
 { // fons: la foto del laboratori, desenfocada i fosca
@@ -137,9 +165,9 @@ function mesh(part, geo, o, parent = W) {
   const m = new THREE.Mesh(geo, o.isMaterial ? o : M(part, o)); m.castShadow = true; m.receiveShadow = true;
   m.userData.part = part; if (part) (parts[part] = parts[part] || []).push(m); parent.add(m); return m;
 }
-const PAINT = { color: 0xf0f2f1, roughness: .32, clearcoat: .9, clearcoatRoughness: .2 };
-const BLACK = { color: 0x16191b, roughness: .55, clearcoat: .15 };
-const CHROME = { color: 0xe4e9ed, metalness: 1, roughness: .16 };
+const PAINT = { color: 0xeef0ee, roughness: .38, roughnessMap: grain, bumpMap: grain, bumpScale: .4, clearcoat: .7, clearcoatRoughness: .25 };
+const BLACK = { color: 0x16191b, roughness: .6, roughnessMap: grain, bumpMap: grain, bumpScale: .6, clearcoat: .1 };
+const CHROME = { color: 0xe4e9ed, metalness: 1, roughness: .18, roughnessMap: grain };
 function knurl(r, h) { // cargol amb estries
   const g = new THREE.CylinderGeometry(r, r, h, 96, 1); const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), rr = Math.hypot(x, z); if (rr > r * .98) { const a = Math.atan2(z, x), k = 1 + .045 * (Math.sin(a * 40) > 0 ? 1 : 0); p.setX(i, x * k); p.setZ(i, z * k); } }
@@ -147,7 +175,7 @@ function knurl(r, h) { // cargol amb estries
 }
 
 /* taula */
-const bench = mesh(null, new RoundedBoxGeometry(16, .4, 7, 3, .06), { color: 0x39413f, roughness: .45, clearcoat: .5, clearcoatRoughness: .3 }); bench.position.set(0, -.2, .4); bench.castShadow = false;
+const bench = mesh(null, new RoundedBoxGeometry(16, .4, 7, 3, .06), { color: 0x39413f, roughness: .5, roughnessMap: grain, bumpMap: grain, bumpScale: .3, clearcoat: .45, clearcoatRoughness: .35 }); bench.position.set(0, -.2, .4); bench.castShadow = false;
 mesh(null, new THREE.BoxGeometry(16, .06, .1), { color: 0x2a2f31 }).position.set(0, -.04, 3.92);
 
 /* ───────── microscopi ───────── */
@@ -608,6 +636,7 @@ renderer.setAnimationLoop(() => {
   for (let i = tw.length - 1; i >= 0; i--) { const w = tw[i], k = Math.min(1, (now - w.t0) / w.ms); w.fn(w.e(k)); if (k >= 1) { tw.splice(i, 1); w.res(); } }
   if (glow) for (const m of glow) m.emissiveIntensity = .15 + .3 * (.5 + .5 * Math.sin(t * 5));
   controls.update();
+  if (bokeh) bokeh.uniforms.focus.value = camera.position.distanceTo(lblAt || pinAt || controls.target); // enfoca el que s'està mirant
   if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
   composer.render();
 });
