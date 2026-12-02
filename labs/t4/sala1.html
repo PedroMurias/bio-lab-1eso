@@ -65,7 +65,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <a class="btn pn" id="back" href="index.html">← T4</a>
 <div id="phases" class="pn"><span id="ph0"><i>1</i>Mira</span><span id="ph1"><i>2</i>Fes</span><span id="ph2"><i>3</i>Comprova</span><span id="ph3"><i>4</i>Observa</span></div>
 
-<div id="pin"></div>
+<div id="pin" data-t="Toca"></div>
 <div id="lbl"></div>
 
 <div id="card" class="pn">
@@ -234,12 +234,13 @@ const SL_BENCH = new THREE.Vector3(1.7, .012, 1.55), SL_STAGE = new THREE.Vector
 SL.position.copy(SL_BENCH);
 
 /* estris de la preparació */
+let ONION = null;
 { // ceba tallada
   const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
   g.fillStyle = '#f2e6c8'; g.fillRect(0, 0, 256, 256);
   for (let r = 120; r > 6; r -= 13) { g.beginPath(); g.ellipse(128, 128, r, r * .95, 0, 0, 7); g.strokeStyle = `rgba(190,160,90,${.5 + Math.random() * .3})`; g.lineWidth = 3; g.stroke(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-  const on = new THREE.Group(); on.position.set(2.5, 0, .55); W.add(on);
+  const on = new THREE.Group(); on.position.set(2.5, 0, .55); W.add(on); ONION = on;
   const b = mesh('ceba', new THREE.SphereGeometry(.48, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), { color: 0xc9893d, roughness: .45, clearcoat: .6, sheen: .6, sheenColor: 0xffd08a }, on); b.rotation.x = Math.PI; b.scale.y = .9; b.position.y = .432;
   const top = mesh('ceba', new THREE.CircleGeometry(.48, 48), { map: t, roughness: .5, clearcoat: .5 }, on); top.rotation.x = -Math.PI / 2; top.position.y = .432;
 }
@@ -451,7 +452,7 @@ const STEPS = [
   { touch: 'macro', t: "Toca el cargol macromètric, el gran." },
   { touch: 'micro', t: "Toca el cargol micromètric, el petit." },
   { t: "Augments totals = ocular × objectiu.", d: "Ocular 10× i objectiu 40×: <b style='color:var(--am)'>10 × 40 = 400 augments</b>. Veus la mostra 400 vegades més gran.", btn: 'Fem una preparació', act: () => camTo(VIEW_BENCH.t, fitDist(VIEW_BENCH.r), 1100, VIEW_BENCH.dir) },
-  { seq: ['ceba', 'colorant', 'cobre'], t: "Prepara una mostra de ceba. Segueix l'ordre." },
+  { drag: true, t: "Prepara una mostra de ceba movent tu els objectes." },
   { t: "La preparació ja és a la platina.", d: "Ara t'acostes a l'ocular i hi mires. Per enfocar, començaràs sempre pel 4×.", btn: 'Mira per l\'ocular →', act: () => { done.add(0); goPhase(1); } },
 ];
 const SEQ_TXT = { ceba: "Separes una pel·lícula fina de la ceba i l'estens sobre el portaobjectes.", colorant: "Hi tires una gota de blau de metilè: tenyirà els nuclis.", cobre: "Hi poses el cobreobjectes amb compte perquè no quedin bombolles." };
@@ -461,11 +462,11 @@ function step(i) {
   si = i; const s = STEPS[i]; seqI = 0;
   ck.textContent = `Mira · pas ${i + 1} de ${STEPS.length}`;
   ct.innerHTML = s.t; cd.className = ''; cd.innerHTML = s.d || ''; if (s.d) cd.classList.add('on');
-  chips.innerHTML = s.seq ? s.seq.map((p, k) => `<span data-p="${p}">${k + 1} · ${INFO[p].n}</span>`).join('') : '';
-  hideLbl(); hidePin(); setGlow(null);
-  if (s.touch || s.seq) { cb.hidden = true; const p = s.touch || s.seq[0]; showPin(p); setGlow(p); }
+  chips.innerHTML = s.drag ? DRAGS.map((d, k) => `<span data-k="${k}">${k + 1} · ${d.chip}</span>`).join('') : '';
+  hideLbl(); hidePin(); setGlow(null); pin.dataset.t = 'Toca'; pin.style.pointerEvents = ''; ring.visible = false;
+  if (s.drag) { cb.hidden = true; dragStep(0); }
+  else if (s.touch) { cb.hidden = true; showPin(s.touch); setGlow(s.touch); }
   else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; }
-  if (s.seq) camTo(VIEW_BENCH.t, fitDist(VIEW_BENCH.r), 1000, VIEW_BENCH.dir);
   if (s.touch) { const a = anchorOf(s.touch); camTo(VIEW_MS.t.clone().lerp(a, .45), fitDist(VIEW_MS.r) * .78, 900, VIEW_MS.dir); }
 }
 async function tapped(part, at) {
@@ -474,33 +475,73 @@ async function tapped(part, at) {
   const s = STEPS[si]; showLbl(part, at);
   if (s.touch === part) {
     hidePin(); setGlow(null); cd.innerHTML = `<b>✓ ${INFO[part].n}.</b> ${INFO[part].d}`; cd.className = 'on'; cb.hidden = false; cb.textContent = 'Següent';
-  } else if (s.seq) {
-    if (part !== s.seq[seqI]) { if (s.seq.includes(part)) { cd.innerHTML = `Encara no! Primer: <b style="color:var(--am)">${INFO[s.seq[seqI]].n.toLowerCase()}</b>.`; cd.className = 'on'; } return; }
-    busy = true; hidePin(); setGlow(null);
-    chips.querySelector(`[data-p="${part}"]`).className = 'ok';
-    cd.innerHTML = `<b>✓ ${INFO[part].n}.</b> ${SEQ_TXT[part]}`; cd.className = 'on';
-    await prepAnim(part); seqI++;
-    if (seqI < s.seq.length) { showPin(s.seq[seqI]); setGlow(s.seq[seqI]); }
-    else {
-      hideLbl(); cd.innerHTML = "<b>✓ Preparació feta!</b> La portem a la platina i la subjectem amb les pinces."; await viewMS(900);
-      await fly(SL, SL_STAGE, 1100, .9); SL.userData.onStage = true; cb.hidden = false; cb.textContent = 'Següent';
-    }
-    busy = false;
+  } else if (s.drag) {
+    const D = DRAGS[seqI]; if (!D) return;
+    cd.innerHTML = part === D.part ? `No s'ha de tocar: <b style="color:var(--am)">arrossega-la</b> amb el dit fins al cercle groc.` : `Ara toca moure: <b style="color:var(--am)">${D.chip.toLowerCase()}</b>.`; cd.className = 'on';
   } else if (s.touch) { cd.innerHTML = `Això és: <b style="color:var(--am)">${INFO[part].n}</b>. Busca la part que brilla.`; cd.className = 'on'; }
 }
-async function prepAnim(part) {
-  const top = SL_BENCH.clone().add(new THREE.Vector3(0, .02, 0));
-  if (part === 'ceba') {
-    const f = mesh(null, new THREE.PlaneGeometry(.22, .22, 8, 8), { color: 0xf6efd8, transparent: true, opacity: .8, side: THREE.DoubleSide, roughness: .5 });
-    f.position.set(2.5, .5, .55); f.rotation.x = -Math.PI / 2; await fly(f, top, 900, .5); W.remove(f); layer.material.opacity = .75;
-  } else if (part === 'colorant') {
-    const d = mesh(null, new THREE.SphereGeometry(.05, 16, 12), { color: 0x1d4fd0, roughness: .1, clearcoat: 1 }); d.position.set(3.25, .9, .1);
-    await fly(d, top, 800, .3); W.remove(d);
-    const c0 = layer.material.color.clone(), c1 = new THREE.Color(0x6f95e0); await tween(600, k => layer.material.color.lerpColors(c0, c1, k));
-  } else if (part === 'cobre') {
-    cover.visible = true; const p = new THREE.Vector3(0, .02, 0), from = new THREE.Vector3(3.0, .12, 1.25).sub(SL.position); await tween(800, k => { cover.position.lerpVectors(from, p, k); cover.position.y += Math.sin(k * Math.PI) * .4; });
-  }
+/* arrossegar objectes de veritat (pas de la preparació) */
+const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .27, 48), new THREE.MeshBasicMaterial({ color: 0xffc65c, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false }));
+ring.rotation.x = -Math.PI / 2; ring.visible = false; W.add(ring);
+const STAGE_XZ = new THREE.Vector3(0, 1.7, .12);
+const DRAGS = [
+  { part: 'ceba', chip: 'Ceba', obj: () => ONION, to: () => SL.position.clone().setY(.03), t: "Arrossega la ceba fins al portaobjectes (el cercle groc).", done: "Separes una pel·lícula fina de la ceba i l'estens sobre el portaobjectes.",
+    act: async o => { const f = mesh(null, new THREE.PlaneGeometry(.22, .22), { color: 0xf6efd8, transparent: true, opacity: .85, side: THREE.DoubleSide }); f.rotation.x = -Math.PI / 2; f.position.copy(o.position).setY(o.position.y + .2); await fly(f, SL.position.clone().setY(.03), 500, .05); W.remove(f); layer.material.opacity = .75; } },
+  { part: 'colorant', chip: 'Blau de metilè', obj: () => DR, to: () => SL.position.clone().setY(.03), t: "Ara porta el blau de metilè just a sobre de la mostra.", done: "Hi caen unes gotes de blau de metilè: tenyirà els nuclis.",
+    act: async o => { for (let k = 0; k < 2; k++) { const d = mesh(null, new THREE.SphereGeometry(.045, 16, 12), { color: 0x1d4fd0, roughness: .1, clearcoat: 1 }); d.position.copy(o.position).setY(o.position.y - .05); await fly(d, SL.position.clone().setY(.03), 380, 0); W.remove(d); }
+      const c0 = layer.material.color.clone(), c1 = new THREE.Color(0x6f95e0); await tween(500, k => layer.material.color.lerpColors(c0, c1, k)); } },
+  { part: 'cobre', chip: 'Cobreobjectes', obj: () => CB, to: () => SL.position.clone().setY(.03), t: "Porta la capsa de cobreobjectes fins a la mostra.", done: "Hi poses el cobreobjectes amb compte perquè no quedin bombolles.",
+    act: async () => { cover.visible = true; const p = new THREE.Vector3(0, .02, 0), from = new THREE.Vector3(0, .5, 0); await tween(600, k => cover.position.lerpVectors(from, p, k)); } },
+  { part: 'porta', chip: 'A la platina', obj: () => SL, to: () => STAGE_XZ, stage: true, t: "Finalment, arrossega el portaobjectes fins a la platina del microscopi.", done: "La preparació ja és a la platina i les pinces la subjecten.",
+    act: async () => { await fly(SL, SL_STAGE, 700, .4); SL.userData.onStage = true; } },
+];
+function dragStep(i) {
+  seqI = i; const D = DRAGS[i];
+  ct.innerHTML = D.t; ring.visible = true; ring.position.copy(D.to()); ring.position.y += .005;
+  pin.dataset.t = 'Arrossega'; pin.style.pointerEvents = 'none'; showPin(D.part); setGlow(D.part);
+  if (D.stage) camTo(new THREE.Vector3(.8, .45, 1.0), fitDist(2.4), 1000, new THREE.Vector3(.3, .7, 1));
+  else camTo(VIEW_BENCH.t, fitDist(VIEW_BENCH.r), 1000, VIEW_BENCH.dir);
 }
+const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
+let drag = null;
+const ndc = e => new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+$('c').addEventListener('pointerdown', e => {
+  if (phase !== 0 || busy || !STEPS[si].drag) return;
+  const D = DRAGS[seqI]; ray.setFromCamera(ndc(e), camera);
+  const h = ray.intersectObject(W, true).find(h => h.object.userData.part && h.object !== ring);
+  if (!h || h.object.userData.part !== D.part) return;
+  e.stopImmediatePropagation(); e.preventDefault(); controls.enabled = false;
+  const o = D.obj(); drag = { D, o, p0: o.position.clone(), lift: D.stage ? 1.78 : o.position.y + .35 };
+  plane.constant = D.stage ? -1.67 : -drag.p0.y; ray.ray.intersectPlane(plane, hitP); // el dit marca el punt on anirà
+  drag.off = D.stage ? new THREE.Vector3() : o.position.clone().sub(hitP); drag.off.y = 0;
+  $('c').setPointerCapture(e.pointerId); hidePin(); hideLbl(); setGlow(null);
+}, true);
+$('c').addEventListener('pointermove', e => {
+  if (!drag) return; ray.setFromCamera(ndc(e), camera);
+  if (!ray.ray.intersectPlane(plane, hitP)) return;
+  drag.o.position.set(hitP.x + drag.off.x, drag.lift, hitP.z + drag.off.z);
+  const T = drag.D.to(), near = Math.hypot(drag.o.position.x - T.x, drag.o.position.z - T.z) < (drag.D.stage ? .55 : .38);
+  ring.material.color.set(near ? 0x3ddc97 : 0xffc65c);
+});
+$('c').addEventListener('pointerup', async e => {
+  if (!drag) return; e.stopImmediatePropagation(); controls.enabled = true;
+  const { D, o, p0 } = drag; drag = null; const T = D.to();
+  const ok = Math.hypot(o.position.x - T.x, o.position.z - T.z) < (D.stage ? .55 : .38);
+  ring.material.color.set(0xffc65c);
+  if (!ok) {
+    cd.innerHTML = "Gairebé! Deixa-la <b style='color:var(--am)'>just a sobre del cercle groc</b>."; cd.className = 'on';
+    const p1 = o.position.clone(); await tween(450, k => o.position.lerpVectors(p1, p0, k)); showPin(D.part); setGlow(D.part); return;
+  }
+  busy = true; ring.visible = false;
+  chips.querySelector(`[data-k="${seqI}"]`).className = 'ok';
+  cd.innerHTML = `<b>✓ ${D.chip}.</b> ${D.done}`; cd.className = 'on';
+  if (!D.stage) { const p1 = o.position.clone(), p2 = T.clone().setY(p0.y + .3); await tween(250, k => o.position.lerpVectors(p1, p2, k)); }
+  await D.act(o);
+  if (!D.stage) { const p1 = o.position.clone(); await tween(500, k => o.position.lerpVectors(p1, p0, k)); }
+  busy = false;
+  if (seqI < DRAGS.length - 1) dragStep(seqI + 1);
+  else { pin.dataset.t = 'Toca'; await viewMS(900); ct.innerHTML = "Preparació feta!"; cb.hidden = false; cb.textContent = 'Següent'; }
+}, true);
 cb.onclick = async () => {
   const s = STEPS[si]; cb.disabled = true;
   if (s.act) await s.act();
@@ -609,7 +650,7 @@ const done = new Set();
 function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
 function reset() {
   card.style.display = 'none'; closeEye(); $('quiz').classList.remove('on'); obs.classList.remove('on');
-  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; busy = false;
+  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; busy = false; ring.visible = false; controls.enabled = true; drag = null;
   controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
   if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
 }
@@ -617,7 +658,7 @@ function goPhase(p) {
   $('cover').classList.add('off'); reset();
   if (p === 0) {
     card.style.display = ''; setPhase(0);
-    SL.position.copy(SL_BENCH); SL.userData.onStage = false; layer.material.opacity = 0; layer.material.color.set(0xf3ead2); cover.visible = false;
+    SL.position.copy(SL_BENCH); SL.userData.onStage = false; ONION.position.set(2.5, 0, .55); DR.position.set(3.25, 0, .1); CB.position.set(3.0, 0, 1.25); layer.material.opacity = 0; layer.material.color.set(0xf3ead2); cover.visible = false;
     $('ma').value = 50; $('mi').value = 0; setObj(0, false); syncKnobs();
     step(0); camTo(VIEW_MS.t, fitDist(VIEW_MS.r) * 1.25, 900, new THREE.Vector3(.9, .45, 1)); controls.autoRotate = true;
   } else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs();
@@ -640,7 +681,7 @@ renderer.setAnimationLoop(() => {
   if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
   composer.render();
 });
-window.lab = { goPhase, step: i => { goPhase(0); step(i); }, tapped, task, setObj, obsMode, obsSelect, focus: (m, mi) => { $('ma').value = m; $('mi').value = mi; onFocus(); }, get target() { return target; } };
+window.lab = { raw: i => step(i), scr: () => { const f = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; const D = DRAGS[seqI]; const o = D.obj(); return [f(o.position.clone().setY(o.position.y + .05)), f(D.to())]; }, goPhase, step: i => { goPhase(0); step(i); }, tapped, task, setObj, obsMode, obsSelect, focus: (m, mi) => { $('ma').value = m; $('mi').value = mi; onFocus(); }, get target() { return target; } };
 </script>
 </body>
 </html>
