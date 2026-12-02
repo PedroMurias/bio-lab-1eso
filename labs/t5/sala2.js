@@ -98,21 +98,66 @@ R.mira = [
   { tap: 'pot', cam: CAM_B, zoom: false, t: "Alguns bacteris són molt útils. Toca el pot de llet.", ok: `<b>Iogurt casolà.</b> ${INFO.pot.d} Ho provaràs als reptes.` },
   { t: "Hi ha bacteris <b>beneficiosos</b> (iogurt, digestió, descomposició) i <b>perjudicials</b> (infeccions com el tètanus o la salmonel·losi).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: arrossega cada bacteri a la safata de la seva forma.", cam: CAM_SORT, sort: {
-    y: .3, items: [{ k: 'estafilo', ans: 'coc' }, { k: 'estrepto', ans: 'coc' }, { k: 'diplo', ans: 'coc' }, { k: 'bacil', ans: 'bacilB' }, { k: 'lacto', ans: 'bacilB' }, { k: 'espiril', ans: 'espB' }],
-    bins: BINS, why: (x, got) => ({ coc: 'Aquest no és rodó.', bacilB: 'Aquest no té forma de bastó.', espB: 'Aquest no té forma d\'hèlix.' })[got],
-    place: (b, n) => R.wpos(b.obj).add(V((n % 2 - .5) * .8, .3, (Math.floor(n / 2) - .5) * .6)),
-  } },
-  { t: "Repte 2: fes iogurt. Arrossega la cullerada de iogurt dins el pot de llet.", cam: CAM_B, drag: { items: 'cullera', to: 'pot', r: .6, y: .9,
-    onDrop: async () => { const p0 = spoon.position.clone(); await R.moveTo(spoon, V(BX, 1.25, 0), 350); await tween(500, k => spoon.rotation.z = -k * 1.2); spoon.visible = false; spoon.rotation.z = 0; inoculated = true; LB.visible = true; },
-    ok: "<b>✓ Llet inoculada</b> amb lactobacils vius (els bastonets que veus dins el pot). Ara cal la temperatura bona." } },
-  { t: "Repte 3: posa l'escalfador a la temperatura on els lactobacils treballen millor.", cam: CAM_B, keepCam: false, slider: {
-    min: 0, max: 80, val: 20, fmt: v => `${v} °C`,
-    on: (R, v) => { temp = v; drawTemp(v); const act = v < 10 ? 0 : v > 55 ? 0 : Math.max(0, 1 - Math.abs(v - 42) / 30); setYog(act); phTag.e.style.visibility = 'visible'; phTag.e.innerHTML = `8 h → pH ${(6.6 - act * 2.2).toFixed(1)} · ${act > .8 ? 'iogurt espès' : act > .3 ? 'una mica espès' : 'llet líquida'}`;
-      R.say(v < 10 ? 'Massa fred: els bacteris gairebé no treballen (per això la llet a la nevera dura més).' : v > 55 ? 'Massa calent: la calor <b style="color:var(--rd)">mata</b> els bacteris. No es fa iogurt.' : act > .8 ? '' : 'Funciona una mica... però pot anar millor.'); },
-    goal: v => v >= 38 && v <= 46, ok: "<b>✓ Uns 40-45 °C!</b> Els lactobacils fermenten el sucre de la llet i fan àcid làctic: la llet s'espesseix i es torna àcida." } },
-  { t: "Repte 4: beneficiós o perjudicial?", cam: CAM_B, choice: [
+/* ── LABORATORI: dissenya el teu experiment ── */
+const EXX = 20;
+const exBench = mesh(null, new THREE.BoxGeometry(6.4, .2, 3.6), { color: 0x2c3e42, roughness: .5, clearcoat: .3 }); exBench.position.set(EXX, -.1, 0);
+const ZONES = [['nevera', '5 °C · nevera', 5, 0x5ab8ff], ['taula', '20 °C · taula', 20, 0xbfd8d0], ['escalf', '42 °C · escalfador', 42, 0xffb050], ['forn', '70 °C · forn', 70, 0xff5a3a]];
+const ZP = {}; ZONES.forEach(([k, l, T, c], i) => { const g = new THREE.Group(); g.position.set(EXX - 2.25 + i * 1.5, 0, -.7); W.add(g);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .06, 40), new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, clearcoat: .5, emissive: c, emissiveIntensity: .15 })); pad.position.y = .03; g.add(pad);
+  const ta = new THREE.Object3D(); ta.position.set(0, 0, .78); g.add(ta); ZP[k] = { g, ta, label: l, T, col: '#' + c.toString(16).padStart(6, '0'), jars: [] }; });
+const act = T => T <= 5 ? .04 : T <= 20 ? .22 : T <= 45 ? 1 : 0;
+const JARS = [];
+for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.set(EXX - 1.5 + i * 1.0, 0, 1.0);
+  const gl = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .62, 32, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xeaf6ff, transmission: 1, thickness: .05, roughness: .03, transparent: true, side: THREE.DoubleSide })); gl.position.y = .31; g.add(gl);
+  const mm = new THREE.MeshPhysicalMaterial({ color: 0xf7f5ee, roughness: .25, clearcoat: .5, sheen: .6 }); const m = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .45, 32), mm); m.position.y = .23; m.castShadow = true; g.add(m);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(.23, .23, .06, 32), new THREE.MeshPhysicalMaterial({ color: [0xd05a5a, 0x5a8ad0, 0x5ab05a, 0xd0b04a][i], roughness: .4 })); lid.position.y = .65; g.add(lid);
+  const bugs = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.008, .03, 3, 5), new THREE.MeshBasicMaterial({ color: 0x8a6a2a }), 40); bugs.visible = false; g.add(bugs); const d = new THREE.Object3D(); for (let j = 0; j < 40; j++) { d.position.set((Math.random() - .5) * .3, .08 + Math.random() * .33, (Math.random() - .5) * .3); d.rotation.set(Math.random() * 3, Math.random() * 3, 0); d.updateMatrix(); bugs.setMatrixAt(j, d.matrix); }
+  g.userData = { home: g.position.clone(), grab: .4, dy: .95, culture: false, zone: null, mm, bugs, name: ['vermell', 'blau', 'verd', 'groc'][i] };
+  g.traverse(o => { if (o.isMesh) o.userData.part = 'jar' + i; }); W.add(g); JARS.push(g); R.objs['jar' + i] = g; INFO['jar' + i] = { n: `Pot ${g.userData.name}`, col: '#ddd' }; }
+const exSpoon = spoon.clone(); exSpoon.position.set(EXX + 2.6, .1, 1.2); exSpoon.userData = { home: exSpoon.position.clone(), grab: .5, dy: .4 }; W.add(exSpoon); INFO.exSpoon = { n: 'Cullerada de iogurt (bacteris vius)', col: '#fff' }; R.objs.exSpoon = exSpoon;
+function setJar(j, k) { const u = j.userData; u.mm.color.setRGB(.97 - k * .02, .96 - k * .05, .93 - k * .14); u.mm.roughness = .25 + k * .6; u.bugs.visible = u.culture; }
+function resetLab() { JARS.forEach(j => { j.position.copy(j.userData.home); j.userData.culture = false; j.userData.zone = null; setJar(j, 0); }); for (const z in ZP) ZP[z].jars = []; exSpoon.position.copy(exSpoon.userData.home); exSpoon.visible = true; }
+const CAM_X = { t: V(EXX, .1, .25), r: 2.6, dir: V(0, 1.5, 1) };
+let tries = 0;
+const MISSIONS = {
+  m1: { t: "Repte 1 · Experiment. Algú diu que la llet es fa iogurt «sola», sense bacteris. <b>Dissenya un experiment</b> per demostrar si cal posar-hi bacteris.", hint: "Posa almenys dos pots a la mateixa zona: un amb cullerada de iogurt i un sense.",
+    check: placed => { const groups = {}; placed.forEach(j => (groups[j.userData.zone] = groups[j.userData.zone] || []).push(j));
+      for (const z in groups) { const g = groups[z]; if (g.some(j => j.userData.culture) && g.some(j => !j.userData.culture)) { if (act(ZP[z].T) < .5) return { ok: false, msg: `Bona comparació, però a ${ZP[z].T} °C els bacteris gairebé no treballen: <b>cap pot</b> s'ha fet iogurt i no en pots treure res. Tria una temperatura on funcioni.` }; return { ok: true, msg: `<b>Experiment vàlid!</b> Tots dos pots a ${ZP[z].T} °C: només canvia una cosa, els bacteris. El que en té s'ha fet iogurt; l'altre continua sent llet. <b>Són els bacteris</b> qui fan el iogurt.` }; } }
+      if (placed.length >= 2 && placed.some(j => j.userData.culture) && placed.some(j => !j.userData.culture)) return { ok: false, msg: "Els pots amb i sense bacteris són a <b>temperatures diferents</b>: has canviat dues coses alhora i no saps quina ha fet l'efecte." };
+      return { ok: false, msg: "Per comparar necessites <b>dos pots iguals</b> que només es diferenciïn en una cosa: un amb bacteris i un sense, a la mateixa temperatura." }; } },
+  m2: { t: "Repte 2 · Experiment. Ara vols saber <b>quina temperatura</b> és la millor per fer iogurt. Dissenya l'experiment.", hint: "Posa bacteris a tots els pots i reparteix-los per zones diferents.",
+    check: placed => { if (placed.some(j => !j.userData.culture)) return { ok: false, msg: "Hi ha pots <b>sense bacteris</b>: així no compares només la temperatura." };
+      const zs = new Set(placed.map(j => j.userData.zone)); if (zs.size < 3) return { ok: false, msg: "Necessites provar <b>almenys tres temperatures</b> diferents per veure quina és la millor." };
+      return { ok: true, msg: "<b>Experiment vàlid!</b> A <b>42 °C</b> s'ha fet un iogurt espès. A la nevera i a 20 °C, gairebé res. A 70 °C, res: la calor <b>mata</b> els bacteris." }; } },
+};
+function missionStep(id) {
+  const M = MISSIONS[id];
+  return { t: M.t, cam: CAM_X, enter: () => { resetLab(); tries = 0; R.untag(); ZONES.forEach(([k]) => R.tag(ZP[k].label, ZP[k].col, ZP[k].ta, 0)); },
+    custom: (R, St) => {
+      const chips = document.getElementById('chips');
+      const draw = () => { chips.innerHTML = '<button class="ch" id="run" style="border-color:var(--am)">▶ Passen 8 hores</button><button class="ch sm" id="rst">↻ Torna a començar</button>'; document.getElementById('run').onclick = run; document.getElementById('rst').onclick = () => { resetLab(); R.say(M.hint); }; };
+      R.say(M.hint); draw();
+      R.draggable({ y: .0, lift: .35, items: () => [...JARS, exSpoon],
+        start: ob => { if (ob !== exSpoon) { const z = ob.userData.zone; if (z) ZP[z].jars = ZP[z].jars.filter(j => j !== ob); ob.userData.zone = null; } },
+        drop: async ob => {
+          if (ob === exSpoon) { const j = JARS.find(j => R.near(exSpoon, j, .4)); if (!j) { await R.moveTo(exSpoon, exSpoon.userData.home, 300); return true; } if (j.userData.culture) { R.say(`El pot ${j.userData.name} ja té bacteris.`); } else { j.userData.culture = true; j.userData.bugs.visible = true; R.ok(`Bacteris al pot ${j.userData.name}.`); } await R.moveTo(exSpoon, exSpoon.userData.home, 400); return true; }
+          const zk = Object.keys(ZP).find(k => R.near(ob, ZP[k].g, .7));
+          if (!zk) { await R.moveTo(ob, ob.userData.home, 300); return true; }
+          const Z = ZP[zk]; if (Z.jars.length >= 2) { R.say('En aquesta zona només hi caben dos pots.'); await R.moveTo(ob, ob.userData.home, 300); return true; }
+          Z.jars.push(ob); ob.userData.zone = zk; await R.moveTo(ob, Z.g.position.clone().add(V(Z.jars.length === 1 ? -.24 : .24, .06, 0)), 250); R.say(`Pot ${ob.userData.name}: ${Z.label}${ob.userData.culture ? ' · amb bacteris' : ' · sense bacteris'}.`); return true; } });
+      async function run() {
+        const placed = JARS.filter(j => j.userData.zone); if (!placed.length) { R.say("Primer posa els pots a les zones de temperatura."); return; }
+        tries++; chips.innerHTML = ''; R.say('Passen 8 hores...');
+        await tween(1800, k => placed.forEach(j => setJar(j, j.userData.culture ? act(ZP[j.userData.zone].T) * k : 0)));
+        placed.forEach(j => { const a = j.userData.culture ? act(ZP[j.userData.zone].T) : 0; R.tag(`pH ${(6.6 - a * 2.2).toFixed(1)} · ${a > .8 ? 'iogurt!' : a > .15 ? 'una mica' : 'llet'}`, a > .8 ? '#3ddc97' : '#cfe6e2', j, 1.0); });
+        const r = M.check(placed);
+        if (r.ok) { const st = tries === 1 ? 3 : tries === 2 ? 2 : 1; St.finish(`<b style="font-size:22px;color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b><br>${r.msg}`); }
+        else { R.no(r.msg); chips.innerHTML = '<button class="ch" id="again" style="border-color:var(--am)">↻ Torna a dissenyar</button>'; document.getElementById('again').onclick = () => { resetLab(); R.untag(); ZONES.forEach(([k]) => R.tag(ZP[k].label, ZP[k].col, ZP[k].ta, 0)); R.say(M.hint); draw(); }; }
+      } } };
+}
+R.onReset(resetLab);
+R.fes = [ missionStep('m1'), missionStep('m2'),
+  { t: "Últim repte: beneficiós o perjudicial?", cam: CAM_B, choice: [
     { q: "Rhizobium: viu a les arrels de les mongeteres i els dona nitrogen.", o: ['Beneficiós', 'Perjudicial'], a: 'Beneficiós', shuffle: false, e: "Ajuda les plantes a créixer." },
     { q: "Clostridium tetani: entra per una ferida i causa el tètanus.", o: ['Beneficiós', 'Perjudicial'], a: 'Perjudicial', shuffle: false, e: "Per això ens vacunem contra el tètanus." },
     { q: "Bacteris descomponedors del sòl.", o: ['Beneficiós', 'Perjudicial'], a: 'Beneficiós', shuffle: false, e: "Reciclen les restes d'éssers vius en sals minerals." },
