@@ -22,7 +22,7 @@ body{background:linear-gradient(to bottom,rgba(4,16,15,.55),var(--bg) 520px),url
 .step .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(47,211,192,.14);color:var(--te)}
 .step .ic svg{width:26px;height:26px}
 .lab{grid-column:1/-1}
-.salas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.salas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
 .sala{display:block;text-decoration:none;color:inherit;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#06171a;transition:transform .15s,border-color .15s}
 .sala:hover{transform:translateY(-3px);border-color:var(--te)}
 .sala img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -50,12 +50,13 @@ body{background:linear-gradient(to bottom,rgba(4,16,15,.55),var(--bg) 520px),url
       <h2>Jocs</h2><p>12 estacions amb les preguntes d'Explora: tests, relacionar, ordenar, classificar i problemes.</p><span class="seg" id="s-jocs"><i></i>Segell Jocs</span> <small id="jinfo" style="color:var(--mu)"></small></a>
     <div class="step lab"><span class="n">3</span>
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></div>
-      <h2>Laboratori 3D</h2><p>Quatre sales per experimentar. Supera el repte de cada sala; amb 3 de 4 aconsegueixes el segell.</p><span class="seg" id="s-lab"><i></i>Segell Lab 3D</span>
+      <h2>Laboratori 3D</h2><p>Cinc sales per experimentar. Supera el repte de cada sala; amb 3 de 5 aconsegueixes el segell.</p><span class="seg" id="s-lab"><i></i>Segell Lab 3D</span>
       <div class="salas" style="margin-top:14px">
-        <a class="sala" id="r1" href="sala1.html"><img src="../../assets/img/t4_sala1.jpg" alt=""><div><b>1 · El microscopi</b><small>Parts, preparació i enfocament</small></div></a>
-        <a class="sala" id="r2" href="sala2.html"><img src="../../assets/img/t4_sala2.jpg" alt=""><div><b>2 · La cèl·lula</b><small>Vegetal, animal i bacteri</small></div></a>
-        <a class="sala" id="r3" href="sala3.html"><img src="../../assets/img/t4_sala3.jpg" alt=""><div><b>3 · Les funcions vitals</b><small>Nutrició, relació i reproducció</small></div></a>
-        <a class="sala" id="r4" href="sala4.html"><img src="../../assets/img/t4_sala4.jpg" alt=""><div><b>4 · Classificar la vida</b><small>El museu dels cinc regnes</small></div></a>
+        <a class="sala" id="rs0" href="sala0.html"><img src="../../assets/img/t4_porta.jpg" alt=""><div><b>1 · Què és un ésser viu</b><small>Viu o no viu i nivells d'organització</small></div></a>
+        <a class="sala" id="rs2" href="sala2.html"><img src="../../assets/img/t4_sala2.jpg" alt=""><div><b>2 · La cèl·lula</b><small>Vegetal, animal i bacteri</small></div></a>
+        <a class="sala" id="rs3" href="sala3.html"><img src="../../assets/img/t4_sala3.jpg" alt=""><div><b>3 · Les funcions vitals</b><small>Nutrició, relació i reproducció</small></div></a>
+        <a class="sala" id="rs1" href="sala1.html"><img src="../../assets/img/t4_sala1.jpg" alt=""><div><b>4 · El microscopi</b><small>Parts, preparació i enfocament</small></div></a>
+        <a class="sala" id="rs4" href="sala4.html"><img src="../../assets/img/t4_sala4.jpg" alt=""><div><b>5 · Classificar la vida</b><small>El museu dels cinc regnes</small></div></a>
       </div>
     </div>
   </div>
@@ -65,7 +66,7 @@ import { teSegell, get } from '../../lib/bio.js';
 import { $ } from '../../lib/ui.js';
 for (const p of ['esq', 'jocs', 'lab']) if (teSegell('t4', p)) $('s-' + p).classList.add('on');
 $('segs').innerHTML = ['Esquemes', 'Jocs', 'Lab 3D'].map((n, i) => `<span class="seg ${teSegell('t4', ['esq', 'jocs', 'lab'][i]) ? 'on' : ''}"><i></i>${n}</span>`).join('');
-const r = get('t4_reptes', {}); for (let i = 1; i <= 4; i++) if (r['sala' + i]) { $('r' + i).classList.add('done'); $('r' + i).querySelector('small').textContent = 'Repte superat'; }
+const r = get('t4_reptes', {}); for (let i = 0; i <= 4; i++) if (r['sala' + i]) { $('rs' + i).classList.add('done'); $('rs' + i).querySelector('small').textContent = 'Repte superat'; }
 const j = get('t4_jocs', {}); const fetes = Object.values(j).filter(x => x >= 70).length; $('jinfo').textContent = fetes ? `${fetes} de 12 estacions superades` : '';
 </script>
 </body>
