@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../lib/ui.css">
 <link rel="stylesheet" href="../../lib/guided.css">
+<style>#ghost{position:fixed;z-index:20;display:none;pointer-events:none;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(7,22,26,.85);border:3px dashed var(--am);padding:10px}#ghost svg{width:100%;height:100%}#ghost.in{border:3px solid var(--gr);transform:scale(1.15)}.pc.lift{opacity:.4}.pc{touch-action:none}</style>
 <script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
 </head>
 <body class="full">
@@ -478,10 +479,36 @@ function order(i) {
   for (const k of c.pieces) for (const ob of c.parts[k]) ob.visible = false;
   camTo(c.view.target.clone().add(new THREE.Vector3(0, innerWidth > 820 ? -1.1 : -.4, 0)), fitDist(c.view.r) * (innerWidth > 820 ? 1.12 : 1.05), 900, FRONT);
   $('tk').textContent = `Fes · encàrrec ${i + 1} de ${ORDERS.length}`; $('th').textContent = o.t;
-  $('tm').className = 'msg'; $('tm').textContent = 'Toca les peces que necessita. Ja té membrana i citoplasma.';
+  $('tm').className = 'msg'; $('tm').textContent = 'Arrossega dins la cèl·lula les peces que necessita. Ja té membrana i citoplasma.';
   $('pcs').innerHTML = PIECES.map(([k, n, col]) => `<button class="pc" data-k="${k}">${ICON[k === 'ribosomes' ? 'ribosoma' : k](col)}<span>${n}</span></button>`).join('');
-  $('pcs').querySelectorAll('.pc').forEach(b => b.onclick = () => piece(b));
+  $('pcs').querySelectorAll('.pc').forEach(dragPiece);
   count();
+}
+// arrossegar una peça de la safata fins a dins de la cèl·lula
+const ghost = document.createElement('div'); ghost.id = 'ghost'; document.body.appendChild(ghost);
+function cellScreen() { // centre i radi de la cèl·lula a la pantalla
+  const pr = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+  const c = pr(cur.view.target), e = pr(cur.view.target.clone().add(new THREE.Vector3(cur.view.r * .85, 0, 0)));
+  return { x: c[0], y: c[1], r: Math.hypot(e[0] - c[0], e[1] - c[1]) };
+}
+function dragPiece(b) {
+  let st = null;
+  b.addEventListener('pointerdown', e => { if (b.classList.contains('ok')) return; e.preventDefault(); b.setPointerCapture(e.pointerId); st = { x: e.clientX, y: e.clientY, moved: false }; });
+  b.addEventListener('pointermove', e => {
+    if (!st) return;
+    if (!st.moved && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 8) { st.moved = true; ghost.innerHTML = b.querySelector('svg').outerHTML; ghost.style.display = 'block'; b.classList.add('lift'); }
+    if (!st.moved) return;
+    ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+    const C = cellScreen(); ghost.classList.toggle('in', Math.hypot(e.clientX - C.x, e.clientY - C.y) < C.r);
+  });
+  const end = e => {
+    if (!st) return; const moved = st.moved; st = null; b.classList.remove('lift');
+    if (!moved) { const m = $('tm'); m.className = 'msg bad'; m.textContent = "Arrossega la peça amb el dit fins a dins de la cèl·lula."; return; }
+    const C = cellScreen(), inside = Math.hypot(e.clientX - C.x, e.clientY - C.y) < C.r;
+    ghost.style.display = 'none'; ghost.classList.remove('in');
+    if (inside) piece(b); else { const m = $('tm'); m.className = 'msg'; m.textContent = 'Deixa-la anar a sobre de la cèl·lula.'; }
+  };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', () => { st = null; ghost.style.display = 'none'; b.classList.remove('lift'); });
 }
 function count() { $('cnt').textContent = `${placedSet.size} de ${cur.pieces.length} peces`; }
 async function piece(b) {
