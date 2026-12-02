@@ -2,176 +2,675 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T4 · Sala 3 · L'energia · Bio·Lab 1r ESO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T4 · Les funcions vitals · Bio·Lab 1r ESO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../lib/ui.css">
-<link rel="stylesheet" href="../../lib/sala.css">
+<link rel="stylesheet" href="../../lib/guided.css">
 <style>
-input[type=range]{width:100%;accent-color:#2fd3c0;height:28px}
-.eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px;font-weight:600}
-.slot{min-width:96px;min-height:42px;border:2px dashed var(--bd);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;cursor:pointer;font-size:15px}
-.slot.f{border-style:solid;border-color:var(--te);background:rgba(47,211,192,.12)}
-.slot.ok{border-color:var(--gr);background:rgba(61,220,151,.16)}.slot.ko{border-color:var(--rd);background:rgba(255,107,107,.14)}
-.chipb{padding:9px 14px;border-radius:999px;border:2px solid var(--bd);background:#0a2327;color:var(--tx);font-size:15px;cursor:pointer;font-weight:600}
-.chipb.sel{border-color:var(--am);color:var(--am)}
-.eqbox{padding:14px;border-radius:16px;border:2px solid var(--bd);cursor:pointer}
-.eqbox.on{border-color:var(--te)}
-.eqbox h3{margin:0 0 10px;font-size:20px}
+#cover{background:linear-gradient(to top,rgba(3,12,12,.97) 22%,rgba(3,12,12,.45) 62%,rgba(3,12,12,.15)),url(../../assets/img/t4_sala3.jpg) center/cover}
+.tag{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);padding:3px 9px;border-radius:9px;font-weight:700;font-size:15px;background:rgba(4,16,14,.82);border:2px solid;white-space:nowrap;display:none}
+.tag sub{font-size:.7em}
+#meter{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);padding:8px 14px;border-radius:12px;background:#071a12;border:2px solid #3ddc97;color:#3ddc97;font:700 24px/1 'Space Grotesk',monospace;display:none;text-align:center}
+#meter small{display:block;font-size:11px;color:#93b9b2;font-weight:600;margin-bottom:3px;letter-spacing:.08em}
+#chips .ch{border:2px solid var(--bd);background:#0a1f22;color:var(--tx);border-radius:12px;padding:10px 16px;font-size:16px;font-weight:600;cursor:pointer}
+#chips .ch:hover{border-color:var(--te)}#chips .ch.ok{border-color:var(--gr);background:rgba(61,220,151,.15)}#chips .ch.no{border-color:var(--rd);background:rgba(255,107,107,.12)}
+#obs .ob{margin:0 12px 10px;display:none}
 </style>
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
 </head>
-<body>
-<div id="cover" style="background-image:url(../../assets/img/t4_sala3.jpg)"><div class="in">
-  <div class="k">T4 · La biosfera · Sala 3</div>
-  <h1>L'energia de la vida</h1>
-  <p>Els cloroplasts fabriquen glucosa amb la llum (fotosíntesi) i els mitocondris en treuen l'energia (respiració). Mira com funciona de dia i de nit, fes l'experiment del pot i completa les equacions.</p>
-  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+<body class="full">
+<canvas id="c"></canvas>
+<div id="cover"><div class="in">
+  <div class="k">T4 · La biosfera</div>
+  <h1>Les funcions vitals</h1>
+  <div class="how">
+    <button data-p="0"><b><i>1</i>Mira</b><small>Nutrició, relació i reproducció, pas a pas.</small></button>
+    <button data-p="1"><b><i>2</i>Fes</b><small>Experiments: la planta a la campana i més.</small></button>
+    <button data-p="2"><b><i>3</i>Comprova</b><small>Tres preguntes per guanyar el segell.</small></button>
+    <button data-p="3"><b><i>4</i>Observa</b><small>Mode lliure: juga amb el sol i amb tot.</small></button>
+  </div>
+  <button class="btn pri" id="go">Comença</button>
 </div></div>
-<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 3 · L'energia</b><small>Fotosíntesi i respiració</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
-<div id="modes" class="pn hide"><button data-m="fab" class="on">La fàbrica</button><button data-m="pot">Experiment del pot</button><button data-m="eq">Equacions</button></div>
-<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 3</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
-<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+
+<a class="btn pn" id="back" href="index.html">← T4</a>
+<div id="phases" class="pn"><span id="ph0"><i>1</i>Mira</span><span id="ph1"><i>2</i>Fes</span><span id="ph2"><i>3</i>Comprova</span><span id="ph3"><i>4</i>Observa</span></div>
+
+<div id="pin" data-t="Toca"></div>
+<div id="lbl"></div>
+<div id="meter"><small>OXIGEN A LA CAMPANA</small><span id="mv">21,0 %</span></div>
+
+<div id="card" class="pn">
+  <div class="tx"><div id="ck"></div><div id="ct"></div><div id="cd"></div><div id="chips"></div></div>
+  <button class="btn pri" id="cb">Següent</button>
+</div>
+
+<div id="quiz"><div class="box pn"><div id="qbody"><div class="k" id="qk"></div><div id="qq"></div><div id="qo"></div><div id="qe"></div><button class="btn pri" id="qn">Següent</button></div><div id="qres"></div></div></div>
+
+<div id="obs" class="pn min">
+  <div class="oh"><div class="seg3" id="oseg"></div></div>
+  <div id="oinfo"></div>
+  <div class="ob" id="odn"><div class="seg3"><button data-d="1">☀ Dia</button><button data-d="0">☾ Nit</button></div></div>
+  <button id="olh">Llista ▾</button>
+  <div id="olist"></div>
+</div>
+
 <script type="module">
-import { $, eyeToggle, sheet, toast, shuffle } from '../../lib/ui.js';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { stage } from '../../lib/stage.js';
 import { salaSuperada } from '../../lib/bio.js';
-eyeToggle($('eye')); sheet($('sh'));
-$('goIn').onclick = () => $('cover').classList.add('off');
-const sv = $('sv'); let mode = 'fab';
-document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+import { $, shuffle } from '../../lib/ui.js';
 
-const T = { done: {}, vist: new Set() };
-const TASKS = [
-  { id: 'dianit', t: 'La fàbrica: mira-la de dia i de nit' },
-  { id: 'pot', t: 'Experiment del pot: fes la predicció i engega\'l' },
-  { id: 'foto', t: 'Completa l\'equació de la fotosíntesi' },
-  { id: 'resp', t: 'Completa l\'equació de la respiració' },
-];
-function tick(id) {
-  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
-  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala3'); setTimeout(() => toast(`Sala 3 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
-  panel();
+/* ───────── escenari ───────── */
+const ST = stage($('c'), { bg: 0x0b1517, bloom: 0.3, fov: 38 });
+const { renderer, scene, camera, controls, composer, fitDist } = ST;
+ST.S.shiftX = 0; ST.S.shiftY = 0.2; ST.layout();
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMappingExposure = 0.9; scene.environmentIntensity = .55;
+controls.enablePan = false; controls.minDistance = 1.5; controls.maxDistance = 14;
+controls.minPolarAngle = 0.45; controls.maxPolarAngle = 1.5; controls.autoRotateSpeed = 0.6;
+const AZ = 1.1; controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
+const Q = new URLSearchParams(location.search);
+if (Q.get('fx') !== '0') {
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.updateGtaoMaterial({ radius: .22, distanceExponent: 1.2, thickness: .35, distanceFallOff: .6, scale: 1.1, samples: 16 });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
+  composer.insertPass(gtao, 1);
+  const r0 = gtao.render.bind(gtao); gtao.render = (...a) => { // sense fons ni objectes transparents (vidre, llum, partícules)
+    const bg = scene.background, hid = []; scene.background = null;
+    scene.traverse(o => { if (o.visible && (o.isSprite || o.isInstancedMesh || (o.material && o.material.transparent))) { o.visible = false; hid.push(o); } });
+    r0(...a); scene.background = bg; hid.forEach(o => o.visible = true); };
+  ST.layout();
+  new RGBELoader().load('../../assets/hdr/venice_sunset_1k.hdr', t => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = t; });
 }
-const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}</span></div>`).join('')}`;
-
-// ---------- 1 · la fàbrica ----------
-let dia = true, info = null, raf = 0;
-const TOK = { co2: ['CO₂', '#b7c4cc'], h2o: ['H₂O', '#5fb6ff'], llum: ['llum', '#ffd25e'], glu: ['glucosa', '#ffb347'], o2: ['O₂', '#9fe6ff'], en: ['energia', '#ff6b6b'] };
-const PATHS = {
-  inC: 'M120 120 C 170 200 220 240 260 300', inH: 'M110 520 C 170 470 220 400 260 330', inL: 'M260 70 L 300 230',
-  cToM: 'M420 280 C 500 230 560 230 620 270', mToC: 'M620 350 C 560 400 500 400 420 350', mOut: 'M720 300 C 780 280 820 220 860 160',
-  nightG: 'M560 560 C 600 500 620 440 640 360', nightO: 'M860 470 C 800 440 760 400 720 350', nightOut: 'M720 300 C 780 280 820 220 860 160'
-};
-function flows() {
-  return dia ? [['inC', 'co2'], ['inH', 'h2o'], ['inL', 'llum'], ['cToM', 'glu'], ['cToM', 'o2'], ['mToC', 'co2'], ['mToC', 'h2o'], ['mOut', 'en']]
-    : [['nightG', 'glu'], ['nightO', 'o2'], ['nightOut', 'en'], ['mToC', 'co2']];
-}
-function fab() {
-  cancelAnimationFrame(raf);
-  const grana = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, k) => `<rect x="${250 + i * 42}" y="${262 + k * 13 - (i % 2) * 8}" width="30" height="10" rx="4" fill="${dia ? '#1f8f2e' : '#295a30'}"/>`).join('')).join('');
-  const cristae = `<path d="M640 310 l15 -30 l15 60 l15 -60 l15 60 l15 -60 l15 60 l15 -60 l15 30" stroke="#ffd0a8" stroke-width="5" fill="none"/>`;
-  sv.innerHTML = `
-    <rect width="900" height="600" fill="${dia ? '#0b2a2a' : '#050d18'}" opacity=".6"/>
-    ${dia ? `<g id="sun"><circle cx="230" cy="40" r="32" fill="#ffd25e"/>${Array.from({ length: 8 }, (_, i) => `<line x1="${230 + Math.cos(i * .785) * 40}" y1="${40 + Math.sin(i * .785) * 40}" x2="${230 + Math.cos(i * .785) * 54}" y2="${40 + Math.sin(i * .785) * 54}" stroke="#ffd25e" stroke-width="4"/>`).join('')}</g>` : `<g><circle cx="230" cy="40" r="26" fill="#cfd8ff"/><circle cx="242" cy="32" r="24" fill="#050d18"/></g>`}
-    ${Object.entries(PATHS).map(([k, d]) => `<path id="p_${k}" d="${d}" fill="none" stroke="#ffffff" stroke-opacity="${(dia ? ['inC', 'inH', 'inL', 'cToM', 'mToC', 'mOut'] : ['nightG', 'nightO', 'nightOut', 'mToC']).includes(k) ? .18 : 0}" stroke-width="3" stroke-dasharray="6 8"/>`).join('')}
-    <g class="hot" id="chl"><ellipse cx="340" cy="300" rx="150" ry="95" fill="${dia ? '#3fc14f' : '#2a5e33'}" fill-opacity=".55" stroke="${dia ? '#8ff09a' : '#4c8a55'}" stroke-width="5"/>${grana}<text x="340" y="425" text-anchor="middle" font-size="26" font-weight="700" fill="${dia ? '#8ff09a' : '#6a9a70'}">Cloroplast</text><text x="340" y="452" text-anchor="middle" font-size="17" fill="#cfe6e2">${dia ? 'Fotosíntesi: activa' : 'Fotosíntesi: aturada (no hi ha llum)'}</text></g>
-    <g class="hot" id="mit"><rect x="610" y="250" width="200" height="110" rx="55" fill="#ff8a4c" fill-opacity=".55" stroke="#ffc08a" stroke-width="5"/>${cristae}<text x="710" y="400" text-anchor="middle" font-size="26" font-weight="700" fill="#ffc08a">Mitocondri</text><text x="710" y="427" text-anchor="middle" font-size="17" fill="#cfe6e2">Respiració: sempre activa</text></g>
-    ${dia ? '' : `<text x="560" y="585" text-anchor="middle" font-size="15" fill="#93b9b2">glucosa de les reserves</text><text x="860" y="495" text-anchor="end" font-size="15" fill="#93b9b2">O₂ de l'aire</text>`}
-    <g id="toks"></g>
-    <g class="hot" id="dn"><rect x="20" y="540" width="200" height="48" rx="14" fill="#2fd3c0"/><text x="120" y="571" text-anchor="middle" font-size="19" font-weight="700" fill="#032a26">${dia ? 'Fes que sigui de nit' : 'Fes que sigui de dia'}</text></g>`;
-  $('chl').onclick = () => { info = 'chl'; panel(); }; $('mit').onclick = () => { info = 'mit'; panel(); };
-  $('dn').onclick = () => { dia = !dia; T.vist.add(dia ? 'd' : 'n'); if (T.vist.size === 2) tick('dianit'); fab(); panel(); };
-  const g = $('toks'), toks = [];
-  flows().forEach(([p, t], i) => { for (let k = 0; k < 2; k++) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); el.innerHTML = `<rect x="-34" y="-15" width="68" height="30" rx="15" fill="${TOK[t][1]}"/><text y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#06201c">${TOK[t][0]}</text>`; g.appendChild(el); toks.push({ el, path: $('p_' + p), off: (i * .13 + k * .5) % 1 }); } });
-  const t0 = performance.now();
-  const step = now => { const t = (now - t0) / 4200; toks.forEach(o => { const L = o.path.getTotalLength(), u = (t + o.off) % 1, pt = o.path.getPointAtLength(u * L); o.el.setAttribute('transform', `translate(${pt.x} ${pt.y})`); o.el.setAttribute('opacity', Math.min(1, Math.min(u, 1 - u) * 6)); }); raf = requestAnimationFrame(step); };
-  raf = requestAnimationFrame(step);
-}
-
-// ---------- 2 · experiment del pot ----------
-const POT = { pred: null, h: 0, run: false };
-function pot() {
-  cancelAnimationFrame(raf);
-  const o2 = (light, h) => light ? 21 + 2 * h / 6 : 21 - 1 * h / 6;
-  const jar = (x, light) => {
-    const v = o2(light, POT.h);
-    return `<g transform="translate(${x} 0)">
-      ${light ? `<circle cx="150" cy="70" r="30" fill="#ffd25e"/><path d="M120 110 l-20 60 M150 110 v60 M180 110 l20 60" stroke="#ffd25e" stroke-width="4" opacity=".7"/>` : `<rect x="40" y="40" width="220" height="460" rx="20" fill="#000" opacity=".55"/>`}
-      <rect x="60" y="180" width="180" height="260" rx="26" fill="#bde3ff" fill-opacity=".08" stroke="#9fd0e8" stroke-width="4"/><rect x="50" y="168" width="200" height="18" rx="6" fill="#9fd0e8"/>
-      <rect x="95" y="390" width="110" height="46" rx="8" fill="#8a5a3c"/>
-      <path d="M150 392 C150 340 150 300 150 260" stroke="#3b8f3f" stroke-width="7" fill="none"/>
-      ${[[-1, 320], [1, 300], [-1, 280], [1, 262]].map(([s, y]) => `<ellipse cx="${150 + s * 28}" cy="${y}" rx="30" ry="12" transform="rotate(${s * -25} ${150 + s * 28} ${y})" fill="${light ? '#55d15a' : '#3a7a3e'}"/>`).join('')}
-      <text x="150" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">${light ? 'A la llum' : 'A les fosques'}</text>
-      <text x="150" y="525" text-anchor="middle" font-size="44" font-weight="700" fill="${v > 21.01 ? '#3ddc97' : v < 20.99 ? '#ff6b6b' : '#e6f6f3'}">${v.toFixed(1)} %</text>
-      <text x="150" y="552" text-anchor="middle" font-size="15" fill="#93b9b2">oxigen dins del pot</text></g>`;
-  };
-  sv.innerHTML = `${jar(110, true)}${jar(490, false)}<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">Temps: ${POT.h.toFixed(1)} h de 6 h</text>`;
-}
-function runPot() {
-  if (POT.run) return; if (!POT.pred) { toast('Primer fes la teva predicció'); return; }
-  POT.run = true; POT.h = 0; const t0 = performance.now();
-  const step = now => { POT.h = Math.min(6, (now - t0) / 700); pot(); if (POT.h < 6) raf = requestAnimationFrame(step); else { POT.run = false; tick('pot'); panel(); } };
-  raf = requestAnimationFrame(step);
-}
-
-// ---------- 3 · equacions ----------
-const EQ = {
-  foto: { nom: 'Fotosíntesi', on: 'als cloroplasts', a: ['diòxid de carboni', 'aigua', 'llum'], b: ['glucosa', 'oxigen'] },
-  resp: { nom: 'Respiració cel·lular', on: 'als mitocondris', a: ['glucosa', 'oxigen'], b: ['diòxid de carboni', 'aigua', 'energia'] },
-};
-const F = { foto: { a: [null, null, null], b: [null, null] }, resp: { a: [null, null], b: [null, null, null] }, cur: 'foto', pick: null, st: {} };
-const BANK = shuffle(['diòxid de carboni', 'aigua', 'llum', 'glucosa', 'oxigen', 'energia', 'nitrogen', 'sals minerals']);
-function eqDraw() {
-  cancelAnimationFrame(raf);
-  sv.innerHTML = `<g><ellipse cx="200" cy="300" rx="150" ry="95" fill="#3fc14f" fill-opacity=".35" stroke="#8ff09a" stroke-width="4"/><text x="200" y="306" text-anchor="middle" font-size="28" font-weight="700" fill="#8ff09a">Fotosíntesi</text>
-    <rect x="560" y="245" width="250" height="110" rx="55" fill="#ff8a4c" fill-opacity=".35" stroke="#ffc08a" stroke-width="4"/><text x="685" y="306" text-anchor="middle" font-size="28" font-weight="700" fill="#ffc08a">Respiració</text>
-    <path d="M360 260 C 440 200 500 200 556 250" stroke="#ffb347" stroke-width="6" fill="none"/><text x="455" y="200" text-anchor="middle" font-size="18" fill="#ffb347">glucosa + oxigen</text>
-    <path d="M556 350 C 500 400 440 400 360 340" stroke="#5fb6ff" stroke-width="6" fill="none"/><text x="455" y="425" text-anchor="middle" font-size="18" fill="#5fb6ff">diòxid de carboni + aigua</text>
-    <text x="450" y="540" text-anchor="middle" font-size="20" fill="#cfe6e2">Són processos oposats: un guarda l'energia a la glucosa i l'altre l'allibera.</text></g>`;
-}
-function eqPanel() {
-  const box = k => { const e = EQ[k], f = F[k], st = F.st[k]; const sl = (side, i) => { const v = f[side][i]; const cls = st ? (st[side][i] ? 'ok' : 'ko') : (v ? 'f' : ''); return `<span class="slot ${cls}" data-k="${k}" data-s="${side}" data-i="${i}">${v || '?'}</span>`; };
-    return `<div class="eqbox ${F.cur === k ? 'on' : ''}" data-eq="${k}"><h3>${e.nom} <small style="color:var(--mu);font-weight:400;font-size:14px">${e.on}</small></h3><div class="eq">${f.a.map((_, i) => (i ? '+' : '') + sl('a', i)).join('')}<span>→</span>${f.b.map((_, i) => (i ? '+' : '') + sl('b', i)).join('')}</div></div>`; };
-  return `<p class="lead">Toca una paraula i després un buit. Pots fer servir la mateixa paraula a les dues equacions.</p><div class="row">${BANK.map(w => `<button class="chipb ${F.pick === w ? 'sel' : ''}" data-w="${w}">${w}</button>`).join('')}</div>${box('foto')}${box('resp')}<button class="btn pri" id="chk">Comprova</button>`;
-}
-function eqBind() {
-  const s = $('side');
-  s.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { F.pick = F.pick === b.dataset.w ? null : b.dataset.w; panel(); });
-  s.querySelectorAll('.slot').forEach(sl => sl.onclick = e => { e.stopPropagation(); const { k, s: side, i } = sl.dataset; F.st[k] = null; F[k][side][i] = F.pick || null; F.pick = null; panel(); });
-  $('chk').onclick = () => {
-    ['foto', 'resp'].forEach(k => { const e = EQ[k], f = F[k]; const chk = (side) => { const want = [...e[side]]; return f[side].map(v => { const j = want.indexOf(v); if (j >= 0) { want.splice(j, 1); return true; } return false; }); }; F.st[k] = { a: chk('a'), b: chk('b') }; if ([...F.st[k].a, ...F.st[k].b].every(Boolean)) tick(k); });
-    panel();
+{ // fons: la foto del laboratori, desenfocada
+  const img = new Image(); img.src = '../../assets/img/t4_sala3.jpg';
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * img.height / img.width);
+    const g = cv.getContext('2d'); g.filter = 'blur(12px) brightness(.4) saturate(.8)'; g.drawImage(img, -20, -20, cv.width + 40, cv.height + 40);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+    const ia = img.width / img.height, fit = () => { const a = innerWidth / innerHeight; if (a > ia) { t.repeat.set(1, ia / a); t.offset.set(0, (1 - ia / a) / 2); } else { t.repeat.set(a / ia, 1); t.offset.set((1 - a / ia) / 2, 0); } };
+    fit(); addEventListener('resize', fit);
   };
 }
+const hemi = new THREE.HemisphereLight(0xd6f3ff, 0x2a3432, .8); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff2dc, 2.2); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: .5, far: 30 }); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+scene.add(key); scene.add(key.target);
+const rim = new THREE.DirectionalLight(0x6fe0ff, 1.2); rim.position.set(-5, 3, -5); scene.add(rim);
 
-// ---------- panell ----------
-function panel() {
-  const s = $('side');
-  if (mode === 'fab') {
-    $('shT').textContent = 'La fàbrica d\'energia';
-    const I = { chl: ['Cloroplast', '#8ff09a', 'Amb l\'energia de la llum, la clorofil·la fabrica glucosa a partir de diòxid de carboni i aigua. Allibera oxigen.'], mit: ['Mitocondri', '#ffc08a', 'La glucosa reacciona amb l\'oxigen i s\'allibera energia. Es desprenen diòxid de carboni i aigua. Passa de dia i de nit.'] }[info];
-    s.innerHTML = `<p class="big" style="color:${dia ? '#ffd25e' : '#cfd8ff'}">${dia ? 'És de dia' : 'És de nit'}</p><p class="lead">${dia ? 'La planta fa la fotosíntesi i respira alhora. Allibera <b>més oxigen del que consumeix</b>.' : 'Sense llum no hi ha fotosíntesi. La planta <b>només respira</b>: consumeix una mica d\'oxigen i gasta les reserves.'}</p>
-      <button class="btn pri" id="dn2">${dia ? 'Fes que sigui de nit' : 'Fes que sigui de dia'}</button>
-      ${I ? `<div class="rec" style="border-color:${I[1]}"><b style="color:${I[1]}">${I[0]}</b><br>${I[2]}</div>` : '<p style="color:var(--mu);margin:0">Toca el cloroplast o el mitocondri per saber què fan.</p>'}
-      <div class="rec"><b>Recorda:</b> les plantes tenen cloroplasts <b>i</b> mitocondris. Respiren sempre, també de dia.</div>${tasksHtml()}`;
-    $('dn2').onclick = () => $('dn').dispatchEvent(new MouseEvent('click'));
-  } else if (mode === 'pot') {
-    $('shT').textContent = 'L\'experiment del pot';
-    const fet = POT.h >= 6;
-    s.innerHTML = `<p class="lead">La Fàtima posa dues plantes iguals en pots tancats: un a la llum i l'altre a les fosques. Al cap de 6 hores mesura l'oxigen.</p>
-      <div class="k">La teva predicció: on augmentarà l'oxigen?</div><div class="row">${[['llum', 'Al pot de la llum'], ['fosc', 'Al de les fosques'], ['cap', 'A cap dels dos']].map(([k, n]) => `<button class="pill ${POT.pred === k ? 'on' : ''}" data-p="${k}" ${POT.run || fet ? 'disabled' : ''}>${n}</button>`).join('')}</div>
-      <button class="btn pri" id="run" ${POT.run ? 'disabled' : ''}>${fet ? 'Torna-ho a fer' : 'Engega l\'experiment'}</button>
-      ${fet ? `<div class="rec" style="border-color:${POT.pred === 'llum' ? 'var(--gr)' : 'var(--rd)'}"><b style="color:${POT.pred === 'llum' ? 'var(--gr)' : 'var(--rd)'}">${POT.pred === 'llum' ? 'Predicció correcta!' : 'La predicció no era correcta'}</b><br>A la llum l'oxigen puja del 21 % al 23 % per la fotosíntesi. A les fosques baixa al 20 %: la planta només respira.</div>` : ''}
-      <div class="rec"><b>Recorda:</b> l'única diferència entre els pots és la llum. És la variable que es canvia.</div>${tasksHtml()}`;
-    s.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { POT.pred = b.dataset.p; panel(); });
-    $('run').onclick = () => { if (fet) { POT.h = 0; POT.pred = null; pot(); panel(); return; } runPot(); panel(); };
-  } else {
-    $('shT').textContent = 'Les equacions';
-    s.innerHTML = eqPanel() + tasksHtml(); eqBind();
+const W = new THREE.Group(); scene.add(W);
+const mats = {}, parts = {};
+const grain = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 150 + Math.random() * 70; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+})();
+function M(part, o) { const m = new THREE.MeshPhysicalMaterial(Object.assign({ roughness: .45 }, o)); if (part) (mats[part] = mats[part] || []).push(m); return m; }
+function mesh(part, geo, o, parent = W) {
+  const m = new THREE.Mesh(geo, o.isMaterial ? o : M(part, o)); m.castShadow = true; m.receiveShadow = true;
+  m.userData.part = part; if (part) (parts[part] = parts[part] || []).push(m); parent.add(m); return m;
+}
+const nz = (x, y, z, s) => (Math.sin(x + s * 1.3) * Math.sin(y * 1.13 + s * 2.1) * Math.sin(z * .97 + s * .7) + .5 * Math.sin(x * 2.1 + y * 1.7 + s) * Math.sin(z * 2.3 - y * .9 + s * 1.9)) / 1.5;
+function organic(geo, amp = 0, f = 1, seed = 1) {
+  geo.deleteAttribute('uv'); geo.deleteAttribute('normal'); geo = mergeVertices(geo); geo.computeVertexNormals();
+  const p = geo.attributes.position, n = geo.attributes.normal;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = amp * nz(x * f, y * f, z * f, seed); p.setXYZ(i, x + n.getX(i) * k, y + n.getY(i) * k, z + n.getZ(i) * k); }
+  geo.computeVertexNormals(); return geo;
+}
+const V = (...a) => new THREE.Vector3(...a);
+const AREA = { plant: V(0, 0, 0), micro: V(-12, 0, 0), rel: V(12, 0, 0), rep: V(24, 0, 0) };
+
+/* taula llarga */
+mesh(null, new RoundedBoxGeometry(46, .4, 7, 3, .06), { color: 0x39413f, roughness: .5, roughnessMap: grain, clearcoat: .4 }).position.set(6, -.2, .2);
+
+/* ───────── 1 · NUTRICIÓ: la planta i el sol ───────── */
+const leafTex = (() => {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#3d8f2f'); gr.addColorStop(.5, '#56b043'); gr.addColorStop(1, '#3d8f2f'); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+  g.strokeStyle = 'rgba(210,240,160,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 64); g.lineTo(256, 64); g.stroke();
+  g.lineWidth = 1.4; g.strokeStyle = 'rgba(200,235,150,.55)';
+  for (let x = 20; x < 240; x += 22) { g.beginPath(); g.moveTo(x, 64); g.quadraticCurveTo(x + 18, 40, x + 34, 8); g.stroke(); g.beginPath(); g.moveTo(x, 64); g.quadraticCurveTo(x + 18, 88, x + 34, 120); g.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+function leafGeo(L = .7, Wd = .26, curl = .12) {
+  const g = new THREE.PlaneGeometry(1, 1, 24, 10), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const u = p.getX(i) + .5, v = p.getY(i) * 2, w = Math.pow(Math.sin(Math.PI * Math.min(.999, u * .96 + .02)), .75) * Wd;
+    p.setXYZ(i, u * L, v * w, -curl * u * u * L + .06 * v * v * w * 4);
   }
+  g.computeVertexNormals(); return g;
 }
-function draw() { if (mode === 'fab') fab(); else if (mode === 'pot') pot(); else eqDraw(); panel(); }
-T.vist.add('d'); draw();
+const PL = new THREE.Group(); W.add(PL);
+{
+  const prof = [[0, 0], [.3, 0], [.33, .05], [.42, .6], [.47, .62], [.47, .7], [.43, .7], [.38, .63], [0, .63]].map(([x, y]) => new THREE.Vector2(x, y));
+  mesh('test', new THREE.LatheGeometry(prof, 48), { color: 0xb5603a, roughness: .85, roughnessMap: grain, bumpMap: grain, bumpScale: .8 }, PL);
+  mesh('arrels', new THREE.CylinderGeometry(.4, .4, .02, 40), { color: 0x3b2a1e, roughness: 1, bumpMap: grain, bumpScale: 2 }, PL).position.y = .64;
+  const stem = new THREE.CatmullRomCurve3([V(0, .64, 0), V(.03, 1.1, .02), V(-.02, 1.6, -.02), V(.02, 2.05, 0)]);
+  mesh('tija', new THREE.TubeGeometry(stem, 40, .035, 10), { color: 0x4f8f2e, roughness: .55 }, PL);
+  const lg = leafGeo(), lm = M('fulla', { map: leafTex, side: THREE.DoubleSide, roughness: .5, sheen: .6, sheenColor: 0xd8ffb0, clearcoat: .3 });
+  [[1.0, 0], [1.2, 2.3], [1.4, 4.4], [1.55, 1.2], [1.72, 3.4], [1.88, 5.4], [2.02, .6]].forEach(([h, a], i) => {
+    const s = 1.05 - i * .07, P = stem.getPointAt(Math.min(1, (h - .64) / 1.42));
+    const g = new THREE.Group(); g.position.copy(P); g.rotation.y = a; PL.add(g);
+    const lf = mesh('fulla', lg, lm, g); lf.scale.setScalar(s); lf.rotation.z = .35 - i * .03; lf.rotation.x = -.15;
+  });
+}
+const LEAVES = parts.fulla;
+// sol i lluna
+const SUNC = V(0, .2, -2.2), SUNR = 2.9;
+const sunM = mesh('sol', new THREE.SphereGeometry(.42, 32, 16), new THREE.MeshBasicMaterial({ color: 0xfff1b0 }));
+sunM.castShadow = false;
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,240,180,1)'); gr.addColorStop(.3, 'rgba(255,200,90,.5)'); gr.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sunGlow.scale.setScalar(2.2); sunM.add(sunGlow);
+const moon = mesh(null, new THREE.SphereGeometry(.28, 32, 16), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true })); moon.position.set(-3.2, 3.6, -3); moon.castShadow = false;
+let sunA = .9, dayF = 1;
+function setSun(a) {
+  sunA = Math.max(-.5, Math.min(Math.PI + .5, a));
+  sunM.position.set(SUNC.x + Math.cos(sunA) * SUNR, SUNC.y + Math.sin(sunA) * SUNR, SUNC.z);
+  dayF = Math.max(0, Math.min(1, (Math.sin(sunA) - .12) / .3));
+  key.position.copy(sunM.position).add(V(0, 0, 4)); key.target.position.set(0, 1, 0);
+  key.intensity = .15 + 2.1 * dayF; hemi.intensity = .25 + .6 * dayF; scene.backgroundIntensity = .45 + .55 * dayF;
+  moon.material.opacity = 1 - dayF; moon.visible = dayF < .95;
+}
+setSun(.9);
+// gasos: partícules que entren i surten de les fulles
+const leafPts = () => LEAVES.map(l => { const v = V(.35, 0, 0); l.localToWorld(v); return v; });
+function stream(color, r, n) { const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 2), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .5, roughness: .3, transparent: true }), n); im.castShadow = false; im.userData.seeds = Array.from({ length: n }, () => [Math.random(), Math.random(), Math.random(), Math.random()]); W.add(im); return im; }
+const GAS = { co2: stream(0xb8c2c8, .045, 40), o2: stream(0x8fe8ff, .04, 40), h2o: stream(0x3d8dff, .03, 30) };
+const TAGS = {};
+for (const [k, html, col] of [['co2', 'CO<sub>2</sub>', '#c9d2d6'], ['o2', 'O<sub>2</sub>', '#8fe8ff'], ['h2o', 'Aigua', '#5aaeff'], ['llum', 'Llum', '#ffd36b']]) {
+  const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); TAGS[k] = { e, at: null };
+}
+const dummy = new THREE.Object3D();
+function runGas(t) {
+  const on = gasOn && W.visible, lp = on ? leafPts() : null, day = dayF > .5;
+  for (const k in GAS) {
+    const im = GAS[k]; im.visible = on && (k !== 'h2o' || day); if (!im.visible) continue;
+    im.userData.seeds.forEach((s, i) => {
+      const u = (t * .16 + s[0]) % 1, L = lp[Math.floor(s[1] * lp.length)];
+      const out = JAR.visible ? V(Math.cos(s[2] * 6.28) * .62, .9 + s[3] * 1.5, Math.sin(s[2] * 6.28) * .62) : V(Math.cos(s[2] * 6.28) * 2.2, 1.0 + s[3] * 1.6, Math.sin(s[2] * 6.28) * 1.6 + .3);
+      let p;
+      if (k === 'h2o') { const k2 = Math.min(1, u * 1.4); p = k2 < .6 ? V(0, .64 + k2 / .6 * 1.0, 0) : V(0, 1.64, 0).lerp(L, (k2 - .6) / .4); }
+      else { const inward = (k === 'co2') === day; p = inward ? out.clone().lerp(L, u) : L.clone().lerp(out, u); }
+      dummy.position.copy(p); const sc = Math.sin(u * Math.PI); dummy.scale.setScalar(.3 + sc); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+  }
+  const show = (k, v, p) => { TAGS[k].at = v ? p : null; };
+  show('co2', on, day ? V(-1.6, 2.2, .3) : V(1.7, 2.3, .3)); show('o2', on, day ? V(1.7, 2.3, .3) : V(-1.6, 2.2, .3)); show('h2o', on && day, V(.35, .95, .4)); show('llum', on && day && W.visible, sunM.position.clone().add(V(0, -.75, 0)));
+}
+let gasOn = false;
+
+/* ───────── 2 · DINS LA FULLA: cloroplast i mitocondri ───────── */
+const MI = new THREE.Group(); MI.position.copy(AREA.micro); W.add(MI);
+{
+  const ch = new THREE.Group(); ch.position.set(-1.25, 1.5, 0); MI.add(ch);
+  mesh('cloroplast', organic(new THREE.SphereGeometry(1, 64, 32), .03, 4, 2).scale(1.15, .62, .75), { color: 0x47c23a, transparent: true, opacity: .55, roughness: .2, clearcoat: 1, sheen: .8, sheenColor: 0xd0ffa0, depthWrite: false }, ch).castShadow = false;
+  const disc = new THREE.CylinderGeometry(.13, .13, .045, 24), gr = [];
+  for (let s = 0; s < 6; s++) for (let k = 0; k < 6; k++) gr.push(disc.clone().translate(-.65 + s * .26, -.12 + k * .05, (s % 2 ? .15 : -.15)));
+  mesh('cloroplast', mergeGeometries(gr), { color: 0x1f8a28, roughness: .4, emissive: 0x0c5a10, emissiveIntensity: .5 }, ch);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.25, .9, 3, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  beam.position.set(0, 1.8, 0); ch.add(beam); MI.userData.beam = beam;
+  const mi = new THREE.Group(); mi.position.set(1.35, 1.45, 0); mi.rotation.z = .25; MI.add(mi);
+  mesh('mitocondri', organic(new THREE.CapsuleGeometry(.5, 1.1, 12, 32).rotateZ(Math.PI / 2), .03, 5, 4), { color: 0xff8a4c, transparent: true, opacity: .5, roughness: .25, clearcoat: 1, depthWrite: false }, mi).castShadow = false;
+  const cr = []; for (let k = 0; k < 7; k++) cr.push(new THREE.BoxGeometry(.05, .62, .7).translate(-.6 + k * .2, (k % 2 ? .12 : -.12), 0));
+  mesh('mitocondri', mergeGeometries(cr), { color: 0xffc07a, roughness: .45, emissive: 0x7a2a08, emissiveIntensity: .4 }, mi);
+  // plataformes
+  for (const x of [-1.25, 1.35]) { const p = mesh(null, new THREE.CylinderGeometry(.9, 1, .12, 48), { color: 0x1a2a2c, roughness: .4, clearcoat: .8 }, MI); p.position.set(x, .06, 0); const ring = new THREE.Mesh(new THREE.TorusGeometry(.92, .02, 8, 64), new THREE.MeshBasicMaterial({ color: x < 0 ? 0x5fe06a : 0xffa060 })); ring.rotation.x = Math.PI / 2; ring.position.set(x, .13, 0); MI.add(ring); }
+}
+const MGAS = { glu: stream(0xffd23f, .06, 14), mo2: stream(0x8fe8ff, .045, 14), mco2: stream(0xb8c2c8, .05, 14), sp: stream(0xfff2a0, .03, 26) };
+function runMicro(t) {
+  const on = MI.visible && microOn;
+  for (const k in MGAS) {
+    const im = MGAS[k]; im.visible = on; if (!on) continue;
+    im.userData.seeds.forEach((s, i) => {
+      const u = (t * .22 + s[0]) % 1; let p;
+      if (k === 'sp') { const a = s[1] * 6.28 + t * 2, r = .7 + .5 * ((t * 1.5 + s[2]) % 1); p = V(AREA.micro.x + 1.35 + Math.cos(a) * r, 1.45 + Math.sin(a * 1.3) * r * .6, Math.sin(a) * r * .5); }
+      else {
+        const a = V(AREA.micro.x - .35, 1.6, 0), b = V(AREA.micro.x + .7, 1.6, 0), up = k !== 'mco2';
+        p = up ? a.clone().lerp(b, u).add(V(0, .55 * Math.sin(u * Math.PI) + (k === 'glu' ? .15 : -.05), (s[1] - .5) * .4)) : b.clone().lerp(a, u).add(V(0, -.55 * Math.sin(u * Math.PI) - .1, (s[1] - .5) * .4));
+      }
+      dummy.position.copy(p); dummy.scale.setScalar(k === 'sp' ? (Math.sin(t * 9 + s[3] * 9) > .3 ? 1 : .2) : .6 + .6 * Math.sin(u * Math.PI)); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+  }
+  TAGS.glu = TAGS.glu || mkTag('Glucosa + O<sub>2</sub> →', '#ffd23f'); TAGS.back = TAGS.back || mkTag('← CO<sub>2</sub> + aigua', '#c9d2d6'); TAGS.en = TAGS.en || mkTag('⚡ Energia', '#ffe58a');
+  TAGS.glu.at = on ? V(AREA.micro.x + .15, 2.45, 0) : null; TAGS.back.at = on ? V(AREA.micro.x + .15, .85, 0) : null; TAGS.en.at = on ? V(AREA.micro.x + 1.4, 2.4, 0) : null;
+  TAGS.llum.at = on ? V(AREA.micro.x - 1.25, 3.3, 0) : TAGS.llum.at;
+}
+function mkTag(html, col) { const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); return { e, at: null }; }
+let microOn = true;
+
+/* ───────── 3 · RELACIÓ: el despertador ───────── */
+const RL = new THREE.Group(); RL.position.copy(AREA.rel); W.add(RL);
+const CLK = new THREE.Group(); CLK.position.set(-2.1, 0, .2); RL.add(CLK);
+{
+  const red = { color: 0xc23a2e, metalness: .55, roughness: .3, clearcoat: 1 }, chrome = { color: 0xe4e9ed, metalness: 1, roughness: .15 };
+  mesh('despertador', new THREE.CylinderGeometry(.42, .42, .26, 48).rotateX(Math.PI / 2), red, CLK).position.y = .62;
+  mesh('despertador', new THREE.CylinderGeometry(.36, .36, .02, 48).rotateX(Math.PI / 2), { color: 0xfbf8f0, roughness: .6 }, CLK).position.set(0, .62, .135);
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; mesh('despertador', new THREE.BoxGeometry(.02, .06, .01), { color: 0x222 }, CLK).position.set(Math.sin(a) * .3, .62 + Math.cos(a) * .3, .15); }
+  const h1 = mesh('despertador', new THREE.BoxGeometry(.025, .2, .01), { color: 0x111 }, CLK); h1.geometry.translate(0, .1, 0); h1.position.set(0, .62, .155); h1.rotation.z = -.6;
+  const h2 = mesh('despertador', new THREE.BoxGeometry(.018, .27, .01), { color: 0x111 }, CLK); h2.geometry.translate(0, .13, 0); h2.position.set(0, .62, .16); h2.rotation.z = 1.9;
+  for (const s of [-1, 1]) {
+    const b = mesh('despertador', new THREE.SphereGeometry(.18, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), chrome, CLK); b.position.set(s * .26, 1.02, 0); b.rotation.z = -s * .5;
+    const l = mesh('despertador', new THREE.CylinderGeometry(.025, .035, .22, 12), chrome, CLK); l.position.set(s * .24, .28, 0); l.rotation.z = s * .4;
+  }
+  mesh('despertador', new THREE.BoxGeometry(.06, .14, .04), chrome, CLK).position.set(0, 1.08, 0);
+}
+const RCP = new THREE.Group(); RCP.position.set(-.75, 1.35, 0); RL.add(RCP);
+mesh('receptor', organic(new THREE.IcosahedronGeometry(.3, 6), .05, 5, 3).scale(1, 1.3, 1), { color: 0xf3a7b8, roughness: .35, clearcoat: .8, sheen: .6 }, RCP);
+for (let k = 0; k < 9; k++) { const c = mesh('receptor', new THREE.CylinderGeometry(.012, .016, .26, 6), { color: 0xffd6e0 }, RCP); c.position.set(-.12 + (k % 3) * .12, .45, -.1 + Math.floor(k / 3) * .1); c.rotation.z = (k % 3 - 1) * .25; }
+const BR = new THREE.Group(); BR.position.set(.75, 2.0, -.2); RL.add(BR);
+mesh('cervell', organic(new THREE.IcosahedronGeometry(.55, 24), .045, 15, 7).scale(1.25, .85, 1), { color: 0xe9a3ab, roughness: .45, clearcoat: .5, sheen: .5, sheenColor: 0xffd0d8 }, BR);
+const MU = new THREE.Group(); MU.position.set(2.25, .95, 0); MU.rotation.z = 1.1; RL.add(MU);
+{
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
+  g.fillStyle = '#b8372f'; g.fillRect(0, 0, 256, 64); for (let x = 0; x < 256; x += 4) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,15,15' : '230,110,100'},${.25 + Math.random() * .3})`; g.fillRect(x, 0, 2, 64); }
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(3, 1);
+  const prof = []; for (let i = 0; i <= 24; i++) { const y = -.62 + i / 24 * 1.24; prof.push(new THREE.Vector2(.045 + .27 * Math.pow(Math.cos(y / .62 * Math.PI / 2), 1.3), y)); }
+  mesh('muscul', new THREE.LatheGeometry(prof, 48), { map: tx, roughness: .4, clearcoat: .7, sheen: .5, sheenColor: 0xff9a8a, bumpMap: tx, bumpScale: 1 }, MU);
+  for (const s of [-1, 1]) { const t = mesh('muscul', new THREE.CylinderGeometry(.03, .05, .22, 12), { color: 0xf2ebdc, roughness: .4, clearcoat: .5 }, MU); t.position.y = s * .72; }
+}
+const NERVE = new THREE.CatmullRomCurve3([V(-.75, 1.7, 0), V(-.2, 2.4, -.1), V(.75, 2.0, -.2), V(1.6, 2.1, -.1), V(2.2, 1.45, 0)].map(v => v.add(AREA.rel)));
+mesh('nervi', new THREE.TubeGeometry(NERVE, 120, .035, 8), { color: 0xf3e2a8, roughness: .4, emissive: 0x332200, emissiveIntensity: .2 });
+const pulse = mesh(null, new THREE.SphereGeometry(.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff3a0 })); pulse.visible = false; pulse.castShadow = false;
+const waves = []; for (let k = 0; k < 3; k++) { const w = new THREE.Mesh(new THREE.TorusGeometry(.3, .015, 8, 48, Math.PI * .7), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true })); w.rotation.z = -Math.PI * .35; w.visible = false; RL.add(w); waves.push(w); }
+let ringing = false;
+async function travel(a, b, ms = 700) { pulse.visible = true; await tween(ms, k => pulse.position.copy(NERVE.getPointAt(a + (b - a) * k))); pulse.visible = false; }
+async function contract() { await tween(350, k => { const s = 1 - .22 * Math.sin(k * Math.PI); MU.scale.set(1 + (1 - s) * .9, s, 1 + (1 - s) * .9); }); }
+
+/* ───────── 4 · REPRODUCCIÓ ───────── */
+const RP = new THREE.Group(); RP.position.copy(AREA.rep); W.add(RP);
+const REPX = { bacteri: -2.85, llevat: -.95, maduixera: .95, sexual: 2.85 };
+const REP = {};
+for (const k in REPX) {
+  const g = new THREE.Group(); g.position.set(REPX[k], 0, 0); g.scale.setScalar(1.35); RP.add(g); REP[k] = g;
+  mesh(k, new THREE.CylinderGeometry(.62, .68, .14, 48), { color: 0x1a2a2c, roughness: .35, clearcoat: .8 }, g).position.y = .07;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.64, .018, 8, 64), new THREE.MeshBasicMaterial({ color: 0x2fd3c0 })); ring.rotation.x = Math.PI / 2; ring.position.y = .145; g.add(ring);
+}
+{ // bacteri: dues meitats que se separen
+  const g = REP.bacteri, mk = () => { const m = mesh('bacteri', organic(new THREE.CapsuleGeometry(.13, .32, 10, 24).rotateZ(Math.PI / 2), .01, 8, 2), { color: 0x7fb8e8, roughness: .3, clearcoat: 1, transparent: true, opacity: .85 }, g); m.position.y = .5; return m; };
+  g.userData.a = mk(); g.userData.b = mk();
+  g.userData.play = async () => { const { a, b } = g.userData; await tween(1600, k => { const s = Math.min(1, k * 1.6); a.position.x = -.24 * s; b.position.x = .24 * s; a.scale.x = b.scale.x = .75 + .25 * k; a.position.y = b.position.y = .5; }); };
+  g.userData.reset = () => { const { a, b } = g.userData; a.position.x = b.position.x = 0; a.scale.x = b.scale.x = 1.4; };
+}
+{ // llevat: un brot que creix i se separa
+  const g = REP.llevat, mo = mesh('llevat', organic(new THREE.SphereGeometry(.24, 32, 16), .015, 9, 3), { color: 0xf0dcae, roughness: .5, clearcoat: .5 }, g); mo.position.y = .45;
+  const bud = mesh('llevat', new THREE.SphereGeometry(.15, 32, 16), { color: 0xf3e3bd, roughness: .5, clearcoat: .5 }, g); g.userData.bud = bud;
+  g.userData.play = async () => { await tween(1800, k => { const s = Math.min(1, k * 1.5), d = k > .7 ? (k - .7) / .3 : 0; bud.scale.setScalar(.05 + .95 * s); bud.position.set(.22 + .12 * s + .25 * d, .55 + .05 * s, 0); }); };
+  g.userData.reset = () => { bud.scale.setScalar(.05); bud.position.set(.22, .55, 0); };
+}
+{ // maduixera amb estoló
+  const g = REP.maduixera, lg = leafGeo(.32, .14, .05), lm = M('maduixera', { map: leafTex, side: THREE.DoubleSide, roughness: .5, sheen: .5 });
+  const crown = new THREE.Group(); crown.position.set(-.25, .15, 0); g.add(crown);
+  for (let k = 0; k < 6; k++) { const l = mesh('maduixera', lg, lm, crown); l.rotation.y = k * 1.05; l.rotation.z = .6; l.position.y = .05; }
+  const fr = mesh('maduixera', organic(new THREE.ConeGeometry(.08, .16, 16, 4).rotateX(Math.PI), .01, 20, 2), { color: 0xd8262c, roughness: .3, clearcoat: 1 }, crown); fr.position.set(.12, .02, .12);
+  const run = new THREE.CatmullRomCurve3([V(-.2, .18, 0), V(.05, .32, .05), V(.3, .2, 0)]);
+  const st = mesh('maduixera', new THREE.TubeGeometry(run, 30, .012, 6), { color: 0x6c9a3c }, g);
+  const baby = new THREE.Group(); baby.position.set(.32, .16, 0); g.add(baby);
+  for (let k = 0; k < 4; k++) { const l = mesh('maduixera', lg, lm, baby); l.rotation.y = k * 1.57; l.rotation.z = .7; l.scale.setScalar(.6); }
+  g.userData.play = async () => { await tween(1700, k => { st.scale.setScalar(Math.max(.01, Math.min(1, k * 2))); baby.scale.setScalar(Math.max(.01, (k - .45) / .55)); }); };
+  g.userData.reset = () => { st.scale.setScalar(.01); baby.scale.setScalar(.01); };
+}
+{ // sexual: espermatozoide + òvul → zigot
+  const g = REP.sexual, egg = mesh('sexual', organic(new THREE.SphereGeometry(.22, 32, 16), .008, 10, 5), { color: 0xffc3c8, transparent: true, opacity: .8, roughness: .25, clearcoat: 1, sheen: .6 }, g); egg.position.set(.1, .5, 0);
+  const nuc = mesh('sexual', new THREE.SphereGeometry(.07, 16, 12), { color: 0xb05a8c }, g); nuc.position.set(.1, .5, 0);
+  const sp = new THREE.Group(); g.add(sp);
+  mesh('sexual', new THREE.SphereGeometry(.045, 16, 12).scale(1.4, 1, 1), { color: 0xd8e4ff, roughness: .3 }, sp);
+  const tail = mesh('sexual', new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.05, 0, 0), V(-.15, .03, 0), V(-.25, -.03, 0), V(-.35, 0, 0)]), 20, .008, 5), { color: 0xd8e4ff }, sp);
+  const half = mesh('sexual', new THREE.SphereGeometry(.21, 32, 16), { color: 0xffc3c8, transparent: true, opacity: .8, roughness: .25, clearcoat: 1 }, g); half.visible = false;
+  g.userData.play = async () => {
+    await tween(1300, k => { sp.position.set(-.5 + .38 * k, .5 + .04 * Math.sin(k * 20), 0); tail.rotation.x = Math.sin(k * 40) * .4; });
+    sp.visible = false; nuc.material.color.set(0x7a2c7a);
+    await tween(900, k => { egg.scale.set(1 - .1 * k, 1, 1); egg.position.x = .1 - .11 * k; half.visible = true; half.position.set(.1 + .11 * k, .5, 0); half.scale.setScalar(.95); });
+  };
+  g.userData.reset = () => { sp.visible = true; sp.position.set(-.5, .5, 0); egg.scale.set(1, 1, 1); egg.position.x = .1; half.visible = false; nuc.material.color.set(0xb05a8c); };
+}
+Object.values(REP).forEach(g => g.userData.reset());
+
+/* campana per a l'experiment */
+const JAR = new THREE.Group(); W.add(JAR); JAR.visible = false;
+{
+  const prof = [new THREE.Vector2(.85, 0)]; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI / 2; prof.push(new THREE.Vector2(.85 * Math.cos(a) + .001, 2.3 + .55 * Math.sin(a))); }
+  const jm = mesh(null, new THREE.LatheGeometry(prof, 64), { color: 0xe8f6ff, transparent: true, opacity: .18, roughness: .03, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }, JAR); jm.castShadow = false;
+  mesh(null, new THREE.CylinderGeometry(.95, .95, .05, 64), { color: 0x2a3234, roughness: .3, clearcoat: .8 }, JAR).position.y = .02;
+  const mt = mesh('mesura', new RoundedBoxGeometry(.4, .28, .14, 3, .03), { color: 0x22292b, roughness: .4 }, JAR); mt.position.set(1.25, .14, .4);
+  const pr = mesh('mesura', new THREE.CylinderGeometry(.015, .015, .6, 8), { color: 0xc0c8cc, metalness: 1, roughness: .2 }, JAR); pr.position.set(.85, .4, .3); pr.rotation.z = .9;
+}
+
+/* ───────── informació ───────── */
+const INFO = {
+  sol: { n: 'Sol', d: "La llum del sol dona l'energia per fer la fotosíntesi." },
+  fulla: { n: 'Fulla', d: "Les fulles són verdes perquè les seves cèl·lules són plenes de cloroplasts. Aquí es fa la fotosíntesi." },
+  tija: { n: 'Tija', d: "Porta l'aigua des de les arrels fins a les fulles, i l'aliment fabricat a tota la planta." },
+  arrels: { n: 'Arrels', d: "Sota terra, xuclen l'aigua i les sals minerals del sòl." },
+  test: { n: 'Test', d: "El test amb terra on viu la planta." },
+  cloroplast: { n: 'Cloroplast', d: "Fotosíntesi: diòxid de carboni + aigua + llum → glucosa + oxigen. Només el tenen les plantes i les algues." },
+  mitocondri: { n: 'Mitocondri', d: "Respiració cel·lular: glucosa + oxigen → energia + diòxid de carboni + aigua. El tenen totes les cèl·lules eucariotes." },
+  despertador: { n: 'Estímul', d: "El so del despertador és l'estímul: un canvi que l'ésser viu pot captar." },
+  receptor: { n: 'Receptor', d: "Les cèl·lules receptores de l'orella capten el so i el converteixen en un missatge nerviós." },
+  nervi: { n: 'Nervi', d: "Els nervis porten els missatges com si fossin cables." },
+  cervell: { n: 'Sistema nerviós', d: "El cervell rep el missatge, l'interpreta i decideix la resposta." },
+  muscul: { n: 'Efector: múscul', d: "Els músculs reben l'ordre, es contrauen i el braç apaga el despertador." },
+  bacteri: { n: 'Bipartició', d: "El bacteri copia el seu ADN i es parteix en dos bacteris iguals. Reproducció asexual." },
+  llevat: { n: 'Gemmació', d: "Al llevat li surt un brot (gemma) que creix i se separa. Reproducció asexual." },
+  maduixera: { n: 'Estolons', d: "La maduixera fa tiges que arrelen i formen plantes noves idèntiques. Reproducció asexual." },
+  sexual: { n: 'Reproducció sexual', d: "Un espermatozoide i un òvul s'uneixen i formen un zigot. Hi ha dos progenitors i el fill és diferent de tots dos." },
+  mesura: { n: 'Mesurador d\'oxigen', d: "Mesura quant oxigen hi ha a l'aire de dins la campana." },
+};
+
+/* ───────── animació, càmera, etiquetes ───────── */
+const tw = [];
+const ease = k => 1 - Math.pow(1 - k, 3);
+function tween(ms, fn, e = ease) { return new Promise(res => tw.push({ t0: performance.now(), ms, fn, e, res })); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function camTo(target, dist, ms = 1000, dir) {
+  const t0 = controls.target.clone(), p0 = camera.position.clone();
+  const d = (dir || camera.position.clone().sub(controls.target)).clone().normalize();
+  const p1 = target.clone().addScaledVector(d, dist);
+  return tween(ms, k => { controls.target.lerpVectors(t0, target, k); camera.position.lerpVectors(p0, p1, k); });
+}
+const VIEWS = {
+  plant: { t: V(0, 1.35, 0), r: 2.0, dir: V(.3, .22, 1) },
+  micro: { t: V(-12, 1.55, 0), r: 2.7, dir: V(0, .18, 1) },
+  rel: { t: V(12.1, 1.25, 0), r: 2.7, dir: V(0, .15, 1) },
+  rep: { t: V(24, .55, 0), r: 2.9, dir: V(0, .32, 1) },
+};
+let area = 'plant';
+function goArea(a, ms = 1100, zoom = 1) { area = a; const v = VIEWS[a]; return camTo(v.t, fitDist(v.r) * zoom * (innerWidth <= 820 && a !== 'plant' ? 1.15 : 1), ms, v.dir); }
+function focusRep(k) { return camTo(V(AREA.rep.x + REPX[k], .6, 0), fitDist(1.45), 900, V(0, .35, 1)); }
+const pin = $('pin'), lbl = $('lbl');
+let pinAt = null, pinPart = null, lblAt = null;
+function anchorOf(part) {
+  if (part === 'sol') return sunM.position.clone();
+  if (part === 'fulla') { const v = V(.4, 0, 0); LEAVES[1].localToWorld(v); return v; }
+  W.updateMatrixWorld(true); const b = new THREE.Box3(); for (const m of parts[part]) b.expandByObject(m); return b.getCenter(new THREE.Vector3());
+}
+function showPin(part, txt = 'Toca') { pinPart = part; pinAt = anchorOf(part); pin.dataset.t = txt; pin.style.pointerEvents = part === 'sol' ? 'none' : ''; pin.style.display = 'block'; }
+function hidePin() { pinAt = null; pinPart = null; pin.style.display = 'none'; }
+function showLbl(part, at) { lblAt = at || anchorOf(part); lbl.textContent = INFO[part].n; lbl.style.display = 'block'; }
+function hideLbl() { lblAt = null; lbl.style.display = 'none'; }
+function place(el, p) {
+  const v = p.clone().project(camera);
+  if (v.z > 1 || Math.abs(v.x) > 1.2 || Math.abs(v.y) > 1.2) { el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
+  el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+}
+pin.onclick = () => pinPart && pinPart !== 'sol' && tapped(pinPart, pinAt);
+let glow = null;
+function setGlow(part) {
+  if (glow) for (const m of glow) { if (!m.emissive) continue; m.emissive.copy(m.userData.e0); m.emissiveIntensity = m.userData.i0; }
+  glow = part ? (mats[part] || []).filter(m => m.emissive) : null;
+  if (glow) for (const m of glow) { m.userData.e0 = m.userData.e0 || m.emissive.clone(); m.userData.i0 = m.userData.i0 ?? m.emissiveIntensity; m.emissive.set(0xffc65c); }
+}
+const ray = new THREE.Raycaster(), ndc = e => new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+let down = null, sunDrag = false;
+const sunPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -SUNC.z), hp = new THREE.Vector3();
+const sunMode = () => (phase === 0 && STEPS[si].sun) || (phase === 3 && oMode === 'plant');
+$('c').addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false;
+  if (!sunMode()) return;
+  ray.setFromCamera(ndc(e), camera);
+  const h = ray.intersectObject(W, true).find(h => h.object.userData.part);
+  const grab = (h && h.object.userData.part === 'sol') || (phase === 0 && STEPS[si].sun);
+  if (!grab) return;
+  e.stopImmediatePropagation(); e.preventDefault(); controls.enabled = false; sunDrag = true; $('c').setPointerCapture(e.pointerId); hidePin();
+}, true);
+$('c').addEventListener('pointermove', e => {
+  if (!sunDrag) return; ray.setFromCamera(ndc(e), camera);
+  if (ray.ray.intersectPlane(sunPlane, hp)) setSun(Math.atan2(hp.y - SUNC.y, hp.x - SUNC.x));
+  if (phase === 0) sunCheck();
+});
+$('c').addEventListener('pointerup', e => {
+  if (sunDrag) { sunDrag = false; controls.enabled = true; e.stopImmediatePropagation(); down = null; if (phase === 0) sunCheck(true); return; }
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { down = null; return; }
+  down = null; ray.setFromCamera(ndc(e), camera);
+  const h = ray.intersectObject(W, true).find(h => h.object.userData.part && INFO[h.object.userData.part]);
+  if (h) tapped(h.object.userData.part, h.point.clone());
+}, true);
+
+/* ───────── fase 1 · MIRA ───────── */
+const STEPS = [
+  { area: 'plant', t: "Tots els éssers vius fan tres funcions vitals: nutrició, relació i reproducció.", d: "Comencem per la <b style='color:var(--gr)'>nutrició</b>: d'on treuen l'energia les plantes?", btn: 'Comencem', intro: true },
+  { area: 'plant', sun: 'day', t: "Es fa de dia! Arrossega el sol cap amunt.", done: "De dia la planta fa la <b>fotosíntesi</b>: agafa <b>CO₂</b> de l'aire i <b>aigua</b> del sòl i, amb la llum, fabrica glucosa (el seu aliment). Allibera <b>oxigen</b>." },
+  { area: 'plant', touch: 'fulla', t: "Toca una fulla per veure què passa a dins." },
+  { area: 'micro', touch: 'cloroplast', t: "Dins de cada cèl·lula de la fulla: toca el cloroplast, la fàbrica verda." },
+  { area: 'micro', touch: 'mitocondri', t: "Ara toca el mitocondri, el taronja." },
+  { area: 'plant', sun: 'night', t: "Tornem a la planta. Arrossega el sol cap avall: fes que sigui de nit.", done: "De nit no hi ha fotosíntesi, però la planta continua <b>respirant</b> com tu: agafa oxigen i deixa anar CO₂." },
+  { area: 'plant', t: "Les plantes són <b>autòtrofes</b>: fabriquen el seu propi aliment.", d: "Els animals i els fongs són <b>heteròtrofs</b>: han de menjar altres éssers vius. Ara, la funció de <b style='color:var(--am)'>relació</b>.", btn: 'Relació →' },
+  { area: 'rel', touch: 'despertador', t: "Sona el despertador! Toca'l.", done: "El so és un <b>estímul</b>: un canvi a l'entorn. Què passa ara dins del teu cos?" },
+  { area: 'rel', seq: ['receptor', 'cervell', 'muscul'], t: "Segueix el missatge: toca, en ordre, qui respon." },
+  { area: 'rep', t: "Finalment, la <b style='color:var(--vi)'>reproducció</b>: fer descendents.", d: "N'hi ha d'<b>asexual</b> (un sol progenitor, fills idèntics) i de <b>sexual</b> (dos progenitors, fills diferents).", btn: 'Som-hi' },
+  { area: 'rep', all: ['bacteri', 'llevat', 'maduixera', 'sexual'], t: "Toca cada exemple per veure com es reprodueix." },
+  { area: 'rep', t: "Nutrició, relació i reproducció: les tres funcions vitals de tots els éssers vius.", d: "Ara et toca a tu fer els experiments.", btn: 'Anem als experiments →', act: () => { done.add(0); goPhase(1); } },
+];
+const SEQ_TXT = { receptor: "Les cèl·lules <b>receptores</b> de l'orella capten el so.", cervell: "El missatge viatja pel nervi fins al <b>sistema nerviós</b>, que decideix què fer.", muscul: "L'ordre arriba als <b>músculs</b> (efectors), que es contrauen: apagues el despertador!" };
+let phase = 0, si = 0, seqI = 0, busy = false, found = new Set();
+const card = $('card'), ck = $('ck'), ct = $('ct'), cd = $('cd'), chips = $('chips'), cb = $('cb');
+function setCD(h) { cd.innerHTML = h; cd.className = h ? 'on' : ''; }
+function step(i) {
+  si = i; const s = STEPS[i]; seqI = 0; found = new Set();
+  ck.textContent = `Mira · pas ${i + 1} de ${STEPS.length}`; ct.innerHTML = s.t; setCD(s.d || '');
+  chips.innerHTML = s.seq ? s.seq.map((p, k) => `<span data-p="${p}">${k + 1} · ${INFO[p].n}</span>`).join('') : s.all ? s.all.map(p => `<span data-p="${p}">${INFO[p].n}</span>`).join('') : '';
+  hideLbl(); hidePin(); setGlow(null); cb.hidden = true;
+  if (s.area !== area || i === 0) goArea(s.area);
+  gasOn = s.area === 'plant' && i > 0;
+  if (s.sun) { if (s.sun === 'day') setSun(.18); showPin('sol', 'Arrossega'); }
+  else if (s.touch) { showPin(s.touch); setGlow(s.touch); }
+  else if (s.seq) { showPin(s.seq[0]); setGlow(s.seq[0]); }
+  else if (s.all) { showPin(s.all[0]); }
+  else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; }
+  if (s.area === 'rep' && s.all) Object.values(REP).forEach(g => g.userData.reset());
+}
+function sunCheck(end) {
+  const s = STEPS[si]; if (!s.sun || !cb.hidden) return;
+  if ((s.sun === 'day' && dayF > .95) || (s.sun === 'night' && dayF < .02)) { hidePin(); setCD(`<b>✓</b> ${s.done}`); cb.hidden = false; cb.textContent = 'Següent'; }
+  else if (end) showPin('sol', 'Arrossega');
+}
+async function tapped(part, at) {
+  if (phase === 3) return obsTap(part, at);
+  if (phase === 1) return fesTap(part, at);
+  if (phase !== 0 || busy) { if (INFO[part]) showLbl(part, at); return; }
+  const s = STEPS[si]; showLbl(part, at);
+  if (s.touch === part) {
+    hidePin(); setGlow(null); busy = true;
+    if (part === 'despertador') ring(true);
+    setCD(`<b>✓ ${INFO[part].n}.</b> ${s.done || INFO[part].d}`);
+    if (part === 'fulla') { cb.hidden = false; cb.textContent = 'Entra a la fulla'; }
+    else { cb.hidden = false; cb.textContent = 'Següent'; }
+    busy = false;
+  } else if (s.seq) {
+    if (part !== s.seq[seqI]) { if (s.seq.includes(part)) setCD(`Encara no! Primer: <b style="color:var(--am)">${INFO[s.seq[seqI]].n.toLowerCase()}</b>.`); return; }
+    busy = true; hidePin(); setGlow(null); chips.querySelector(`[data-p="${part}"]`).className = 'ok';
+    if (part === 'receptor') await travel(0, .02, 200); if (part === 'cervell') await travel(0, .5, 800); if (part === 'muscul') { await travel(.5, 1, 800); await contract(); ring(false); }
+    setCD(`<b>✓ ${INFO[part].n}.</b> ${SEQ_TXT[part]}`); seqI++;
+    if (seqI < s.seq.length) { showPin(s.seq[seqI]); setGlow(s.seq[seqI]); } else { cb.hidden = false; cb.textContent = 'Següent'; }
+    busy = false;
+  } else if (s.all && s.all.includes(part) && !found.has(part)) {
+    busy = true; hidePin(); found.add(part); chips.querySelector(`[data-p="${part}"]`).className = 'ok';
+    await focusRep(part); REP[part].userData.reset(); setCD(`<b>✓ ${INFO[part].n}.</b> ${INFO[part].d}`); await REP[part].userData.play();
+    const left = s.all.filter(p => !found.has(p));
+    if (left.length) { await wait(600); goArea('rep', 900); showPin(left[0]); } else { cb.hidden = false; cb.textContent = 'Següent'; }
+    busy = false;
+  } else if (s.touch || s.seq) setCD(`Això és: <b style="color:var(--am)">${INFO[part].n}</b>. Busca la part que brilla.`);
+}
+function ring(on) { ringing = on; if (!on) { CLK.rotation.z = 0; waves.forEach(w => w.visible = false); } }
+cb.onclick = async () => {
+  const s = STEPS[si]; cb.disabled = true;
+  if (s.act) await s.act();
+  else if (s.touch === 'fulla') await goArea('micro', 1200);
+  cb.disabled = false;
+  if (phase === 0 && si < STEPS.length - 1) step(si + 1);
+};
+
+/* ───────── fase 2 · FES ───────── */
+const TASKS = [
+  { kind: 'jar', light: true, t: "Experiment 1: posem la planta dins d'una campana tancada, amb llum. Què passarà amb l'oxigen?", end: 23.0, e: "Amb llum, la planta fa la fotosíntesi i allibera més oxigen del que gasta respirant: <b>l'oxigen puja</b>." },
+  { kind: 'jar', light: false, t: "Experiment 2: ara la deixem a les fosques. Què passarà amb l'oxigen?", end: 20.0, e: "A les fosques no hi ha fotosíntesi, però la planta continua respirant i gasta oxigen: <b>l'oxigen baixa</b>." },
+  { kind: 'order', t: "Experiment 3: torna a sonar el despertador. Ara sense ajuda: toca en ordre el camí del missatge." },
+  { kind: 'rep', t: "Experiment 4: quin tipus de reproducció és cada exemple?" },
+];
+let ti = 0, fesOrder = [], repQ = [];
+function startFes() { setPhase(1); card.style.display = ''; task(0); }
+function task(i) {
+  ti = i; const T = TASKS[i]; hidePin(); hideLbl(); setGlow(null); cb.hidden = true;
+  ck.textContent = `Fes · experiment ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; setCD(''); chips.innerHTML = '';
+  JAR.visible = T.kind === 'jar'; $('meter').style.display = T.kind === 'jar' ? 'block' : 'none'; gasOn = false;
+  if (T.kind === 'jar') {
+    area = 'plant'; camTo(V(.35, .95, 0), fitDist(2.0), 900, V(.25, .25, 1)); setSun(T.light ? 1.2 : -.3); $('mv').textContent = '21,0 %';
+    chips.innerHTML = ['Puja', 'Baixa', 'Es queda igual'].map((x, k) => `<button class="ch" data-k="${k}">${x}</button>`).join('');
+    chips.querySelectorAll('.ch').forEach(b => b.onclick = () => runJar(+b.dataset.k, b));
+  } else if (T.kind === 'order') {
+    goArea('rel'); ring(true); fesOrder = []; chips.innerHTML = ['receptor', 'cervell', 'muscul'].map((p, k) => `<span data-p="${p}">${k + 1} · ?</span>`).join('');
+  } else { goArea('rep'); repQ = shuffle(Object.keys(REP)); Object.values(REP).forEach(g => g.userData.reset()); askRep(); }
+}
+async function runJar(k, b) {
+  const T = TASKS[ti], good = T.light ? 0 : 1;
+  chips.querySelectorAll('.ch').forEach(x => x.disabled = true); b.classList.add(k === good ? 'ok' : 'no');
+  gasOn = true; setCD('Passen unes hores…');
+  await tween(3000, e => { const v = 21 + (T.end - 21) * e; $('mv').textContent = v.toFixed(1).replace('.', ',') + ' %'; }, k => k);
+  setCD(`<b style="color:${k === good ? 'var(--gr)' : 'var(--rd)'}">${k === good ? '✓ Ho has encertat!' : '✗ No ho has encertat.'}</b> ${T.e}`);
+  cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask;
+}
+function nextTask() { cb.onclick = stepClick; if (ti < TASKS.length - 1) task(ti + 1); else { done.add(1); goPhase(2); } }
+async function fesTap(part, at) {
+  const T = TASKS[ti]; if (busy) return;
+  if (T.kind === 'order') {
+    const want = ['receptor', 'cervell', 'muscul'][fesOrder.length];
+    if (!['receptor', 'cervell', 'muscul'].includes(part)) { showLbl(part, at); return; }
+    if (part !== want) { setCD(`<b style="color:var(--rd)">✗</b> Aquesta no va ara. Pensa: qui capta el so primer?`); return; }
+    busy = true; showLbl(part, at); fesOrder.push(part); const sp = chips.querySelector(`[data-p="${part}"]`); sp.className = 'ok'; sp.textContent = `${fesOrder.length} · ${INFO[part].n}`;
+    if (part === 'cervell') await travel(0, .5, 700); if (part === 'muscul') { await travel(.5, 1, 700); await contract(); ring(false); }
+    setCD(`<b>✓</b> ${INFO[part].d}`); busy = false;
+    if (fesOrder.length === 3) { setCD('<b>✓ Perfecte!</b> Estímul → receptor → sistema nerviós → efector: és la funció de relació.'); cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask; }
+  } else showLbl(part, at);
+}
+async function askRep() {
+  const k = repQ[0]; await focusRep(k); REP[k].userData.reset(); REP[k].userData.play();
+  ct.innerHTML = `Quin tipus de reproducció és? <small style="color:var(--mu);font-weight:500">(${4 - repQ.length + 1} de 4)</small>`; setCD('');
+  chips.innerHTML = ['Asexual', 'Sexual'].map(x => `<button class="ch" data-x="${x}">${x}</button>`).join('');
+  chips.querySelectorAll('.ch').forEach(b => b.onclick = () => {
+    const good = k === 'sexual' ? 'Sexual' : 'Asexual', ok = b.dataset.x === good;
+    chips.querySelectorAll('.ch').forEach(x => x.disabled = true); b.classList.add(ok ? 'ok' : 'no');
+    setCD(`<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No.'}</b> ${INFO[k].n}: ${INFO[k].d}`);
+    repQ.shift(); cb.hidden = false; cb.textContent = repQ.length ? 'Següent exemple →' : 'Anem a comprovar →';
+    cb.onclick = () => { cb.hidden = true; if (repQ.length) askRep(); else { cb.onclick = stepClick; done.add(1); goPhase(2); } };
+  });
+}
+const stepClick = cb.onclick;
+
+/* ───────── fase 3 · COMPROVA ───────── */
+const QS = [
+  { q: "Una planta es queda molts dies a les fosques. Què li passa?", o: ["No pot fer la fotosíntesi i va gastant les reserves", "Fa més fotosíntesi per compensar-ho", "Deixa de respirar", "Comença a alimentar-se d'insectes"], a: 0, e: "Sense llum no hi ha fotosíntesi, però continua respirant i gasta les reserves." },
+  { q: "De dia, a ple sol, què fa una planta?", o: ["Fa la fotosíntesi i respira alhora, i allibera més oxigen del que consumeix", "Només fa la fotosíntesi i deixa de respirar", "Només respira", "No intercanvia cap gas"], a: 0, e: "Respira sempre, però amb llum la fotosíntesi produeix més oxigen del que gasta." },
+  { q: "El llevat del pa es reprodueix formant una protuberància que creix i se separa. Com s'anomena aquest procés?", o: ["Gemmació", "Bipartició", "Fecundació", "Pol·linització"], a: 0, e: "A la gemmació surt una cèl·lula filla petita, la gemma, que acaba separant-se." },
+];
+let qi = 0, score = 0;
+function startQuiz() { setPhase(2); goArea('plant', 800, 1.2); setSun(1.1); gasOn = true; controls.autoRotate = true; $('quiz').classList.add('on'); $('qbody').style.display = ''; $('qres').style.display = 'none'; qi = 0; score = 0; ask(); }
+function ask() {
+  const Q = QS[qi]; $('qk').textContent = `Comprova · pregunta ${qi + 1} de ${QS.length}`; $('qq').textContent = Q.q;
+  $('qe').style.display = 'none'; $('qn').style.display = 'none';
+  $('qo').innerHTML = Q.o.map((t, i) => `<button data-i="${i}">${t}</button>`).join('');
+  $('qo').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, ok = i === Q.a; if (ok) score++;
+    $('qo').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === Q.a) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    $('qe').innerHTML = `<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No és ben bé així.'}</b> ${Q.e}`; $('qe').style.display = 'block';
+    $('qn').style.display = 'inline-block'; $('qn').textContent = qi < QS.length - 1 ? 'Següent' : 'Veure el resultat';
+  });
+}
+$('qn').onclick = () => { if (qi < QS.length - 1) { qi++; ask(); } else end(); };
+function end() {
+  const ok = score >= 2; let extra = '';
+  if (ok) { done.add(2); setPhase(2); const r = salaSuperada('t4', 'sala3'); extra = r.nou ? '<p style="color:var(--am);font-weight:700">Has guanyat el segell Lab 3D del T4!</p>' : ''; }
+  $('qbody').style.display = 'none'; const q = $('qres'); q.style.display = 'block';
+  q.innerHTML = `<div style="text-align:center">${ok ? '<div class="seal">✓</div>' : ''}<div class="k">Resultat</div>
+    <h2 style="margin:6px 0;font-size:28px">${score} de ${QS.length} encerts</h2>
+    <p style="color:#d7eeea;font-size:17px;margin:0 0 14px">${ok ? 'Repte de les funcions vitals superat.' : 'Necessites 2 encerts. Torna-ho a provar!'}</p>${extra}
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="rq">Torna-ho a provar</button><button class="btn" id="ro">Observa lliurement</button><a class="btn pri" style="text-decoration:none" href="index.html">Tornar al T4</a></div></div>`;
+  $('rq').onclick = () => goPhase(2); $('ro').onclick = () => goPhase(3);
+}
+
+/* ───────── fase 4 · OBSERVA ───────── */
+const OSEG = [['plant', 'Planta'], ['micro', 'Cèl·lula'], ['rel', 'Relació'], ['rep', 'Reproducció']];
+const OLIST = { plant: ['sol', 'fulla', 'tija', 'arrels'], micro: ['cloroplast', 'mitocondri'], rel: ['despertador', 'receptor', 'nervi', 'cervell', 'muscul'], rep: ['bacteri', 'llevat', 'maduixera', 'sexual'] };
+const OINTRO = { plant: ["Nutrició de la planta", "Arrossega el sol o fes servir els botons de dia i nit, i mira com canvien els gasos."], micro: ["Dins de la cèl·lula", "El cloroplast fabrica glucosa i oxigen; el mitocondri els fa servir per treure'n energia."], rel: ["Funció de relació", "Toca el despertador i després cada part per seguir el missatge."], rep: ["Reproducció", "Toca cada exemple per tornar a veure'l."] };
+let oMode = 'plant', obsSel = null;
+const obs = $('obs');
+function startObs() {
+  setPhase(3); obs.classList.add('on'); obs.classList.toggle('min', innerWidth <= 820);
+  controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
+  if (innerWidth > 820) { ST.S.shiftX = 170; ST.layout(); }
+  obsArea('plant');
+}
+function obsArea(a) {
+  oMode = a; obsSel = null; hideLbl(); setGlow(null); goArea(a, 900); gasOn = a === 'plant';
+  $('oseg').innerHTML = OSEG.map(([k, n]) => `<button class="${k === a ? 'on' : ''}" data-a="${k}">${n}</button>`).join('');
+  $('oseg').querySelectorAll('button').forEach(b => b.onclick = () => obsArea(b.dataset.a));
+  $('odn').style.display = a === 'plant' ? 'block' : 'none';
+  $('olist').innerHTML = OLIST[a].map(k => `<button data-k="${k}"><span class="sw" style="background:var(--te)"></span>${INFO[k].n}</button>`).join('');
+  $('olist').querySelectorAll('button').forEach(b => b.onclick = () => obsTap(b.dataset.k));
+  $('oinfo').innerHTML = `<h3>${OINTRO[a][0]}</h3><p>${OINTRO[a][1]}</p>`;
+  if (a === 'rep') Object.values(REP).forEach(g => g.userData.reset());
+}
+document.querySelectorAll('#odn button').forEach(b => b.onclick = () => { const to = +b.dataset.d ? 1.2 : -.35, from = sunA; tween(1200, k => setSun(from + (to - from) * k)); });
+async function obsTap(k, at) {
+  if (!OLIST[oMode].includes(k)) { if (INFO[k]) showLbl(k, at); return; }
+  obsSel = k; setGlow(k); showLbl(k, at); $('oinfo').innerHTML = `<h3>${INFO[k].n}</h3><p>${INFO[k].d}</p>`;
+  $('olist').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (innerWidth <= 820) obs.classList.add('min');
+  if (busy) return; busy = true;
+  if (k === 'despertador') ring(true);
+  if (k === 'cervell') await travel(0, .5);
+  if (k === 'muscul') { await travel(.5, 1); await contract(); ring(false); }
+  if (REP[k]) { await focusRep(k); REP[k].userData.reset(); await REP[k].userData.play(); }
+  busy = false;
+}
+$('olh').onclick = () => obs.classList.toggle('min');
+
+/* ───────── navegació ───────── */
+const done = new Set();
+function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
+function reset() {
+  card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); $('meter').style.display = 'none'; JAR.visible = false;
+  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; controls.enabled = true; busy = false; ring(false); cb.onclick = stepClick;
+  controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
+  if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
+}
+function goPhase(p) {
+  $('cover').classList.add('off'); reset();
+  if (p === 0) { card.style.display = ''; setPhase(0); setSun(.9); step(0); controls.autoRotate = true; }
+  else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs();
+}
+[0, 1, 2, 3].forEach(i => $('ph' + i).onclick = () => goPhase(i));
+document.querySelectorAll('#cover .how button').forEach(b => b.onclick = () => goPhase(+b.dataset.p));
+$('go').onclick = () => goPhase(0);
+
+/* ───────── inici ───────── */
+setPhase(0);
+controls.target.copy(VIEWS.plant.t); camera.position.copy(VIEWS.plant.t).addScaledVector(V(.6, .3, 1).normalize(), fitDist(VIEWS.plant.r) * 1.2);
+controls.autoRotate = true; gasOn = true;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), now = performance.now();
+  for (const w of [...tw]) { const k = Math.min(1, (now - w.t0) / w.ms); w.fn(w.e(k)); if (k >= 1) { tw.splice(tw.indexOf(w), 1); w.res(); } } // l'últim moviment manana
+  if (glow) for (const m of glow) m.emissiveIntensity = .15 + .3 * (.5 + .5 * Math.sin(t * 5));
+  runGas(t); runMicro(t);
+  MI.userData.beam.material.opacity = .1 + .06 * Math.sin(t * 3);
+  PL.rotation.z = Math.sin(t * .8) * .006;
+  if (ringing) { CLK.rotation.z = Math.sin(t * 60) * .05; waves.forEach((w, k) => { const u = (t * 1.2 + k / 3) % 1; w.visible = true; w.position.set(-2.1 + .55 + u * .9, .9 + u * .35, .2); w.scale.setScalar(.6 + u * 1.4); w.material.opacity = 1 - u; }); }
+  controls.update();
+  if (pinPart === 'sol') pinAt = sunM.position.clone();
+  if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
+  for (const k in TAGS) { const T = TAGS[k]; T.e.style.display = T.at ? 'block' : 'none'; if (T.at) place(T.e, T.at); }
+  if (JAR.visible) { const v = V(1.25, .5, .4).project(camera); const m = $('meter'); m.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; m.style.top = ((1 - v.y) / 2 * innerHeight - 40) + 'px'; }
+  composer.render();
+});
+window.lab = { goPhase, step: i => { goPhase(0); step(i); }, raw: i => step(i), tapped, task, setSun, obsArea, get dayF() { return dayF; } };
 </script>
 </body>
 </html>
