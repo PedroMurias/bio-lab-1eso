@@ -56,18 +56,59 @@ R.mira = [
   { tap: 'placa', r: 1.4, t: "Toca la placa blanca.", ok: `<b>Placa de ratlla.</b> ${INFO.placa.d}` },
   { t: "Per identificar un mineral mirem: <b>forma</b> del cristall, <b>duresa</b>, <b>brillantor</b>, <b>color de la ratlla</b> i <b>densitat</b>.", btn: 'Anem als reptes →' },
 ];
+/* ── DETECTIU: identifica el mineral amb poques proves ── */
+const CASES = [
+  { k: 'pirita', story: "Cas 1 · Un pagès ha trobat aquesta pedra daurada al camp. Diu que és <b>or</b> i que serà ric.", opts: ['Or', 'Pirita', 'Galena', 'Quars'], ans: 'Pirita', key: ['ratlla', 'duresa', 'densitat'],
+    R: { lupa: 'Cubs daurats, molt brillants.', ratlla: 'Ratlla <b>negra verdosa</b>. (La de l\'or seria daurada.)', duresa: "La clau <b>no</b> la ratlla: duresa ~6. (L'or és tou: 2,5.)", densitat: 'Pesa 5 g/cm³. L\'or en pesaria <b>19</b>!', acid: 'No fa bombolles.', aigua: 'No es dissol.' },
+    win: "És <b>pirita</b>, «l'or dels ximples». La ratlla negra i la duresa la delaten." },
+  { k: 'halita', story: "Cas 2 · Al laboratori algú ha deixat un cristall blanc sense etiqueta. Pot ser quars, calcita, halita o guix.", opts: ['Quars', 'Calcita', 'Halita', 'Guix'], ans: 'Halita', key: ['aigua', 'duresa', 'acid'],
+    R: { lupa: 'Cristall blanc, transparent, en forma de cubs.', ratlla: 'Ratlla <b>blanca</b>, com quasi tots els no metàl·lics.', duresa: "La clau la ratlla, l'ungla no: duresa ~2,5. <b>No és quars.</b>", densitat: 'Lleugera: 2,2 g/cm³.', acid: 'No fa bombolles: <b>no és calcita</b>.', aigua: "<b>Es dissol a l'aigua!</b> I té gust salat." },
+    win: "És <b>halita</b>, la sal comuna: es dissol a l'aigua i s'exfolia en cubs." },
+  { k: 'calcita', story: "Cas 3 · Una excursionista porta un mineral blanc d'una cova plena d'estalactites.", opts: ['Quars', 'Calcita', 'Halita', 'Guix'], ans: 'Calcita', key: ['acid', 'duresa', 'aigua'],
+    R: { lupa: 'Blanc, una mica transparent, es trenca en romboedres.', ratlla: 'Ratlla <b>blanca</b>.', duresa: "La clau la ratlla, l'ungla no: duresa 3. <b>No és quars ni guix.</b>", densitat: '2,7 g/cm³.', acid: '<b>Fa bombolles!</b> Té carbonat de calci.', aigua: 'No es dissol: <b>no és halita</b>.' },
+    win: "És <b>calcita</b>: fa bombolles amb àcid. De calcita estan fetes les estalactites." },
+];
+const TESTS = [['lupa', 'Mirar amb la lupa'], ['ratlla', 'Ratlla a la porcellana'], ['duresa', "Ratllar amb la clau"], ['densitat', 'Pesar (densitat)'], ['acid', "Gota d'àcid"], ['aigua', "Posar-lo a l'aigua"]];
+const UNK = {}; for (const c of CASES) { const m = mineral(c.k, { s: .42 }); m.position.set(0, 0, 1.0); m.visible = false; m.userData.dy = .9; W.add(m); UNK[c.k] = m; R.part('unk_' + c.k, m); INFO['unk_' + c.k] = { n: 'Mineral desconegut', col: '#ffc65c' }; }
+STREAK.calcita = '#ffffff';
+const DROP = new THREE.Mesh(new THREE.SphereGeometry(.05, 14, 10), new THREE.MeshPhysicalMaterial({ color: 0xffe070, transmission: .5, roughness: .05, transparent: true })); DROP.visible = false; W.add(DROP);
+const FIZZ = new THREE.InstancedMesh(new THREE.SphereGeometry(.015, 8, 6), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: .8, roughness: 0, transparent: true }), 60); FIZZ.visible = false; W.add(FIZZ);
+const BEAKER = new THREE.Group(); BEAKER.visible = false; W.add(BEAKER);
+{ const gl = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .7, 40, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xeaf6ff, transmission: 1, thickness: .05, roughness: .03, transparent: true, side: THREE.DoubleSide })); gl.position.y = .35; BEAKER.add(gl); const wa = new THREE.Mesh(new THREE.CylinderGeometry(.48, .48, .5, 40), new THREE.MeshPhysicalMaterial({ color: 0x8ad0ff, transmission: .7, roughness: .05, transparent: true, opacity: .45, depthWrite: false })); wa.position.y = .25; BEAKER.add(wa); }
+let fizzT = 0;
+R.on((dt, t) => { if (fizzT > 0) { fizzT -= dt; const d = new THREE.Object3D(), c = R.wpos(UNK.calcita); for (let i = 0; i < 60; i++) { const ph = (t * .9 + i * .37) % 1; d.position.set(c.x + Math.cos(i * 2.4) * .18 * Math.sqrt(i / 60), c.y + .3 + ph * .25, c.z + Math.sin(i * 2.4) * .18 * Math.sqrt(i / 60)); d.scale.setScalar(.5 + ph); d.updateMatrix(); FIZZ.setMatrixAt(i, d.matrix); } FIZZ.instanceMatrix.needsUpdate = true; if (fizzT <= 0) FIZZ.visible = false; } });
+async function animTest(test, c) {
+  const m = UNK[c.k], home = V(0, 0, 1.0);
+  if (test === 'lupa') { await R.focus('unk_' + c.k, .9); return; }
+  if (test === 'ratlla') { clearStreak(); const p0 = plate.position.clone().add(V(0, .03, 0)); await R.moveTo(m, p0, 500); for (let i = 0; i < 3; i++) { await R.moveTo(m, p0.clone().add(V(.25, 0, 0)), 140); await R.moveTo(m, p0.clone().add(V(-.25, 0, 0)), 140); } drawStreak(c.k); await R.moveTo(m, home, 500); return; }
+  if (test === 'duresa') { const n0 = nail.position.clone(), top = home.clone().add(V(-.25, .55, .1)); await R.moveTo(nail, top, 500); await R.moveTo(nail, top.clone().add(V(.4, -.05, 0)), 400); if (c.k !== 'pirita') { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, .006, .015), new THREE.MeshBasicMaterial({ color: 0xffffff })); l.position.set(0, .5, .2); l.rotation.y = .2; m.add(l); m.userData.scr = l; } await R.moveTo(nail, n0, 500); return; }
+  if (test === 'densitat') { await tween(500, k => m.position.y = Math.sin(k * Math.PI) * .25); return; }
+  if (test === 'acid') { DROP.visible = true; const a = home.clone().add(V(0, 1.4, 0)); await tween(600, k => DROP.position.lerpVectors(a, home.clone().add(V(0, .45, 0)), k * k)); DROP.visible = false; if (c.k === 'calcita') { FIZZ.visible = true; fizzT = 3; } return; }
+  if (test === 'aigua') { BEAKER.visible = true; BEAKER.position.copy(home).add(V(1.1, 0, 0)); await R.moveTo(m, BEAKER.position.clone().add(V(0, .9, 0)), 400); await R.moveTo(m, BEAKER.position.clone().add(V(0, .1, 0)), 400); if (c.k === 'halita') await tween(1400, k => m.scale.setScalar(1 - k * .8)); await R.wait(400); await R.moveTo(m, home, 500); m.scale.setScalar(c.k === 'halita' ? .2 : 1); BEAKER.visible = false; }
+}
+function caseStep(ci) {
+  const c = CASES[ci];
+  return { t: `${c.story} <small style="color:var(--mu);font-weight:500">Tens <b>3 proves</b>.</small>`, cam: { t: V(.5, .4, .9), r: 2.2, dir: V(0, .7, 1) },
+    enter: () => { for (const k in UNK) { UNK[k].visible = k === c.k; UNK[k].position.set(0, 0, 1.0); UNK[k].scale.setScalar(1); if (UNK[k].userData.scr) { UNK[k].remove(UNK[k].userData.scr); UNK[k].userData.scr = null; } } clearStreak(); for (const k in S) S[k].visible = false; },
+    leave: () => { for (const k in UNK) UNK[k].visible = false; for (const k in S) S[k].visible = true; BEAKER.visible = false; FIZZ.visible = false; },
+    custom: (R, St) => {
+      const chips = document.getElementById('chips'); let left = 3, keys = 0, busy = false; const log = [];
+      R.tag('?', '#ffc65c', UNK[c.k], .9);
+      const draw = () => {
+        chips.innerHTML = `<div style="width:100%;font-size:14px;color:var(--mu);margin-bottom:2px">Proves que et queden: <b style="color:var(--am)">${left}</b></div>` + TESTS.map(([k, n]) => `<button class="ch sm" data-k="${k}" ${log.find(l => l[0] === k) || left <= 0 ? 'disabled style="opacity:.45"' : ''}>${n}</button>`).join('') + `<div style="width:100%;font-size:14px;color:var(--mu);margin:8px 0 2px">Quan ho sàpigues, acusa:</div>` + c.opts.map(o => `<button class="ch sm" data-a="${o}" style="border-color:var(--am)">${o}</button>`).join('');
+        chips.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => { if (busy || left <= 0) return; busy = true; const k = b.dataset.k; left--; if (c.key.includes(k)) keys++; R.say('Fent la prova...'); await animTest(k, c); log.push([k, c.R[k]]); R.say(log.map(([k, r]) => `<div>• ${r}${c.key.includes(k) ? ' <b style="color:var(--gr)">pista clau</b>' : ''}</div>`).join('')); busy = false; draw(); });
+        chips.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { if (busy) return; const ok = b.dataset.a === c.ans; const st = ok ? (keys >= 2 ? 3 : keys === 1 ? 2 : 1) : 0; STARS[ci] = Math.max(STARS[ci] || 0, st);
+          chips.innerHTML = ok ? '' : '<button class="ch" id="retry">↻ Torna a investigar</button>';
+          if (!ok) document.getElementById('retry').onclick = () => { R.runStep(ci); };
+          St.finish(`<b style="font-size:22px;color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b><br>${ok ? '<b style="color:var(--gr)">Cas resolt!</b> ' + c.win + (keys < 2 ? ' <i>Amb proves més ben triades hauries tingut més estrelles.</i>' : '') : `<b style="color:var(--rd)">No és ${b.dataset.a.toLowerCase()}.</b> Torna a mirar les pistes.`}`, ci < CASES.length - 1 ? 'Cas següent →' : 'Últim repte →'); });
+      };
+      draw();
+    } };
+}
+const STARS = [];
 R.fes = [
-  { t: "Repte 1: frega la pirita contra la placa blanca. Arrossega-la a sobre.", cam: CAM_FRONT, drag: { items: 'pirita', to: 'placa', r: .6, y: .02, lift: .15,
-    onDrop: async (R, k, ob) => { const p0 = ob.position.clone(); for (let i = 0; i < 3; i++) { await R.moveTo(ob, p0.clone().add(V(.3, 0, 0)), 150); await R.moveTo(ob, p0.clone().add(V(-.3, 0, 0)), 150); } drawStreak('pirita'); await R.moveTo(ob, S.pirita.userData.home, 500); },
-    ok: "<b>Ratlla negra verdosa!</b> Tot i que la pirita és daurada, la seva pols és fosca. L'or deixaria una ratlla daurada." } },
-  { t: "Repte 2: ara la galena i la halita. Quin color de ratlla deixa cada una?", cam: CAM_FRONT, enter: clearStreak, drag: { items: ['galena', 'halita'], to: 'placa', r: .6, y: .02, lift: .15,
-    onDrop: async (R, k, ob) => { const p0 = ob.position.clone(); for (let i = 0; i < 2; i++) { await R.moveTo(ob, p0.clone().add(V(.3, 0, 0)), 150); await R.moveTo(ob, p0.clone().add(V(-.3, 0, 0)), 150); } clearStreak(); drawStreak(k); R.say(k === 'galena' ? '<b>Galena:</b> ratlla <b>gris fosca</b>. I fixa\'t com pesa: és molt densa.' : '<b>Halita:</b> ratlla <b>blanca</b> (com la majoria de minerals no metàl·lics).'); await R.moveTo(ob, S[k].userData.home, 500); },
-    ok: "<b>✓ Ratlles fetes.</b> El color de la ratlla ajuda a distingir minerals que s'assemblen." } },
-  { t: "Repte 3: prova de duresa. Arrossega la clau d'acer sobre cada mineral.", cam: CAM_FRONT, enter: () => HTK.forEach(k => HT[k].visible = true),
-    custom: (R, St) => { const tested = new Set(); R.pin(nail, 'Arrossega'); R.draggable({ y: .05, lift: .5, items: () => [nail], drop: async (ob) => { const k = HTK.find(k => R.near(ob, HT[k], .55)); if (!k) { R.say("Deixa la clau just a sobre d'un mineral."); return false; } await R.moveTo(ob, R.wpos(HT[k]).add(V(-.1, .55, 0)), 200); await R.moveTo(ob, R.wpos(HT[k]).add(V(.15, .5, 0)), 300); tested.add(k);
-      if (k === 'quars') R.say("<b>Quars:</b> la clau <b>no</b> el ratlla; al contrari, el quars ratlla l'acer! Duresa 7 > 5,5."); else { scratch(k); R.say(`<b>${MINERALS[k].n}:</b> la clau el <b>ratlla</b>. Duresa ${MINERALS[k].dur} < 5,5.`); }
-      await R.moveTo(ob, nail.userData.home, 400); if (tested.size === 3) St.finish("<b>✓ Prova feta:</b> guix (2) i calcita (3) són més tous que l'acer; el quars (7) és més dur.", 'Següent repte →'); return true; } }); } },
-  { t: "Repte 4: fes de geòleg.", choice: [
+  caseStep(0), caseStep(1), caseStep(2),
+  { t: "Ara, fes de geòleg sense laboratori.", choice: [
     { q: "Un mineral ratlla la calcita però no ratlla el quars. Què en podem dir?", o: ['Té una duresa entre 3 i 7', 'És més dur que el quars', 'És més tou que el talc'], a: 'Té una duresa entre 3 i 7', e: "Calcita = 3, quars = 7." },
     { q: "Quin mineral ratlla el topazi però no ratlla el diamant?", o: ['El corindó', 'El quars', 'El talc'], a: 'El corindó', e: "Topazi 8 < corindó 9 < diamant 10." },
     { q: "Un mineral s'exfolia en cubs, es dissol en aigua i té brillantor no metàl·lica. Quin és?", o: ['La halita', 'La pirita', 'La galena'], a: 'La halita', e: "És la sal comuna." },
