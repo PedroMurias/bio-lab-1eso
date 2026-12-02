@@ -2,6 +2,7 @@ import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, leafTex, leafGeo } from '../../lib/bio3d.js';
 import { butterfly, caterpillar, chrysalis, eggs, am } from '../../lib/animals.js';
 import { tube } from '../../lib/plants.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   ou: { n: 'Ous', g: '1 · Ou', d: "La papallona pon els ous sota les fulles de la planta que menjarà la larva.", col: '#f0e8c0', r: 1 },
@@ -46,11 +47,48 @@ R.mira = [
   { tap: 'papallona', t: "Toca la papallona.", ok: `<b>Papallona.</b> ${INFO.papallona.d}` },
   { t: "Ou → larva → <b>pupa</b> → adult: <b>metamorfosi completa</b>.", d: "En la <b>incompleta</b> (saltamartins, libèl·lules) no hi ha pupa: la cria (nimfa) s'assembla a l'adult i va canviant a cada muda.", btn: 'Anem als reptes →' },
 ];
+/* ── SIMULACIÓ: CRIA UNA PAPALLONA ── */
+const BH = hud();
+const CR = { on: false, ph: 0, t: 0, day: 0, hunger: 0, grow: 0, err: 0, molts: 0, fedAdult: false, warn: 0 };
+const PHN = ['Ou', 'Larva (eruga)', 'Pupa (crisàlide)', 'Adult (papallona)'];
+let CR_STEP = null;
+function crShow() { iE.visible = CR.ph === 0; iC.visible = CR.ph === 1; iP.visible = CR.ph === 2; iB.visible = CR.ph >= 3; }
+function crReset() { Object.assign(CR, { on: false, ph: 0, t: 0, day: 0, hunger: 0, grow: 0, err: 0, molts: 0, fedAdult: false, warn: 0 }); showAll(false); holes.forEach(h => h.visible = false); const base = V(.3, .95, .62); iE.position.copy(base); iC.position.copy(base); iC.scale.setScalar(.6); iP.position.set(.3, 1.08, .58); iB.position.set(.3, 1.05, .6); crShow(); }
+function crHud() { const hb = Math.round(CR.hunger * 8); BH.set(`<span>Dia ${Math.floor(CR.day)}</span><span>${PHN[CR.ph]}</span>${CR.ph === 1 ? `<span>Gana <span style="color:${CR.hunger > .75 ? '#ff7a6a' : '#9ad8a0'}">${'▮'.repeat(hb)}${'▯'.repeat(8 - hb)}</span></span><span>Creixement ${Math.round(CR.grow * 100)}%</span>` : ''}<span>Errors ${CR.err}</span>`); }
+function mistake(msg) { CR.err++; R.say(`<b style="color:var(--rd)">${msg}</b>`); crHud(); }
+async function setPh(n) { CR.ph = n; CR.t = 0; if (n === 2) { await tween(600, k => iC.scale.setScalar(1.4 * (1 - k * .6))); } crShow(); if (n === 3) { iB.scale.setScalar(.3); tween(1500, k => iB.scale.setScalar(.3 + k * 1.1)); }
+  R.say(['', "Ha sortit l'<b>eruga</b>! Té molta gana: dona-li menjar.", "L'eruga s'ha penjat i s'ha tancat en una <b>crisàlide</b>. Ara... què has de fer?", "Ha sortit la <b>papallona</b>! Té les ales arrugades i se li estan estirant. Què menja ara?"][n]); drawCR(); }
+R.on((dt, t) => { if (!CR.on) return; CR.t += dt; CR.day += dt * .7;
+  if (CR.ph === 0 && CR.t > 4) setPh(1);
+  else if (CR.ph === 1) { CR.hunger = Math.min(1, CR.hunger + dt * .14); if (CR.hunger < .9) { CR.grow = Math.min(1, CR.grow + dt * .045); } else { CR.warn -= dt; if (CR.warn <= 0) { R.say("<b>L'eruga té massa gana i no creix!</b> Dona-li menjar."); CR.warn = 4; } }
+    iC.scale.setScalar(.6 + CR.grow * 1.1); iC.rotation.y += dt * .4; holes.forEach((h, i) => h.visible = CR.grow > i / 8);
+    const m = Math.floor(CR.grow * 4); if (m > CR.molts && m < 4) { CR.molts = m; R.say(`🐛 <b>Muda ${m}!</b> L'eruga ha crescut tant que ha canviat la pell vella per una de nova.`); }
+    if (CR.grow >= 1) setPh(2); }
+  else if (CR.ph === 2) { iP.rotation.z = Math.sin(t * 2) * .03; if (CR.t > 9) setPh(3); }
+  crHud(); });
+function feed(k) { if (!CR.on) return;
+  if (CR.ph === 0) return mistake("Els ous no mengen: espera que surti l'eruga.");
+  if (CR.ph === 2) return mistake("La pupa no menja! Dins la crisàlide l'animal es transforma sense menjar.");
+  if (CR.ph === 1) { if (k === 'col') { CR.hunger = Math.max(0, CR.hunger - .55); R.say('🥬 Ñam! Les erugues mengen <b>fulles</b>.'); } else mistake(k === 'nectar' ? "L'eruga no pot beure nèctar: té mandíbules per mastegar fulles." : "Aquesta eruga només menja fulles de la seva planta."); }
+  else if (CR.ph === 3) { if (k === 'nectar') { CR.fedAdult = true; R.say("🌸 La papallona desenrotlla la <b>trompa</b> i xucla el nèctar. Ja la pots alliberar!"); drawCR(); } else mistake(k === 'col' ? "La papallona adulta no mastega fulles: té una trompa per xuclar." : "La papallona xucla líquids amb la trompa, no pot mossegar una poma."); } crHud(); }
+async function release() { CR.on = false; BH.hide(); const p0 = iB.position.clone(); await tween(2200, k => { iB.position.set(p0.x + k * 1.8, p0.y + k * 1.4 + Math.sin(k * 12) * .08, p0.z - k * .8); }); retry(R, CR_STEP);
+  const st = CR.err === 0 ? 3 : CR.err <= 2 ? 2 : 1; CR_STEP.st.finish(`${stars(st)} · ${CR.err} errors · ${Math.floor(CR.day)} dies<br>Metamorfosi <b>completa</b>: ou → larva → pupa → adult. La <b>larva</b> menja fulles i fa <b>mudes</b>; la <b>pupa</b> no menja; l'<b>adult</b> xucla nèctar. Larva i adult no competeixen pel menjar.`, 'Següent →'); }
+function drawCR() { const chips = document.getElementById('chips'); if (!CR.on) return;
+  chips.innerHTML = `<button class="ch sm" data-f="col">🥬 Fulles de col</button><button class="ch sm" data-f="nectar">🌸 Aigua amb sucre</button><button class="ch sm" data-f="poma">🍎 Poma</button>${CR.ph === 2 ? '<button class="ch sm" id="openP">✂ Obre la crisàlide</button>' : ''}${CR.ph === 3 && CR.fedAdult ? '<button class="ch" id="freeB" style="border-color:var(--am)">🦋 Allibera-la</button>' : ''}`;
+  chips.querySelectorAll('[data-f]').forEach(b => b.onclick = () => feed(b.dataset.f));
+  const o = document.getElementById('openP'); if (o) o.onclick = () => mistake("No l'obris! Si l'ajudes a sortir abans d'hora, la papallona no es podrà formar bé. Cal esperar.");
+  const f = document.getElementById('freeB'); if (f) f.onclick = release; }
+function rearStep() { const step = { t: "Repte 2 · <b>Cria una papallona</b> des de l'ou. Fes el que necessiti a cada fase... i només el que necessiti.", cam: { t: V(.28, 1.0, .6), r: 1.25, dir: V(.2, .45, 1) },
+  enter: () => crReset(), leave: () => { CR.on = false; BH.hide(); showAll(true); },
+  custom: (R, St) => { step.st = St; CR_STEP = step; crReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="cstart" style="border-color:var(--am)">▶ Comença</button>';
+    document.getElementById('cstart').onclick = () => { CR.on = true; BH.show(); R.say("Tens una posta d'<b>ous</b> sota la fulla. Passen els dies..."); drawCR(); }; } };
+  return step; }
+R.CR = CR;
+R.onReset(() => { CR.on = false; BH.hide(); });
 R.fes = [
   { t: "Repte 1: ordena les fases de la metamorfosi.", order: { items: ['Ou', 'Larva', 'Pupa', 'Adult'], onStep: (R, i) => R.label(['Ous', 'Eruga', 'Crisàlide', 'Papallona'][i], [E, C, P, B][i]) } },
-  { t: "Repte 2: segueix un ou fins que surti la papallona.", cam: { t: V(.1, 1.0, .4), r: 1.6, dir: V(0, .3, 1) }, enter: () => { showAll(false); stage(0); }, leave: () => showAll(true),
-    slider: { min: 0, max: 30, step: .2, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => R.say(`<b>${stage(v)}</b>`), goal: v => v >= 29.5, ok: "<b>✓ Ha nascut la papallona!</b> Fixa't com l'eruga s'ha menjat la fulla: larves i adults mengen coses diferents." } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  rearStep(),
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina diferència hi ha entre la metamorfosi completa i la incompleta?", o: ['La completa té una fase de pupa', 'La incompleta té més fases', 'No hi ha diferència'], a: 'La completa té una fase de pupa', e: "Ou-larva-pupa-adult o ou-nimfa-adult." },
     { q: "Quin avantatge té la metamorfosi completa?", o: ['Larves i adults mengen coses diferents i no competeixen', 'Els animals viuen més', 'No han de menjar mai'], a: 'Larves i adults mengen coses diferents i no competeixen', e: "L'eruga menja fulles; la papallona, nèctar." },
     { q: "En una bassa hi ha un animal amb 6 potes i el cos en cap, tòrax i abdomen, sense ales. Pot ser...", o: ['Una nimfa de libèl·lula', 'Una aranya', 'Un cuc'], a: 'Una nimfa de libèl·lula', e: "Les libèl·lules fan metamorfosi incompleta: la nimfa viu a l'aigua." },
