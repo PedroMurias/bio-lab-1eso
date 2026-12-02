@@ -8,7 +8,7 @@ const INFO = {}; for (const k in AN) INFO[k] = { n: AN[k][0], g: G[AN[k][1]][0].
 const R = room({
   unit: 't7', sala: 'sala5', unitName: 'Els animals invertebrats', title: 'Classifiquem invertebrats',
   how: ['Nou invertebrats en una vitrina.', 'Fes servir una clau i classifica\'ls en sis grups.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: la col·lecció.'],
-  bg: 0x0d1214, info: INFO, view: { t: V(0, .3, .6), r: 3.6, dir: V(0, .9, 1), pz: 1.6 },
+  bg: 0x0d1214, info: INFO, view: { t: V(0, .3, .6), r: 3.0, dir: V(0, .9, 1), pz: 1.6 },
 });
 const { W, scene, mesh } = R;
 scene.fog = new THREE.Fog(0x0d1214, 14, 30);
