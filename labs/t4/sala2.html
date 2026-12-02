@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 · Sala 2 · La cèl·lula · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tabs{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:4px;padding:5px;margin-left:-180px}
+#tabs button{border:0;background:transparent;color:var(--mu);padding:9px 14px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap}
+#tabs button.on{background:var(--te);color:#032a26}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:2px solid;cursor:pointer;text-align:left;font-size:15px;font-weight:600;color:var(--tx);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile svg{width:38px;height:38px;flex:none}
+.tile.on{color:#04110f}
+.info h2{margin:0;font-size:28px;line-height:1.1}
+.info p{margin:8px 0 0;font-size:17px;line-height:1.5;color:#dcefeb}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1 1 auto;font-size:14px}
+#lbl{position:fixed;z-index:5;pointer-events:none;padding:7px 12px;font-size:16px;font-weight:700;display:none;border:2px solid;border-radius:12px;background:rgba(4,14,14,.88);transform:translate(-50%,-140%);white-space:nowrap}
+#lbl::after{content:'';position:absolute;left:50%;bottom:-9px;width:2px;height:9px;background:currentColor}
+#q{position:fixed;left:50%;top:124px;transform:translateX(-50%);z-index:7;padding:12px 18px;font-size:18px;display:none;text-align:center;min-width:280px;margin-left:-180px}
+#q.on{display:block}#q b{color:var(--am)}#q small{display:block;color:var(--mu);font-size:13px;margin-top:4px}
+#tip{position:fixed;z-index:9;pointer-events:none;padding:6px 10px;font-size:14px;display:none}
+#cmp{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,10,10,.82)}
+#cmp.on{display:flex}#cmp .box{width:min(640px,94vw);padding:20px 22px;max-height:92vh;overflow:auto}
+#cmp table{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+#cmp td,#cmp th{padding:9px 6px;border-bottom:1px solid var(--bd);text-align:center}
+#cmp td:first-child,#cmp th:first-child{text-align:left}
+#cmp .y{color:var(--gr);font-weight:700}#cmp .n{color:var(--rd);opacity:.8}
+#cover{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(to top,rgba(3,12,12,.97) 18%,rgba(3,12,12,.35) 62%,rgba(3,12,12,.1)),url(../../assets/img/t4_sala2.jpg) center/cover;transition:opacity .5s}
+#cover.off{opacity:0;pointer-events:none}
+#cover .in{width:min(900px,94vw);padding:0 0 40px}
+#cover h1{margin:6px 0;font-size:clamp(32px,6vw,52px);line-height:1.05}
+#cover p{margin:0 0 18px;color:#d5ece8;max-width:600px;font-size:17px;line-height:1.5}
+#c+div{}.topbar .btn{white-space:nowrap}
+@media (max-width:820px){.topbar .ttl{display:none}#tabs{top:66px;margin-left:0;left:8px;right:8px;transform:none;justify-content:center}#tabs button{padding:8px 10px;font-size:14px;flex:1}#q{top:118px;margin-left:0;width:92vw}.info h2{font-size:24px}.tile{padding:8px;font-size:14px}.tile svg{width:30px;height:30px}}
+</style>
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
+</head>
+<body class="full">
+<canvas id="c"></canvas>
+<div id="cover"><div class="in">
+  <div class="k">T4 · La biosfera · Sala 2</div>
+  <h1>La cèl·lula per dins</h1>
+  <p>Totes les cèl·lules tenen membrana, citoplasma i material genètic. Gira cada cèl·lula, toca les seves parts i descobreix en què es diferencien la vegetal, l'animal i el bacteri.</p>
+  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+</div></div>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 2 · La cèl·lula</b><small>Gira la cèl·lula i toca'n les parts</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
+<div id="tabs" class="pn hide"><button data-c="veg" class="on">Vegetal</button><button data-c="ani">Animal</button><button data-c="bac">Bacteri</button></div>
+<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Parts</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
+<div id="q" class="pn hide"></div>
+<div id="tip" class="pn"></div>
+<div id="lbl"></div>
+<div id="cmp"><div class="box pn"><h2 style="margin:0">Què té cada cèl·lula?</h2>
+<table id="cmpT"></table>
+<div class="rec" style="margin-top:12px"><b>Recorda:</b> paret de cel·lulosa, cloroplasts i un vacúol gran són propis de la cèl·lula vegetal. El bacteri no té nucli: és <b>procariota</b>.</div>
+<div style="text-align:right;margin-top:12px"><button class="btn" id="cmpX">Tancar</button></div></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { stage } from '../../lib/stage.js';
+import { $, eyeToggle, sheet, toast, isMobile } from '../../lib/ui.js';
+import { ICON } from '../../lib/parts.js';
+import { salaSuperada } from '../../lib/bio.js';
+
+eyeToggle($('eye'));
+const SH = sheet($('sh'));
+$('goIn').onclick = () => $('cover').classList.add('off');
+
+const P = {
+  paret: { nom: 'Paret cel·lular', col: '#7fe0a0', fn: "Coberta rígida per fora de la membrana. Dona forma i protegeix la cèl·lula.", on: { veg: 1, ani: 0, bac: 1 }, rec: "La paret de les plantes és de <b>cel·lulosa</b>; la dels fongs, de <b>quitina</b>. Les cèl·lules animals no en tenen." },
+  membrana: { nom: 'Membrana', col: '#8fdcff', fn: "Envolta la cèl·lula i controla què entra i què surt.", on: { veg: 1, ani: 1, bac: 1 }, rec: "Membrana, citoplasma i material genètic: les tres parts que tenen <b>totes</b> les cèl·lules." },
+  citoplasma: { nom: 'Citoplasma', col: '#c9f5ec', fn: "Medi aquós de l'interior de la cèl·lula on hi ha els orgànuls.", on: { veg: 1, ani: 1, bac: 1 }, rec: "Als bacteris, el material genètic és dispers al citoplasma." },
+  nucli: { nom: 'Nucli', col: '#a99bff', fn: "Conté el material genètic (ADN), amb les instruccions per fer funcionar la cèl·lula.", on: { veg: 1, ani: 1, bac: 0 }, rec: "Amb nucli: <b>eucariota</b>. Sense nucli, com els bacteris: <b>procariota</b>." },
+  mitocondri: { nom: 'Mitocondri', col: '#ff9a5c', fn: "Hi té lloc la respiració cel·lular: la glucosa reacciona amb l'oxigen i s'obté energia.", on: { veg: 1, ani: 1, bac: 0 }, rec: "Les plantes també respiren: tenen cloroplasts <b>i</b> mitocondris." },
+  cloroplast: { nom: 'Cloroplast', col: '#55d15a', fn: "Hi té lloc la fotosíntesi: la clorofil·la capta la llum per fabricar glucosa.", on: { veg: 1, ani: 0, bac: 0 }, rec: "Només les cèl·lules vegetals (i les algues) tenen cloroplasts." },
+  vacuol: { nom: 'Vacúol', col: '#5fb6ff', fn: "Emmagatzema aigua i altres substàncies.", on: { veg: 1, ani: 1, bac: 0 }, rec: "La cèl·lula vegetal té un <b>vacúol gran central</b>; l'animal en té de petits." },
+  ribosoma: { nom: 'Ribosomes', col: '#ffd25e', fn: "Fabriquen les proteïnes.", on: { veg: 1, ani: 1, bac: 1 }, rec: "Totes les cèl·lules fabriquen proteïnes: <b>totes</b> tenen ribosomes." },
+  adn: { nom: 'Material genètic', col: '#ff7fbf', fn: "L'ADN del bacteri no està tancat dins d'un nucli: és dispers al citoplasma.", on: { veg: 1, ani: 1, bac: 1 }, rec: "Per això el bacteri és <b>procariota</b>." },
+  flagel: { nom: 'Flagel', col: '#d0c2ff', fn: "Filament llarg en forma de fuet que gira com una hèlix i empeny el bacteri.", on: { veg: 0, ani: 0, bac: 1 }, rec: "Serveix per desplaçar-se dins d'un líquid. No tots els bacteris en tenen." },
+};
+const CELL = {
+  veg: { nom: 'Cèl·lula vegetal', parts: ['paret', 'membrana', 'citoplasma', 'nucli', 'cloroplast', 'mitocondri', 'vacuol', 'ribosoma'], intro: "Forma poligonal per la paret de cel·lulosa. Fa la fotosíntesi als cloroplasts i té un vacúol gran." },
+  ani: { nom: 'Cèl·lula animal', parts: ['membrana', 'citoplasma', 'nucli', 'mitocondri', 'vacuol', 'ribosoma'], intro: "No té paret: la seva forma és arrodonida i variable. Obté l'energia als mitocondris." },
+  bac: { nom: 'Bacteri', parts: ['paret', 'membrana', 'citoplasma', 'adn', 'ribosoma', 'flagel'], intro: "Cèl·lula procariota: no té nucli. És molt més petit que les altres (aquí, molt ampliat)." },
+};
+
+// ---------- escena ----------
+const G = stage($('c'), { bg: 0x061412, bloom: 0.28 });
+const { scene, camera, controls, composer } = G;
+scene.fog = new THREE.Fog(0x061412, 16, 40);
+scene.add(new THREE.HemisphereLight(0xd8fff6, 0x0a1a14, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(4, 8, 6); scene.add(key);
+const fill = new THREE.DirectionalLight(0x9fe8ff, 0.6); fill.position.set(-6, 2, -3); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(18, 80), new THREE.MeshStandardMaterial({ color: 0x10241f, roughness: .5, metalness: .3 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+for (const r of [2.4, 6, 10]) { const m = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.04, 96), new THREE.MeshBasicMaterial({ color: 0x2fd3c0, transparent: true, opacity: r < 3 ? .8 : .25 })); m.rotation.x = -Math.PI / 2; m.position.y = .01; scene.add(m); }
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.9, 0.6, 6), new THREE.MeshStandardMaterial({ color: 0x33434a, metalness: .7, roughness: .35 })); ped.position.y = .3; scene.add(ped);
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 10, 64, 1, true), new THREE.MeshStandardMaterial({ color: 0x0c1f1d, side: THREE.BackSide, roughness: .9 })); wall.position.y = 5; scene.add(wall);
+for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const s = new THREE.Mesh(new THREE.BoxGeometry(3, .05, .05), new THREE.MeshBasicMaterial({ color: 0x48d8c2 })); s.position.set(Math.sin(a) * 17.8, 7, Math.cos(a) * 17.8); s.lookAt(0, 7, 0); scene.add(s); }
+
+// ---------- cèl·lules ----------
+const SHELL = new Set(['paret', 'membrana', 'citoplasma']);
+const rnd = (a, b) => a + Math.random() * (b - a);
+function mat(color, op = 1) { return new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: .45, clearcoat: .2, clearcoatRoughness: .5, depthWrite: op >= 1, side: op < 1 ? THREE.DoubleSide : THREE.FrontSide }); }
+function reg(mesh, key, g) { mesh.userData.key = key; mesh.userData.op = mesh.material.opacity; g.userData.meshes.push(mesh); return mesh; }
+function blobGeo(r, seed, amp = .12) { const g = new THREE.IcosahedronGeometry(r, 5), p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = Math.sin(v.x * 2.1 + seed) * Math.cos(v.y * 1.7 + seed * 2) * Math.sin(v.z * 2.3 + seed * .5); v.multiplyScalar(1 + n * amp); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; }
+function mitocondri(g, x, y, z, rx, ry) { const o = new THREE.Group(); o.position.set(x, y, z); o.rotation.set(rx, ry, 0); o.add(reg(new THREE.Mesh(new THREE.CapsuleGeometry(.17, .44, 8, 16), mat(0xff8a4c, .9)), 'mitocondri', g)); for (let i = -2; i <= 2; i++) { const c = new THREE.Mesh(new THREE.TorusGeometry(.1, .025, 6, 16, Math.PI), mat(0xffd0a8)); c.position.y = i * .1; c.rotation.z = i % 2 ? Math.PI : 0; c.userData.part = 'mitocondri'; o.add(c); } g.add(o); }
+function cloroplast(g, x, y, z, rx, ry) { const o = new THREE.Group(); o.position.set(x, y, z); o.rotation.set(rx, ry, 0); const m = reg(new THREE.Mesh(new THREE.SphereGeometry(.32, 24, 16), mat(0x45c853, .85)), 'cloroplast', g); m.scale.set(1.4, .75, .75); o.add(m); for (let i = -1; i <= 1; i++) for (let k = 0; k < 4; k++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .025, 14), mat(0x1c8a2b)); d.position.set(i * .17, -.07 + k * .045, 0); d.userData.part = 'cloroplast'; o.add(d); } g.add(o); }
+function nucli(g, x, y, z, r) { const e = reg(new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), mat(0x8f7cff, .7)), 'nucli', g); e.position.set(x, y, z); g.add(e); const nl = new THREE.Mesh(new THREE.SphereGeometry(r * .38, 20, 16), mat(0x4a32c4)); nl.position.set(x + r * .2, y + r * .1, z); nl.userData.part = 'nucli'; g.add(nl); }
+function ribosomes(g, n, fn) { const m = new THREE.InstancedMesh(new THREE.SphereGeometry(.04, 8, 6), mat(0xffd25e), n); const o = new THREE.Object3D(); for (let i = 0; i < n; i++) { o.position.set(...fn()); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } reg(m, 'ribosoma', g); g.add(m); }
+function vegetal() {
+  const g = new THREE.Group(); g.userData.meshes = []; g.userData.r = 2.7;
+  g.add(reg(new THREE.Mesh(new RoundedBoxGeometry(4.4, 3.2, 2.3, 4, .32), mat(0x7fe0a0, .2)), 'paret', g));
+  g.add(reg(new THREE.Mesh(new RoundedBoxGeometry(4.05, 2.85, 1.95, 4, .3), mat(0x8fdcff, .1)), 'membrana', g));
+  g.add(reg(new THREE.Mesh(new RoundedBoxGeometry(3.9, 2.7, 1.8, 3, .28), mat(0xc9f5ec, .04)), 'citoplasma', g));
+  const v = reg(new THREE.Mesh(blobGeo(1, 2.3), mat(0x4f9fdc, .3)), 'vacuol', g); v.scale.set(1.15, .95, .7); v.position.set(.55, -.15, 0); g.add(v);
+  nucli(g, -1.25, .55, .1, .5);
+  [[-1.5, -.8, .5], [-.4, 1.05, .55], [.9, 1.05, -.5], [1.6, .3, .6], [1.5, -1, -.4], [-.2, -1.1, -.55], [-1.6, .2, -.6]].forEach(p => cloroplast(g, ...p, rnd(0, 3), rnd(0, 3)));
+  [[-.6, -.4, .7], [.2, .9, -.7], [-1.7, -.2, .3], [1.7, -.3, .1]].forEach(p => mitocondri(g, ...p, rnd(0, 3), rnd(0, 3)));
+  ribosomes(g, 120, () => { let x, y, z; do { x = rnd(-1.85, 1.85); y = rnd(-1.25, 1.25); z = rnd(-.8, .8); } while (Math.hypot((x - .55) / 1.2, (y + .15) / 1, z / .75) < 1.05); return [x, y, z]; });
+  return g;
+}
+function animal() {
+  const g = new THREE.Group(); g.userData.meshes = []; g.userData.r = 2.4;
+  const m = reg(new THREE.Mesh(blobGeo(1, 1.1, .08), mat(0xffb3c7, .18)), 'membrana', g); m.scale.set(2.2, 1.6, 1.4); g.add(m);
+  const c = reg(new THREE.Mesh(blobGeo(.96, 1.1, .08), mat(0xffd9e3, .04)), 'citoplasma', g); c.scale.set(2.2, 1.6, 1.4); g.add(c);
+  nucli(g, 0, .1, 0, .62);
+  [[-1.2, .5, .3], [1.2, .4, -.4], [-.9, -.8, -.3], [1, -.7, .5], [.2, 1.1, .5], [-.2, -1.1, .4]].forEach(p => mitocondri(g, ...p, rnd(0, 3), rnd(0, 3)));
+  [[1.5, .1, .2], [-1.5, -.2, -.2], [.6, -1, -.6]].forEach(p => { const v = reg(new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), mat(0x5fb6ff, .7)), 'vacuol', g); v.position.set(...p); g.add(v); });
+  ribosomes(g, 110, () => { let x, y, z; do { x = rnd(-1.8, 1.8); y = rnd(-1.3, 1.3); z = rnd(-1.1, 1.1); } while (Math.hypot(x / 2, y / 1.45, z / 1.25) > .92 || Math.hypot(x, y - .1, z) < .75); return [x, y, z]; });
+  return g;
+}
+function bacteri() {
+  const g = new THREE.Group(); g.userData.meshes = []; g.userData.r = 3.2;
+  const w = reg(new THREE.Mesh(new THREE.CapsuleGeometry(.95, 2.6, 12, 32), mat(0xc7b6ff, .22)), 'paret', g); w.rotation.z = Math.PI / 2; g.add(w);
+  const m = reg(new THREE.Mesh(new THREE.CapsuleGeometry(.82, 2.5, 12, 32), mat(0x8fdcff, .12)), 'membrana', g); m.rotation.z = Math.PI / 2; g.add(m);
+  const c = reg(new THREE.Mesh(new THREE.CapsuleGeometry(.78, 2.45, 8, 24), mat(0xe6dcff, .04)), 'citoplasma', g); c.rotation.z = Math.PI / 2; g.add(c);
+  const pts = []; for (let i = 0; i < 60; i++) pts.push(new THREE.Vector3(rnd(-1.1, 1.1), rnd(-.45, .45), rnd(-.45, .45)));
+  g.add(reg(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, .035, 6), mat(0xff7fbf)), 'adn', g));
+  ribosomes(g, 80, () => { let x, y, z; do { x = rnd(-1.9, 1.9); y = rnd(-.7, .7); z = rnd(-.7, .7); } while (Math.hypot(Math.max(0, Math.abs(x) - 1.25), y, z) > .7); return [x, y, z]; });
+  const fp = []; for (let i = 0; i <= 40; i++) fp.push(new THREE.Vector3(2.2 + i * .07, Math.sin(i * .5) * .25, Math.cos(i * .5) * .1));
+  g.add(reg(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fp), 120, .045, 6), mat(0xd0c2ff)), 'flagel', g));
+  g.position.x = -.35; return g;
+}
+const cells = { veg: vegetal(), ani: animal(), bac: bacteri() };
+const holder = new THREE.Group(); holder.position.y = 2.8; scene.add(holder);
+for (const k in cells) { cells[k].visible = k === 'veg'; holder.add(cells[k]); }
+// mida d'animació de les parts de cada cèl·lula
+for (const k in cells) cells[k].traverse(o => { if (o.isMesh && !o.userData.key && o.userData.part) { o.userData.op = o.material.opacity; cells[k].userData.meshes.push(o); } });
+
+// ---------- càmera ----------
+const home = { t: new THREE.Vector3(0, 2.8, 0) };
+let camGoal = null;
+function frame(r, target) {
+  const d = G.fitDist(r);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  camGoal = { t: target.clone(), p: target.clone().add(dir.multiplyScalar(d)) };
+}
+camera.position.set(-2, 4.2, 10); controls.target.copy(home.t); controls.minDistance = 1.5; controls.maxDistance = 18; controls.maxPolarAngle = Math.PI * .62;
+controls.autoRotate = true; controls.autoRotateSpeed = .5;
+controls.addEventListener('start', () => { controls.autoRotate = false; camGoal = null; });
+
+// ---------- estat ----------
+let cur = 'veg', sel = null, coberta = true;
+function setCell(k) {
+  cur = k; for (const c in cells) cells[c].visible = c === k; sel = null; apply();
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.c === k));
+  frame(cells[k].userData.r, home.t); panel();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setCell(b.dataset.c));
+function partOf(m) { return m.userData.key || m.userData.part; }
+function apply() {
+  cells[cur].userData.meshes.forEach(m => {
+    const k = partOf(m), shell = SHELL.has(k), base = m.userData.op;
+    let op = base;
+    if (sel) op = k === sel ? (shell ? Math.max(.45, base * 3) : 1) : (shell ? 0 : .06);
+    else if (!coberta && (k === 'paret' || k === 'membrana')) op = .02;
+    m.visible = op > 0;
+    if (!m.userData.mat0) { m.userData.mat0 = m.material; m.userData.ghost = new THREE.MeshBasicMaterial({ color: m.material.color, transparent: true, opacity: .07, depthWrite: false }); }
+    const dim = sel && k !== sel;
+    m.material = dim ? m.userData.ghost : m.userData.mat0;
+    if (!dim) { m.material.opacity = op; m.material.depthWrite = op >= .99; m.material.emissive.set(k === sel ? P[k].col : 0x000000); m.material.emissiveIntensity = k === sel ? .3 : 0; }
+  });
+}
+function centerOf(k) {
+  const box = new THREE.Box3(); let any = false;
+  cells[cur].userData.meshes.forEach(m => { if (m.userData.key === k) { box.expandByObject(m); any = true; } });
+  if (!any) return null; const c = new THREE.Vector3(), s = new THREE.Vector3(); box.getCenter(c); box.getSize(s);
+  return { c, r: Math.max(.8, s.length() / 2) };
+}
+function tiles() {
+  return `<div class="tiles">${CELL[cur].parts.map(k => { const on = k === sel, col = P[k].col; return `<button class="tile ${on ? 'on' : ''}" data-k="${k}" style="border-color:${col};background:${on ? col : col + '1f'}">${ICON[k](on ? '#04110f' : col)}<span>${P[k].nom}</span></button>`; }).join('')}</div>`;
+}
+function panel() {
+  const s = $('side');
+  if (!sel) {
+    $('shT').textContent = CELL[cur].nom;
+    s.innerHTML = `<p style="margin:0;font-size:16px;line-height:1.5">${CELL[cur].intro}</p><div class="k">Toca una part</div>${tiles()}
+      ${cur === 'bac' ? `<div class="rec" style="border-color:rgba(127,180,255,.6);background:rgba(127,180,255,.08)"><b style="color:#7fb4ff">Portal · T5 Microorganismes</b><br>Els bacteris són moneres. Els estudiaràs a fons al T5 (pròximament).</div>` : ''}
+      <div class="acts"><button class="btn" id="bCmp">Compara les tres</button><button class="btn pri" id="bRepte">Repte: troba les parts</button><button class="btn" id="bCob">${coberta ? 'Amaga la coberta' : 'Mostra la coberta'}</button></div>`;
+    $('bCmp').onclick = () => $('cmp').classList.add('on');
+    $('bRepte').onclick = startRepte;
+    $('bCob').onclick = () => { coberta = !coberta; apply(); panel(); };
+  } else {
+    const p = P[sel];
+    $('shT').textContent = p.nom;
+    s.innerHTML = `<div class="info"><div style="display:flex;gap:12px;align-items:center"><span style="width:52px;height:52px;flex:none">${ICON[sel](p.col)}</span><h2 style="color:${p.col}">${p.nom}</h2></div><p>${p.fn}</p></div>
+      <div><div class="k" style="margin-bottom:6px">On la trobem</div><div class="chips">${['veg', 'ani', 'bac'].map(c => `<span class="chip ${p.on[c] ? 'y' : 'n'}">${{ veg: 'Vegetal', ani: 'Animal', bac: 'Bacteri' }[c]}</span>`).join('')}</div></div>
+      <div class="rec"><b>Recorda:</b> ${p.rec}</div>
+      <button class="btn" id="desel">← Veure la cèl·lula sencera</button>${tiles()}`;
+    $('desel').onclick = () => choose(null);
+  }
+  s.querySelectorAll('.tile').forEach(b => b.onclick = () => choose(b.dataset.k));
+}
+function choose(k) {
+  if (repte && k) { answer(k); return; }
+  sel = k; apply(); panel(); SH.open();
+  if (k) { const c = centerOf(k); if (c && !SHELL.has(k) && c.r <= 1.0) frame(1.5, c.c); else frame(cells[cur].userData.r, home.t); }
+  else frame(cells[cur].userData.r, home.t);
+}
+const CMP = [['Paret cel·lular', 1, 0, 1], ['Membrana', 1, 1, 1], ['Citoplasma', 1, 1, 1], ['Nucli', 1, 1, 0], ['Mitocondris', 1, 1, 0], ['Cloroplasts', 1, 0, 0], ['Vacúol gran', 1, 0, 0], ['Ribosomes', 1, 1, 1]];
+$('cmpT').innerHTML = `<tr><th></th><th>Vegetal</th><th>Animal</th><th>Bacteri</th></tr>` + CMP.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="${v ? 'y' : 'n'}">${v ? 'Sí' : 'No'}</td>`).join('')}</tr>`).join('');
+$('cmpX').onclick = () => $('cmp').classList.remove('on');
+
+// ---------- repte ----------
+let repte = null;
+const R_LIST = [['veg', 'cloroplast'], ['ani', 'mitocondri'], ['bac', 'adn'], ['veg', 'vacuol'], ['ani', 'nucli'], ['bac', 'flagel'], ['veg', 'paret']];
+function startRepte() { repte = { i: 0, ok: 0, tries: 0 }; nextQ(); }
+function nextQ() {
+  if (repte.i >= R_LIST.length) {
+    $('q').classList.remove('on'); const n = repte.ok; repte = null;
+    if (n >= 5) { const r = salaSuperada('t4', 'sala2'); toast(`Repte superat: ${n} de 7!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500); }
+    else toast(`Has encertat ${n} de 7. En necessites 5. Torna-ho a provar!`, 4000);
+    panel(); return;
+  }
+  const [c, k] = R_LIST[repte.i]; setCell(c); repte.tries = 0;
+  $('q').innerHTML = `Repte ${repte.i + 1} de 7 · Toca: <b>${P[k].nom.toLowerCase()}</b><small>${CELL[c].nom} · al 3D o a les targetes</small>`; $('q').classList.add('on');
+}
+function answer(k) {
+  const want = R_LIST[repte.i][1];
+  if (k === want) { if (repte.tries === 0) repte.ok++; toast('Correcte!', 1000); sel = k; apply(); setTimeout(() => { sel = null; apply(); repte.i++; nextQ(); }, 900); }
+  else { repte.tries++; if (repte.tries === 1) toast(`Això és: ${P[k].nom.toLowerCase()}. Pista: ${P[want].fn.split(/[:.]/)[0].toLowerCase()}.`, 3200); else { toast(`Era: ${P[want].nom.toLowerCase()}.`); sel = want; apply(); setTimeout(() => { sel = null; apply(); repte.i++; nextQ(); }, 1400); } }
+}
+
+// ---------- tocar al 3D ----------
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2();
+function pick(e) {
+  const r = $('c').getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(mp, camera);
+  const hits = ray.intersectObjects(cells[cur].userData.meshes, false).filter(h => h.object.material.opacity > .05);
+  const h = hits.find(h => !SHELL.has(partOf(h.object))) || hits[0]; return h ? partOf(h.object) : null;
+}
+let down = null; const cv = $('c');
+cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8) { const k = pick(e); if (k) choose(k); else if (!repte && sel) choose(null); } down = null; });
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = pick(e), t = $('tip'); if (k) { t.style.display = 'block'; t.textContent = P[k].nom; t.style.left = e.clientX + 14 + 'px'; t.style.top = e.clientY + 10 + 'px'; cv.style.cursor = 'pointer'; } else { t.style.display = 'none'; cv.style.cursor = 'grab'; } });
+
+// ---------- etiqueta flotant ----------
+const lbl = $('lbl'); const tmp = new THREE.Vector3();
+function label() {
+  if (!sel || SHELL.has(sel) || document.body.classList.contains('clean')) { lbl.style.display = 'none'; return; }
+  const c = centerOf(sel); if (!c) { lbl.style.display = 'none'; return; }
+  tmp.copy(c.c).project(camera);
+  const x = (tmp.x + 1) / 2 * innerWidth, y = (1 - tmp.y) / 2 * innerHeight;
+  lbl.style.display = 'block'; lbl.style.left = x + 'px'; lbl.style.top = y + 'px'; lbl.style.color = P[sel].col; lbl.style.borderColor = P[sel].col; lbl.textContent = P[sel].nom;
+}
+// ---------- bucle ----------
+const clock = new THREE.Clock();
+function loop() {
+  const t = clock.getElapsedTime();
+  holder.position.y = 2.8 + Math.sin(t * .8) * .05;
+  if (camGoal) { controls.target.lerp(camGoal.t, .08); camera.position.lerp(camGoal.p, .08); if (camera.position.distanceTo(camGoal.p) < .02) camGoal = null; }
+  controls.update(); composer.render(); label(); requestAnimationFrame(loop);
+}
+setCell('veg'); loop();
+window.lab = { setCell, choose, cells, get cur() { return cur; } };
+</script>
+</body>
+</html>

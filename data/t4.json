@@ -1,0 +1,2393 @@
+{
+ "unitat": 4,
+ "titol": "La biosfera",
+ "estacions": [
+  {
+   "nom": "Què és un ésser viu?",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Quines són les tres funcions vitals?",
+     "opcions": [
+      "Nutrició, relació i reproducció",
+      "Nutrició, respiració i moviment",
+      "Naixement, creixement i mort",
+      "Alimentació, digestió i excreció"
+     ],
+     "correcta": "Nutrició, relació i reproducció",
+     "explicacio": "Tots els éssers vius es nodreixen, es relacionen amb el medi i es reprodueixen."
+    },
+    {
+     "n": 2,
+     "tipus": "vf",
+     "enunciat": "Un cristall de sal que creix dins d'una solució és un ésser viu.",
+     "correcta": false,
+     "explicacio": "Creix acumulant matèria, però no es nodreix, no es relaciona ni es reprodueix."
+    },
+    {
+     "n": 3,
+     "tipus": "test",
+     "enunciat": "Quina és la unitat més petita que té vida?",
+     "opcions": [
+      "La cèl·lula",
+      "L'àtom",
+      "La molècula",
+      "El teixit"
+     ],
+     "correcta": "La cèl·lula",
+     "explicacio": "La cèl·lula és la unitat més petita capaç de fer les funcions vitals."
+    },
+    {
+     "n": 4,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen els elements químics que formen els éssers vius, com el C, l'H, l'O i el N?",
+     "respostes": [
+      "bioelements",
+      "bioelement"
+     ],
+     "explicacio": "Bio- vol dir «vida»: són els elements químics de la matèria viva."
+    },
+    {
+     "n": 5,
+     "tipus": "completa",
+     "enunciat": "Tots els éssers vius neixen, s'___, es relacionen, es ___ i moren.",
+     "respostes": [
+      "alimenten",
+      "reprodueixen"
+     ],
+     "distractors": [
+      "fossilitzen",
+      "evaporen"
+     ],
+     "explicacio": "Són les característiques comunes a tots els éssers vius."
+    },
+    {
+     "n": 6,
+     "tipus": "passos",
+     "text": "Una finestra a un món invisible L'any 1665, el científic anglès Robert Hooke va mirar una làmina molt fina de suro amb un microscopi compost, de dues lents. Hi va veure moltes cavitats petites, com les cel·les d'una bresca, i les va anomenar cells («cel·les»), d'on ve la paraula cèl·lula. En realitat, eren les parets de cèl·lules mortes: el suro és l'escorça de la surera i les seves cèl·lules ja no tenen contingut. Pocs anys després, el comerciant neerlandès Antonie van Leeuwenhoek, que polia les seves pròpies lents, va observar gotes d'aigua de bassa i la placa de les seves dents. Hi va descobrir uns «animalons» que es movien: eren microorganismes, com ara protozous i bacteris. Durant el segle XIX, diversos científics van arribar a una conclusió que avui anomenem teoria cel·lular: tots els éssers vius estan formats per cèl·lules, la cèl·lula és la unitat més petita amb vida i tota cèl·lula prové d'una altra cèl·lula.",
+     "items": [
+      {
+       "enunciat": "Què va observar realment Robert Hooke en el suro?",
+       "opcions": [
+        "Parets de cèl·lules mortes",
+        "Bacteris que es movien",
+        "Cèl·lules vives amb nucli"
+       ],
+       "correcta": "Parets de cèl·lules mortes",
+       "explicacio": "El text diu que eren parets de cèl·lules mortes, sense contingut.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què eren els «animalons» de Leeuwenhoek?",
+       "opcions": [
+        "Microorganismes, com protozous i bacteris",
+        "Insectes petits de la bassa",
+        "Trossets de suro"
+       ],
+       "correcta": "Microorganismes, com protozous i bacteris",
+       "explicacio": "El text explica que eren microorganismes, com ara protozous i bacteris.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina idea forma part de la teoria cel·lular?",
+       "opcions": [
+        "Tota cèl·lula prové d'una altra cèl·lula",
+        "Només els animals tenen cèl·lules",
+        "Les cèl·lules es formen a partir del suro"
+       ],
+       "correcta": "Tota cèl·lula prové d'una altra cèl·lula",
+       "explicacio": "És un dels tres principis de la teoria cel·lular que cita el text.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 7,
+     "tipus": "test",
+     "enunciat": "Quina és la biomolècula més abundant en els éssers vius?",
+     "opcions": [
+      "L'aigua",
+      "Les proteïnes",
+      "Els glúcids",
+      "Els lípids"
+     ],
+     "correcta": "L'aigua",
+     "explicacio": "L'aigua forma aproximadament entre el 60 % i el 70 % de molts organismes."
+    },
+    {
+     "n": 8,
+     "tipus": "vf",
+     "enunciat": "Totes les cèl·lules tenen membrana, citoplasma i material genètic.",
+     "correcta": true,
+     "explicacio": "Són les tres parts comunes a totes les cèl·lules, procariotes i eucariotes."
+    },
+    {
+     "n": 9,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Membrana",
+       "Envolta la cèl·lula i controla què entra i què surt"
+      ],
+      [
+       "Citoplasma",
+       "Medi intern on hi ha els orgànuls"
+      ],
+      [
+       "Nucli",
+       "Conté el material genètic"
+      ],
+      [
+       "Mitocondri",
+       "Obté energia dels nutrients"
+      ]
+     ]
+    },
+    {
+     "n": 10,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Les plantes fabriquen el seu propi aliment, per això tenen nutrició heteròtrofa.",
+     "mal": "heteròtrofa",
+     "bona": "autòtrofa",
+     "explicacio": "Qui fabrica la seva pròpia matèria orgànica té nutrició autòtrofa."
+    }
+   ]
+  },
+  {
+   "nom": "La cèl·lula per dins",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 11,
+     "tipus": "test",
+     "enunciat": "Quina diferència principal hi ha entre una cèl·lula procariota i una eucariota?",
+     "opcions": [
+      "L'eucariota té el material genètic dins d'un nucli",
+      "La procariota no té membrana",
+      "L'eucariota no té ribosomes",
+      "La procariota sempre és més gran"
+     ],
+     "correcta": "L'eucariota té el material genètic dins d'un nucli",
+     "explicacio": "Les procariotes tenen el material genètic dispers al citoplasma, sense nucli."
+    },
+    {
+     "n": 12,
+     "tipus": "vf",
+     "enunciat": "Les cèl·lules vegetals no tenen mitocondris perquè ja tenen cloroplasts.",
+     "correcta": false,
+     "explicacio": "Les plantes també respiren: les seves cèl·lules tenen cloroplasts i mitocondris."
+    },
+    {
+     "n": 13,
+     "tipus": "oberta",
+     "enunciat": "Com es diu l'orgànul on es fa la fotosíntesi?",
+     "respostes": [
+      "cloroplast",
+      "cloroplasts"
+     ],
+     "explicacio": "Els cloroplasts contenen clorofil·la, que capta l'energia de la llum."
+    },
+    {
+     "n": 14,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen els orgànuls que fabriquen les proteïnes i que tenen totes les cèl·lules?",
+     "respostes": [
+      "ribosomes",
+      "ribosoma"
+     ],
+     "explicacio": "Totes les cèl·lules fabriquen proteïnes; per això totes tenen ribosomes."
+    },
+    {
+     "n": 15,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Cloroplast",
+       "Fotosíntesi"
+      ],
+      [
+       "Mitocondri",
+       "Respiració cel·lular"
+      ],
+      [
+       "Ribosoma",
+       "Fabricació de proteïnes"
+      ],
+      [
+       "Vacúol",
+       "Emmagatzematge d'aigua i substàncies"
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "tipus": "classificar",
+     "enunciat": "On trobem cada estructura?",
+     "grups": [
+      {
+       "nom": "Només a la cèl·lula vegetal",
+       "items": [
+        "Paret de cel·lulosa",
+        "Cloroplasts",
+        "Vacúol gran central"
+       ]
+      },
+      {
+       "nom": "A l'animal i a la vegetal",
+       "items": [
+        "Membrana",
+        "Nucli",
+        "Mitocondris",
+        "Ribosomes"
+       ]
+      }
+     ],
+     "explicacio": "Paret, cloroplasts i vacúol gran són propis de la vegetal; la resta, de totes dues."
+    },
+    {
+     "n": 17,
+     "tipus": "completa",
+     "enunciat": "Totes les cèl·lules estan envoltades per la ___. A dins hi ha el ___, un medi aquós amb orgànuls. Les vegetals, a més, tenen una ___ rígida de cel·lulosa.",
+     "respostes": [
+      "membrana",
+      "citoplasma",
+      "paret"
+     ],
+     "distractors": [
+      "closca",
+      "clorofil·la"
+     ],
+     "explicacio": "Membrana i citoplasma són comuns; la paret de cel·lulosa és pròpia de les vegetals."
+    },
+    {
+     "n": 18,
+     "tipus": "test",
+     "enunciat": "Quina biomolècula guarda la informació genètica?",
+     "opcions": [
+      "Els àcids nucleics, com l'ADN",
+      "Els glúcids",
+      "Els lípids",
+      "Les sals minerals"
+     ],
+     "correcta": "Els àcids nucleics, com l'ADN",
+     "explicacio": "L'ADN conté les instruccions per construir i fer funcionar la cèl·lula."
+    },
+    {
+     "n": 19,
+     "tipus": "test",
+     "enunciat": "Quina és la funció principal dels glúcids, com la glucosa?",
+     "opcions": [
+      "Donar energia a les cèl·lules",
+      "Guardar la informació genètica",
+      "Formar els ossos amb calci",
+      "Accelerar les reaccions com a enzims"
+     ],
+     "correcta": "Donar energia a les cèl·lules",
+     "explicacio": "La glucosa és el combustible que les cèl·lules cremen per obtenir energia."
+    },
+    {
+     "n": 20,
+     "tipus": "vf",
+     "enunciat": "Una cèl·lula del teu múscul i un bacteri tenen ribosomes.",
+     "correcta": true,
+     "explicacio": "Els ribosomes són a totes les cèl·lules, perquè totes fabriquen proteïnes."
+    },
+    {
+     "n": 21,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Les cèl·lules dels fongs tenen una paret de cel·lulosa.",
+     "mal": "cel·lulosa",
+     "bona": "quitina",
+     "explicacio": "La paret dels fongs és de quitina; la de les plantes, de cel·lulosa."
+    },
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "En un organisme pluricel·lular, com són les cèl·lules?",
+     "opcions": [
+      "Especialitzades en funcions diferents i depenen les unes de les altres",
+      "Totes fan exactament la mateixa feina",
+      "Cadascuna pot viure sola sense les altres",
+      "Sempre són procariotes"
+     ],
+     "correcta": "Especialitzades en funcions diferents i depenen les unes de les altres",
+     "explicacio": "Les cèl·lules s'especialitzen (musculars, nervioses…) i cooperen."
+    }
+   ]
+  },
+  {
+   "nom": "Classificar la vida",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "Què és una espècie?",
+     "opcions": [
+      "Individus semblants que es poden reproduir entre si i tenir descendència fèrtil",
+      "Animals que viuen al mateix lloc",
+      "Un grup de gèneres semblants",
+      "Individus del mateix color i de la mateixa mida"
+     ],
+     "correcta": "Individus semblants que es poden reproduir entre si i tenir descendència fèrtil",
+     "explicacio": "El criteri clau és la reproducció amb descendència fèrtil."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "El cavall i l'ase són de la mateixa espècie perquè poden tenir una mula.",
+     "correcta": false,
+     "explicacio": "La mula és estèril; com que la descendència no és fèrtil, són espècies diferents."
+    },
+    {
+     "n": 25,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el naturalista suec del segle XVIII que va establir la nomenclatura binomial?",
+     "respostes": [
+      "Linné",
+      "Carl von Linné",
+      "Carl Linné",
+      "Linnaeus",
+      "Carl Linnaeus",
+      "Linneo"
+     ],
+     "explicacio": "Carl von Linné va proposar anomenar cada espècie amb dues paraules en llatí."
+    },
+    {
+     "n": 26,
+     "tipus": "test",
+     "enunciat": "En el nom científic de l'alzina, Quercus ilex, què indica la paraula Quercus?",
+     "opcions": [
+      "El gènere",
+      "L'espècie",
+      "La família",
+      "El regne"
+     ],
+     "correcta": "El gènere",
+     "explicacio": "La primera paraula és el gènere, amb majúscula; la segona, l'epítet específic."
+    },
+    {
+     "n": 27,
+     "tipus": "test",
+     "enunciat": "Quin nom científic de la guineu està ben escrit?",
+     "opcions": [
+      "Vulpes vulpes",
+      "vulpes Vulpes",
+      "Vulpes Vulpes",
+      "vulpes vulpes"
+     ],
+     "correcta": "Vulpes vulpes",
+     "explicacio": "El gènere va amb majúscula inicial i l'epítet específic, amb minúscula."
+    },
+    {
+     "n": 28,
+     "tipus": "completa",
+     "enunciat": "Les categories taxonòmiques, de més àmplia a més concreta, són: regne, fílum, classe, ordre, família, ___ i ___.",
+     "respostes": [
+      "gènere",
+      "espècie"
+     ],
+     "distractors": [
+      "raça",
+      "colònia"
+     ],
+     "explicacio": "Les set categories bàsiques acaben amb el gènere i l'espècie."
+    },
+    {
+     "n": 29,
+     "taula": {
+      "cap": [
+       "Categoria",
+       "Ésser humà",
+       "Lleó"
+      ],
+      "files": [
+       [
+        "Regne",
+        "Animals",
+        "Animals"
+       ],
+       [
+        "Fílum",
+        "Cordats",
+        "Cordats"
+       ],
+       [
+        "Classe",
+        "Mamífers",
+        "Mamífers"
+       ],
+       [
+        "Ordre",
+        "Primats",
+        "Carnívors"
+       ],
+       [
+        "Família",
+        "Homínids",
+        "Fèlids"
+       ],
+       [
+        "Gènere",
+        "Homo",
+        "Panthera"
+       ],
+       [
+        "Espècie",
+        "Homo sapiens",
+        "Panthera leo"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La taula mostra la classificació de l'ésser humà i la del lleó.",
+     "items": [
+      {
+       "enunciat": "Quina és la categoria més concreta que comparteixen tots dos?",
+       "opcions": [
+        "Classe",
+        "Ordre",
+        "Fílum",
+        "Família"
+       ],
+       "correcta": "Classe",
+       "explicacio": "Tots dos són mamífers; a l'ordre ja se separen: primats i carnívors.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "El tigre és Panthera tigris. Amb quin dels dos està més emparentat?",
+       "opcions": [
+        "Amb el lleó",
+        "Amb l'ésser humà",
+        "Amb tots dos igual"
+       ],
+       "correcta": "Amb el lleó",
+       "explicacio": "Comparteix el gènere Panthera amb el lleó.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin és l'epítet específic del lleó?",
+       "respostes": [
+        "leo"
+       ],
+       "explicacio": "En Panthera leo, Panthera és el gènere i leo, l'epítet específic.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 30,
+     "tipus": "vf",
+     "enunciat": "Les algues pluricel·lulars sense teixits es classifiquen al regne dels protoctists.",
+     "correcta": true,
+     "explicacio": "Fan la fotosíntesi, però no tenen veritables teixits ni òrgans: són protoctists."
+    },
+    {
+     "n": 31,
+     "tipus": "test",
+     "enunciat": "El cor està format per teixit muscular, nerviós i connectiu i fa una funció concreta. Quin nivell d'organització és?",
+     "opcions": [
+      "Òrgan",
+      "Teixit",
+      "Sistema",
+      "Organisme"
+     ],
+     "correcta": "Òrgan",
+     "explicacio": "Un òrgan està format per diversos teixits que treballen junts."
+    },
+    {
+     "n": 32,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els fongs són éssers autòtrofs amb una paret cel·lular de quitina.",
+     "mal": "autòtrofs",
+     "bona": "heteròtrofs",
+     "explicacio": "Els fongs no fan la fotosíntesi: absorbeixen matèria orgànica del medi."
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de la vida",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 33,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "bio-",
+       "vida"
+      ],
+      [
+       "cito-",
+       "cèl·lula"
+      ],
+      [
+       "micro-",
+       "petit"
+      ],
+      [
+       "fito-",
+       "planta"
+      ]
+     ]
+    },
+    {
+     "n": 34,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "uni-",
+       "un"
+      ],
+      [
+       "pluri-",
+       "molts"
+      ],
+      [
+       "auto-",
+       "un mateix"
+      ],
+      [
+       "hetero-",
+       "un altre, diferent"
+      ]
+     ]
+    },
+    {
+     "n": 35,
+     "tipus": "test",
+     "enunciat": "«Eucariota» ve del grec eu («veritable») i karyon. Què vol dir karyon?",
+     "opcions": [
+      "Nucli",
+      "Cèl·lula",
+      "Membrana",
+      "Vida"
+     ],
+     "correcta": "Nucli",
+     "explicacio": "Eucariota: amb nucli veritable; procariota: «abans del nucli», sense nucli."
+    },
+    {
+     "n": 36,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena un conjunt de cèl·lules semblants que fan la mateixa funció?",
+     "respostes": [
+      "teixit",
+      "teixits"
+     ],
+     "explicacio": "Les cèl·lules semblants que treballen juntes formen un teixit, com el muscular."
+    },
+    {
+     "n": 37,
+     "tipus": "completa",
+     "enunciat": "La ciència que estudia les cèl·lules és la ___, i la que estudia els fongs és la ___.",
+     "respostes": [
+      "citologia",
+      "micologia"
+     ],
+     "distractors": [
+      "zoologia",
+      "botànica"
+     ],
+     "explicacio": "Cito- vol dir «cèl·lula», mico- vol dir «fong» i -logia, «estudi»."
+    },
+    {
+     "n": 38,
+     "tipus": "test",
+     "enunciat": "Com s'anomena un animal que s'alimenta només de plantes?",
+     "opcions": [
+      "Herbívor",
+      "Carnívor",
+      "Autòtrof",
+      "Omnívor"
+     ],
+     "correcta": "Herbívor",
+     "explicacio": "Herbívor ve d'«herba» i -vor, «que menja»."
+    },
+    {
+     "n": 39,
+     "tipus": "oberta",
+     "enunciat": "Quin sufix vol dir «que menja» i forma paraules com carnívor o insectívor?",
+     "respostes": [
+      "-vor",
+      "vor"
+     ],
+     "explicacio": "Ve del llatí vorare, «devorar»: carnívor, herbívor, omnívor."
+    },
+    {
+     "n": 40,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Taxonomia",
+       "Ciència que classifica els éssers vius"
+      ],
+      [
+       "Espècie",
+       "Individus que es reprodueixen entre si i tenen descendència fèrtil"
+      ],
+      [
+       "Gènere",
+       "Grup d'espècies molt semblants"
+      ],
+      [
+       "Regne",
+       "La categoria més àmplia de les set bàsiques"
+      ]
+     ]
+    },
+    {
+     "n": 41,
+     "tipus": "test",
+     "enunciat": "Com s'anomena un organisme que fabrica el seu propi aliment?",
+     "opcions": [
+      "Autòtrof",
+      "Heteròtrof",
+      "Fitòfag",
+      "Descomponedor"
+     ],
+     "correcta": "Autòtrof",
+     "explicacio": "Auto- («un mateix») i -trof («alimentació»): s'alimenta per si mateix."
+    },
+    {
+     "n": 42,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "El nucli conté el material genètic de la celula.",
+     "mal": "celula",
+     "bona": "cèl·lula",
+     "explicacio": "S'escriu amb accent obert i amb ela geminada: cèl·lula."
+    },
+    {
+     "n": 43,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen els éssers vius tan petits que només es veuen amb microscopi?",
+     "respostes": [
+      "microorganismes",
+      "microorganisme",
+      "microbis",
+      "microbi"
+     ],
+     "explicacio": "Micro- vol dir «petit»: són organismes microscòpics, com els bacteris."
+    },
+    {
+     "n": 44,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un ésser viu és heteròtrof?",
+     "opcions": [
+      "Que s'alimenta de matèria orgànica d'altres éssers vius",
+      "Que fabrica el seu aliment amb la llum",
+      "Que es reprodueix amb dos progenitors",
+      "Que està format per moltes cèl·lules"
+     ],
+     "correcta": "Que s'alimenta de matèria orgànica d'altres éssers vius",
+     "explicacio": "Hetero- vol dir «un altre»: obté l'aliment d'altres organismes."
+    }
+   ]
+  },
+  {
+   "nom": "Ordenar la vida",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 45,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada cèl·lula segons el tipus.",
+     "grups": [
+      {
+       "nom": "Procariota",
+       "items": [
+        "Bacteri del iogurt",
+        "Cianobacteri",
+        "Bacteri Escherichia coli"
+       ]
+      },
+      {
+       "nom": "Eucariota",
+       "items": [
+        "Cèl·lula de fulla d'alzina",
+        "Llevat",
+        "Neurona",
+        "Ameba"
+       ]
+      }
+     ],
+     "explicacio": "Només els bacteris (moneres) són procariotes; la resta tenen nucli."
+    },
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica aquestes biomolècules.",
+     "grups": [
+      {
+       "nom": "Inorgànica",
+       "items": [
+        "Aigua",
+        "Sals minerals",
+        "Carbonat de calci d'una closca"
+       ]
+      },
+      {
+       "nom": "Orgànica",
+       "items": [
+        "Glucosa",
+        "Midó",
+        "Oli d'oliva",
+        "ADN"
+       ]
+      }
+     ],
+     "explicacio": "Les orgàniques són cadenes de carboni fetes pels éssers vius; aigua i sals són inorgàniques."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada ésser viu segons la nutrició.",
+     "grups": [
+      {
+       "nom": "Autòtrof",
+       "items": [
+        "Alzina",
+        "Pi blanc",
+        "Garrofer",
+        "Alga verda"
+       ]
+      },
+      {
+       "nom": "Heteròtrof",
+       "items": [
+        "Guineu",
+        "Xampinyó",
+        "Abella",
+        "Senglar"
+       ]
+      }
+     ],
+     "explicacio": "Plantes i algues fan la fotosíntesi; animals i fongs s'alimenten d'altres éssers."
+    },
+    {
+     "n": 48,
+     "tipus": "passos",
+     "text": "Clau dicotòmica dels regnes. 1. Les cèl·lules tenen nucli? No → moneres. Sí → 2. 2. Fa la fotosíntesi? Sí → 3. No → 4. 3. És pluricel·lular amb teixits? Sí → plantes. No → protoctists. 4. Té paret cel·lular de quitina? Sí → fongs. No → 5. 5. És pluricel·lular amb teixits? Sí → animals. No → protoctists.",
+     "items": [
+      {
+       "enunciat": "Un organisme unicel·lular sense nucli que viu a l'intestí. On va?",
+       "opcions": [
+        "Moneres",
+        "Protoctists",
+        "Fongs"
+       ],
+       "correcta": "Moneres",
+       "explicacio": "Al pas 1, sense nucli, la clau porta directament a moneres.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un llevat: unicel·lular, amb nucli, no fa la fotosíntesi i té paret de quitina. On va?",
+       "opcions": [
+        "Fongs",
+        "Protoctists",
+        "Moneres"
+       ],
+       "correcta": "Fongs",
+       "explicacio": "Passos 1 → 2 → 4: amb paret de quitina, és un fong.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una ameba: unicel·lular, amb nucli, no fa la fotosíntesi i no té paret. On va?",
+       "opcions": [
+        "Protoctists",
+        "Animals",
+        "Fongs"
+       ],
+       "correcta": "Protoctists",
+       "explicacio": "Passos 1 → 2 → 4 → 5: no té teixits, és un protoctist.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una molsa: amb nucli, fa la fotosíntesi i és pluricel·lular amb teixits. On va?",
+       "opcions": [
+        "Plantes",
+        "Protoctists",
+        "Fongs"
+       ],
+       "correcta": "Plantes",
+       "explicacio": "Passos 1 → 2 → 3: pluricel·lular amb teixits i fotosintètica, és una planta.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 49,
+     "tipus": "test",
+     "enunciat": "Clau: 1. Té nucli? No → procariota. Sí → 2. 2. Té paret i cloroplasts? Sí → vegetal. No → 3. 3. Té paret de quitina? Sí → fong. No → animal o protozou. Una cèl·lula té nucli i no té ni paret ni cloroplasts. Què és?",
+     "opcions": [
+      "Una cèl·lula animal o de protozou",
+      "Una cèl·lula vegetal",
+      "Una cèl·lula procariota",
+      "Una cèl·lula de fong"
+     ],
+     "correcta": "Una cèl·lula animal o de protozou",
+     "explicacio": "Té nucli i no té paret: els passos 2 i 3 porten a animal o protozou."
+    },
+    {
+     "n": 50,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Moneres",
+       "Bacteri del iogurt"
+      ],
+      [
+       "Protoctists",
+       "Ameba"
+      ],
+      [
+       "Fongs",
+       "Floridura del pa"
+      ],
+      [
+       "Plantes",
+       "Garrofer"
+      ],
+      [
+       "Animals",
+       "Pop"
+      ]
+     ]
+    },
+    {
+     "n": 51,
+     "tipus": "test",
+     "enunciat": "A quin regne pertany un bolet com el rovelló?",
+     "opcions": [
+      "Fongs",
+      "Plantes",
+      "Protoctists",
+      "Moneres"
+     ],
+     "correcta": "Fongs",
+     "explicacio": "Els bolets no tenen clorofil·la, són heteròtrofs i tenen paret de quitina."
+    },
+    {
+     "n": 52,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes categories taxonòmiques inclou més espècies?",
+     "opcions": [
+      "Classe",
+      "Ordre",
+      "Família",
+      "Gènere"
+     ],
+     "correcta": "Classe",
+     "explicacio": "Classe > ordre > família > gènere: com més amunt, més espècies inclou."
+    },
+    {
+     "n": 53,
+     "tipus": "vf",
+     "enunciat": "Els bolets són plantes perquè viuen fixos a terra.",
+     "correcta": false,
+     "explicacio": "Els fongs no fan la fotosíntesi i tenen paret de quitina: formen un regne propi."
+    }
+   ]
+  },
+  {
+   "nom": "Funcions vitals pas a pas",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 54,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els nivells d'organització, del més senzill al més complex.",
+     "ordre": [
+      "Cèl·lula",
+      "Teixit",
+      "Òrgan",
+      "Sistema o aparell",
+      "Organisme"
+     ],
+     "explicacio": "Cada nivell està format per elements del nivell anterior."
+    },
+    {
+     "n": 55,
+     "tipus": "ordenar",
+     "enunciat": "Sona el despertador i l'Aina l'apaga. Ordena la funció de relació.",
+     "ordre": [
+      "L'orella capta el so (estímul)",
+      "El sistema nerviós processa la informació i decideix",
+      "Els músculs del braç apaguen el despertador"
+     ],
+     "explicacio": "Relació: un receptor capta l'estímul, el sistema nerviós coordina i un efector respon."
+    },
+    {
+     "n": 56,
+     "tipus": "completa",
+     "enunciat": "A la fotosíntesi, les plantes agafen ___ de l'aire i aigua del sòl, i amb l'energia de la ___ fabriquen glucosa i alliberen ___.",
+     "respostes": [
+      "diòxid de carboni",
+      "llum",
+      "oxigen"
+     ],
+     "distractors": [
+      "nitrogen",
+      "lluna"
+     ],
+     "explicacio": "Diòxid de carboni + aigua + llum → glucosa + oxigen."
+    },
+    {
+     "n": 57,
+     "tipus": "test",
+     "enunciat": "Una planta es queda molts dies a les fosques. Què li passa?",
+     "opcions": [
+      "No pot fer la fotosíntesi i va gastant les reserves",
+      "Fa més fotosíntesi per compensar-ho",
+      "Deixa de respirar",
+      "Comença a alimentar-se d'insectes"
+     ],
+     "correcta": "No pot fer la fotosíntesi i va gastant les reserves",
+     "explicacio": "Sense llum no hi ha fotosíntesi, però continua respirant i consumint reserves."
+    },
+    {
+     "n": 58,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos de la reproducció sexual en un animal.",
+     "ordre": [
+      "Es formen els gàmetes: òvul i espermatozoide",
+      "Fecundació: els dos gàmetes s'uneixen",
+      "Es forma el zigot",
+      "El zigot es divideix moltes vegades i es forma l'embrió"
+     ],
+     "explicacio": "Dels gàmetes es forma el zigot, que es divideix fins a fer l'embrió."
+    },
+    {
+     "n": 59,
+     "tipus": "test",
+     "enunciat": "Una maduixera fa estolons que arrelen i originen plantes noves. Quin tipus de reproducció és?",
+     "opcions": [
+      "Asexual",
+      "Sexual",
+      "Per fecundació"
+     ],
+     "correcta": "Asexual",
+     "explicacio": "Hi ha un sol progenitor i les plantes noves són idèntiques a la mare."
+    },
+    {
+     "n": 60,
+     "tipus": "test",
+     "enunciat": "Què passa quan un bacteri es reprodueix per bipartició?",
+     "opcions": [
+      "Es divideix en dues cèl·lules filles iguals",
+      "S'uneix amb un altre bacteri i formen un zigot",
+      "Fa créixer un bolet que allibera espores",
+      "Forma un estoló que arrela"
+     ],
+     "correcta": "Es divideix en dues cèl·lules filles iguals",
+     "explicacio": "A la bipartició, la cèl·lula copia el material genètic i es parteix en dues."
+    },
+    {
+     "n": 61,
+     "tipus": "completa",
+     "enunciat": "La respiració cel·lular es fa als ___: la glucosa reacciona amb l'___ i s'obté energia, i es desprenen diòxid de carboni i aigua.",
+     "respostes": [
+      "mitocondris",
+      "oxigen"
+     ],
+     "distractors": [
+      "cloroplasts",
+      "nitrogen"
+     ],
+     "explicacio": "Glucosa + oxigen → diòxid de carboni + aigua + energia, als mitocondris."
+    },
+    {
+     "n": 62,
+     "tipus": "passos",
+     "text": "La Júlia té una planta al costat de la finestra. Al cap d'uns dies, la tija s'ha doblegat cap al vidre.",
+     "items": [
+      {
+       "enunciat": "Quin és l'estímul?",
+       "opcions": [
+        "La llum",
+        "La temperatura",
+        "El so"
+       ],
+       "correcta": "La llum",
+       "explicacio": "La tija creix orientant-se cap a la font de llum.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina funció vital mostra la planta?",
+       "opcions": [
+        "Relació",
+        "Nutrició",
+        "Reproducció"
+       ],
+       "correcta": "Relació",
+       "explicacio": "Respondre a un estímul del medi és la funció de relació.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què li convé doblegar-se cap a la llum?",
+       "opcions": [
+        "Rep més llum per fer la fotosíntesi",
+        "Així deixa de respirar",
+        "Així es reprodueix més de pressa"
+       ],
+       "correcta": "Rep més llum per fer la fotosíntesi",
+       "explicacio": "Amb més llum, la planta fabrica més matèria orgànica.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 63,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "En la reproducció asexual intervé un sol progenitor i els descendents són diferents.",
+     "mal": "diferents",
+     "bona": "idèntics",
+     "explicacio": "Sense gàmetes, els descendents tenen la mateixa informació genètica que el progenitor."
+    }
+   ]
+  },
+  {
+   "nom": "Energia, relació i reproducció",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 64,
+     "tipus": "ordenar",
+     "enunciat": "Ordena la història de la teoria cel·lular.",
+     "ordre": [
+      "Hooke observa cel·les en el suro (1665)",
+      "Leeuwenhoek descobreix microorganismes amb les seves lents",
+      "Schleiden i Schwann proposen que tots els éssers vius són fets de cèl·lules",
+      "Virchow afirma que tota cèl·lula prové d'una altra cèl·lula"
+     ],
+     "explicacio": "Del segle XVII (Hooke, Leeuwenhoek) al segle XIX (Schleiden, Schwann i Virchow)."
+    },
+    {
+     "n": 65,
+     "tipus": "completa",
+     "enunciat": "Les plantes fabriquen glucosa als ___ amb la fotosíntesi i després en treuen energia als ___ amb la respiració cel·lular.",
+     "respostes": [
+      "cloroplasts",
+      "mitocondris"
+     ],
+     "distractors": [
+      "ribosomes",
+      "nuclis"
+     ],
+     "explicacio": "Els cloroplasts fabriquen la glucosa i els mitocondris n'obtenen l'energia."
+    },
+    {
+     "n": 66,
+     "tipus": "test",
+     "enunciat": "De dia, a ple sol, què fa una planta?",
+     "opcions": [
+      "Fa la fotosíntesi i respira alhora, i allibera més oxigen del que consumeix",
+      "Només fa la fotosíntesi i deixa de respirar",
+      "Només respira",
+      "No intercanvia cap gas"
+     ],
+     "correcta": "Fa la fotosíntesi i respira alhora, i allibera més oxigen del que consumeix",
+     "explicacio": "Respira sempre, però amb llum la fotosíntesi supera la respiració."
+    },
+    {
+     "n": 67,
+     "tipus": "passos",
+     "text": "En Biel posa un esqueix de potus en un got d'aigua. Al cap d'unes setmanes té arrels i es converteix en una planta nova.",
+     "items": [
+      {
+       "enunciat": "Quin tipus de reproducció és?",
+       "opcions": [
+        "Asexual",
+        "Sexual",
+        "Per fecundació"
+       ],
+       "correcta": "Asexual",
+       "explicacio": "No hi intervenen gàmetes: la planta nova surt d'un tros de la mare.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com és la planta nova respecte de la mare?",
+       "opcions": [
+        "Genèticament idèntica",
+        "Una barreja de dos progenitors",
+        "Sempre més petita i estèril"
+       ],
+       "correcta": "Genèticament idèntica",
+       "explicacio": "Té la mateixa informació genètica que la planta mare.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin avantatge té aquest tipus de reproducció?",
+       "opcions": [
+        "És ràpida i només necessita un progenitor",
+        "Augmenta la varietat dels descendents",
+        "Necessita flors i pol·linitzadors"
+       ],
+       "correcta": "És ràpida i només necessita un progenitor",
+       "explicacio": "La reproducció asexual és ràpida, però no crea varietat.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 68,
+     "tipus": "test",
+     "enunciat": "Què passaria si les cèl·lules d'una planta perdessin els cloroplasts?",
+     "opcions": [
+      "No podrien fer la fotosíntesi i la planta no fabricaria aliment",
+      "No podrien respirar",
+      "Perdrien el nucli",
+      "Es convertirien en cèl·lules animals"
+     ],
+     "correcta": "No podrien fer la fotosíntesi i la planta no fabricaria aliment",
+     "explicacio": "La fotosíntesi es fa als cloroplasts; la respiració, als mitocondris."
+    },
+    {
+     "n": 69,
+     "tipus": "completa",
+     "enunciat": "Quan toques una cosa calenta, els ___ de la pell capten l'estímul, el sistema ___ el processa i els ___ retiren la mà.",
+     "respostes": [
+      "receptors",
+      "nerviós",
+      "músculs"
+     ],
+     "distractors": [
+      "ribosomes",
+      "digestiu"
+     ],
+     "explicacio": "Receptor → sistema nerviós → efector: és la funció de relació."
+    },
+    {
+     "n": 70,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos de la nutrició d'una planta.",
+     "ordre": [
+      "Les arrels absorbeixen aigua i sals minerals",
+      "La saba bruta puja fins a les fulles",
+      "Les fulles fan la fotosíntesi amb CO₂ i llum",
+      "La saba elaborada reparteix la matèria orgànica per la planta"
+     ],
+     "explicacio": "Absorció, transport de saba bruta, fotosíntesi i distribució de saba elaborada."
+    },
+    {
+     "n": 71,
+     "tipus": "test",
+     "enunciat": "El llevat del pa es reprodueix formant una protuberància que creix i se separa. Com s'anomena aquest procés?",
+     "opcions": [
+      "Gemmació",
+      "Bipartició",
+      "Fecundació",
+      "Pol·linització"
+     ],
+     "correcta": "Gemmació",
+     "explicacio": "A la gemmació surt una cèl·lula filla petita, la gemma, que acaba separant-se."
+    },
+    {
+     "n": 72,
+     "tipus": "vf",
+     "enunciat": "En la reproducció sexual, els descendents són idèntics als progenitors.",
+     "correcta": false,
+     "explicacio": "Reben informació genètica dels dos progenitors i són una combinació nova."
+    },
+    {
+     "n": 73,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els animals obtenen energia als cloroplasts de les seves cèl·lules.",
+     "mal": "cloroplasts",
+     "bona": "mitocondris",
+     "explicacio": "Les cèl·lules animals no tenen cloroplasts; obtenen l'energia als mitocondris."
+    }
+   ]
+  },
+  {
+   "nom": "Al microscopi",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 74,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Ocular",
+       "Lent per on mira l'ull"
+      ],
+      [
+       "Objectiu",
+       "Lent que queda a prop de la preparació"
+      ],
+      [
+       "Platina",
+       "Plataforma on es col·loca la preparació"
+      ],
+      [
+       "Diafragma",
+       "Regula la quantitat de llum"
+      ]
+     ]
+    },
+    {
+     "n": 75,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos per observar cèl·lules de ceba.",
+     "ordre": [
+      "Separar una capa de ceba i arrencar-ne la pel·lícula fina amb unes pinces",
+      "Estendre la pel·lícula sobre un portaobjectes amb una gota d'aigua",
+      "Tenyir-la amb unes gotes de blau de metilè i rentar-ne l'excés",
+      "Posar-hi el cobreobjectes amb cura per evitar bombolles",
+      "Observar començant per l'objectiu de menys augments"
+     ],
+     "explicacio": "Primer es prepara la mostra, es tenyeix i es cobreix; després s'observa de menys a més augments."
+    },
+    {
+     "n": 76,
+     "tipus": "oberta",
+     "enunciat": "L'ocular és de 10× i l'objectiu, de 40×. Quants augments té la imatge?",
+     "respostes": [
+      "400"
+     ],
+     "explicacio": "Augments totals = ocular × objectiu = 10 × 40 = 400."
+    },
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "Per què es tenyeix la mostra amb blau de metilè?",
+     "opcions": [
+      "Per distingir millor el nucli i altres estructures",
+      "Per matar els bacteris de la mostra",
+      "Per enganxar el cobreobjectes",
+      "Per fer créixer les cèl·lules"
+     ],
+     "correcta": "Per distingir millor el nucli i altres estructures",
+     "explicacio": "Les cèl·lules són gairebé transparents; el colorant fa visible el nucli."
+    },
+    {
+     "n": 78,
+     "taula": {
+      "cap": [
+       "Preparació",
+       "Cèl·lules observades",
+       "Amb nucli visible"
+      ],
+      "files": [
+       [
+        "Amb blau de metilè",
+        "20",
+        "18"
+       ],
+       [
+        "Només amb aigua",
+        "20",
+        "4"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La Laia vol saber si tenyir les cèl·lules de la mucosa bucal ajuda a veure'n el nucli. Fa dues preparacions iguals, una amb blau de metilè i una altra només amb aigua, i a 400 augments compta quantes cèl·lules tenen el nucli visible. Aquests són els seus resultats (dades d'exemple, inventades).",
+     "items": [
+      {
+       "enunciat": "Quina variable canvia la Laia?",
+       "opcions": [
+        "Si la mostra està tenyida o no",
+        "El nombre de cèl·lules amb nucli visible",
+        "Els augments del microscopi"
+       ],
+       "correcta": "Si la mostra està tenyida o no",
+       "explicacio": "És la variable independent: la que l'investigadora modifica.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina variable mesura?",
+       "opcions": [
+        "El nombre de cèl·lules amb el nucli visible",
+        "El tipus de colorant",
+        "La mida del portaobjectes"
+       ],
+       "correcta": "El nombre de cèl·lules amb el nucli visible",
+       "explicacio": "És la variable dependent: el resultat que es compta.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per a què serveix la preparació només amb aigua?",
+       "opcions": [
+        "És el control, per comparar",
+        "Per rentar el microscopi",
+        "Per fer més grans les cèl·lules"
+       ],
+       "correcta": "És el control, per comparar",
+       "explicacio": "Sense colorant, mostra què passa si no canviem res.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin percentatge de les cèl·lules tenyides té el nucli visible?",
+       "respostes": [
+        "90"
+       ],
+       "explicacio": "18 de 20: 18 : 20 = 0,9, és a dir, el 90 %.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 79,
+     "tipus": "vf",
+     "enunciat": "Per enfocar a 400 augments, convé girar el cargol macromètric amb força.",
+     "correcta": false,
+     "explicacio": "A molts augments s'enfoca amb el micromètric; el macromètric podria trencar la preparació."
+    },
+    {
+     "n": 80,
+     "tipus": "test",
+     "enunciat": "Quina norma de seguretat del laboratori és correcta?",
+     "opcions": [
+      "Transportar el microscopi amb dues mans, pel braç i pel peu",
+      "Tastar els colorants per identificar-los",
+      "Llençar els vidres trencats a la pica",
+      "Menjar només si l'experiment és llarg"
+     ],
+     "correcta": "Transportar el microscopi amb dues mans, pel braç i pel peu",
+     "explicacio": "El microscopi és pesant i delicat; agafar-lo bé evita cops i trencaments."
+    },
+    {
+     "n": 81,
+     "tipus": "test",
+     "enunciat": "Per obtenir cèl·lules de la mucosa bucal, què has de fregar suaument amb un bastonet net?",
+     "opcions": [
+      "L'interior de la galta",
+      "Les dents",
+      "La pell de la mà",
+      "La part de fora dels llavis"
+     ],
+     "correcta": "L'interior de la galta",
+     "explicacio": "La mucosa de la galta deixa anar cèl·lules fàcilment i sense fer mal."
+    },
+    {
+     "n": 82,
+     "tipus": "test",
+     "enunciat": "A la preparació de ceba veus cèl·lules amb paret i nucli, però cap cloroplast. Per què?",
+     "opcions": [
+      "Són cèl·lules del bulb, que no rep llum i no fa la fotosíntesi",
+      "Les cèl·lules vegetals no tenen mai cloroplasts",
+      "El blau de metilè ha destruït els cloroplasts"
+     ],
+     "correcta": "Són cèl·lules del bulb, que no rep llum i no fa la fotosíntesi",
+     "explicacio": "Sense llum no hi ha fotosíntesi, i aquestes cèl·lules no desenvolupen cloroplasts."
+    }
+   ]
+  },
+  {
+   "nom": "Regnes i mides en xifres",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 83,
+     "taula": {
+      "cap": [
+       "Regne",
+       "Tipus de cèl·lula",
+       "Nombre de cèl·lules",
+       "Nutrició",
+       "Exemples"
+      ],
+      "files": [
+       [
+        "Moneres",
+        "Procariota",
+        "Unicel·lulars",
+        "Autòtrofa o heteròtrofa",
+        "Bacteris, cianobacteris"
+       ],
+       [
+        "Protoctists",
+        "Eucariota",
+        "Uni o pluricel·lulars, sense teixits",
+        "Autòtrofa o heteròtrofa",
+        "Ameba, parameci, algues"
+       ],
+       [
+        "Fongs",
+        "Eucariota, amb paret de quitina",
+        "Uni o pluricel·lulars",
+        "Heteròtrofa (per absorció)",
+        "Llevats, floridures, bolets"
+       ],
+       [
+        "Plantes",
+        "Eucariota, amb paret de cel·lulosa",
+        "Pluricel·lulars, amb teixits",
+        "Autòtrofa (fotosíntesi)",
+        "Alzina, garrofer, molsa"
+       ],
+       [
+        "Animals",
+        "Eucariota, sense paret",
+        "Pluricel·lulars, amb teixits",
+        "Heteròtrofa (per ingestió)",
+        "Pop, guineu, abella"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quin és l'únic regne amb cèl·lules procariotes?",
+     "opcions": [
+      "Moneres",
+      "Protoctists",
+      "Fongs",
+      "Plantes"
+     ],
+     "correcta": "Moneres",
+     "explicacio": "La taula indica «Procariota» només a la fila de les moneres."
+    },
+    {
+     "n": 84,
+     "taula": {
+      "cap": [
+       "Regne",
+       "Tipus de cèl·lula",
+       "Nombre de cèl·lules",
+       "Nutrició",
+       "Exemples"
+      ],
+      "files": [
+       [
+        "Moneres",
+        "Procariota",
+        "Unicel·lulars",
+        "Autòtrofa o heteròtrofa",
+        "Bacteris, cianobacteris"
+       ],
+       [
+        "Protoctists",
+        "Eucariota",
+        "Uni o pluricel·lulars, sense teixits",
+        "Autòtrofa o heteròtrofa",
+        "Ameba, parameci, algues"
+       ],
+       [
+        "Fongs",
+        "Eucariota, amb paret de quitina",
+        "Uni o pluricel·lulars",
+        "Heteròtrofa (per absorció)",
+        "Llevats, floridures, bolets"
+       ],
+       [
+        "Plantes",
+        "Eucariota, amb paret de cel·lulosa",
+        "Pluricel·lulars, amb teixits",
+        "Autòtrofa (fotosíntesi)",
+        "Alzina, garrofer, molsa"
+       ],
+       [
+        "Animals",
+        "Eucariota, sense paret",
+        "Pluricel·lulars, amb teixits",
+        "Heteròtrofa (per ingestió)",
+        "Pop, guineu, abella"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quins dos regnes tenen només organismes pluricel·lulars amb teixits?",
+     "opcions": [
+      "Plantes i animals",
+      "Fongs i plantes",
+      "Protoctists i animals",
+      "Moneres i fongs"
+     ],
+     "correcta": "Plantes i animals",
+     "explicacio": "Només aquestes dues files diuen «Pluricel·lulars, amb teixits»."
+    },
+    {
+     "n": 85,
+     "taula": {
+      "cap": [
+       "Regne",
+       "Tipus de cèl·lula",
+       "Nombre de cèl·lules",
+       "Nutrició",
+       "Exemples"
+      ],
+      "files": [
+       [
+        "Moneres",
+        "Procariota",
+        "Unicel·lulars",
+        "Autòtrofa o heteròtrofa",
+        "Bacteris, cianobacteris"
+       ],
+       [
+        "Protoctists",
+        "Eucariota",
+        "Uni o pluricel·lulars, sense teixits",
+        "Autòtrofa o heteròtrofa",
+        "Ameba, parameci, algues"
+       ],
+       [
+        "Fongs",
+        "Eucariota, amb paret de quitina",
+        "Uni o pluricel·lulars",
+        "Heteròtrofa (per absorció)",
+        "Llevats, floridures, bolets"
+       ],
+       [
+        "Plantes",
+        "Eucariota, amb paret de cel·lulosa",
+        "Pluricel·lulars, amb teixits",
+        "Autòtrofa (fotosíntesi)",
+        "Alzina, garrofer, molsa"
+       ],
+       [
+        "Animals",
+        "Eucariota, sense paret",
+        "Pluricel·lulars, amb teixits",
+        "Heteròtrofa (per ingestió)",
+        "Pop, guineu, abella"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, tots els fongs són pluricel·lulars.",
+     "correcta": false,
+     "explicacio": "La taula diu «uni o pluricel·lulars»: els llevats són fongs unicel·lulars."
+    },
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Regne",
+       "Tipus de cèl·lula",
+       "Nombre de cèl·lules",
+       "Nutrició",
+       "Exemples"
+      ],
+      "files": [
+       [
+        "Moneres",
+        "Procariota",
+        "Unicel·lulars",
+        "Autòtrofa o heteròtrofa",
+        "Bacteris, cianobacteris"
+       ],
+       [
+        "Protoctists",
+        "Eucariota",
+        "Uni o pluricel·lulars, sense teixits",
+        "Autòtrofa o heteròtrofa",
+        "Ameba, parameci, algues"
+       ],
+       [
+        "Fongs",
+        "Eucariota, amb paret de quitina",
+        "Uni o pluricel·lulars",
+        "Heteròtrofa (per absorció)",
+        "Llevats, floridures, bolets"
+       ],
+       [
+        "Plantes",
+        "Eucariota, amb paret de cel·lulosa",
+        "Pluricel·lulars, amb teixits",
+        "Autòtrofa (fotosíntesi)",
+        "Alzina, garrofer, molsa"
+       ],
+       [
+        "Animals",
+        "Eucariota, sense paret",
+        "Pluricel·lulars, amb teixits",
+        "Heteròtrofa (per ingestió)",
+        "Pop, guineu, abella"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Una alga unicel·lular té nucli i cloroplasts. A quin regne pertany, segons la taula?",
+     "opcions": [
+      "Protoctists",
+      "Plantes",
+      "Moneres",
+      "Fongs"
+     ],
+     "correcta": "Protoctists",
+     "explicacio": "És eucariota i unicel·lular: les plantes sempre són pluricel·lulars amb teixits."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Objectiu",
+       "Ocular",
+       "Augments totals",
+       "Diàmetre aproximat del camp (µm)"
+      ],
+      "files": [
+       [
+        "4×",
+        "10×",
+        "40",
+        "4.500"
+       ],
+       [
+        "10×",
+        "10×",
+        "100",
+        "1.800"
+       ],
+       [
+        "40×",
+        "10×",
+        "400",
+        "450"
+       ],
+       [
+        "100×",
+        "10×",
+        "?",
+        "180"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quants augments totals falten a la taula?",
+     "respostes": [
+      "1000"
+     ],
+     "explicacio": "Ocular × objectiu = 10 × 100 = 1.000 augments."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Objectiu",
+       "Ocular",
+       "Augments totals",
+       "Diàmetre aproximat del camp (µm)"
+      ],
+      "files": [
+       [
+        "4×",
+        "10×",
+        "40",
+        "4.500"
+       ],
+       [
+        "10×",
+        "10×",
+        "100",
+        "1.800"
+       ],
+       [
+        "40×",
+        "10×",
+        "400",
+        "450"
+       ],
+       [
+        "100×",
+        "10×",
+        "?",
+        "180"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes vegades és més gran el diàmetre del camp a 40 augments que a 400 augments?",
+     "respostes": [
+      "10"
+     ],
+     "explicacio": "4.500 : 450 = 10: amb deu vegades més augments, el camp és deu vegades més petit."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Cèl·lula",
+       "Mida aproximada (µm)"
+      ],
+      "files": [
+       [
+        "Bacteri (Escherichia coli)",
+        "2"
+       ],
+       [
+        "Llevat",
+        "5"
+       ],
+       [
+        "Glòbul vermell humà",
+        "8"
+       ],
+       [
+        "Cèl·lula de la mucosa bucal",
+        "60"
+       ],
+       [
+        "Òvul humà",
+        "120"
+       ],
+       [
+        "Parameci",
+        "200"
+       ],
+       [
+        "Cèl·lula de l'epidermis de la ceba",
+        "250"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quantes vegades és més gran un òvul humà que un glòbul vermell?",
+     "respostes": [
+      "15"
+     ],
+     "explicacio": "120 : 8 = 15 vegades."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Cèl·lula",
+       "Mida aproximada (µm)"
+      ],
+      "files": [
+       [
+        "Bacteri (Escherichia coli)",
+        "2"
+       ],
+       [
+        "Llevat",
+        "5"
+       ],
+       [
+        "Glòbul vermell humà",
+        "8"
+       ],
+       [
+        "Cèl·lula de la mucosa bucal",
+        "60"
+       ],
+       [
+        "Òvul humà",
+        "120"
+       ],
+       [
+        "Parameci",
+        "200"
+       ],
+       [
+        "Cèl·lula de l'epidermis de la ceba",
+        "250"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quantes vegades és més gran una cèl·lula de la mucosa bucal que un llevat?",
+     "respostes": [
+      "12"
+     ],
+     "explicacio": "60 : 5 = 12 vegades."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Cèl·lula",
+       "Mida aproximada (µm)"
+      ],
+      "files": [
+       [
+        "Bacteri (Escherichia coli)",
+        "2"
+       ],
+       [
+        "Llevat",
+        "5"
+       ],
+       [
+        "Glòbul vermell humà",
+        "8"
+       ],
+       [
+        "Cèl·lula de la mucosa bucal",
+        "60"
+       ],
+       [
+        "Òvul humà",
+        "120"
+       ],
+       [
+        "Parameci",
+        "200"
+       ],
+       [
+        "Cèl·lula de l'epidermis de la ceba",
+        "250"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, de quin organisme és la cèl·lula més gran?",
+     "respostes": [
+      "ceba",
+      "la ceba",
+      "epidermis de ceba",
+      "cèl·lula de ceba"
+     ],
+     "explicacio": "Els 250 µm de la cèl·lula de ceba són el valor més alt de la taula."
+    },
+    {
+     "n": 92,
+     "tipus": "oberta",
+     "enunciat": "A 100 augments el camp fa 1.800 µm de diàmetre. Quantes cèl·lules de la mucosa bucal (60 µm) hi cabrien en fila?",
+     "respostes": [
+      "30"
+     ],
+     "explicacio": "1.800 : 60 = 30 cèl·lules."
+    },
+    {
+     "n": 93,
+     "tipus": "vf",
+     "enunciat": "1 mm són 1.000 µm; per tant, una cèl·lula de ceba de 250 µm fa 0,25 mm.",
+     "correcta": true,
+     "explicacio": "250 : 1.000 = 0,25 mm."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Cèl·lula",
+       "Mida aproximada (µm)"
+      ],
+      "files": [
+       [
+        "Bacteri (Escherichia coli)",
+        "2"
+       ],
+       [
+        "Llevat",
+        "5"
+       ],
+       [
+        "Glòbul vermell humà",
+        "8"
+       ],
+       [
+        "Cèl·lula de la mucosa bucal",
+        "60"
+       ],
+       [
+        "Òvul humà",
+        "120"
+       ],
+       [
+        "Parameci",
+        "200"
+       ],
+       [
+        "Cèl·lula de l'epidermis de la ceba",
+        "250"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quina sèrie va de la cèl·lula més petita a la més gran?",
+     "opcions": [
+      "Bacteri < glòbul vermell < òvul",
+      "Glòbul vermell < bacteri < òvul",
+      "Òvul < glòbul vermell < bacteri",
+      "Bacteri < òvul < glòbul vermell"
+     ],
+     "correcta": "Bacteri < glòbul vermell < òvul",
+     "explicacio": "2 µm < 8 µm < 120 µm."
+    }
+   ]
+  },
+  {
+   "nom": "Mites amb arrels",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 95,
+     "tipus": "vf",
+     "enunciat": "És perjudicial dormir amb plantes a l'habitació, perquè de nit ens prenen l'oxigen.",
+     "correcta": false,
+     "explicacio": "De nit respiren, però el CO₂ que alliberen és minúscul comparat amb el d'una persona."
+    },
+    {
+     "n": 96,
+     "tipus": "passos",
+     "text": "Missatge reenviat moltes vegades: «ALERTA!! Un metge famós avisa: treu les plantes de l'habitació abans d'anar a dormir. De nit les plantes es tornen tòxiques, et roben l'oxigen i et poden deixar sense aire mentre dorms. Comparteix-ho amb tota la gent que estimes!!» El missatge no diu com es diu el metge ni enllaça cap estudi. Una biòloga explica que, de nit, les plantes només respiren, i que una planta d'interior desprèn molt menys diòxid de carboni que la persona que dorm a la mateixa habitació.",
+     "items": [
+      {
+       "enunciat": "Quin indici fa sospitar que el missatge no és fiable?",
+       "opcions": [
+        "No diu el nom del metge ni cita cap estudi",
+        "Parla de plantes d'interior",
+        "Està escrit en català"
+       ],
+       "correcta": "No diu el nom del metge ni cita cap estudi",
+       "explicacio": "Una afirmació científica ha d'indicar la font i les proves.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què fan realment les plantes de nit?",
+       "opcions": [
+        "Respiren: consumeixen una mica d'oxigen i alliberen una mica de CO₂",
+        "Alliberen gasos tòxics",
+        "Fan més fotosíntesi que de dia"
+       ],
+       "correcta": "Respiren: consumeixen una mica d'oxigen i alliberen una mica de CO₂",
+       "explicacio": "Sense llum no fan la fotosíntesi, però continuen respirant com tots els éssers vius.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què és més sensat fer amb el missatge?",
+       "opcions": [
+        "No reenviar-lo i contrastar-lo amb fonts fiables",
+        "Reenviar-lo per si de cas",
+        "Treure totes les plantes de casa"
+       ],
+       "correcta": "No reenviar-lo i contrastar-lo amb fonts fiables",
+       "explicacio": "Difondre missatges alarmistes sense comprovar-los escampa desinformació.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 97,
+     "tipus": "vf",
+     "enunciat": "Les plantes d'interior purifiquen tot l'aire d'una casa.",
+     "correcta": false,
+     "explicacio": "En caldrien moltíssimes; obrir les finestres renova l'aire molt més."
+    },
+    {
+     "n": 98,
+     "tipus": "vf",
+     "enunciat": "Els bacteris sempre són dolents i cal eliminar-los tots.",
+     "correcta": false,
+     "explicacio": "Molts són beneficiosos: la microbiota intestinal, els del iogurt o els descomponedors."
+    },
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "Els antibiòtics curen la grip i els refredats.",
+     "correcta": false,
+     "explicacio": "La grip i el refredat els causen virus, i els antibiòtics només actuen contra bacteris."
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "Els virus no pertanyen a cap dels cinc regnes.",
+     "correcta": true,
+     "explicacio": "No són cèl·lules i no fan les funcions vitals pel seu compte: necessiten una cèl·lula."
+    },
+    {
+     "n": 101,
+     "tipus": "test",
+     "enunciat": "Quina és la millor prova per saber si una afirmació científica és certa?",
+     "opcions": [
+      "Experiments repetits i publicats per diversos equips",
+      "Que la comparteixi molta gent a les xarxes",
+      "Que la digui una persona famosa",
+      "Que soni lògica"
+     ],
+     "correcta": "Experiments repetits i publicats per diversos equips",
+     "explicacio": "La ciència es basa en proves que altres investigadors poden comprovar."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Un anunci diu: «Aquesta crema amb cèl·lules mare de poma rejoveneix les cèl·lules de la teva pell». Què és més sensat?",
+     "opcions": [
+      "Desconfiar: les cèl·lules d'una planta no substitueixen les de la pell humana",
+      "Comprar-la, perquè hi surt la paraula «cèl·lules»",
+      "Creure-ho, perquè les plantes són naturals"
+     ],
+     "correcta": "Desconfiar: les cèl·lules d'una planta no substitueixen les de la pell humana",
+     "explicacio": "Les cèl·lules vegetals no s'integren a la pell humana, i l'anunci no aporta proves."
+    },
+    {
+     "n": 103,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada característica.",
+     "grups": [
+      {
+       "nom": "Indici de ciència",
+       "items": [
+        "Els resultats es poden repetir",
+        "Cita estudis revisats per experts",
+        "Es corregeix amb proves noves"
+       ]
+      },
+      {
+       "nom": "Indici de pseudociència",
+       "items": [
+        "Només dona testimonis personals",
+        "Promet resultats miraculosos",
+        "Diu que «la ciència oficial ho amaga»"
+       ]
+      }
+     ],
+     "explicacio": "La ciència es basa en proves comprovables; la pseudociència, en promeses i testimonis."
+    },
+    {
+     "n": 104,
+     "tipus": "vf",
+     "enunciat": "El iogurt conté bacteris vius.",
+     "correcta": true,
+     "explicacio": "Es fa fermentant la llet amb bacteris, com els lactobacils, que hi continuen vius."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per resoldre",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 105,
+     "tipus": "passos",
+     "text": "En Pau observa aigua de bassa amb un ocular de 10× i un objectiu de 40×. A la imatge, un parameci sembla fer 80 mm de llarg.",
+     "items": [
+      {
+       "enunciat": "Quants augments fa servir?",
+       "respostes": [
+        "400"
+       ],
+       "explicacio": "10 × 40 = 400 augments.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quina és la mida real del parameci, en mil·límetres?",
+       "respostes": [
+        "0,2",
+        "0.2"
+       ],
+       "explicacio": "80 mm : 400 = 0,2 mm, és a dir, 200 µm.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 106,
+     "tipus": "passos",
+     "text": "Un laboratori estudia un organisme desconegut: és pluricel·lular, té cèl·lules amb nucli i paret, no té cloroplasts i s'alimenta absorbint la matèria orgànica del tronc mort on viu.",
+     "items": [
+      {
+       "enunciat": "És procariota o eucariota?",
+       "opcions": [
+        "Eucariota",
+        "Procariota",
+        "No es pot saber"
+       ],
+       "correcta": "Eucariota",
+       "explicacio": "Les seves cèl·lules tenen nucli.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin tipus de nutrició té?",
+       "opcions": [
+        "Heteròtrofa",
+        "Autòtrofa",
+        "Fotosintètica"
+       ],
+       "correcta": "Heteròtrofa",
+       "explicacio": "No té cloroplasts i s'alimenta de matèria orgànica ja feta.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "A quin regne pertany?",
+       "opcions": [
+        "Fongs",
+        "Plantes",
+        "Protoctists"
+       ],
+       "correcta": "Fongs",
+       "explicacio": "Eucariota, amb paret, sense cloroplasts i nutrició per absorció: és un fong.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 107,
+     "tipus": "oberta",
+     "enunciat": "Un bacteri es divideix en dos cada 20 minuts. Si partim d'un sol bacteri, quants n'hi haurà al cap d'una hora?",
+     "respostes": [
+      "8"
+     ],
+     "explicacio": "Una hora són 3 divisions: 1 → 2 → 4 → 8 bacteris."
+    },
+    {
+     "n": 108,
+     "tipus": "oberta",
+     "enunciat": "Una persona de 70 kg té aproximadament un 60 % d'aigua. Quants quilos d'aigua té?",
+     "respostes": [
+      "42"
+     ],
+     "explicacio": "60 % de 70 = 0,6 × 70 = 42 kg."
+    },
+    {
+     "n": 109,
+     "tipus": "test",
+     "enunciat": "En Marc observa una cèl·lula amb paret i ribosomes, però sense nucli: el material genètic és dispers al citoplasma. Què és?",
+     "opcions": [
+      "Una cèl·lula procariota, com un bacteri",
+      "Una cèl·lula vegetal",
+      "Una cèl·lula animal",
+      "Una cèl·lula de fong"
+     ],
+     "correcta": "Una cèl·lula procariota, com un bacteri",
+     "explicacio": "Sense nucli, només pot ser una cèl·lula procariota."
+    },
+    {
+     "n": 110,
+     "taula": {
+      "cap": [
+       "Recipient",
+       "Oxigen a l'inici (%)",
+       "Oxigen al cap de 6 h (%)"
+      ],
+      "files": [
+       [
+        "A la llum",
+        "21",
+        "23"
+       ],
+       [
+        "A les fosques",
+        "21",
+        "20"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La Fàtima posa dues plantes iguals en dos recipients tancats i transparents: un a la llum i l'altre a les fosques. Al cap de 6 hores mesura l'oxigen. La taula mostra els resultats del seu experiment (dades d'exemple, inventades).",
+     "items": [
+      {
+       "enunciat": "En quin recipient ha augmentat l'oxigen?",
+       "opcions": [
+        "En el que és a la llum",
+        "En el que és a les fosques",
+        "En tots dos"
+       ],
+       "correcta": "En el que és a la llum",
+       "explicacio": "Ha passat del 21 % al 23 % perquè la planta ha fet la fotosíntesi.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què baixa l'oxigen a les fosques?",
+       "opcions": [
+        "La planta només respira i en consumeix",
+        "La planta fa la fotosíntesi i n'allibera",
+        "L'oxigen s'escapa per la tapa"
+       ],
+       "correcta": "La planta només respira i en consumeix",
+       "explicacio": "Sense llum no hi ha fotosíntesi, però la respiració continua.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina variable ha canviat la Fàtima?",
+       "opcions": [
+        "La llum",
+        "L'oxigen",
+        "El tipus de planta"
+       ],
+       "correcta": "La llum",
+       "explicacio": "La llum és l'única diferència entre els dos recipients.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 111,
+     "tipus": "oberta",
+     "enunciat": "A 400 augments, quina mida aparent té un glòbul vermell de 8 µm? Respon en mil·límetres.",
+     "respostes": [
+      "3.2",
+      "3,2"
+     ],
+     "explicacio": "8 µm × 400 = 3.200 µm = 3,2 mm."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: la biosfera",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 112,
+     "tipus": "ordenar",
+     "enunciat": "Ordena aquestes categories taxonòmiques de més àmplia a més concreta.",
+     "ordre": [
+      "Regne",
+      "Classe",
+      "Ordre",
+      "Gènere",
+      "Espècie"
+     ],
+     "explicacio": "Regne > fílum > classe > ordre > família > gènere > espècie."
+    },
+    {
+     "n": 113,
+     "tipus": "vf",
+     "enunciat": "Tots els organismes autòtrofs són plantes.",
+     "correcta": false,
+     "explicacio": "També són autòtrofs les algues (protoctists) i els cianobacteris (moneres)."
+    },
+    {
+     "n": 114,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el conjunt d'òrgans que treballen junts en una mateixa funció, com la digestió?",
+     "respostes": [
+      "aparell",
+      "sistema",
+      "aparells",
+      "sistemes",
+      "aparell digestiu",
+      "sistema digestiu"
+     ],
+     "explicacio": "Diversos òrgans coordinats formen un sistema o aparell."
+    },
+    {
+     "n": 115,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests éssers vius és unicel·lular, eucariota i autòtrof?",
+     "opcions": [
+      "Una alga verda unicel·lular",
+      "Un llevat",
+      "Un cianobacteri",
+      "Una ameba"
+     ],
+     "correcta": "Una alga verda unicel·lular",
+     "explicacio": "El cianobacteri és procariota; el llevat i l'ameba són heteròtrofs."
+    },
+    {
+     "n": 116,
+     "tipus": "oberta",
+     "enunciat": "Vols observar una mostra a 600 augments amb un objectiu de 40×. Quants augments ha de tenir l'ocular?",
+     "respostes": [
+      "15"
+     ],
+     "explicacio": "Ocular = augments totals : objectiu = 600 : 40 = 15."
+    },
+    {
+     "n": 117,
+     "tipus": "completa",
+     "enunciat": "Els ___ són els elements químics de la vida; s'uneixen i formen ___, com l'aigua o les proteïnes; aquestes s'organitzen en ___, les unitats de vida.",
+     "respostes": [
+      "bioelements",
+      "biomolècules",
+      "cèl·lules"
+     ],
+     "distractors": [
+      "teixits",
+      "òrgans"
+     ],
+     "explicacio": "Bioelements → biomolècules → cèl·lules: la cèl·lula és la unitat de vida."
+    },
+    {
+     "n": 118,
+     "tipus": "vf",
+     "enunciat": "En la manera d'alimentar-se, els fongs s'assemblen més als animals que a les plantes.",
+     "correcta": true,
+     "explicacio": "Fongs i animals són heteròtrofs; les plantes són autòtrofes."
+    },
+    {
+     "n": 119,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els cianobacteris són protoctists que fan la fotosíntesi.",
+     "mal": "protoctists",
+     "bona": "moneres",
+     "explicacio": "Són bacteris procariotes: pertanyen al regne de les moneres."
+    },
+    {
+     "n": 120,
+     "tipus": "passos",
+     "text": "L'abella de la mel es diu Apis mellifera. És un insecte del fílum dels artròpodes, viu en colònies, s'alimenta de nèctar i pol·len i les seves cèl·lules no tenen paret.",
+     "items": [
+      {
+       "enunciat": "Quin és el gènere de l'abella de la mel?",
+       "opcions": [
+        "Apis",
+        "mellifera",
+        "Insectes"
+       ],
+       "correcta": "Apis",
+       "explicacio": "La primera paraula del nom científic, amb majúscula, és el gènere.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "A quin regne pertany?",
+       "opcions": [
+        "Animals",
+        "Plantes",
+        "Fongs"
+       ],
+       "correcta": "Animals",
+       "explicacio": "És pluricel·lular, heteròtrofa i amb cèl·lules sense paret.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin tipus de nutrició té?",
+       "opcions": [
+        "Heteròtrofa",
+        "Autòtrofa",
+        "Fotosintètica"
+       ],
+       "correcta": "Heteròtrofa",
+       "explicacio": "S'alimenta de nèctar i pol·len, matèria orgànica feta per les plantes.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 121,
+     "tipus": "test",
+     "enunciat": "Al microscopi veus una cèl·lula de forma poligonal, amb paret, cloroplasts i un vacúol gran. D'on prové?",
+     "opcions": [
+      "D'una fulla d'una planta",
+      "De la mucosa bucal",
+      "D'un bacteri",
+      "D'un bolet"
+     ],
+     "correcta": "D'una fulla d'una planta",
+     "explicacio": "Paret, cloroplasts i vacúol gran són propis de les cèl·lules vegetals."
+    }
+   ]
+  }
+ ]
+}

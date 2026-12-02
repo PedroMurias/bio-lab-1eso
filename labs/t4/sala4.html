@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 · Sala 4 · L'arbre de la vida · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<link rel="stylesheet" href="../../lib/sala.css">
+<style>
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.br{transition:stroke-width .3s,opacity .3s}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yn .pill{font-size:20px;padding:14px}
+table.tx{width:100%;border-collapse:collapse;font-size:15px}table.tx td,table.tx th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+table.tx th{color:var(--te)}table.tx tr.hot td{cursor:pointer}table.tx tr.hot:hover td{background:rgba(47,211,192,.08)}
+table.tx tr.ok td{background:rgba(61,220,151,.16)}table.tx tr.ko td{background:rgba(255,107,107,.12)}
+</style>
+</head>
+<body>
+<div id="cover" style="background-image:url(../../assets/img/t4_sala4.jpg)"><div class="in">
+  <div class="k">T4 · La biosfera · Sala 4</div>
+  <h1>L'arbre de la vida</h1>
+  <p>Tots els éssers vius es classifiquen en cinc regnes. Explora l'arbre, fes servir la clau dicotòmica per classificar organismes i descobreix com s'ordenen les espècies.</p>
+  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+</div></div>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 4 · L'arbre de la vida</b><small>Classificació i cinc regnes</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
+<div id="modes" class="pn hide"><button data-m="arbre" class="on">L'arbre</button><button data-m="clau">Clau dicotòmica</button><button data-m="tax">Categories</button></div>
+<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 4</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
+<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+<script type="module">
+import { $, eyeToggle, sheet, toast, shuffle } from '../../lib/ui.js';
+import { salaSuperada } from '../../lib/bio.js';
+eyeToggle($('eye')); sheet($('sh'));
+$('goIn').onclick = () => $('cover').classList.add('off');
+const sv = $('sv'); let mode = 'arbre';
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+
+const T = { done: {}, vist: new Set(), enc: 0, tax: {} };
+const TASKS = [
+  { id: 'regnes', t: 'L\'arbre: obre els cinc regnes' },
+  { id: 'clau', t: 'Clau dicotòmica: classifica bé 5 organismes' },
+  { id: 'tax', t: 'Categories: troba què comparteixen les espècies' },
+];
+function tick(id) {
+  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
+  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala4'); setTimeout(() => toast(`Sala 4 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
+  panel();
+}
+const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}${t.id === 'clau' && !T.done.clau ? ` (${T.enc} de 5)` : ''}</span></div>`).join('')}`;
+
+// ---------- regnes ----------
+const R = {
+  mon: { n: 'Moneres', col: '#ff7fbf', cel: 'Procariota (sense nucli)', num: 'Unicel·lulars', nut: 'Autòtrofa o heteròtrofa', ex: 'Bacteris, cianobacteris', u: 'T5', x: 150, y: 250 },
+  pro: { n: 'Protoctists', col: '#ffc65c', cel: 'Eucariota', num: 'Uni o pluricel·lulars, sense teixits', nut: 'Autòtrofa o heteròtrofa', ex: 'Ameba, parameci, algues', u: 'T5', x: 280, y: 165 },
+  fon: { n: 'Fongs', col: '#ff9a5c', cel: 'Eucariota, paret de quitina', num: 'Uni o pluricel·lulars', nut: 'Heteròtrofa (per absorció)', ex: 'Llevats, floridures, bolets', u: 'T5', x: 450, y: 130 },
+  pla: { n: 'Plantes', col: '#55d15a', cel: 'Eucariota, paret de cel·lulosa', num: 'Pluricel·lulars, amb teixits', nut: 'Autòtrofa (fotosíntesi)', ex: 'Alzina, garrofer, molsa', u: 'T6', x: 620, y: 165 },
+  ani: { n: 'Animals', col: '#5aaeff', cel: 'Eucariota, sense paret', num: 'Pluricel·lulars, amb teixits', nut: 'Heteròtrofa (per ingestió)', ex: 'Pop, guineu, abella', u: 'T7 i T8', x: 750, y: 250 },
+};
+const ICO = {
+  mon: c => `<rect x="-26" y="-12" width="52" height="24" rx="12" fill="${c}" opacity=".85"/><path d="M26 0 q8 -6 16 0 t16 0" stroke="${c}" stroke-width="3" fill="none"/>`,
+  pro: c => `<path d="M-24 -4 q6 -22 26 -16 q24 4 20 22 q-4 20 -26 16 q-24 -2 -20 -22z" fill="${c}" opacity=".85"/><circle r="6" fill="#3a2a00"/>`,
+  fon: c => `<path d="M-28 0 q28 -40 56 0z" fill="${c}"/><rect x="-7" y="0" width="14" height="24" rx="5" fill="#f3e0c8"/>`,
+  pla: c => `<ellipse cx="-10" cy="-4" rx="14" ry="24" transform="rotate(-30 -10 -4)" fill="${c}"/><ellipse cx="12" cy="-4" rx="14" ry="24" transform="rotate(30 12 -4)" fill="${c}"/><rect x="-3" y="4" width="6" height="22" fill="#3b8f3f"/>`,
+  ani: c => `<ellipse cy="4" rx="26" ry="14" fill="${c}"/><circle cx="24" cy="-8" r="10" fill="${c}"/><path d="M-26 4 l-14 -10 v20z" fill="${c}"/>`,
+};
+let open = null;
+const FS = () => innerWidth <= 820 ? 1.45 : 1;
+function arbre() {
+  const tr = `M450 560 C450 480 450 420 450 330`;
+  const br = Object.entries(R).map(([k, r]) => { const on = open === k; return `<path class="br" d="M450 340 C450 ${(340 + r.y) / 2 + 40} ${r.x} ${r.y + 80} ${r.x} ${r.y + 38}" stroke="${r.col}" stroke-width="${on ? 16 : 10}" fill="none" stroke-linecap="round" opacity="${open && !on ? .35 : .9}"/>`; }).join('');
+  const nodes = Object.entries(R).map(([k, r]) => { const on = open === k, rr = on ? 58 : 46; return `<g class="hot" data-k="${k}" transform="translate(${r.x} ${r.y})"><circle r="${rr + 8}" fill="${r.col}" opacity=".18" style="animation:glow 2.4s ease-in-out infinite"/><circle r="${rr}" fill="#0a2327" stroke="${r.col}" stroke-width="${on ? 6 : 4}"/><g transform="scale(${on ? 1.2 : 1})">${ICO[k](r.col)}</g><text y="${-rr - 16}" text-anchor="middle" font-size="${(on ? 26 : 21) * FS()}" font-weight="700" fill="${r.col}">${r.n}</text>${T.vist.has(k) ? `<circle cx="${rr - 6}" cy="${-rr + 6}" r="10" fill="#3ddc97"/>` : ''}</g>`; }).join('');
+  sv.innerHTML = `<path d="${tr}" stroke="#7a5a3c" stroke-width="34" stroke-linecap="round" fill="none"/><path d="M450 560 q-60 10 -100 30 M450 560 q60 10 100 30" stroke="#7a5a3c" stroke-width="14" fill="none" stroke-linecap="round"/>${br}${nodes}
+    <text x="450" y="595" text-anchor="middle" font-size="16" fill="#93b9b2">Tots els éssers vius estan fets de cèl·lules</text>
+    <g class="hot" id="vir" transform="translate(810 520)"><circle r="34" fill="none" stroke="#93b9b2" stroke-width="3" stroke-dasharray="6 5"/>${Array.from({ length: 10 }, (_, i) => `<line x1="${Math.cos(i * .63) * 18}" y1="${Math.sin(i * .63) * 18}" x2="${Math.cos(i * .63) * 28}" y2="${Math.sin(i * .63) * 28}" stroke="#93b9b2" stroke-width="3"/>`).join('')}<circle r="16" fill="#93b9b2" opacity=".6"/><text y="56" text-anchor="middle" font-size="16" fill="#93b9b2">Virus: fora de l'arbre</text></g>`;
+  sv.querySelectorAll('[data-k]').forEach(g => g.onclick = () => { open = g.dataset.k; T.vist.add(open); if (T.vist.size === 5) tick('regnes'); arbre(); panel(); });
+  $('vir').onclick = () => { open = 'vir'; arbre(); panel(); };
+}
+
+// ---------- clau dicotòmica ----------
+const ORG = [
+  { n: 'Bacteri del iogurt', d: 'Una sola cèl·lula sense nucli. Fermenta la llet.', nucli: 0, foto: 0, teix: 0, quit: 0, r: 'mon' },
+  { n: 'Ameba', d: 'Una cèl·lula amb nucli i sense paret. Captura l\'aliment amb pseudòpodes.', nucli: 1, foto: 0, teix: 0, quit: 0, r: 'pro' },
+  { n: 'Llevat', d: 'Una cèl·lula amb nucli i paret de quitina. Fa pujar el pa.', nucli: 1, foto: 0, teix: 0, quit: 1, r: 'fon' },
+  { n: 'Molsa', d: 'Moltes cèl·lules amb teixits. Fa la fotosíntesi.', nucli: 1, foto: 1, teix: 1, quit: 0, r: 'pla' },
+  { n: 'Pop', d: 'Moltes cèl·lules amb teixits. Menja altres animals. No té paret cel·lular.', nucli: 1, foto: 0, teix: 1, quit: 0, r: 'ani' },
+  { n: 'Floridura del pa', d: 'Filaments (hifes) amb nucli i paret de quitina. Absorbeix l\'aliment.', nucli: 1, foto: 0, teix: 0, quit: 1, r: 'fon' },
+  { n: 'Cianobacteri', d: 'Una cèl·lula sense nucli que fa la fotosíntesi.', nucli: 0, foto: 1, teix: 0, quit: 0, r: 'mon' },
+  { n: 'Alga verda unicel·lular', d: 'Una cèl·lula amb nucli i cloroplasts.', nucli: 1, foto: 1, teix: 0, quit: 0, r: 'pro' },
+  { n: 'Alzina', d: 'Arbre amb arrels, tija i fulles: teixits. Fa la fotosíntesi.', nucli: 1, foto: 1, teix: 1, quit: 0, r: 'pla' },
+  { n: 'Abella', d: 'Moltes cèl·lules sense paret, amb teixits. S\'alimenta de nèctar.', nucli: 1, foto: 0, teix: 1, quit: 0, r: 'ani' },
+];
+const KEY = {
+  1: { q: 'Les seves cèl·lules tenen nucli?', f: 'nucli', si: 2, no: 'mon' },
+  2: { q: 'Fa la fotosíntesi?', f: 'foto', si: 3, no: 4 },
+  3: { q: 'És pluricel·lular amb teixits?', f: 'teix', si: 'pla', no: 'pro' },
+  4: { q: 'Té paret cel·lular de quitina?', f: 'quit', si: 'fon', no: 5 },
+  5: { q: 'És pluricel·lular amb teixits?', f: 'teix', si: 'ani', no: 'pro' },
+};
+const C = { list: shuffle(ORG), i: 0, at: 1, path: [1], res: null, edges: [], leaf: null };
+function keyDiagram() {
+  const pos = { 1: [450, 70], 2: [300, 170], 3: [150, 280], 4: [480, 280], 5: [640, 390] };
+  const leaf = { mon: [670, 170], pla: [75, 390], pro_a: [225, 390], fon: [400, 390], ani: [560, 500], pro_b: [740, 500] };
+  const edges = [[1, 2, 'Sí'], [1, 'mon', 'No'], [2, 3, 'Sí'], [2, 4, 'No'], [3, 'pla', 'Sí'], [3, 'pro_a', 'No'], [4, 'fon', 'Sí'], [4, 5, 'No'], [5, 'ani', 'Sí'], [5, 'pro_b', 'No']];
+  const P = k => pos[k] || leaf[k];
+  const isOn = (a, b) => C.edges.some(e => e[0] === a && e[1] === b);
+  let s = edges.map(([a, b, l]) => { const [x1, y1] = P(a), [x2, y2] = P(b), on = isOn(a, b); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? '#ffc65c' : '#2e5e5a'}" stroke-width="${on ? 6 : 3}"/><text x="${(x1 + x2) / 2 + (l === 'Sí' ? -14 : 14)}" y="${(y1 + y2) / 2 - 4}" font-size="15" fill="${on ? '#ffc65c' : '#6f948d'}" text-anchor="middle">${l}</text>`; }).join('');
+  s += Object.entries(pos).map(([k, [x, y]]) => { const cur = C.at === +k && !C.res, pas = C.path.includes(+k); return `<g><rect x="${x - 115}" y="${y - 24}" width="230" height="48" rx="12" fill="${cur ? '#ffc65c' : '#0a2327'}" stroke="${cur ? '#ffc65c' : pas ? '#ffc65c' : '#2e5e5a'}" stroke-width="${cur ? 3 : 2}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="${cur ? 15 : 13}" font-weight="${cur ? 700 : 500}" fill="${cur ? '#2a1d00' : '#cfe6e2'}">${KEY[k].q.length > 31 ? KEY[k].q.slice(0, 30) + '…' : KEY[k].q}</text></g>`; }).join('');
+  s += Object.entries(leaf).map(([k, [x, y]]) => { const r = R[k.split('_')[0]], hit = C.leaf === k; return `<g><rect x="${x - 70}" y="${y - 22}" width="140" height="44" rx="22" fill="${hit ? r.col : '#0a2327'}" stroke="${r.col}" stroke-width="${hit ? 4 : 2}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${hit ? '#04110f' : r.col}">${r.n}</text></g>`; }).join('');
+  return s;
+}
+function clau() {
+  const o = C.list[C.i];
+  sv.innerHTML = `${keyDiagram()}<g transform="translate(40 470)"><rect width="330" height="110" rx="16" fill="#0b2a2d" stroke="#2fd3c0" stroke-width="2"/><text x="18" y="34" font-size="22" font-weight="700" fill="#e6f6f3">${o.n}</text><foreignObject x="18" y="44" width="300" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#cfe6e2;font-size:14px;line-height:1.35;font-family:Space Grotesk,sans-serif">${o.d}</div></foreignObject></g>`;
+}
+function answerKey(si) {
+  const n = KEY[C.at], nx = si ? n.si : n.no;
+  if (typeof nx === 'number') { C.edges.push([C.at, nx]); C.at = nx; C.path.push(nx); }
+  else { const lf = nx === 'pro' ? (C.at === 3 ? 'pro_a' : 'pro_b') : nx; C.edges.push([C.at, lf]); C.leaf = lf; C.res = nx; const o = C.list[C.i], ok = nx === o.r; if (ok) { T.enc++; if (T.enc >= 5) tick('clau'); } toast(ok ? `Correcte! ${o.n}: ${R[nx].n}` : `Hi ha un error: ${o.n} és del regne ${R[o.r].n}. Revisa el camí.`, 3000); }
+  clau(); panel();
+}
+function nextOrg() { C.i = (C.i + 1) % C.list.length; C.at = 1; C.path = [1]; C.res = null; C.edges = []; C.leaf = null; clau(); panel(); }
+
+// ---------- categories ----------
+const TX = [['Regne', 'Animals', 'Animals', 'Animals'], ['Fílum', 'Cordats', 'Cordats', 'Cordats'], ['Classe', 'Mamífers', 'Mamífers', 'Mamífers'], ['Ordre', 'Primats', 'Carnívors', 'Carnívors'], ['Família', 'Homínids', 'Fèlids', 'Fèlids'], ['Gènere', 'Homo', 'Panthera', 'Panthera'], ['Espècie', 'Homo sapiens', 'Panthera leo', 'Panthera tigris']];
+const QX = [{ id: 'hl', q: 'Quina és la categoria més concreta que comparteixen l\'ésser humà i el lleó?', a: 2 }, { id: 'lt', q: 'I el lleó i el tigre?', a: 5 }];
+function tax() {
+  const w = [180, 230, 230, 230];
+  let s = `<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">De més àmplia (a dalt) a més concreta (a baix)</text>`;
+  ['Categoria', 'Ésser humà', 'Lleó', 'Tigre'].forEach((h, j) => s += `<text x="${30 + w.slice(0, j).reduce((a, b) => a + b, 0) + w[j] / 2}" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#2fd3c0">${h}</text>`);
+  TX.forEach((r, i) => { const y = 92 + i * 68, wd = 860, x = 20; s += `<rect x="${x}" y="${y}" width="${wd}" height="58" rx="14" fill="#0b2a2d" stroke="#2e5e5a"/>`; r.forEach((c, j) => { const cx = 30 + w.slice(0, j).reduce((a, b) => a + b, 0) + w[j] / 2; const same = j > 0 && (j === 1 ? false : r[j] === r[j - 1]); s += `<text x="${cx}" y="${y + 36}" text-anchor="middle" font-size="${j === 0 ? 19 : 17}" font-weight="${j === 0 ? 700 : 500}" fill="${j === 0 ? '#e6f6f3' : r[1] === r[2] && r[2] === r[3] ? '#3ddc97' : r[2] === r[3] && j > 1 ? '#ffc65c' : '#cfe6e2'}" ${j > 0 && c.includes(' ') ? 'font-style="italic"' : ''}>${c}</text>`; }); });
+  sv.innerHTML = s;
+}
+
+// ---------- panell ----------
+function panel() {
+  const s = $('side');
+  if (mode === 'arbre') {
+    $('shT').textContent = 'Els cinc regnes';
+    if (!open) s.innerHTML = `<p class="big">Cinc regnes</p><p class="lead">Classifiquem els éssers vius segons el <b>tipus de cèl·lula</b>, el <b>nombre de cèl·lules</b> i la <b>nutrició</b>. Toca cada branca de l'arbre.</p>${tasksHtml()}`;
+    else if (open === 'vir') s.innerHTML = `<p class="big" style="color:#93b9b2">Virus</p><p class="lead">No són cèl·lules i no poden fer les funcions vitals pel seu compte: necessiten entrar dins d'una cèl·lula per multiplicar-se. Per això no són a cap regne.</p>${tasksHtml()}`;
+    else { const r = R[open]; s.innerHTML = `<p class="big" style="color:${r.col}">${r.n}</p><div class="rec" style="border-color:${r.col};background:transparent;font-size:16px;line-height:1.7"><b style="color:${r.col}">Cèl·lula:</b> ${r.cel}<br><b style="color:${r.col}">Nombre:</b> ${r.num}<br><b style="color:${r.col}">Nutrició:</b> ${r.nut}<br><b style="color:${r.col}">Exemples:</b> ${r.ex}</div><button class="btn" disabled title="Pròximament">Portal · ${r.u} (pròximament)</button>${tasksHtml()}`; }
+  } else if (mode === 'clau') {
+    $('shT').textContent = 'Clau dicotòmica';
+    const o = C.list[C.i];
+    s.innerHTML = `<div class="k">Organisme</div><p class="big">${o.n}</p><p class="lead">${o.d}</p>
+      ${C.res ? `<div class="rec" style="border-color:${C.res === o.r ? 'var(--gr)' : 'var(--rd)'}"><b style="color:${C.res === o.r ? 'var(--gr)' : 'var(--rd)'}">${C.res === o.r ? 'Correcte!' : 'Error'}</b> És del regne <b style="color:${R[o.r].col}">${R[o.r].n}</b>.</div><button class="btn pri" id="nx">Següent organisme</button>`
+        : `<div class="k">Pregunta ${C.path.length}</div><p class="lead" style="font-size:20px;font-weight:600">${KEY[C.at].q}</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill" id="no">No</button></div>`}
+      <div class="rec"><b>Recorda:</b> en una clau dicotòmica cada pas té dues opcions. Llegeix la descripció i respon pas a pas.</div>${tasksHtml()}`;
+    if (C.res) $('nx').onclick = nextOrg; else { $('si').onclick = () => answerKey(1); $('no').onclick = () => answerKey(0); }
+  } else {
+    $('shT').textContent = 'Categories taxonòmiques';
+    s.innerHTML = `<p class="lead">El nom científic té dues paraules en llatí: el <b>gènere</b> (amb majúscula) i l'<b>epítet</b> (en minúscula). Exemple: <i>Panthera leo</i>.</p>
+      ${QX.map(x => `<div class="k">${x.q}</div><table class="tx">${TX.map((r, i) => `<tr class="hot ${T.tax[x.id] != null ? (i === x.a ? 'ok' : T.tax[x.id] === i ? 'ko' : '') : ''}" data-q="${x.id}" data-i="${i}"><td>${r[0]}</td></tr>`).join('')}</table>`).join('')}
+      <div class="rec"><b>Recorda:</b> com més amunt és la categoria, més espècies inclou. Dues espècies del mateix gènere estan molt emparentades.</div>${tasksHtml()}`;
+    s.querySelectorAll('tr[data-q]').forEach(tr => tr.onclick = () => { const q = QX.find(x => x.id === tr.dataset.q); if (T.tax[q.id] != null) return; T.tax[q.id] = +tr.dataset.i; toast(+tr.dataset.i === q.a ? 'Correcte!' : `No: és ${TX[q.a][0].toLowerCase()}.`); if (QX.every(x => T.tax[x.id] === x.a)) tick('tax'); else if (QX.every(x => T.tax[x.id] != null)) setTimeout(() => { T.tax = {}; panel(); toast('Torna-ho a provar: mira on deixen de coincidir les columnes'); }, 1800); panel(); });
+  }
+}
+function draw() { if (mode === 'arbre') arbre(); else if (mode === 'clau') clau(); else tax(); panel(); }
+draw();
+</script>
+</body>
+</html>

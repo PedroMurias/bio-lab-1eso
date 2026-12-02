@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 · Sala 1 · El microscopi · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<link rel="stylesheet" href="../../lib/sala.css">
+<style>
+.lvl{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;transform-origin:600px 300px}
+.lvl.in{opacity:0;transform:scale(.35)}
+.step{cursor:pointer}
+input[type=range]{width:100%;accent-color:#2fd3c0;height:28px}
+.readout{font-size:15px;color:var(--mu)}
+</style>
+</head>
+<body>
+<div id="cover" style="background-image:url(../../assets/img/t4_sala1.jpg)"><div class="in">
+  <div class="k">T4 · La biosfera · Sala 1</div>
+  <h1>El microscopi</h1>
+  <p>Fes zoom des d'un organisme sencer fins a una sola cèl·lula, i fes servir un microscopi virtual per observar cèl·lules de ceba, de la boca i d'aigua de bassa.</p>
+  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+</div></div>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 1 · El microscopi</b><small>Nivells d'organització i observació</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
+<div id="modes" class="pn hide"><button data-m="zoom" class="on">Viatge de zoom</button><button data-m="mic">Microscopi virtual</button></div>
+<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 1</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
+<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+<script type="module">
+import { $, eyeToggle, sheet, toast } from '../../lib/ui.js';
+import { salaSuperada } from '../../lib/bio.js';
+eyeToggle($('eye')); const SH = sheet($('sh'));
+$('goIn').onclick = () => $('cover').classList.add('off');
+const sv = $('sv');
+let mode = 'zoom';
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+
+// ---------- repte ----------
+const T = { nivells: new Set(), done: {} };
+const TASKS = [
+  { id: 'nivells', t: 'Viatge de zoom: visita els 5 nivells d\'organització' },
+  { id: 'ceba40', t: 'Microscopi: posa la mostra de ceba amb l\'objectiu de 40×' },
+  { id: 'focus', t: 'Enfoca la mostra fins que es vegi nítida' },
+  { id: 'tint', t: 'Tenyeix la mostra amb blau de metilè per veure el nucli' },
+  { id: 'diaf', t: 'Toca al microscopi la peça que regula la llum' },
+];
+function tick(id) {
+  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
+  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala1'); setTimeout(() => toast(`Sala 1 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
+  panel();
+}
+const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}</span></div>`).join('')}`;
+
+// ---------- 1 · viatge de zoom ----------
+const LV = [
+  { n: 'Organisme', d: "L'ésser viu sencer, format per diversos sistemes que treballen coordinats.", ex: 'Una persona' },
+  { n: 'Sistema o aparell', d: 'Conjunt d\'òrgans que treballen junts en una mateixa funció.', ex: 'El sistema circulatori' },
+  { n: 'Òrgan', d: 'Estructura formada per diversos teixits que fa una funció concreta.', ex: 'El cor (teixit muscular, nerviós i connectiu)' },
+  { n: 'Teixit', d: 'Conjunt de cèl·lules semblants que fan la mateixa funció.', ex: 'El teixit muscular del cor' },
+  { n: 'Cèl·lula', d: 'La unitat més petita amb vida. En un pluricel·lular, cada cèl·lula està especialitzada.', ex: 'Una cèl·lula muscular' },
+];
+let lv = 0;
+const heart = (x, y, s, f = '#e0485c') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 30 C-40 0 -38 -36 -12 -38 C2 -39 0 -26 0 -22 C0 -26 -2 -39 12 -38 C38 -36 40 0 0 30z" fill="${f}" stroke="#ff9aa8" stroke-width="${2 / s}"/></g>`;
+function drawLevel(i) {
+  const cx = 600, cy = 300;
+  if (i === 0) return `<g><circle cx="${cx}" cy="105" r="42" fill="#d9b38c"/><rect x="${cx - 55}" y="150" width="110" height="170" rx="40" fill="#5aaeff"/><rect x="${cx - 95}" y="160" width="32" height="150" rx="16" fill="#d9b38c"/><rect x="${cx + 63}" y="160" width="32" height="150" rx="16" fill="#d9b38c"/><rect x="${cx - 48}" y="315" width="40" height="190" rx="18" fill="#2c4a6b"/><rect x="${cx + 8}" y="315" width="40" height="190" rx="18" fill="#2c4a6b"/>${heart(cx + 18, 205, .45)}<rect x="${cx - 6}" y="178" width="50" height="52" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`;
+  if (i === 1) { let v = ''; const pts = [[-1, -1], [1, -1], [-1.3, .2], [1.3, .2], [-.6, 1.4], [.6, 1.4], [0, -1.6]]; pts.forEach(([a, b], k) => { v += `<path d="M${cx} ${cy} Q${cx + a * 90} ${cy + b * 40} ${cx + a * 190} ${cy + b * 150}" stroke="${k % 2 ? '#5a7dff' : '#ff4d63'}" stroke-width="9" fill="none" stroke-linecap="round"/>`; }); return `<g><ellipse cx="${cx}" cy="${cy}" rx="230" ry="250" fill="#5aaeff" opacity=".08" stroke="#5aaeff" stroke-opacity=".3"/>${v}${heart(cx, cy - 6, 1.6)}<rect x="${cx - 70}" y="${cy - 70}" width="140" height="120" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`; }
+  if (i === 2) return `<g><path d="M${cx - 30} ${cy - 150} q-10 -60 40 -70 q60 -5 60 50" stroke="#ff4d63" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M${cx + 40} ${cy - 150} q30 -40 70 -30" stroke="#5a7dff" stroke-width="22" fill="none" stroke-linecap="round"/>${heart(cx, cy + 10, 5.2)}<path d="M${cx - 60} ${cy - 60} q40 60 0 150" stroke="#ff9aa8" stroke-width="4" fill="none" opacity=".7"/><rect x="${cx + 30}" y="${cy + 10}" width="90" height="70" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`;
+  if (i === 3) { let f = ''; for (let r = 0; r < 7; r++) { const y = 120 + r * 56; f += `<rect x="370" y="${y}" width="470" height="44" rx="22" fill="#c94a5c" stroke="#ff9aa8" stroke-width="2"/>`; for (let s = 0; s < 22; s++) f += `<line x1="${390 + s * 20}" y1="${y + 6}" x2="${390 + s * 20}" y2="${y + 38}" stroke="#ffb3bd" stroke-width="2" opacity=".5"/>`; f += `<ellipse cx="${450 + (r * 97) % 330}" cy="${y + 22}" rx="16" ry="9" fill="#5a3fd6"/>`; } return `<g>${f}<rect x="470" y="232" width="250" height="56" fill="none" stroke="#ffc65c" stroke-width="3" stroke-dasharray="6 4"/></g>`; }
+  return `<g><rect x="330" y="200" width="540" height="200" rx="100" fill="#d4566a" stroke="#ffb3bd" stroke-width="4"/>${Array.from({ length: 30 }, (_, s) => `<line x1="${360 + s * 17}" y1="212" x2="${360 + s * 17}" y2="388" stroke="#ffc4cc" stroke-width="3" opacity=".45"/>`).join('')}<ellipse cx="480" cy="300" rx="34" ry="20" fill="#6b4ff0" stroke="#c9bcff" stroke-width="3"/><ellipse cx="700" cy="290" rx="34" ry="20" fill="#6b4ff0" stroke="#c9bcff" stroke-width="3"/>${[[560, 250], [620, 345], [780, 330], [420, 340]].map(([x, y]) => `<rect x="${x - 22}" y="${y - 10}" width="44" height="20" rx="10" fill="#ff9a5c"/>`).join('')}<text x="480" y="345" fill="#c9bcff" font-size="18" text-anchor="middle">nucli</text><text x="560" y="230" fill="#ffc08a" font-size="18" text-anchor="middle">mitocondri</text></g>`;
+}
+function zoom(anim) {
+  const steps = LV.map((l, i) => { const on = i === lv, y = 70 + i * 100, w = on ? 220 : 180, h = on ? 74 : 56; return `<g class="step" data-i="${i}"><rect x="${on ? 24 : 44}" y="${y - h / 2 + 20}" width="${w}" height="${h}" rx="16" fill="${on ? '#2fd3c0' : '#0b2427'}" stroke="${on ? '#2fd3c0' : '#2e5e5a'}" stroke-width="2"/><text x="${on ? 134 : 134}" y="${y + 27}" text-anchor="middle" font-size="${on ? 24 : 18}" font-weight="${on ? 700 : 500}" fill="${on ? '#032a26' : '#cfe6e2'}">${l.n}</text>${i < 4 ? `<text x="134" y="${y + 80}" text-anchor="middle" font-size="22" fill="#2fd3c0">▼</text>` : ''}</g>`; }).join('');
+  sv.innerHTML = `${steps}<g class="lvl ${anim ? 'in' : ''}" id="lv">${drawLevel(lv)}</g><g class="hot" id="zin"><rect x="700" y="540" width="190" height="50" rx="14" fill="#2fd3c0"/><text x="795" y="572" text-anchor="middle" font-size="20" font-weight="700" fill="#032a26">${lv < 4 ? 'Fes zoom +' : 'Torna a començar'}</text></g>`;
+  if (anim) requestAnimationFrame(() => requestAnimationFrame(() => $('lv').classList.remove('in')));
+  sv.querySelectorAll('.step').forEach(s => s.onclick = () => go(+s.dataset.i));
+  $('zin').onclick = () => go(lv < 4 ? lv + 1 : 0);
+}
+function go(i) { lv = i; T.nivells.add(i); if (T.nivells.size === 5) tick('nivells'); zoom(true); panel(); }
+
+// ---------- 2 · microscopi virtual ----------
+const OBJ = [{ o: 4, d: 4500 }, { o: 10, d: 1800 }, { o: 40, d: 450 }, { o: 100, d: 180 }];
+const M = { mostra: 'ceba', obj: 1, focus: 30, target: 62, tint: false, part: null };
+const PARTS = {
+  ocular: { n: 'Ocular', d: 'Lent per on mira l\'ull. Normalment augmenta 10 vegades (10×).' },
+  objectiu: { n: 'Objectius', d: 'Lents a prop de la mostra. Es canvien girant el revòlver: 4×, 10×, 40× o 100×.' },
+  platina: { n: 'Platina', d: 'Plataforma on es col·loca la preparació (portaobjectes).' },
+  diafragma: { n: 'Diafragma i focus de llum', d: 'Regula la quantitat de llum que travessa la mostra.' },
+  macro: { n: 'Cargol macromètric', d: 'Enfoca de manera ràpida. Es fa servir amb pocs augments.' },
+  micro: { n: 'Cargol micromètric', d: 'Enfoca amb precisió. A molts augments, fes servir només aquest.' },
+};
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function field() {
+  const R = 210, D = OBJ[M.obj].d, s = 2 * R / D, cx = 0, cy = 0; let g = '';
+  const blur = Math.abs(M.focus - M.target) / 12;
+  const r = rng(7 + M.obj);
+  const tint = M.tint;
+  if (M.mostra === 'ceba') {
+    const L = 260, W = 75;
+    for (let y = -D / 2 - W; y < D / 2 + W; y += W) for (let x = -D / 2 - L + ((y / W) % 2 ? L / 2 : 0); x < D / 2 + L; x += L) {
+      const px = x * s, py = y * s, w = L * s, h = W * s; if (Math.hypot(px + w / 2, py + h / 2) > R + w) continue;
+      g += `<rect x="${px}" y="${py}" width="${w}" height="${h}" fill="${tint ? '#8fb4e8' : '#e8f0d8'}" fill-opacity="${tint ? .55 : .25}" stroke="${tint ? '#2a4f9e' : '#b6c4a0'}" stroke-width="${Math.max(1, 3 * s)}"/>`;
+      g += `<ellipse cx="${px + w * (.3 + r() * .4)}" cy="${py + h / 2}" rx="${11 * s}" ry="${9 * s}" fill="${tint ? '#1f3a8a' : '#d7dec8'}" opacity="${tint ? .95 : .35}"/>`;
+    }
+  } else if (M.mostra === 'boca') {
+    for (let i = 0; i < 90; i++) { const x = (r() - .5) * 1100, y = (r() - .5) * 1100, rr = 30 + r() * 10; const px = x * s, py = y * s, rs = rr * s; if (Math.hypot(px, py) > R + rs) continue; const pts = Array.from({ length: 7 }, (_, k) => { const a = k / 7 * Math.PI * 2, q = rs * (.8 + r() * .35); return `${px + Math.cos(a) * q},${py + Math.sin(a) * q}`; }).join(' '); g += `<polygon points="${pts}" fill="${tint ? '#9fb8ef' : '#f1e6e0'}" fill-opacity="${tint ? .6 : .3}" stroke="${tint ? '#2a4f9e' : '#cbbab0'}" stroke-width="${Math.max(1, 2 * s)}"/><circle cx="${px}" cy="${py}" r="${5 * s}" fill="${tint ? '#1f3a8a' : '#cbbab0'}" opacity="${tint ? .95 : .4}"/>`; }
+  } else {
+    for (let i = 0; i < 14; i++) { const x = (r() - .5) * 2600, y = (r() - .5) * 2600, a = r() * 180, para = i % 3; const px = x * s, py = y * s; if (Math.hypot(px, py) > R + 80) continue; const Lm = (para ? 200 : 60) * s, Wm = (para ? 60 : 18) * s;
+      g += `<g transform="translate(${px} ${py}) rotate(${a})"><ellipse rx="${Lm / 2}" ry="${Wm / 2}" fill="${para ? '#cfe3d8' : '#6fd17a'}" fill-opacity=".55" stroke="${para ? '#8fb8a5' : '#3f9e4b'}" stroke-width="${Math.max(1, 2 * s)}" ${para ? `stroke-dasharray="${2 * s} ${2 * s}"` : ''}/><circle r="${(para ? 14 : 5) * s}" fill="${tint ? '#1f3a8a' : '#7c9a8a'}"/>${para ? '' : `<path d="M${Lm / 2} 0 q${20 * s} ${-10 * s} ${40 * s} 0" stroke="#3f9e4b" fill="none" stroke-width="${Math.max(1, 1.5 * s)}"/>`}</g>`; }
+  }
+  return `<defs><clipPath id="cp"><circle r="${R}"/></clipPath><filter id="bl"><feGaussianBlur stdDeviation="${blur.toFixed(2)}"/></filter></defs><circle r="${R + 10}" fill="#111"/><circle r="${R}" fill="${tint ? '#dbe6f7' : '#f4f2e6'}"/><g clip-path="url(#cp)"><g filter="url(#bl)">${g}</g></g><circle r="${R}" fill="none" stroke="#000" stroke-width="16" opacity=".5"/>`;
+}
+function micDraw() {
+  const o = OBJ[M.obj];
+  const hl = p => M.part === p ? 'stroke="#ffc65c" stroke-width="4"' : 'stroke="#9fb2bd" stroke-width="2"';
+  const mic = `<g transform="translate(40 40)">
+    <rect x="60" y="480" width="230" height="34" rx="10" fill="#3c4c57"/>
+    <path d="M220 482 L220 300 Q220 175 160 150" stroke="#d5dee4" stroke-width="36" fill="none" stroke-linecap="round"/>
+    <line x1="178" y1="242" x2="132" y2="112" stroke="#e8eef2" stroke-width="34" stroke-linecap="round"/>
+    <g class="hot" data-p="ocular"><line x1="128" y1="100" x2="112" y2="52" stroke="#2f3d47" stroke-width="24" stroke-linecap="round" ${hl('ocular').replace('stroke=','data-x=')}/>${M.part === 'ocular' ? '<circle cx="120" cy="76" r="34" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
+    <g class="hot" data-p="objectiu"><ellipse cx="178" cy="250" rx="40" ry="12" fill="#5a6b77"/><rect x="152" y="254" width="14" height="38" rx="3" fill="#c0c9cf"/><rect x="171" y="254" width="15" height="48" rx="3" fill="#d9a441"/><rect x="191" y="254" width="14" height="32" rx="3" fill="#c0c9cf"/>${M.part === 'objectiu' ? '<rect x="134" y="234" width="88" height="76" rx="10" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
+    <rect class="hot" data-p="platina" x="88" y="322" width="190" height="16" rx="4" fill="#3c4c57" ${hl('platina')}/>
+    <rect x="160" y="318" width="40" height="6" fill="#bde3ff" opacity=".8"/>
+    <g class="hot" data-p="diafragma"><rect x="150" y="352" width="56" height="18" rx="5" fill="#9aa8b2"/><circle cx="178" cy="420" r="20" fill="#ffd76a"/><path d="M178 400 L178 372" stroke="#ffd76a" stroke-width="6" opacity=".6"/>${M.part === 'diafragma' ? '<rect x="140" y="345" width="76" height="102" rx="10" fill="none" stroke="#ffc65c" stroke-width="4"/>' : ''}</g>
+    <circle class="hot" data-p="macro" cx="240" cy="372" r="22" fill="#6c7f8c" ${hl('macro')}/>
+    <circle class="hot" data-p="micro" cx="240" cy="418" r="13" fill="#8597a3" ${hl('micro')}/>
+    <text x="150" y="545" text-anchor="middle" font-size="16" fill="#93b9b2">Toca les parts</text></g>`;
+  sv.innerHTML = `${mic}<g transform="translate(610 285)">${field()}</g>
+    <text x="610" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f6f3">10 × ${o.o} = <tspan fill="#2fd3c0">${10 * o.o} augments</tspan></text>
+    <text x="610" y="560" text-anchor="middle" font-size="16" fill="#93b9b2">Diàmetre del camp: ${o.d.toLocaleString('ca')} µm · ${({ ceba: 'Epidermis de ceba', boca: 'Mucosa bucal', bassa: 'Aigua de bassa' })[M.mostra]}</text>`;
+  sv.querySelectorAll('.hot[data-p]').forEach(h => h.onclick = () => { M.part = h.dataset.p; if (M.part === 'diafragma') tick('diaf'); micDraw(); panel(); });
+}
+
+// ---------- panell ----------
+function panel() {
+  const s = $('side');
+  if (mode === 'zoom') {
+    const l = LV[lv]; $('shT').textContent = 'Nivells d\'organització';
+    s.innerHTML = `<div class="k">Nivell ${lv + 1} de 5</div><p class="big">${l.n}</p><p class="lead">${l.d}</p><div class="rec"><b>Exemple:</b> ${l.ex}</div>
+      <div class="row"><button class="btn" id="up" ${lv === 0 ? 'disabled' : ''}>Zoom −</button><button class="btn pri" id="dn">${lv < 4 ? 'Zoom +' : 'Torna a començar'}</button></div>
+      <div class="rec"><b>Recorda:</b> cèl·lula → teixit → òrgan → sistema → organisme. Cada nivell està format pel nivell anterior.</div>${tasksHtml()}`;
+    $('up').onclick = () => lv > 0 && go(lv - 1); $('dn').onclick = () => go(lv < 4 ? lv + 1 : 0);
+  } else {
+    $('shT').textContent = 'Microscopi virtual';
+    const p = M.part ? PARTS[M.part] : null;
+    s.innerHTML = `${p ? `<div class="rec" style="border-color:var(--te);background:rgba(47,211,192,.08)"><b style="color:var(--te)">${p.n}</b><br>${p.d}</div>` : ''}
+      <div class="k">1 · Mostra</div><div class="row">${[['ceba', 'Ceba'], ['boca', 'Mucosa bucal'], ['bassa', 'Aigua de bassa']].map(([k, n]) => `<button class="pill ${M.mostra === k ? 'on' : ''}" data-ms="${k}">${n}</button>`).join('')}</div>
+      <div class="k">2 · Objectiu (l'ocular és de 10×)</div><div class="row">${OBJ.map((o, i) => `<button class="pill ${M.obj === i ? 'on' : ''}" data-ob="${i}">${o.o}×</button>`).join('')}</div>
+      <div class="k">3 · Enfoca</div><input type="range" id="fc" min="0" max="100" value="${M.focus}"><div class="readout" id="fcr">${Math.abs(M.focus - M.target) < 6 ? 'Imatge nítida' : 'Encara està borrós: mou el cargol'}</div>
+      <div class="k">4 · Tenyeix</div><button class="pill ${M.tint ? 'on' : ''}" id="tn">${M.tint ? 'Tenyit amb blau de metilè' : 'Afegeix blau de metilè'}</button>
+      <div class="rec"><b>Recorda:</b> augments totals = ocular × objectiu. Com més augments, més petit és el camp que veus.</div>${tasksHtml()}`;
+    s.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => { M.mostra = b.dataset.ms; M.target = 40 + Math.random() * 40; check(); micDraw(); panel(); });
+    s.querySelectorAll('[data-ob]').forEach(b => b.onclick = () => { M.obj = +b.dataset.ob; M.target = 40 + Math.random() * 40; check(); micDraw(); panel(); });
+    $('fc').oninput = e => { M.focus = +e.target.value; $('fcr').textContent = Math.abs(M.focus - M.target) < 6 ? 'Imatge nítida' : 'Encara està borrós: mou el cargol'; check(); micDraw(); };
+    $('tn').onclick = () => { M.tint = !M.tint; check(); micDraw(); panel(); };
+  }
+}
+function check() {
+  if (M.mostra === 'ceba' && M.obj === 2) tick('ceba40');
+  if (Math.abs(M.focus - M.target) < 6 && T.done.ceba40) tick('focus');
+  if (M.tint && T.done.focus) tick('tint');
+}
+function draw() { if (mode === 'zoom') zoom(false); else micDraw(); panel(); }
+T.nivells.add(0); draw();
+</script>
+</body>
+</html>

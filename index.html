@@ -48,16 +48,19 @@ button{font-family:inherit}
 #toast.on{opacity:1}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .6s}
 #fade.on{opacity:1}
+body.clean .hide{opacity:0!important;pointer-events:none!important}.hide{transition:opacity .25s}
+#eye{display:flex;align-items:center;gap:7px}#eye svg{width:18px;height:18px}
+@media (max-width:820px){#help{display:none}#hb .btn{padding:8px 10px;font-size:13px}#hdr{padding:8px 12px}#hdr b{font-size:15px}#eye span{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hdr" class="pn"><b>Bio·Lab <span>1r ESO</span></b><small id="who">Laboratori central</small></div>
-<div id="hb"><button class="btn" id="bCarnet">Carnet de científic</button><button class="btn" id="bSortir">Sortir</button></div>
+<div id="hdr" class="pn hide"><b>Bio·Lab <span>1r ESO</span></b><small id="who">Laboratori central</small></div>
+<div id="hb"><button class="btn" id="eye"></button><button class="btn hide" id="bCarnet">Carnet de científic</button><button class="btn hide" id="bSortir">Sortir</button></div>
 <div id="tip" class="pn"></div>
-<div id="help" class="pn">Arrossega per mirar · WASD o fletxes per caminar · Clica una porta per entrar</div>
-<div id="bar" class="pn"></div>
+<div id="help" class="pn hide">Arrossega per mirar · WASD o fletxes per caminar · Clica una porta per entrar</div>
+<div id="bar" class="pn hide"></div>
 <div id="toast" class="pn"></div>
 <div id="fade"></div>
 
@@ -90,6 +93,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { UNITATS, PASSOS, usuari, setUsuari, teSegell, totalSegells } from './lib/bio.js';
+import { eyeToggle } from './lib/ui.js';
+eyeToggle(document.getElementById('eye'));
 
 const $ = id => document.getElementById(id);
 const COL = { planeta: 0x4aa8ff, vida: 0x3ddc97 };
@@ -134,7 +139,7 @@ scene.background = new THREE.Color(0x060d16);
 scene.fog = new THREE.Fog(0x060d16, 18, 40);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 85 : 68, innerWidth / innerHeight, 0.1, 100);
 camera.position.set(-2.2, 1.65, 8.6);
 
 scene.add(new THREE.HemisphereLight(0x9fd6ff, 0x0a1a14, 0.55));
@@ -387,7 +392,7 @@ function loop() {
 }
 loop();
 window.hub = { camera, set: (y, p) => { yaw = y; pitch = p; } };
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 85 : 68; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
 if (u0) $('who').textContent = `${u0.nom} · ${totalSegells()} de 24 segells`;
 </script>
 </body>

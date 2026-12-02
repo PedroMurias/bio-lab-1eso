@@ -18,15 +18,15 @@ Fets amb three.js, sense servidor: cada laboratori és un únic fitxer HTML. Mot
 
 `index.html`: laboratori central 3D (ala «El planeta» i ala «La vida», arbre de la vida al centre) amb una porta per tema.
 
-## Estat del prototip
-- Laboratori central 3D: fet (entrada amb compte d'Explora simulada, carnet de segells).
-- T4 · Sala 2 «La cèl·lula per dins»: feta (cèl·lula vegetal, animal i bacteri; compara; repte que dona el segell Lab 3D).
+## Estat
+- Laboratori central 3D: fet (entrada amb compte d'Explora simulada, carnet de segells, botó per amagar els panells).
+- **T4 · La biosfera: complet** (`labs/t4/`)
+  - `index.html`: menú de la unitat amb els 3 segells.
+  - `esquemes.html`: 4 esquemes que es descobreixen tocant cada caixa.
+  - `jocs.html`: 12 estacions amb les 144 preguntes del banc d'Explora (`data/t4.json`).
+  - `sala1.html` microscopi · `sala2.html` cèl·lula (3D) · `sala3.html` energia · `sala4.html` arbre de la vida. Cada sala té un repte; amb 3 de 4 es guanya el segell Lab 3D.
+- Banc de preguntes: `python3 tools/parse_bank.py <fitxer.md> <unitat> data/tN.json`.
 - three.js inclòs a `lib/three` (no depèn de cap CDN).
-
-## Estructura de cada lab
-1. Esquemes i mapes conceptuals de repàs
-2. Jocs (preguntes del banc d'Explora)
-3. Laboratori 3D, amb vídeo d'entrada i targetes «Mira-ho de veritat»
 
 ## Compilar
 Els labs es generen a partir de `src/labs/*.src.html` + mòduls compartits de `src/shared/`:

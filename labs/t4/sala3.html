@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 · Sala 3 · L'energia · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<link rel="stylesheet" href="../../lib/sala.css">
+<style>
+input[type=range]{width:100%;accent-color:#2fd3c0;height:28px}
+.eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px;font-weight:600}
+.slot{min-width:96px;min-height:42px;border:2px dashed var(--bd);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;cursor:pointer;font-size:15px}
+.slot.f{border-style:solid;border-color:var(--te);background:rgba(47,211,192,.12)}
+.slot.ok{border-color:var(--gr);background:rgba(61,220,151,.16)}.slot.ko{border-color:var(--rd);background:rgba(255,107,107,.14)}
+.chipb{padding:9px 14px;border-radius:999px;border:2px solid var(--bd);background:#0a2327;color:var(--tx);font-size:15px;cursor:pointer;font-weight:600}
+.chipb.sel{border-color:var(--am);color:var(--am)}
+.eqbox{padding:14px;border-radius:16px;border:2px solid var(--bd);cursor:pointer}
+.eqbox.on{border-color:var(--te)}
+.eqbox h3{margin:0 0 10px;font-size:20px}
+</style>
+</head>
+<body>
+<div id="cover" style="background-image:url(../../assets/img/t4_sala3.jpg)"><div class="in">
+  <div class="k">T4 · La biosfera · Sala 3</div>
+  <h1>L'energia de la vida</h1>
+  <p>Els cloroplasts fabriquen glucosa amb la llum (fotosíntesi) i els mitocondris en treuen l'energia (respiració). Mira com funciona de dia i de nit, fes l'experiment del pot i completa les equacions.</p>
+  <button class="btn pri" id="goIn" style="font-size:18px;padding:13px 28px">Entrar a la sala</button>
+</div></div>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T4</a><div class="ttl pn hide"><b>Sala 3 · L'energia</b><small>Fotosíntesi i respiració</small></div><span class="sp"></span><button class="btn" id="eye"></button></div>
+<div id="modes" class="pn hide"><button data-m="fab" class="on">La fàbrica</button><button data-m="pot">Experiment del pot</button><button data-m="eq">Equacions</button></div>
+<div class="sheet right pn hide" id="sh"><div class="sh-h"><b id="shT">Sala 3</b><span class="arw">▾</span></div><div class="sh-b" id="side"></div></div>
+<div id="stage"><svg class="main" id="sv" viewBox="0 0 900 600"></svg></div>
+<script type="module">
+import { $, eyeToggle, sheet, toast, shuffle } from '../../lib/ui.js';
+import { salaSuperada } from '../../lib/bio.js';
+eyeToggle($('eye')); sheet($('sh'));
+$('goIn').onclick = () => $('cover').classList.add('off');
+const sv = $('sv'); let mode = 'fab';
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+
+const T = { done: {}, vist: new Set() };
+const TASKS = [
+  { id: 'dianit', t: 'La fàbrica: mira-la de dia i de nit' },
+  { id: 'pot', t: 'Experiment del pot: fes la predicció i engega\'l' },
+  { id: 'foto', t: 'Completa l\'equació de la fotosíntesi' },
+  { id: 'resp', t: 'Completa l\'equació de la respiració' },
+];
+function tick(id) {
+  if (T.done[id]) return; T.done[id] = true; toast('Repte: ' + TASKS.find(t => t.id === id).t.split(':').pop().trim() + ' ✓', 2200);
+  if (TASKS.every(t => T.done[t.id])) { const r = salaSuperada('t4', 'sala3'); setTimeout(() => toast(`Sala 3 superada!${r.nou ? ' Has guanyat el segell <b>Lab 3D</b> del T4!' : ` Sales superades: ${r.n} de 4.`}`, 4500), 2300); }
+  panel();
+}
+const tasksHtml = () => `<div class="k">Repte de la sala</div>${TASKS.map(t => `<div class="task ${T.done[t.id] ? 'done' : ''}"><i></i><span>${t.t}</span></div>`).join('')}`;
+
+// ---------- 1 · la fàbrica ----------
+let dia = true, info = null, raf = 0;
+const TOK = { co2: ['CO₂', '#b7c4cc'], h2o: ['H₂O', '#5fb6ff'], llum: ['llum', '#ffd25e'], glu: ['glucosa', '#ffb347'], o2: ['O₂', '#9fe6ff'], en: ['energia', '#ff6b6b'] };
+const PATHS = {
+  inC: 'M120 120 C 170 200 220 240 260 300', inH: 'M110 520 C 170 470 220 400 260 330', inL: 'M260 70 L 300 230',
+  cToM: 'M420 280 C 500 230 560 230 620 270', mToC: 'M620 350 C 560 400 500 400 420 350', mOut: 'M720 300 C 780 280 820 220 860 160',
+  nightG: 'M560 560 C 600 500 620 440 640 360', nightO: 'M860 470 C 800 440 760 400 720 350', nightOut: 'M720 300 C 780 280 820 220 860 160'
+};
+function flows() {
+  return dia ? [['inC', 'co2'], ['inH', 'h2o'], ['inL', 'llum'], ['cToM', 'glu'], ['cToM', 'o2'], ['mToC', 'co2'], ['mToC', 'h2o'], ['mOut', 'en']]
+    : [['nightG', 'glu'], ['nightO', 'o2'], ['nightOut', 'en'], ['mToC', 'co2']];
+}
+function fab() {
+  cancelAnimationFrame(raf);
+  const grana = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, k) => `<rect x="${250 + i * 42}" y="${262 + k * 13 - (i % 2) * 8}" width="30" height="10" rx="4" fill="${dia ? '#1f8f2e' : '#295a30'}"/>`).join('')).join('');
+  const cristae = `<path d="M640 310 l15 -30 l15 60 l15 -60 l15 60 l15 -60 l15 60 l15 -60 l15 30" stroke="#ffd0a8" stroke-width="5" fill="none"/>`;
+  sv.innerHTML = `
+    <rect width="900" height="600" fill="${dia ? '#0b2a2a' : '#050d18'}" opacity=".6"/>
+    ${dia ? `<g id="sun"><circle cx="230" cy="40" r="32" fill="#ffd25e"/>${Array.from({ length: 8 }, (_, i) => `<line x1="${230 + Math.cos(i * .785) * 40}" y1="${40 + Math.sin(i * .785) * 40}" x2="${230 + Math.cos(i * .785) * 54}" y2="${40 + Math.sin(i * .785) * 54}" stroke="#ffd25e" stroke-width="4"/>`).join('')}</g>` : `<g><circle cx="230" cy="40" r="26" fill="#cfd8ff"/><circle cx="242" cy="32" r="24" fill="#050d18"/></g>`}
+    ${Object.entries(PATHS).map(([k, d]) => `<path id="p_${k}" d="${d}" fill="none" stroke="#ffffff" stroke-opacity="${(dia ? ['inC', 'inH', 'inL', 'cToM', 'mToC', 'mOut'] : ['nightG', 'nightO', 'nightOut', 'mToC']).includes(k) ? .18 : 0}" stroke-width="3" stroke-dasharray="6 8"/>`).join('')}
+    <g class="hot" id="chl"><ellipse cx="340" cy="300" rx="150" ry="95" fill="${dia ? '#3fc14f' : '#2a5e33'}" fill-opacity=".55" stroke="${dia ? '#8ff09a' : '#4c8a55'}" stroke-width="5"/>${grana}<text x="340" y="425" text-anchor="middle" font-size="26" font-weight="700" fill="${dia ? '#8ff09a' : '#6a9a70'}">Cloroplast</text><text x="340" y="452" text-anchor="middle" font-size="17" fill="#cfe6e2">${dia ? 'Fotosíntesi: activa' : 'Fotosíntesi: aturada (no hi ha llum)'}</text></g>
+    <g class="hot" id="mit"><rect x="610" y="250" width="200" height="110" rx="55" fill="#ff8a4c" fill-opacity=".55" stroke="#ffc08a" stroke-width="5"/>${cristae}<text x="710" y="400" text-anchor="middle" font-size="26" font-weight="700" fill="#ffc08a">Mitocondri</text><text x="710" y="427" text-anchor="middle" font-size="17" fill="#cfe6e2">Respiració: sempre activa</text></g>
+    ${dia ? '' : `<text x="560" y="585" text-anchor="middle" font-size="15" fill="#93b9b2">glucosa de les reserves</text><text x="860" y="495" text-anchor="end" font-size="15" fill="#93b9b2">O₂ de l'aire</text>`}
+    <g id="toks"></g>
+    <g class="hot" id="dn"><rect x="20" y="540" width="200" height="48" rx="14" fill="#2fd3c0"/><text x="120" y="571" text-anchor="middle" font-size="19" font-weight="700" fill="#032a26">${dia ? 'Fes que sigui de nit' : 'Fes que sigui de dia'}</text></g>`;
+  $('chl').onclick = () => { info = 'chl'; panel(); }; $('mit').onclick = () => { info = 'mit'; panel(); };
+  $('dn').onclick = () => { dia = !dia; T.vist.add(dia ? 'd' : 'n'); if (T.vist.size === 2) tick('dianit'); fab(); panel(); };
+  const g = $('toks'), toks = [];
+  flows().forEach(([p, t], i) => { for (let k = 0; k < 2; k++) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); el.innerHTML = `<rect x="-34" y="-15" width="68" height="30" rx="15" fill="${TOK[t][1]}"/><text y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#06201c">${TOK[t][0]}</text>`; g.appendChild(el); toks.push({ el, path: $('p_' + p), off: (i * .13 + k * .5) % 1 }); } });
+  const t0 = performance.now();
+  const step = now => { const t = (now - t0) / 4200; toks.forEach(o => { const L = o.path.getTotalLength(), u = (t + o.off) % 1, pt = o.path.getPointAtLength(u * L); o.el.setAttribute('transform', `translate(${pt.x} ${pt.y})`); o.el.setAttribute('opacity', Math.min(1, Math.min(u, 1 - u) * 6)); }); raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+
+// ---------- 2 · experiment del pot ----------
+const POT = { pred: null, h: 0, run: false };
+function pot() {
+  cancelAnimationFrame(raf);
+  const o2 = (light, h) => light ? 21 + 2 * h / 6 : 21 - 1 * h / 6;
+  const jar = (x, light) => {
+    const v = o2(light, POT.h);
+    return `<g transform="translate(${x} 0)">
+      ${light ? `<circle cx="150" cy="70" r="30" fill="#ffd25e"/><path d="M120 110 l-20 60 M150 110 v60 M180 110 l20 60" stroke="#ffd25e" stroke-width="4" opacity=".7"/>` : `<rect x="40" y="40" width="220" height="460" rx="20" fill="#000" opacity=".55"/>`}
+      <rect x="60" y="180" width="180" height="260" rx="26" fill="#bde3ff" fill-opacity=".08" stroke="#9fd0e8" stroke-width="4"/><rect x="50" y="168" width="200" height="18" rx="6" fill="#9fd0e8"/>
+      <rect x="95" y="390" width="110" height="46" rx="8" fill="#8a5a3c"/>
+      <path d="M150 392 C150 340 150 300 150 260" stroke="#3b8f3f" stroke-width="7" fill="none"/>
+      ${[[-1, 320], [1, 300], [-1, 280], [1, 262]].map(([s, y]) => `<ellipse cx="${150 + s * 28}" cy="${y}" rx="30" ry="12" transform="rotate(${s * -25} ${150 + s * 28} ${y})" fill="${light ? '#55d15a' : '#3a7a3e'}"/>`).join('')}
+      <text x="150" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">${light ? 'A la llum' : 'A les fosques'}</text>
+      <text x="150" y="525" text-anchor="middle" font-size="44" font-weight="700" fill="${v > 21.01 ? '#3ddc97' : v < 20.99 ? '#ff6b6b' : '#e6f6f3'}">${v.toFixed(1)} %</text>
+      <text x="150" y="552" text-anchor="middle" font-size="15" fill="#93b9b2">oxigen dins del pot</text></g>`;
+  };
+  sv.innerHTML = `${jar(110, true)}${jar(490, false)}<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#e6f6f3">Temps: ${POT.h.toFixed(1)} h de 6 h</text>`;
+}
+function runPot() {
+  if (POT.run) return; if (!POT.pred) { toast('Primer fes la teva predicció'); return; }
+  POT.run = true; POT.h = 0; const t0 = performance.now();
+  const step = now => { POT.h = Math.min(6, (now - t0) / 700); pot(); if (POT.h < 6) raf = requestAnimationFrame(step); else { POT.run = false; tick('pot'); panel(); } };
+  raf = requestAnimationFrame(step);
+}
+
+// ---------- 3 · equacions ----------
+const EQ = {
+  foto: { nom: 'Fotosíntesi', on: 'als cloroplasts', a: ['diòxid de carboni', 'aigua', 'llum'], b: ['glucosa', 'oxigen'] },
+  resp: { nom: 'Respiració cel·lular', on: 'als mitocondris', a: ['glucosa', 'oxigen'], b: ['diòxid de carboni', 'aigua', 'energia'] },
+};
+const F = { foto: { a: [null, null, null], b: [null, null] }, resp: { a: [null, null], b: [null, null, null] }, cur: 'foto', pick: null, st: {} };
+const BANK = shuffle(['diòxid de carboni', 'aigua', 'llum', 'glucosa', 'oxigen', 'energia', 'nitrogen', 'sals minerals']);
+function eqDraw() {
+  cancelAnimationFrame(raf);
+  sv.innerHTML = `<g><ellipse cx="200" cy="300" rx="150" ry="95" fill="#3fc14f" fill-opacity=".35" stroke="#8ff09a" stroke-width="4"/><text x="200" y="306" text-anchor="middle" font-size="28" font-weight="700" fill="#8ff09a">Fotosíntesi</text>
+    <rect x="560" y="245" width="250" height="110" rx="55" fill="#ff8a4c" fill-opacity=".35" stroke="#ffc08a" stroke-width="4"/><text x="685" y="306" text-anchor="middle" font-size="28" font-weight="700" fill="#ffc08a">Respiració</text>
+    <path d="M360 260 C 440 200 500 200 556 250" stroke="#ffb347" stroke-width="6" fill="none"/><text x="455" y="200" text-anchor="middle" font-size="18" fill="#ffb347">glucosa + oxigen</text>
+    <path d="M556 350 C 500 400 440 400 360 340" stroke="#5fb6ff" stroke-width="6" fill="none"/><text x="455" y="425" text-anchor="middle" font-size="18" fill="#5fb6ff">diòxid de carboni + aigua</text>
+    <text x="450" y="540" text-anchor="middle" font-size="20" fill="#cfe6e2">Són processos oposats: un guarda l'energia a la glucosa i l'altre l'allibera.</text></g>`;
+}
+function eqPanel() {
+  const box = k => { const e = EQ[k], f = F[k], st = F.st[k]; const sl = (side, i) => { const v = f[side][i]; const cls = st ? (st[side][i] ? 'ok' : 'ko') : (v ? 'f' : ''); return `<span class="slot ${cls}" data-k="${k}" data-s="${side}" data-i="${i}">${v || '?'}</span>`; };
+    return `<div class="eqbox ${F.cur === k ? 'on' : ''}" data-eq="${k}"><h3>${e.nom} <small style="color:var(--mu);font-weight:400;font-size:14px">${e.on}</small></h3><div class="eq">${f.a.map((_, i) => (i ? '+' : '') + sl('a', i)).join('')}<span>→</span>${f.b.map((_, i) => (i ? '+' : '') + sl('b', i)).join('')}</div></div>`; };
+  return `<p class="lead">Toca una paraula i després un buit. Pots fer servir la mateixa paraula a les dues equacions.</p><div class="row">${BANK.map(w => `<button class="chipb ${F.pick === w ? 'sel' : ''}" data-w="${w}">${w}</button>`).join('')}</div>${box('foto')}${box('resp')}<button class="btn pri" id="chk">Comprova</button>`;
+}
+function eqBind() {
+  const s = $('side');
+  s.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { F.pick = F.pick === b.dataset.w ? null : b.dataset.w; panel(); });
+  s.querySelectorAll('.slot').forEach(sl => sl.onclick = e => { e.stopPropagation(); const { k, s: side, i } = sl.dataset; F.st[k] = null; F[k][side][i] = F.pick || null; F.pick = null; panel(); });
+  $('chk').onclick = () => {
+    ['foto', 'resp'].forEach(k => { const e = EQ[k], f = F[k]; const chk = (side) => { const want = [...e[side]]; return f[side].map(v => { const j = want.indexOf(v); if (j >= 0) { want.splice(j, 1); return true; } return false; }); }; F.st[k] = { a: chk('a'), b: chk('b') }; if ([...F.st[k].a, ...F.st[k].b].every(Boolean)) tick(k); });
+    panel();
+  };
+}
+
+// ---------- panell ----------
+function panel() {
+  const s = $('side');
+  if (mode === 'fab') {
+    $('shT').textContent = 'La fàbrica d\'energia';
+    const I = { chl: ['Cloroplast', '#8ff09a', 'Amb l\'energia de la llum, la clorofil·la fabrica glucosa a partir de diòxid de carboni i aigua. Allibera oxigen.'], mit: ['Mitocondri', '#ffc08a', 'La glucosa reacciona amb l\'oxigen i s\'allibera energia. Es desprenen diòxid de carboni i aigua. Passa de dia i de nit.'] }[info];
+    s.innerHTML = `<p class="big" style="color:${dia ? '#ffd25e' : '#cfd8ff'}">${dia ? 'És de dia' : 'És de nit'}</p><p class="lead">${dia ? 'La planta fa la fotosíntesi i respira alhora. Allibera <b>més oxigen del que consumeix</b>.' : 'Sense llum no hi ha fotosíntesi. La planta <b>només respira</b>: consumeix una mica d\'oxigen i gasta les reserves.'}</p>
+      <button class="btn pri" id="dn2">${dia ? 'Fes que sigui de nit' : 'Fes que sigui de dia'}</button>
+      ${I ? `<div class="rec" style="border-color:${I[1]}"><b style="color:${I[1]}">${I[0]}</b><br>${I[2]}</div>` : '<p style="color:var(--mu);margin:0">Toca el cloroplast o el mitocondri per saber què fan.</p>'}
+      <div class="rec"><b>Recorda:</b> les plantes tenen cloroplasts <b>i</b> mitocondris. Respiren sempre, també de dia.</div>${tasksHtml()}`;
+    $('dn2').onclick = () => $('dn').dispatchEvent(new MouseEvent('click'));
+  } else if (mode === 'pot') {
+    $('shT').textContent = 'L\'experiment del pot';
+    const fet = POT.h >= 6;
+    s.innerHTML = `<p class="lead">La Fàtima posa dues plantes iguals en pots tancats: un a la llum i l'altre a les fosques. Al cap de 6 hores mesura l'oxigen.</p>
+      <div class="k">La teva predicció: on augmentarà l'oxigen?</div><div class="row">${[['llum', 'Al pot de la llum'], ['fosc', 'Al de les fosques'], ['cap', 'A cap dels dos']].map(([k, n]) => `<button class="pill ${POT.pred === k ? 'on' : ''}" data-p="${k}" ${POT.run || fet ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+      <button class="btn pri" id="run" ${POT.run ? 'disabled' : ''}>${fet ? 'Torna-ho a fer' : 'Engega l\'experiment'}</button>
+      ${fet ? `<div class="rec" style="border-color:${POT.pred === 'llum' ? 'var(--gr)' : 'var(--rd)'}"><b style="color:${POT.pred === 'llum' ? 'var(--gr)' : 'var(--rd)'}">${POT.pred === 'llum' ? 'Predicció correcta!' : 'La predicció no era correcta'}</b><br>A la llum l'oxigen puja del 21 % al 23 % per la fotosíntesi. A les fosques baixa al 20 %: la planta només respira.</div>` : ''}
+      <div class="rec"><b>Recorda:</b> l'única diferència entre els pots és la llum. És la variable que es canvia.</div>${tasksHtml()}`;
+    s.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { POT.pred = b.dataset.p; panel(); });
+    $('run').onclick = () => { if (fet) { POT.h = 0; POT.pred = null; pot(); panel(); return; } runPot(); panel(); };
+  } else {
+    $('shT').textContent = 'Les equacions';
+    s.innerHTML = eqPanel() + tasksHtml(); eqBind();
+  }
+}
+function draw() { if (mode === 'fab') fab(); else if (mode === 'pot') pot(); else eqDraw(); panel(); }
+T.vist.add('d'); draw();
+</script>
+</body>
+</html>
