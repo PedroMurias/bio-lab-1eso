@@ -1,0 +1,2286 @@
+{
+ "unitat": 1,
+ "titol": "La Terra a l'Univers",
+ "estacions": [
+  {
+   "nom": "La ciència mira el cel",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "passos",
+     "text": "El gener de 1610, Galileu Galilei va apuntar cap al cel un telescopi que ell mateix havia millorat. Prop de Júpiter hi va veure quatre puntets de llum que canviaven de lloc cada nit. Durant setmanes ho va apuntar tot en una llibreta i, finalment, va arribar a una conclusió atrevida: aquells puntets eren satèl·lits que giraven al voltant de Júpiter. Era una prova que no tot gira al voltant de la Terra, com es creia des de l'antiguitat. Galileu també va descobrir que la Lluna té muntanyes i cràters, i que Venus presenta fases, com la Lluna. Aquestes observacions donaven suport a la idea de Copèrnic: la Terra i els altres planetes giren al voltant del Sol. Galileu no es va conformar amb el que deien els llibres antics: va observar, va mesurar i va comparar. Per això se'l considera un dels pares de la ciència moderna. Avui, aquells quatre satèl·lits s'anomenen satèl·lits galileans en honor seu.",
+     "items": [
+      {
+       "enunciat": "Què va observar Galileu prop de Júpiter?",
+       "opcions": [
+        "Quatre puntets de llum que canviaven de lloc",
+        "Un anell de gel i pols",
+        "Una lluna amb fases com la nostra"
+       ],
+       "correcta": "Quatre puntets de llum que canviaven de lloc",
+       "explicacio": "El text diu que hi va veure quatre puntets de llum que canviaven de lloc cada nit.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què va ser tan important descobrir els satèl·lits de Júpiter?",
+       "opcions": [
+        "Demostrava que no tots els astres giren al voltant de la Terra",
+        "Demostrava que Júpiter és el planeta més gran",
+        "Demostrava que la Lluna té muntanyes"
+       ],
+       "correcta": "Demostrava que no tots els astres giren al voltant de la Terra",
+       "explicacio": "Si uns satèl·lits giren al voltant de Júpiter, la Terra no és el centre de tot.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina fase del mètode científic és «apuntar-ho tot en una llibreta durant setmanes»?",
+       "opcions": [
+        "L'observació i el registre de dades",
+        "La formulació de la hipòtesi",
+        "La comunicació dels resultats"
+       ],
+       "correcta": "L'observació i el registre de dades",
+       "explicacio": "Galileu observava i anotava les posicions abans de treure'n cap conclusió.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina idea defensava Copèrnic?",
+       "opcions": [
+        "Que la Terra i els planetes giren al voltant del Sol",
+        "Que el Sol gira al voltant de la Terra",
+        "Que Júpiter és el centre de l'Univers"
+       ],
+       "correcta": "Que la Terra i els planetes giren al voltant del Sol",
+       "explicacio": "El text diu que la idea de Copèrnic situa el Sol al centre i els planetes al voltant.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 2,
+     "tipus": "test",
+     "enunciat": "Amb què comença normalment una investigació científica?",
+     "opcions": [
+      "Amb l'observació d'un fenomen",
+      "Amb les conclusions",
+      "Amb la comunicació dels resultats"
+     ],
+     "correcta": "Amb l'observació d'un fenomen",
+     "explicacio": "Observar alguna cosa curiosa ens porta a fer-nos una pregunta que volem investigar."
+    },
+    {
+     "n": 3,
+     "tipus": "test",
+     "enunciat": "Què és una hipòtesi?",
+     "opcions": [
+      "Una possible explicació que es pot comprovar amb experiments",
+      "Una conclusió que ja està demostrada",
+      "La llista del material del laboratori"
+     ],
+     "correcta": "Una possible explicació que es pot comprovar amb experiments",
+     "explicacio": "La hipòtesi és una resposta provisional a la pregunta; cal posar-la a prova."
+    },
+    {
+     "n": 4,
+     "tipus": "vf",
+     "enunciat": "El Sol és una estrella.",
+     "correcta": true,
+     "explicacio": "El Sol és una esfera de gas que fa llum i calor pròpies, com totes les estrelles."
+    },
+    {
+     "n": 5,
+     "tipus": "vf",
+     "enunciat": "La Lluna fa llum pròpia.",
+     "correcta": false,
+     "explicacio": "La Lluna no fa llum: reflecteix la llum que li arriba del Sol."
+    },
+    {
+     "n": 6,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la galàxia on hi ha el sistema solar?",
+     "respostes": [
+      "Via Làctia",
+      "la Via Làctia"
+     ],
+     "explicacio": "El sistema solar és en un dels braços de la Via Làctia, una galàxia en espiral."
+    },
+    {
+     "n": 7,
+     "tipus": "oberta",
+     "enunciat": "Quants planetes té el sistema solar? Escriu el nombre.",
+     "respostes": [
+      "8",
+      "vuit"
+     ],
+     "explicacio": "Des del 2006, Plutó es considera un planeta nan; en queden vuit."
+    },
+    {
+     "n": 8,
+     "tipus": "completa",
+     "enunciat": "La Terra fa un moviment de ___ sobre el seu eix, que dura un dia, i un moviment de ___ al voltant del Sol, que dura un any.",
+     "respostes": [
+      "rotació",
+      "translació"
+     ],
+     "distractors": [
+      "precipitació",
+      "erupció"
+     ],
+     "explicacio": "Rotació: gir sobre si mateixa (un dia). Translació: volta al Sol (un any)."
+    },
+    {
+     "n": 9,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Galileu",
+       "Satèl·lits de Júpiter"
+      ],
+      [
+       "Isaac Newton",
+       "Gravitació universal"
+      ],
+      [
+       "Marie Curie",
+       "Radioactivitat"
+      ],
+      [
+       "Charles Darwin",
+       "Evolució per selecció natural"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "El sistema solar i la Terra",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 10,
+     "tipus": "test",
+     "enunciat": "Quin és el planeta més gran del sistema solar?",
+     "opcions": [
+      "Júpiter",
+      "Saturn",
+      "Neptú",
+      "Terra"
+     ],
+     "correcta": "Júpiter",
+     "explicacio": "Júpiter té un diàmetre unes 11 vegades més gran que el de la Terra."
+    },
+    {
+     "n": 11,
+     "tipus": "test",
+     "enunciat": "On és el cinturó principal d'asteroides?",
+     "opcions": [
+      "Entre Mart i Júpiter",
+      "Entre la Terra i Mart",
+      "Entre Venus i la Terra"
+     ],
+     "correcta": "Entre Mart i Júpiter",
+     "explicacio": "Separa els planetes interiors, rocosos, dels exteriors, gegants."
+    },
+    {
+     "n": 12,
+     "tipus": "test",
+     "enunciat": "Quina forma té la Terra?",
+     "opcions": [
+      "Una esfera una mica aplanada pels pols",
+      "Un disc pla",
+      "Una esfera més llarga de pol a pol que a l'equador"
+     ],
+     "correcta": "Una esfera una mica aplanada pels pols",
+     "explicacio": "La rotació eixampla una mica l'equador: el diàmetre equatorial supera el polar."
+    },
+    {
+     "n": 13,
+     "tipus": "vf",
+     "enunciat": "Plutó és el novè planeta del sistema solar.",
+     "correcta": false,
+     "explicacio": "Des del 2006 es considera un planeta nan perquè no ha escombrat la seva òrbita."
+    },
+    {
+     "n": 14,
+     "tipus": "vf",
+     "enunciat": "Els cometes són fets sobretot de gel i pols, i la cua apareix quan s'acosten al Sol.",
+     "correcta": true,
+     "explicacio": "La calor del Sol evapora el gel i allibera gas i pols, que formen la cua."
+    },
+    {
+     "n": 15,
+     "tipus": "vf",
+     "enunciat": "Venus és més calent que Mercuri, tot i que és més lluny del Sol.",
+     "correcta": true,
+     "explicacio": "La seva atmosfera densa de diòxid de carboni reté la calor: és l'efecte d'hivernacle."
+    },
+    {
+     "n": 16,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena la línia imaginària sobre la qual gira la Terra?",
+     "respostes": [
+      "eix",
+      "eix de rotació",
+      "l'eix"
+     ],
+     "explicacio": "La Terra gira sobre el seu eix, que passa pel pol nord i pel pol sud."
+    },
+    {
+     "n": 17,
+     "tipus": "oberta",
+     "enunciat": "Quin és el planeta més proper al Sol?",
+     "respostes": [
+      "Mercuri"
+     ],
+     "explicacio": "Mercuri és el primer planeta, a uns 58 milions de km del Sol."
+    },
+    {
+     "n": 18,
+     "tipus": "oberta",
+     "enunciat": "Quin planeta és conegut com «el planeta vermell»?",
+     "respostes": [
+      "Mart"
+     ],
+     "explicacio": "L'òxid de ferro de la superfície li dona el color rogenc."
+    },
+    {
+     "n": 19,
+     "tipus": "completa",
+     "enunciat": "Els planetes interiors són petits i ___; els exteriors són ___ i fets sobretot de gasos i gel.",
+     "respostes": [
+      "rocosos",
+      "gegants"
+     ],
+     "distractors": [
+      "lluminosos",
+      "diminuts"
+     ],
+     "explicacio": "Mercuri, Venus, la Terra i Mart són rocosos; Júpiter, Saturn, Urà i Neptú, gegants."
+    },
+    {
+     "n": 20,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Atmosfera",
+       "Ens protegeix de radiacions del Sol"
+      ],
+      [
+       "Hidrosfera",
+       "Al voltant del 97 % és aigua salada"
+      ],
+      [
+       "Geosfera",
+       "Té escorça, mantell i nucli"
+      ],
+      [
+       "Biosfera",
+       "Inclou tots els éssers vius"
+      ]
+     ]
+    },
+    {
+     "n": 21,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "La Terra triga unes 24 hores a fer el moviment de translació.",
+     "mal": "translació",
+     "bona": "rotació",
+     "explicacio": "En unes 24 hores la Terra fa una rotació; la translació dura un any."
+    }
+   ]
+  },
+  {
+   "nom": "La Terra, la Lluna i l'Univers",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "Per què hi ha estacions?",
+     "opcions": [
+      "Perquè l'eix de la Terra està inclinat i els raigs del Sol arriben amb angles diferents durant l'any",
+      "Perquè la distància entre la Terra i el Sol canvia molt durant l'any",
+      "Perquè el Sol fa més llum uns mesos que uns altres"
+     ],
+     "correcta": "Perquè l'eix de la Terra està inclinat i els raigs del Sol arriben amb angles diferents durant l'any",
+     "explicacio": "La inclinació de l'eix, d'uns 23,5°, fa variar l'alçada del Sol i la durada del dia."
+    },
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "Per què des de la Terra veiem sempre la mateixa cara de la Lluna?",
+     "opcions": [
+      "Perquè triga el mateix temps a girar sobre si mateixa que a fer la volta a la Terra",
+      "Perquè la Lluna no gira sobre si mateixa",
+      "Perquè la Terra tapa l'altra cara"
+     ],
+     "correcta": "Perquè triga el mateix temps a girar sobre si mateixa que a fer la volta a la Terra",
+     "explicacio": "Tots dos moviments duren uns 27 dies: per això ens mostra sempre la mateixa cara."
+    },
+    {
+     "n": 24,
+     "tipus": "test",
+     "enunciat": "En quina fase de la Lluna es pot produir un eclipsi de Sol?",
+     "opcions": [
+      "Lluna nova",
+      "Lluna plena",
+      "Quart creixent",
+      "Quart minvant"
+     ],
+     "correcta": "Lluna nova",
+     "explicacio": "Només en lluna nova la Lluna se situa entre el Sol i la Terra."
+    },
+    {
+     "n": 25,
+     "tipus": "test",
+     "enunciat": "Què causa principalment les marees?",
+     "opcions": [
+      "L'atracció gravitatòria de la Lluna i, en menor grau, la del Sol",
+      "El vent que bufa sobre els oceans",
+      "La rotació de la Terra, que fa vessar l'aigua"
+     ],
+     "correcta": "L'atracció gravitatòria de la Lluna i, en menor grau, la del Sol",
+     "explicacio": "La gravetat de la Lluna estira l'aigua dels oceans i fa pujar i baixar el nivell del mar."
+    },
+    {
+     "n": 26,
+     "tipus": "oberta",
+     "enunciat": "Quan a Catalunya és hivern, quina estació és a l'hemisferi sud?",
+     "respostes": [
+      "estiu",
+      "l'estiu"
+     ],
+     "explicacio": "Quan l'hemisferi nord s'inclina lluny del Sol, el sud s'hi inclina: estacions invertides."
+    },
+    {
+     "n": 27,
+     "tipus": "oberta",
+     "enunciat": "Cada quants anys hi ha un any de traspàs? Escriu el nombre.",
+     "respostes": [
+      "4",
+      "quatre"
+     ],
+     "explicacio": "La translació dura 365 dies i unes 6 hores; en 4 anys sumen un dia més."
+    },
+    {
+     "n": 28,
+     "tipus": "vf",
+     "enunciat": "Un any llum és una unitat de temps.",
+     "correcta": false,
+     "explicacio": "És una unitat de distància: el que recorre la llum en un any."
+    },
+    {
+     "n": 29,
+     "tipus": "vf",
+     "enunciat": "Quan mirem una estrella llunyana, la veiem tal com era fa anys.",
+     "correcta": true,
+     "explicacio": "La seva llum triga anys a arribar-nos: veiem el passat de l'estrella."
+    },
+    {
+     "n": 30,
+     "tipus": "vf",
+     "enunciat": "Les marees vives, les de més amplitud, es produeixen en lluna nova i en lluna plena.",
+     "correcta": true,
+     "explicacio": "Llavors el Sol, la Terra i la Lluna estan alineats i les seves atraccions se sumen."
+    },
+    {
+     "n": 31,
+     "tipus": "completa",
+     "enunciat": "El sistema solar forma part de la ___, una galàxia en espiral que conté centenars de milers de milions d'___.",
+     "respostes": [
+      "Via Làctia",
+      "estrelles"
+     ],
+     "distractors": [
+      "Lluna",
+      "atmosfera"
+     ],
+     "explicacio": "La Via Làctia és la nostra galàxia; el Sol n'és només una de les estrelles."
+    },
+    {
+     "n": 32,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els eclipsis de Lluna només es poden produir en fase de lluna nova.",
+     "mal": "nova",
+     "bona": "plena",
+     "explicacio": "En un eclipsi de Lluna, la Terra és entre el Sol i la Lluna: és lluna plena."
+    },
+    {
+     "n": 33,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Terra–Lluna",
+       "Uns 384.000 km"
+      ],
+      [
+       "Terra–Sol",
+       "Uns 150 milions de km"
+      ],
+      [
+       "Sol–Pròxima Centauri",
+       "Uns 4,2 anys llum"
+      ],
+      [
+       "Via Làctia–Andròmeda",
+       "Uns 2,5 milions d'anys llum"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de científic",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 34,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "geo-",
+       "terra"
+      ],
+      [
+       "hidro-",
+       "aigua"
+      ],
+      [
+       "bio-",
+       "vida"
+      ],
+      [
+       "atmo-",
+       "vapor, aire"
+      ]
+     ]
+    },
+    {
+     "n": 35,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "telescopi",
+       "Observar astres llunyans"
+      ],
+      [
+       "microscopi",
+       "Observar coses molt petites"
+      ],
+      [
+       "termòmetre",
+       "Mesurar la temperatura"
+      ],
+      [
+       "proveta",
+       "Mesurar volums de líquids"
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "tipus": "completa",
+     "enunciat": "La capa de gasos que envolta la Terra és l'___, i tota l'aigua del planeta forma la ___.",
+     "respostes": [
+      "atmosfera",
+      "hidrosfera"
+     ],
+     "distractors": [
+      "geosfera",
+      "biosfera"
+     ],
+     "explicacio": "Atmo- vol dir «vapor» i hidro-, «aigua»: atmosfera i hidrosfera."
+    },
+    {
+     "n": 37,
+     "tipus": "completa",
+     "enunciat": "La part sòlida i rocosa de la Terra és la ___, i el conjunt de tots els éssers vius forma la ___.",
+     "respostes": [
+      "geosfera",
+      "biosfera"
+     ],
+     "distractors": [
+      "atmosfera",
+      "hidrosfera"
+     ],
+     "explicacio": "Geo- vol dir «terra» i bio-, «vida»: geosfera i biosfera."
+    },
+    {
+     "n": 38,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el camí que segueix un planeta al voltant del Sol?",
+     "respostes": [
+      "òrbita",
+      "òrbites"
+     ],
+     "explicacio": "L'òrbita és la trajectòria que segueix un astre al voltant d'un altre."
+    },
+    {
+     "n": 39,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena un astre que gira al voltant d'un planeta, com la Lluna?",
+     "respostes": [
+      "satèl·lit",
+      "satèl·lits"
+     ],
+     "explicacio": "La Lluna és el satèl·lit natural de la Terra: gira al seu voltant."
+    },
+    {
+     "n": 40,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la ciència que estudia els astres i l'Univers?",
+     "respostes": [
+      "astronomia",
+      "l'astronomia"
+     ],
+     "explicacio": "Astro- (astre) + -nomia (norma, llei): és l'estudi científic dels astres."
+    },
+    {
+     "n": 41,
+     "tipus": "test",
+     "enunciat": "Què vol dir l'element -scopi de telescopi i microscopi?",
+     "opcions": [
+      "Mirar, observar",
+      "Mesurar",
+      "Escalfar"
+     ],
+     "correcta": "Mirar, observar",
+     "explicacio": "Ve del grec i vol dir «mirar»: el telescopi mira lluny i el microscopi, el que és petit."
+    },
+    {
+     "n": 42,
+     "tipus": "test",
+     "enunciat": "Què és un any llum?",
+     "opcions": [
+      "La distància que recorre la llum en un any",
+      "El temps que triga la Terra a fer la volta al Sol",
+      "La llum que fa el Sol durant un any"
+     ],
+     "correcta": "La distància que recorre la llum en un any",
+     "explicacio": "És una unitat de distància: uns 9,5 bilions de quilòmetres."
+    },
+    {
+     "n": 43,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un model de l'Univers és «heliocèntric»?",
+     "opcions": [
+      "Que el Sol és al centre",
+      "Que la Terra és al centre",
+      "Que la Lluna és al centre"
+     ],
+     "correcta": "Que el Sol és al centre",
+     "explicacio": "Helio- ve del grec hèlios, «sol»; en un model geocèntric, la Terra seria al centre."
+    },
+    {
+     "n": 44,
+     "tipus": "test",
+     "enunciat": "Què estudia la geologia?",
+     "opcions": [
+      "La Terra: les roques, els minerals i el relleu",
+      "Els éssers vius i com es relacionen",
+      "Els astres i les galàxies"
+     ],
+     "correcta": "La Terra: les roques, els minerals i el relleu",
+     "explicacio": "Geo- (terra) + -logia (estudi): la geologia estudia el planeta Terra."
+    },
+    {
+     "n": 45,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els planetes recorren al voltant del Sol una trajectòria anomenada rotació.",
+     "mal": "rotació",
+     "bona": "òrbita",
+     "explicacio": "La rotació és el gir sobre si mateix; el camí al voltant del Sol és l'òrbita."
+    }
+   ]
+  },
+  {
+   "nom": "Classifiquem astres i material",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica els planetes.",
+     "grups": [
+      {
+       "nom": "Interiors (rocosos)",
+       "items": [
+        "Mercuri",
+        "Venus",
+        "Terra",
+        "Mart"
+       ]
+      },
+      {
+       "nom": "Exteriors (gegants)",
+       "items": [
+        "Júpiter",
+        "Saturn",
+        "Urà",
+        "Neptú"
+       ]
+      }
+     ],
+     "explicacio": "Els interiors, rocosos, són abans del cinturó d'asteroides; els exteriors, gegants, després."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Quin tipus d'astre és?",
+     "grups": [
+      {
+       "nom": "Estrella",
+       "items": [
+        "el Sol",
+        "Pròxima Centauri"
+       ]
+      },
+      {
+       "nom": "Planeta",
+       "items": [
+        "Saturn",
+        "Venus"
+       ]
+      },
+      {
+       "nom": "Satèl·lit",
+       "items": [
+        "la Lluna",
+        "Tità",
+        "Fobos"
+       ]
+      }
+     ],
+     "explicacio": "Les estrelles fan llum pròpia; els planetes giren al voltant d'una estrella, i els satèl·lits, d'un planeta."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "Planeta o planeta nan?",
+     "grups": [
+      {
+       "nom": "Planeta",
+       "items": [
+        "Mercuri",
+        "Neptú",
+        "Mart"
+       ]
+      },
+      {
+       "nom": "Planeta nan",
+       "items": [
+        "Plutó",
+        "Ceres",
+        "Eris"
+       ]
+      }
+     ],
+     "explicacio": "Plutó, Ceres i Eris no han escombrat la seva òrbita d'altres cossos: són planetes nans."
+    },
+    {
+     "n": 49,
+     "tipus": "classificar",
+     "enunciat": "A quina capa de la Terra pertany?",
+     "grups": [
+      {
+       "nom": "Atmosfera",
+       "items": [
+        "oxigen de l'aire",
+        "nitrogen de l'aire"
+       ]
+      },
+      {
+       "nom": "Hidrosfera",
+       "items": [
+        "aigua d'un riu",
+        "aigua del mar",
+        "gel d'una glacera"
+       ]
+      },
+      {
+       "nom": "Geosfera",
+       "items": [
+        "granit",
+        "sorra d'una platja",
+        "roca del mantell"
+       ]
+      }
+     ],
+     "explicacio": "L'aire és atmosfera; l'aigua en qualsevol estat, hidrosfera; roques i materials sòlids, geosfera."
+    },
+    {
+     "n": 50,
+     "tipus": "classificar",
+     "enunciat": "Per a què serveix cada material de laboratori?",
+     "grups": [
+      {
+       "nom": "Mesurar volums",
+       "items": [
+        "proveta",
+        "pipeta"
+       ]
+      },
+      {
+       "nom": "Escalfar",
+       "items": [
+        "bec Bunsen",
+        "placa calefactora"
+       ]
+      },
+      {
+       "nom": "Observar de prop",
+       "items": [
+        "microscopi",
+        "lupa binocular"
+       ]
+      }
+     ],
+     "explicacio": "Proveta i pipeta mesuren volums; bec Bunsen i placa escalfen; microscopi i lupa amplien."
+    },
+    {
+     "n": 51,
+     "tipus": "passos",
+     "text": "Clau dicotòmica d'astres. 1. Fa llum pròpia? Sí → estrella. No → passa a 2. 2. Gira directament al voltant d'una estrella? Sí → passa a 3. No → satèl·lit. 3. Ha escombrat la seva òrbita d'altres cossos? Sí → planeta. No → planeta nan.",
+     "items": [
+      {
+       "enunciat": "Segons la clau, què és Ceres, que no fa llum, gira al voltant del Sol i comparteix òrbita amb molts asteroides?",
+       "opcions": [
+        "Planeta nan",
+        "Planeta",
+        "Satèl·lit"
+       ],
+       "correcta": "Planeta nan",
+       "explicacio": "No fa llum, gira al voltant del Sol i no ha escombrat la seva òrbita: planeta nan.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Segons la clau, què és Fobos, que no fa llum i gira al voltant de Mart?",
+       "opcions": [
+        "Satèl·lit",
+        "Planeta nan",
+        "Estrella"
+       ],
+       "correcta": "Satèl·lit",
+       "explicacio": "No fa llum i no gira directament al voltant d'una estrella, sinó de Mart: satèl·lit.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Segons la clau, què és Neptú, que no fa llum, gira al voltant del Sol i domina la seva òrbita?",
+       "opcions": [
+        "Planeta",
+        "Planeta nan",
+        "Satèl·lit"
+       ],
+       "correcta": "Planeta",
+       "explicacio": "Respon «no», «sí» i «sí» a les tres preguntes de la clau: és un planeta.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 52,
+     "tipus": "test",
+     "enunciat": "Clau de material: Mesura volums amb precisió? Sí → Té forma de tub prim i s'omple xuclant? Sí → pipeta; No → proveta. No → Té forma cònica amb coll estret? Sí → matràs Erlenmeyer; No → vas de precipitats. Què és un recipient de vidre cònic, de coll estret, que no mesura amb precisió?",
+     "opcions": [
+      "Matràs Erlenmeyer",
+      "Proveta",
+      "Pipeta",
+      "Vas de precipitats"
+     ],
+     "correcta": "Matràs Erlenmeyer",
+     "explicacio": "No mesura amb precisió i és cònic amb coll estret: és un matràs Erlenmeyer."
+    },
+    {
+     "n": 53,
+     "tipus": "test",
+     "enunciat": "Un cos petit i rocós, sense llum pròpia i de forma irregular, gira al voltant del Sol entre Mart i Júpiter. Què és?",
+     "opcions": [
+      "Un asteroide",
+      "Un cometa",
+      "Un planeta nan",
+      "Un satèl·lit"
+     ],
+     "correcta": "Un asteroide",
+     "explicacio": "Els asteroides són cossos rocosos irregulars; molts són al cinturó entre Mart i Júpiter."
+    },
+    {
+     "n": 54,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests astres NO forma part del sistema solar?",
+     "opcions": [
+      "Pròxima Centauri",
+      "Ceres",
+      "Plutó",
+      "Fobos"
+     ],
+     "correcta": "Pròxima Centauri",
+     "explicacio": "Pròxima Centauri és l'estrella més propera al Sol, a uns 4,2 anys llum."
+    },
+    {
+     "n": 55,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Pictograma d'una flama sobre una línia",
+       "Inflamable"
+      ],
+      [
+       "Pictograma d'una calavera amb ossos creuats",
+       "Tòxic"
+      ],
+      [
+       "Pictograma de líquids que cauen sobre una mà i un metall i els corroeixen",
+       "Corrosiu"
+      ],
+      [
+       "Pictograma d'un arbre sec i un peix mort",
+       "Perillós per al medi ambient"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Pas a pas",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 56,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les fases del mètode científic.",
+     "ordre": [
+      "Observació",
+      "Pregunta",
+      "Hipòtesi",
+      "Experimentació",
+      "Conclusions"
+     ],
+     "explicacio": "Primer observem i preguntem; després proposem una hipòtesi, la comprovem i en traiem conclusions."
+    },
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les fases de la Lluna començant per la lluna nova.",
+     "ordre": [
+      "Lluna nova",
+      "Quart creixent",
+      "Lluna plena",
+      "Quart minvant"
+     ],
+     "explicacio": "La part il·luminada que veiem creix fins a la lluna plena i després minva."
+    },
+    {
+     "n": 58,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos d'un treball de camp.",
+     "ordre": [
+      "Preparar el material i el quadern de camp",
+      "Anotar el lloc, la data i el temps que fa",
+      "Observar i prendre mesures",
+      "Analitzar les dades a l'aula"
+     ],
+     "explicacio": "Un treball de camp es planifica, es registra al lloc i s'analitza després."
+    },
+    {
+     "n": 59,
+     "tipus": "completa",
+     "enunciat": "Al laboratori, abans de començar, ens posem la ___ i les ulleres de protecció, i ens ___ els cabells llargs.",
+     "respostes": [
+      "bata",
+      "recollim"
+     ],
+     "distractors": [
+      "corbata",
+      "pintem"
+     ],
+     "explicacio": "La bata i les ulleres protegeixen; els cabells recollits no s'enganxen ni s'encenen."
+    },
+    {
+     "n": 60,
+     "tipus": "completa",
+     "enunciat": "La meitat de la Terra que mira cap al Sol és de ___, i la meitat contrària és de ___.",
+     "respostes": [
+      "dia",
+      "nit"
+     ],
+     "distractors": [
+      "estiu",
+      "hivern"
+     ],
+     "explicacio": "El Sol només il·lumina la meitat de la Terra alhora: allà és de dia."
+    },
+    {
+     "n": 61,
+     "tipus": "test",
+     "enunciat": "Per què hi ha dia i nit?",
+     "opcions": [
+      "Perquè la Terra gira sobre el seu eix",
+      "Perquè el Sol gira cada dia al voltant de la Terra",
+      "Perquè la Lluna tapa el Sol cada vespre"
+     ],
+     "correcta": "Perquè la Terra gira sobre el seu eix",
+     "explicacio": "La rotació fa que cada lloc passi per davant del Sol i després quedi a l'ombra."
+    },
+    {
+     "n": 62,
+     "tipus": "test",
+     "enunciat": "Per què diem que un any té 365 dies?",
+     "opcions": [
+      "Perquè és el temps que triga la Terra a fer una volta al Sol",
+      "Perquè és el temps que triga la Lluna a fer una volta a la Terra",
+      "Perquè és el temps que triga el Sol a fer una volta a la galàxia"
+     ],
+     "correcta": "Perquè és el temps que triga la Terra a fer una volta al Sol",
+     "explicacio": "Un any és la durada de la translació: uns 365 dies i 6 hores."
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Què s'ha de fer si els resultats d'un experiment no confirmen la hipòtesi?",
+     "opcions": [
+      "Rebutjar-la o modificar-la i proposar-ne una de nova",
+      "Canviar els resultats perquè hi coincideixin",
+      "Donar-la igualment per bona"
+     ],
+     "correcta": "Rebutjar-la o modificar-la i proposar-ne una de nova",
+     "explicacio": "Els resultats manen: si contradiuen la hipòtesi, cal revisar-la."
+    },
+    {
+     "n": 64,
+     "tipus": "test",
+     "enunciat": "Per què convé repetir un experiment diverses vegades?",
+     "opcions": [
+      "Per assegurar que els resultats no són fruit de l'atzar o d'un error",
+      "Per gastar tot el material",
+      "Perquè la primera vegada sempre surt malament"
+     ],
+     "correcta": "Per assegurar que els resultats no són fruit de l'atzar o d'un error",
+     "explicacio": "Si en repetir-lo surt el mateix, els resultats són més fiables."
+    },
+    {
+     "n": 65,
+     "tipus": "passos",
+     "text": "L'Omar observa que, a la tarda, l'ombra del pal de la bandera del pati és molt més llarga que al migdia. Vol investigar-ho seguint el mètode científic.",
+     "items": [
+      {
+       "enunciat": "Quina és una bona pregunta científica?",
+       "opcions": [
+        "Com canvia la llargada de l'ombra al llarg del dia?",
+        "De quin color és el pal?",
+        "Qui va posar el pal al pati?"
+       ],
+       "correcta": "Com canvia la llargada de l'ombra al llarg del dia?",
+       "explicacio": "Una bona pregunta científica es pot respondre observant i mesurant.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina hipòtesi pot proposar?",
+       "opcions": [
+        "L'ombra és més curta com més alt és el Sol al cel",
+        "L'ombra canvia perquè el pal es mou",
+        "L'ombra no canvia mai"
+       ],
+       "correcta": "L'ombra és més curta com més alt és el Sol al cel",
+       "explicacio": "És una explicació possible que es pot comprovar mesurant.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com la pot comprovar?",
+       "opcions": [
+        "Mesurant l'ombra cada hora amb una cinta mètrica i anotant-ho",
+        "Preguntant als companys què en pensen",
+        "Mesurant-la un sol cop a la tarda"
+       ],
+       "correcta": "Mesurant l'ombra cada hora amb una cinta mètrica i anotant-ho",
+       "explicacio": "Cal prendre dades a hores diferents per poder-les comparar.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Cicles del cel",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 66,
+     "tipus": "ordenar",
+     "enunciat": "Ordena cronològicament aquestes fites de la història de l'astronomia.",
+     "ordre": [
+      "Eratòstenes calcula la mida de la Terra (segle III aC)",
+      "Ptolemeu descriu el model geocèntric (segle II dC)",
+      "Copèrnic publica el model heliocèntric (1543)",
+      "Galileu observa els satèl·lits de Júpiter (1610)",
+      "Newton publica la llei de la gravitació universal (1687)"
+     ],
+     "explicacio": "Del càlcul d'Eratòstenes a la gravitació de Newton passen gairebé dos mil anys."
+    },
+    {
+     "n": 67,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el que es veu durant un eclipsi total de Sol.",
+     "ordre": [
+      "La Lluna comença a tapar una vora del Sol",
+      "El Sol queda reduït a una falç cada cop més prima",
+      "La Lluna tapa tot el disc solar i es fa fosc uns minuts",
+      "La Lluna s'aparta i el Sol torna a aparèixer"
+     ],
+     "explicacio": "La Lluna passa per davant del Sol: el tapa a poc a poc i després el destapa."
+    },
+    {
+     "n": 68,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les fases de la Lluna començant per la lluna plena.",
+     "ordre": [
+      "Lluna plena",
+      "Quart minvant",
+      "Lluna nova",
+      "Quart creixent"
+     ],
+     "explicacio": "Després de la plena, la part il·luminada minva fins a la nova i després torna a créixer."
+    },
+    {
+     "n": 69,
+     "tipus": "ordenar",
+     "enunciat": "Ordena del més proper al més llunyà del Sol.",
+     "ordre": [
+      "Mercuri",
+      "la Terra",
+      "el cinturó d'asteroides",
+      "Júpiter",
+      "Neptú"
+     ],
+     "explicacio": "El cinturó d'asteroides és entre Mart i Júpiter; Neptú és el planeta més llunyà."
+    },
+    {
+     "n": 70,
+     "tipus": "completa",
+     "enunciat": "Al solstici d'estiu (cap al 21 de juny), a l'hemisferi nord, el dia és el més ___ de l'any; als equinoccis, el dia i la nit duren ___.",
+     "respostes": [
+      "llarg",
+      "el mateix"
+     ],
+     "distractors": [
+      "curt",
+      "el doble"
+     ],
+     "explicacio": "Al juny el nord s'inclina cap al Sol; als equinoccis cap hemisferi no s'hi inclina."
+    },
+    {
+     "n": 71,
+     "tipus": "completa",
+     "enunciat": "Quan el nivell del mar puja fins al màxim parlem de marea ___, i quan baixa fins al mínim, de marea ___.",
+     "respostes": [
+      "alta",
+      "baixa"
+     ],
+     "distractors": [
+      "seca",
+      "freda"
+     ],
+     "explicacio": "Cada dia sol haver-hi dues marees altes (plenamar) i dues de baixes (baixamar)."
+    },
+    {
+     "n": 72,
+     "tipus": "test",
+     "enunciat": "Què passaria si l'eix de la Terra no estigués gens inclinat?",
+     "opcions": [
+      "Pràcticament no hi hauria estacions",
+      "No hi hauria dia i nit",
+      "L'any duraria el doble"
+     ],
+     "correcta": "Pràcticament no hi hauria estacions",
+     "explicacio": "Sense inclinació, els raigs arribarien a cada lloc amb el mateix angle tot l'any."
+    },
+    {
+     "n": 73,
+     "tipus": "test",
+     "enunciat": "Per què a l'estiu els dies són més llargs a l'hemisferi nord?",
+     "opcions": [
+      "Perquè aquest hemisferi està inclinat cap al Sol i passa més hores il·luminat",
+      "Perquè la Terra gira més a poc a poc a l'estiu",
+      "Perquè el Sol és més a prop de la Terra"
+     ],
+     "correcta": "Perquè aquest hemisferi està inclinat cap al Sol i passa més hores il·luminat",
+     "explicacio": "Inclinat cap al Sol, cada punt de l'hemisferi nord passa més hores a la part il·luminada."
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Cada mes hi ha lluna plena. Per què no hi ha un eclipsi de Lluna cada mes?",
+     "opcions": [
+      "Perquè l'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra de la Terra",
+      "Perquè la Terra no fa ombra la majoria de mesos",
+      "Perquè la Lluna canvia de sentit de gir cada mes"
+     ],
+     "correcta": "Perquè l'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra de la Terra",
+     "explicacio": "Només hi ha eclipsi quan el Sol, la Terra i la Lluna queden alineats exactament."
+    },
+    {
+     "n": 75,
+     "tipus": "passos",
+     "text": "Un dia hi ha marea alta al port de Santander a les 10 h. Les marees alta i baixa s'alternen més o menys cada 6 hores.",
+     "items": [
+      {
+       "enunciat": "Cap a quina hora hi haurà la marea baixa següent?",
+       "opcions": [
+        "Cap a les 16 h",
+        "Cap a les 22 h",
+        "Cap a les 12 h"
+       ],
+       "correcta": "Cap a les 16 h",
+       "explicacio": "10 h + unes 6 h = cap a les 16 h.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "I la marea alta següent?",
+       "opcions": [
+        "Cap a les 22 h",
+        "Cap a les 16 h",
+        "Cap a les 10 h de l'endemà"
+       ],
+       "correcta": "Cap a les 22 h",
+       "explicacio": "Entre dues marees altes passen unes 12 hores: 10 h + 12 h = 22 h.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Si aquell dia hi ha lluna plena, com seran les marees?",
+       "opcions": [
+        "Vives, amb més diferència entre l'alta i la baixa",
+        "Mortes, amb poca diferència",
+        "No n'hi haurà"
+       ],
+       "correcta": "Vives, amb més diferència entre l'alta i la baixa",
+       "explicacio": "En lluna plena el Sol, la Terra i la Lluna s'alineen i les atraccions se sumen.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Llum, calor i moviments",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 76,
+     "tipus": "test",
+     "enunciat": "La Lucía i el Pau il·luminen amb una llanterna un tros de cartolina negra amb un termòmetre a sota, sempre a la mateixa distància i durant el mateix temps, però canviant l'angle de la llum. Quina hipòtesi volen comprovar?",
+     "opcions": [
+      "Com més perpendicular arriba la llum, més s'escalfa la superfície",
+      "La llanterna fa més llum si és nova",
+      "La cartolina negra no s'escalfa mai"
+     ],
+     "correcta": "Com més perpendicular arriba la llum, més s'escalfa la superfície",
+     "explicacio": "Una hipòtesi és una explicació que es pot comprovar canviant l'angle i mesurant."
+    },
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "La Lucía i el Pau il·luminen amb una llanterna un tros de cartolina negra amb un termòmetre a sota, sempre a la mateixa distància i durant el mateix temps, però canviant l'angle de la llum. Quina és la variable que canvien expressament (variable independent)?",
+     "opcions": [
+      "L'angle amb què arriba la llum",
+      "La temperatura de la cartolina",
+      "La distància de la llanterna"
+     ],
+     "correcta": "L'angle amb què arriba la llum",
+     "explicacio": "La variable independent és la que l'investigador modifica a propòsit."
+    },
+    {
+     "n": 78,
+     "tipus": "test",
+     "enunciat": "La Lucía i el Pau il·luminen amb una llanterna un tros de cartolina negra amb un termòmetre a sota, sempre a la mateixa distància i durant el mateix temps, però canviant l'angle de la llum. Quina és la variable que mesuren (variable dependent)?",
+     "opcions": [
+      "La temperatura de la cartolina",
+      "L'angle de la llanterna",
+      "El color de la cartolina"
+     ],
+     "correcta": "La temperatura de la cartolina",
+     "explicacio": "La variable dependent és el resultat que es mesura: la temperatura."
+    },
+    {
+     "n": 79,
+     "tipus": "test",
+     "enunciat": "La Lucía i el Pau il·luminen amb una llanterna un tros de cartolina negra amb un termòmetre a sota, sempre a la mateixa distància i durant el mateix temps, però canviant l'angle de la llum. Per què mantenen la mateixa llanterna, la mateixa distància i el mateix temps?",
+     "opcions": [
+      "Perquè només canviï una variable i els resultats es puguin comparar",
+      "Perquè l'experiment s'acabi abans",
+      "Perquè la llanterna no es gasti"
+     ],
+     "correcta": "Perquè només canviï una variable i els resultats es puguin comparar",
+     "explicacio": "Les variables controlades es mantenen iguals: així sabem què causa la diferència."
+    },
+    {
+     "n": 80,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos de l'experiment de la llanterna i el termòmetre.",
+     "ordre": [
+      "Mesurar la temperatura inicial de la cartolina",
+      "Col·locar la llanterna amb l'angle triat i encendre-la",
+      "Esperar 10 minuts sense moure res",
+      "Llegir el termòmetre i anotar el resultat",
+      "Repetir-ho amb un altre angle"
+     ],
+     "explicacio": "Primer es mesura l'inici, després s'il·lumina un temps fix, s'anota i es repeteix."
+    },
+    {
+     "n": 81,
+     "taula": {
+      "cap": [
+       "Angle de la llum",
+       "Temperatura inicial (°C)",
+       "Temperatura als 10 minuts (°C)"
+      ],
+      "files": [
+       [
+        "90° (perpendicular)",
+        "20",
+        "27"
+       ],
+       [
+        "45°",
+        "20",
+        "24"
+       ],
+       [
+        "20° (molt inclinada)",
+        "20",
+        "22"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "En l'experiment escolar de la llanterna sobre una cartolina negra, com més inclinada arriba la llum, menys s'escalfa la cartolina.",
+     "correcta": true,
+     "explicacio": "Amb 90° la temperatura puja 7 °C; amb 20°, només 2 °C."
+    },
+    {
+     "n": 82,
+     "taula": {
+      "cap": [
+       "Angle de la llum",
+       "Temperatura inicial (°C)",
+       "Temperatura als 10 minuts (°C)"
+      ],
+      "files": [
+       [
+        "90° (perpendicular)",
+        "20",
+        "27"
+       ],
+       [
+        "45°",
+        "20",
+        "24"
+       ],
+       [
+        "20° (molt inclinada)",
+        "20",
+        "22"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Resultats de l'experiment de la Lucía i el Pau (llanterna sobre cartolina negra, 10 minuts).",
+     "items": [
+      {
+       "enunciat": "Quants graus ha pujat la temperatura amb la llum a 45°?",
+       "respostes": [
+        "4"
+       ],
+       "explicacio": "24 − 20 = 4 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Per què la llum perpendicular escalfa més?",
+       "opcions": [
+        "Perquè la mateixa energia es concentra en una superfície més petita",
+        "Perquè la llum perpendicular és d'un altre color",
+        "Perquè la llum inclinada no porta energia"
+       ],
+       "correcta": "Perquè la mateixa energia es concentra en una superfície més petita",
+       "explicacio": "La llum inclinada es reparteix en més superfície i cada punt rep menys energia.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què explica l'experiment sobre l'estiu a Catalunya?",
+       "opcions": [
+        "Els raigs del Sol hi arriben més perpendiculars i escalfen més",
+        "Els raigs hi arriben més inclinats i escalfen més",
+        "El Sol és més a prop de la Terra"
+       ],
+       "correcta": "Els raigs del Sol hi arriben més perpendiculars i escalfen més",
+       "explicacio": "A l'estiu el Sol puja més alt al cel: els raigs són més directes.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 83,
+     "tipus": "vf",
+     "enunciat": "Per representar les estacions amb un llum (el Sol) i una pilota (la Terra), cal mantenir l'eix de la pilota sempre inclinat cap a la mateixa direcció mentre fa la volta.",
+     "correcta": true,
+     "explicacio": "L'eix terrestre manté la inclinació i l'orientació al llarg de tota l'òrbita."
+    },
+    {
+     "n": 84,
+     "tipus": "oberta",
+     "enunciat": "Quin instrument de vidre, cilíndric i graduat, fem servir per mesurar volums de líquids amb precisió?",
+     "respostes": [
+      "proveta",
+      "la proveta"
+     ],
+     "explicacio": "La proveta té una escala en mil·lilitres per mesurar volums amb precisió."
+    },
+    {
+     "n": 85,
+     "tipus": "vf",
+     "enunciat": "Si un reactiu t'esquitxa la mà, l'has de rentar amb molta aigua i avisar el professor.",
+     "correcta": true,
+     "explicacio": "L'aigua dilueix i retira el reactiu, i el professor sap com actuar."
+    }
+   ]
+  },
+  {
+   "nom": "Els planetes en xifres",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Distància mitjana al Sol (milions de km)",
+       "Diàmetre aproximat (km)",
+       "Durada de l'any"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "58",
+        "4.880",
+        "88 dies"
+       ],
+       [
+        "Venus",
+        "108",
+        "12.100",
+        "225 dies"
+       ],
+       [
+        "Terra",
+        "150",
+        "12.760",
+        "365 dies"
+       ],
+       [
+        "Mart",
+        "228",
+        "6.790",
+        "687 dies"
+       ],
+       [
+        "Júpiter",
+        "778",
+        "143.000",
+        "12 anys"
+       ],
+       [
+        "Saturn",
+        "1.430",
+        "120.500",
+        "29 anys"
+       ],
+       [
+        "Urà",
+        "2.870",
+        "51.100",
+        "84 anys"
+       ],
+       [
+        "Neptú",
+        "4.500",
+        "49.500",
+        "165 anys"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin planeta triga més de 600 dies a fer una volta al Sol, però menys de dos anys terrestres?",
+     "opcions": [
+      "Mart",
+      "Venus",
+      "Júpiter",
+      "Mercuri"
+     ],
+     "correcta": "Mart",
+     "explicacio": "Mart triga 687 dies: més de 365 i menys de 730."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Distància mitjana al Sol (milions de km)",
+       "Diàmetre aproximat (km)",
+       "Durada de l'any"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "58",
+        "4.880",
+        "88 dies"
+       ],
+       [
+        "Venus",
+        "108",
+        "12.100",
+        "225 dies"
+       ],
+       [
+        "Terra",
+        "150",
+        "12.760",
+        "365 dies"
+       ],
+       [
+        "Mart",
+        "228",
+        "6.790",
+        "687 dies"
+       ],
+       [
+        "Júpiter",
+        "778",
+        "143.000",
+        "12 anys"
+       ],
+       [
+        "Saturn",
+        "1.430",
+        "120.500",
+        "29 anys"
+       ],
+       [
+        "Urà",
+        "2.870",
+        "51.100",
+        "84 anys"
+       ],
+       [
+        "Neptú",
+        "4.500",
+        "49.500",
+        "165 anys"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin planeta té un diàmetre semblant al de la Terra?",
+     "opcions": [
+      "Venus",
+      "Mart",
+      "Mercuri",
+      "Urà"
+     ],
+     "correcta": "Venus",
+     "explicacio": "Venus fa uns 12.100 km de diàmetre i la Terra, uns 12.760 km."
+    },
+    {
+     "n": 88,
+     "tipus": "oberta",
+     "enunciat": "Quina diferència hi ha, en milions de km, entre la distància mitjana al Sol de Mart (228) i la de la Terra (150)?",
+     "respostes": [
+      "78"
+     ],
+     "explicacio": "228 − 150 = 78 milions de km."
+    },
+    {
+     "n": 89,
+     "tipus": "oberta",
+     "enunciat": "Quantes vegades és més gran el diàmetre de Júpiter (143.000 km) que el de la Terra (12.760 km)? Arrodoneix a les unitats.",
+     "respostes": [
+      "11"
+     ],
+     "explicacio": "143.000 : 12.760 ≈ 11,2; arrodonit, unes 11 vegades."
+    },
+    {
+     "n": 90,
+     "tipus": "oberta",
+     "enunciat": "Neptú és a uns 4.500 milions de km del Sol i la Terra, a uns 150. Quantes vegades més lluny del Sol és Neptú?",
+     "respostes": [
+      "30"
+     ],
+     "explicacio": "4.500 : 150 = 30."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Distància mitjana al Sol (milions de km)",
+       "Diàmetre aproximat (km)",
+       "Durada de l'any"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "58",
+        "4.880",
+        "88 dies"
+       ],
+       [
+        "Venus",
+        "108",
+        "12.100",
+        "225 dies"
+       ],
+       [
+        "Terra",
+        "150",
+        "12.760",
+        "365 dies"
+       ],
+       [
+        "Mart",
+        "228",
+        "6.790",
+        "687 dies"
+       ],
+       [
+        "Júpiter",
+        "778",
+        "143.000",
+        "12 anys"
+       ],
+       [
+        "Saturn",
+        "1.430",
+        "120.500",
+        "29 anys"
+       ],
+       [
+        "Urà",
+        "2.870",
+        "51.100",
+        "84 anys"
+       ],
+       [
+        "Neptú",
+        "4.500",
+        "49.500",
+        "165 anys"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quin planeta té l'any més curt?",
+     "respostes": [
+      "Mercuri"
+     ],
+     "explicacio": "Fa la volta al Sol en només 88 dies: és el més proper i el més ràpid."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Distància mitjana al Sol (milions de km)",
+       "Diàmetre aproximat (km)",
+       "Durada de l'any"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "58",
+        "4.880",
+        "88 dies"
+       ],
+       [
+        "Venus",
+        "108",
+        "12.100",
+        "225 dies"
+       ],
+       [
+        "Terra",
+        "150",
+        "12.760",
+        "365 dies"
+       ],
+       [
+        "Mart",
+        "228",
+        "6.790",
+        "687 dies"
+       ],
+       [
+        "Júpiter",
+        "778",
+        "143.000",
+        "12 anys"
+       ],
+       [
+        "Saturn",
+        "1.430",
+        "120.500",
+        "29 anys"
+       ],
+       [
+        "Urà",
+        "2.870",
+        "51.100",
+        "84 anys"
+       ],
+       [
+        "Neptú",
+        "4.500",
+        "49.500",
+        "165 anys"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin planeta exterior té el diàmetre més petit?",
+     "respostes": [
+      "Neptú"
+     ],
+     "explicacio": "Neptú (49.500 km) és una mica més petit que Urà (51.100 km)."
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Distància mitjana al Sol (milions de km)",
+       "Diàmetre aproximat (km)",
+       "Durada de l'any"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "58",
+        "4.880",
+        "88 dies"
+       ],
+       [
+        "Venus",
+        "108",
+        "12.100",
+        "225 dies"
+       ],
+       [
+        "Terra",
+        "150",
+        "12.760",
+        "365 dies"
+       ],
+       [
+        "Mart",
+        "228",
+        "6.790",
+        "687 dies"
+       ],
+       [
+        "Júpiter",
+        "778",
+        "143.000",
+        "12 anys"
+       ],
+       [
+        "Saturn",
+        "1.430",
+        "120.500",
+        "29 anys"
+       ],
+       [
+        "Urà",
+        "2.870",
+        "51.100",
+        "84 anys"
+       ],
+       [
+        "Neptú",
+        "4.500",
+        "49.500",
+        "165 anys"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Com més lluny del Sol és un planeta, més dura el seu any.",
+     "correcta": true,
+     "explicacio": "A la taula, la durada de l'any augmenta sempre amb la distància al Sol."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Temperatura mitjana aproximada (°C)",
+       "Satèl·lits naturals"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "167",
+        "0"
+       ],
+       [
+        "Venus",
+        "464",
+        "0"
+       ],
+       [
+        "Terra",
+        "15",
+        "1"
+       ],
+       [
+        "Mart",
+        "−65",
+        "2"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "El planeta més calent és el més proper al Sol.",
+     "correcta": false,
+     "explicacio": "Venus (464 °C) supera Mercuri (167 °C) per l'efecte d'hivernacle de la seva atmosfera."
+    },
+    {
+     "n": 95,
+     "taula": {
+      "cap": [
+       "Planeta",
+       "Temperatura mitjana aproximada (°C)",
+       "Satèl·lits naturals"
+      ],
+      "files": [
+       [
+        "Mercuri",
+        "167",
+        "0"
+       ],
+       [
+        "Venus",
+        "464",
+        "0"
+       ],
+       [
+        "Terra",
+        "15",
+        "1"
+       ],
+       [
+        "Mart",
+        "−65",
+        "2"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Observa les dades dels planetes interiors.",
+     "items": [
+      {
+       "enunciat": "Quina diferència de temperatura mitjana hi ha entre la Terra i Mart?",
+       "respostes": [
+        "80"
+       ],
+       "explicacio": "15 − (−65) = 15 + 65 = 80 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants satèl·lits naturals sumen entre tots els planetes interiors?",
+       "respostes": [
+        "3"
+       ],
+       "explicacio": "0 + 0 + 1 + 2 = 3.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quin planeta interior no té satèl·lits i té la temperatura mitjana més alta?",
+       "opcions": [
+        "Venus",
+        "Mercuri",
+        "Mart"
+       ],
+       "correcta": "Venus",
+       "explicacio": "Venus no té satèl·lits i arriba a uns 464 °C de mitjana.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Astronomia o astrologia?",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 96,
+     "tipus": "vf",
+     "enunciat": "El signe del zodíac influeix en la personalitat de les persones.",
+     "correcta": false,
+     "explicacio": "Els estudis amb milers de persones no troben cap relació entre el signe i el caràcter."
+    },
+    {
+     "n": 97,
+     "tipus": "passos",
+     "text": "Missatge rebut en un grup de xat: «COMPARTEIX-HO AMB TOTHOM! Aquest dissabte a mitjanit, Mart s'acostarà tant a la Terra que es veurà al cel tan gran com la Lluna plena. Serà un espectacle únic: no es tornarà a repetir fins d'aquí a 300 anys. Ho diuen els experts. Surt al balcó i no t'ho perdis! Reenvia aquest missatge a 10 contactes perquè ningú es quedi sense veure-ho.»",
+     "items": [
+      {
+       "enunciat": "Quina dada científica demostra que el missatge és fals?",
+       "opcions": [
+        "Mart, fins i tot quan és més a prop, és a desenes de milions de km",
+        "Mart no es pot veure mai a simple vista",
+        "Els planetes no es veuen de nit"
+       ],
+       "correcta": "Mart, fins i tot quan és més a prop, és a desenes de milions de km",
+       "explicacio": "La Lluna és a uns 384.000 km; Mart, com a mínim, a uns 55 milions de km.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què li falta al missatge per ser fiable?",
+       "opcions": [
+        "Una font concreta i verificable",
+        "Més signes d'exclamació",
+        "Una hora més exacta"
+       ],
+       "correcta": "Una font concreta i verificable",
+       "explicacio": "«Ho diuen els experts» no diu qui ho diu: no es pot comprovar.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què el missatge demana que el reenviïs a 10 contactes?",
+       "opcions": [
+        "Per escampar-se ràpidament, encara que sigui fals",
+        "Perquè ho exigeixen els observatoris",
+        "Perquè així Mart es veurà més gran"
+       ],
+       "correcta": "Per escampar-se ràpidament, encara que sigui fals",
+       "explicacio": "Les cadenes busquen difusió massiva; la urgència és un senyal típic d'engany.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què hauries de fer abans de compartir-lo?",
+       "opcions": [
+        "Consultar la web d'un observatori o d'una agència espacial",
+        "Reenviar-lo per si de cas",
+        "Fer-ne una captura i penjar-la"
+       ],
+       "correcta": "Consultar la web d'un observatori o d'una agència espacial",
+       "explicacio": "Les fonts científiques reconegudes informen de quins fenòmens es veuran i quan.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 98,
+     "tipus": "vf",
+     "enunciat": "Les nits de lluna plena neixen més nadons.",
+     "correcta": false,
+     "explicacio": "Estudis amb milions de naixements no troben cap augment de parts amb la lluna plena."
+    },
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "A l'estiu fa calor perquè la Terra és més a prop del Sol.",
+     "correcta": false,
+     "explicacio": "Al juliol la Terra és al punt més llunyà; les estacions depenen de la inclinació de l'eix."
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "Per mirar un eclipsi de Sol n'hi ha prou amb unes ulleres de sol normals.",
+     "correcta": false,
+     "explicacio": "Cal un filtre homologat per a eclipsis; si no, la llum del Sol pot cremar la retina."
+    },
+    {
+     "n": 101,
+     "tipus": "vf",
+     "enunciat": "La cara oculta de la Lluna sempre és fosca.",
+     "correcta": false,
+     "explicacio": "És la cara que no veiem, però el Sol també la il·lumina, per exemple en lluna nova."
+    },
+    {
+     "n": 102,
+     "tipus": "vf",
+     "enunciat": "Hi ha proves que la Terra és rodona, com l'ombra corba que fa sobre la Lluna en els eclipsis.",
+     "correcta": true,
+     "explicacio": "En tots els eclipsis de Lluna l'ombra terrestre és corba: només una esfera la fa sempre així."
+    },
+    {
+     "n": 103,
+     "tipus": "test",
+     "enunciat": "Quina diferència hi ha entre l'astronomia i l'astrologia?",
+     "opcions": [
+      "L'astronomia és una ciència basada en proves",
+      "l'astrologia no té base científica",
+      "Són dues paraules per a la mateixa ciència",
+      "L'astrologia és la part de l'astronomia que estudia els signes"
+     ],
+     "correcta": "l'astrologia no té base científica",
+     "explicacio": "L'astronomia fa prediccions que es comproven; les de l'astrologia no superen les proves."
+    },
+    {
+     "n": 104,
+     "tipus": "test",
+     "enunciat": "Què caracteritza una afirmació científica?",
+     "opcions": [
+      "Es pot comprovar amb observacions o experiments que altres poden repetir",
+      "L'ha dit una persona famosa",
+      "Molta gent hi creu"
+     ],
+     "correcta": "Es pot comprovar amb observacions o experiments que altres poden repetir",
+     "explicacio": "La ciència es basa en proves que qualsevol investigador pot repetir i revisar."
+    }
+   ]
+  },
+  {
+   "nom": "Investiga i raona",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 105,
+     "tipus": "passos",
+     "text": "La llum viatja a uns 300.000 km per segon. La Lluna és a uns 384.000 km de la Terra.",
+     "items": [
+      {
+       "enunciat": "Quants segons triga la llum de la Lluna a arribar a la Terra? Arrodoneix a les dècimes.",
+       "respostes": [
+        "1,3",
+        "1.3",
+        "1,28",
+        "1.28"
+       ],
+       "explicacio": "384.000 : 300.000 = 1,28 ≈ 1,3 s.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Un senyal de ràdio, que viatja com la llum, va a la Lluna i torna. Quants segons triga en total? Arrodoneix a les dècimes.",
+       "respostes": [
+        "2,6",
+        "2.6",
+        "2,56",
+        "2.56"
+       ],
+       "explicacio": "Anada i tornada: 2 × 1,28 = 2,56 ≈ 2,6 s.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "La llum del Sol triga uns 8 minuts a arribar-nos. Si el Sol s'apagués ara mateix, quan ho notaríem?",
+       "opcions": [
+        "Al cap d'uns 8 minuts",
+        "A l'instant",
+        "Al cap d'un any"
+       ],
+       "correcta": "Al cap d'uns 8 minuts",
+       "explicacio": "Continuaríem rebent la llum que ja era en camí durant uns 8 minuts.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 106,
+     "tipus": "passos",
+     "text": "Eratòstenes va saber que a Siena, al migdia del solstici d'estiu, un pal vertical no fa ombra. A Alexandria, a uns 800 km al nord, el mateix dia i hora, els raigs del Sol formen un angle de 7,2° amb la vertical. Suposa que els raigs del Sol arriben paral·lels.",
+     "items": [
+      {
+       "enunciat": "Quina fracció de la circumferència completa (360°) representen 7,2°?",
+       "respostes": [
+        "1/50",
+        "0,02",
+        "0.02"
+       ],
+       "explicacio": "7,2 : 360 = 0,02 = 1/50.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants km fa la circumferència de la Terra segons aquestes dades?",
+       "respostes": [
+        "40000"
+       ],
+       "explicacio": "Si 800 km són 1/50 de la volta: 800 × 50 = 40.000 km.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Què demostra que l'angle sigui diferent a les dues ciutats?",
+       "opcions": [
+        "Que la superfície de la Terra és corba",
+        "Que el Sol és molt petit",
+        "Que Alexandria és més alta que Siena"
+       ],
+       "correcta": "Que la superfície de la Terra és corba",
+       "explicacio": "Amb raigs paral·lels, només una superfície corba fa ombres diferents en llocs diferents.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 107,
+     "taula": {
+      "cap": [
+       "Llauna",
+       "Temperatura inicial (°C)",
+       "Temperatura als 30 minuts (°C)"
+      ],
+      "files": [
+       [
+        "Negra",
+        "18",
+        "31"
+       ],
+       [
+        "Blanca",
+        "18",
+        "24"
+       ],
+       [
+        "Plata",
+        "18",
+        "22"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La Martina vol saber si el color influeix en com s'escalfa una superfície al Sol. Posa la mateixa quantitat d'aigua en tres llaunes iguals pintades de negre, blanc i plata, i les deixa al Sol 30 minuts. La taula mostra les temperatures que va mesurar.",
+     "items": [
+      {
+       "enunciat": "Quina és la variable independent?",
+       "opcions": [
+        "El color de la llauna",
+        "La temperatura de l'aigua",
+        "La quantitat d'aigua"
+       ],
+       "correcta": "El color de la llauna",
+       "explicacio": "És la variable que la Martina canvia a propòsit.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quants graus ha pujat l'aigua de la llauna negra?",
+       "respostes": [
+        "13"
+       ],
+       "explicacio": "31 − 18 = 13 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quina conclusió és correcta?",
+       "opcions": [
+        "Les superfícies fosques absorbeixen més energia del Sol i s'escalfen més",
+        "El color no influeix en l'escalfament",
+        "Les superfícies brillants s'escalfen més perquè reflecteixen la llum"
+       ],
+       "correcta": "Les superfícies fosques absorbeixen més energia del Sol i s'escalfen més",
+       "explicacio": "La negra puja 13 °C, la blanca 6 °C i la plata només 4 °C.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 108,
+     "tipus": "oberta",
+     "enunciat": "Un any normal té 365 dies i un de traspàs, 366. Quants dies sumen quatre anys seguits si un és de traspàs?",
+     "respostes": [
+      "1461"
+     ],
+     "explicacio": "3 × 365 + 366 = 1.095 + 366 = 1.461 dies."
+    },
+    {
+     "n": 109,
+     "tipus": "oberta",
+     "enunciat": "En una maqueta del sistema solar, 1 cm representa 10 milions de km. La Terra és a uns 150 milions de km del Sol. A quants cm del Sol l'hem de posar?",
+     "respostes": [
+      "15"
+     ],
+     "explicacio": "150 : 10 = 15 cm."
+    },
+    {
+     "n": 110,
+     "tipus": "test",
+     "enunciat": "La Laia diu: «Ahir hi va haver lluna plena; d'aquí a una setmana hi haurà lluna nova.» Té raó?",
+     "opcions": [
+      "No: d'aquí a una setmana hi haurà quart minvant",
+      "Sí: després de la plena, la nova arriba en una setmana",
+      "No: d'aquí a una setmana hi haurà quart creixent"
+     ],
+     "correcta": "No: d'aquí a una setmana hi haurà quart minvant",
+     "explicacio": "El cicle dura uns 29,5 dies: cada fase principal arriba uns 7 dies després de l'anterior."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: la Terra a l'Univers",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 111,
+     "tipus": "test",
+     "enunciat": "Una astronauta és a la cara visible de la Lluna. Si des de la Terra veiem lluna nova, com veu ella la Terra?",
+     "opcions": [
+      "Gairebé tota il·luminada",
+      "Totalment fosca",
+      "Només amb la meitat il·luminada"
+     ],
+     "correcta": "Gairebé tota il·luminada",
+     "explicacio": "En lluna nova, la Lluna és entre el Sol i la Terra i en veu la cara il·luminada."
+    },
+    {
+     "n": 112,
+     "tipus": "test",
+     "enunciat": "Al juny, a l'hemisferi nord, quina afirmació és correcta?",
+     "opcions": [
+      "El Sol del migdia és més alt i els raigs arriben més perpendiculars",
+      "La Terra és al punt de l'òrbita més proper al Sol",
+      "El pol nord està inclinat en sentit contrari al Sol"
+     ],
+     "correcta": "El Sol del migdia és més alt i els raigs arriben més perpendiculars",
+     "explicacio": "Al juny el pol nord s'inclina cap al Sol, que puja més alt al cel."
+    },
+    {
+     "n": 113,
+     "tipus": "test",
+     "enunciat": "La Terra i la Lluna són pràcticament a la mateixa distància del Sol. Per què la Terra té vida i la Lluna no?",
+     "opcions": [
+      "Perquè la Terra té atmosfera i aigua líquida, i la Lluna gairebé no té atmosfera",
+      "Perquè a la Lluna no hi arriba la llum del Sol",
+      "Perquè la Lluna és més gran que la Terra"
+     ],
+     "correcta": "Perquè la Terra té atmosfera i aigua líquida, i la Lluna gairebé no té atmosfera",
+     "explicacio": "Sense atmosfera ni aigua líquida, la Lluna té temperatures extremes i cap protecció."
+    },
+    {
+     "n": 114,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests pictogrames de perill ha de dur una ampolla d'alcohol del laboratori?",
+     "opcions": [
+      "Una flama sobre una línia",
+      "Un arbre sec i un peix mort",
+      "Una bombona de gas"
+     ],
+     "correcta": "Una flama sobre una línia",
+     "explicacio": "L'alcohol s'encén fàcilment: és inflamable i s'ha d'allunyar de les flames."
+    },
+    {
+     "n": 115,
+     "tipus": "vf",
+     "enunciat": "Si la Terra no tingués la Lluna, no hi hauria marees.",
+     "correcta": false,
+     "explicacio": "El Sol també provoca marees, tot i que més petites que les de la Lluna."
+    },
+    {
+     "n": 116,
+     "tipus": "vf",
+     "enunciat": "Si avui veiem que una estrella a 1.000 anys llum esclata, l'explosió va passar fa uns 1.000 anys.",
+     "correcta": true,
+     "explicacio": "La llum triga 1.000 anys a recórrer 1.000 anys llum."
+    },
+    {
+     "n": 117,
+     "tipus": "oberta",
+     "enunciat": "Quin científic va proposar al segle XVI que la Terra gira al voltant del Sol?",
+     "respostes": [
+      "Copèrnic",
+      "Nicolau Copèrnic"
+     ],
+     "explicacio": "Copèrnic va publicar el model heliocèntric el 1543, l'any de la seva mort."
+    },
+    {
+     "n": 118,
+     "tipus": "oberta",
+     "enunciat": "Quina científica, la primera persona que va guanyar dos premis Nobel, va estudiar la radioactivitat? Escriu el cognom.",
+     "respostes": [
+      "Curie",
+      "Marie Curie"
+     ],
+     "explicacio": "Marie Curie va rebre el Nobel de Física (1903) i el de Química (1911)."
+    },
+    {
+     "n": 119,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Rosalind Franklin va fer servir raigs X per estudiar l'estructura de l'ADN, que té forma de triple hèlix.",
+     "mal": "triple",
+     "bona": "doble",
+     "explicacio": "Les imatges de Franklin van ser clau per descobrir que l'ADN és una doble hèlix."
+    },
+    {
+     "n": 120,
+     "tipus": "passos",
+     "text": "El 21 de desembre, la Núria, que viu a Barcelona, parla per videotrucada amb la seva cosina Valentina, que viu a Buenos Aires, a l'hemisferi sud.",
+     "items": [
+      {
+       "enunciat": "Quina estació comença per a la Núria?",
+       "opcions": [
+        "L'hivern",
+        "L'estiu",
+        "La primavera"
+       ],
+       "correcta": "L'hivern",
+       "explicacio": "Al desembre l'hemisferi nord està inclinat lluny del Sol: comença l'hivern.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "I per a la Valentina?",
+       "opcions": [
+        "L'estiu",
+        "L'hivern",
+        "La tardor"
+       ],
+       "correcta": "L'estiu",
+       "explicacio": "A l'hemisferi sud les estacions són les contràries: comença l'estiu.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Qui de les dues té el dia més llarg aquell dia?",
+       "opcions": [
+        "La Valentina",
+        "La Núria",
+        "Totes dues igual"
+       ],
+       "correcta": "La Valentina",
+       "explicacio": "Al desembre l'hemisferi sud està inclinat cap al Sol i té els dies més llargs.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 · Jocs · Bio·Lab 1r ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>
+body{background:radial-gradient(circle at 50% -10%,#0f3a35,var(--bg) 60%)}
+h1{font-size:clamp(28px,5vw,42px);margin:4px 0 6px}
+.grp{margin:22px 0 8px;color:var(--mu);font-size:14px;font-weight:600}
+.ests{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.est{text-align:left;padding:16px;border-radius:16px;background:var(--pa);border:1px solid var(--bd);color:var(--tx);cursor:pointer;transition:transform .15s,border-color .15s;display:flex;flex-direction:column;gap:6px}
+.est:hover{transform:translateY(-2px);border-color:var(--te)}
+.est b{font-size:17px}.est small{color:var(--mu)}
+.est .lv{color:var(--am);font-size:13px;letter-spacing:.1em}
+.est.ok{border-color:var(--gr)}.est .pc{font-size:13px;color:var(--gr);font-weight:600}
+/* joc */
+#play{display:none;max-width:760px;margin:0 auto}
+.bar{height:8px;background:#12302e;border-radius:6px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--te);transition:width .3s}
+.card{padding:22px;border-radius:20px;background:var(--pa);border:1px solid var(--bd)}
+.q{font-size:clamp(19px,3vw,23px);line-height:1.4;font-weight:500;margin:0 0 16px}
+.txt{font-size:16px;line-height:1.6;color:#d6ece8;background:#071c1f;border-radius:12px;padding:14px;margin-bottom:14px}
+.ops{display:grid;gap:9px}
+.op{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--bd);background:#0a2327;color:var(--tx);font-size:17px;cursor:pointer}
+.op:hover{border-color:var(--te)}
+.op.ok{border-color:var(--gr);background:rgba(61,220,151,.14)}.op.ko{border-color:var(--rd);background:rgba(255,107,107,.12)}
+.op.sel{border-color:var(--te);background:rgba(47,211,192,.14)}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf .op{text-align:center;font-size:20px;font-weight:600;padding:18px}
+input.in{width:100%;padding:14px;border-radius:12px;border:2px solid var(--bd);background:#071c1f;color:var(--tx);font-size:18px;font-family:inherit}
+.fb{margin-top:14px;padding:14px;border-radius:14px;font-size:16px;line-height:1.45;display:none}
+.fb.on{display:block}.fb.ok{background:rgba(61,220,151,.12);border:1px solid var(--gr)}.fb.ko{background:rgba(255,107,107,.1);border:1px solid var(--rd)}
+.fb b{display:block;margin-bottom:4px;font-size:17px}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.err{color:var(--rd);font-size:14px;margin-top:6px;min-height:18px}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--te);padding:0 6px;margin:0 3px;color:var(--te);cursor:pointer;text-align:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wd{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:#0a2327;color:var(--tx);font-size:16px;cursor:pointer}
+.wd.used{opacity:.3;pointer-events:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols .op{font-size:15px;padding:12px}
+.op.done{opacity:.45;pointer-events:none}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.box{border:2px dashed var(--bd);border-radius:14px;padding:10px;min-height:90px;cursor:pointer}
+.box:hover{border-color:var(--te)}.box h4{margin:0 0 8px;font-size:15px;color:var(--te)}
+.box .wd{font-size:14px;padding:6px 10px;margin:2px}
+.seq{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.seq div{padding:10px 12px;border-radius:12px;background:rgba(47,211,192,.12);border:1px solid var(--te);font-size:15px}
+.words{font-size:21px;line-height:2.1}.words span{padding:3px 5px;border-radius:8px;cursor:pointer}.words span:hover{background:rgba(47,211,192,.15)}
+.words span.ko{background:rgba(255,107,107,.25)}.words span.ok{background:rgba(61,220,151,.25)}
+table.tb{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:14px}table.tb td,table.tb th{border-bottom:1px solid var(--bd);padding:7px;text-align:left}table.tb th{color:var(--te)}
+.end{text-align:center;padding:30px 20px}.end .big{font-size:64px;font-weight:700;color:var(--te)}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T1 · La Terra a l'Univers</a><div class="ttl pn"><b>Jocs</b><small>Banc de preguntes d'Explora</small></div></div>
+<div class="page">
+  <div id="list">
+    <div class="k">T1 · La Terra a l'Univers</div>
+    <h1>Jocs</h1>
+    <p style="color:var(--mu);margin:0">Supera 3 estacions amb un 70 % o més per guanyar el segell Jocs.</p>
+    <div id="ests"></div>
+  </div>
+  <div id="play">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn" id="quit">← Estacions</button><span id="cnt" style="color:var(--mu)"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card" id="card"></div>
+  </div>
+</div>
+<script type="module">
+import { $, shuffle, norm, toast } from '../../lib/ui.js';
+import { get, estacioFeta } from '../../lib/bio.js';
+const D = await (await fetch('../../data/t1.json')).json();
+const NOM = { Conceptes: 'Conceptes', Vocabulari: 'Vocabulari', Classificacio: 'Classificació', Processos: 'Processos', Experiments: 'Experiments', Dades: 'Dades', Salut: 'Salut i pensament crític', Problemes: 'Problemes', Repte: 'Repte' };
+
+function list() {
+  $('play').style.display = 'none'; $('list').style.display = 'block';
+  const best = get('t1_jocs', {}); let html = '', last = '';
+  D.estacions.forEach((e, i) => {
+    if (e.competencia !== last) { if (last) html += '</div>'; html += `<div class="grp">${NOM[e.competencia] || e.competencia}</div><div class="ests">`; last = e.competencia; }
+    const b = best[i];
+    html += `<button class="est ${b >= 70 ? 'ok' : ''}" data-i="${i}"><span class="lv">${'★'.repeat(e.nivell)}${'☆'.repeat(3 - e.nivell)}</span><b>${e.nom}</b><small>${e.preguntes.length} preguntes</small>${b != null ? `<span class="pc">Millor resultat: ${b} %</span>` : ''}</button>`;
+  });
+  $('ests').innerHTML = html + '</div>';
+  $('ests').querySelectorAll('.est').forEach(b => b.onclick = () => start(+b.dataset.i));
+}
+
+let S;
+function start(i) {
+  const e = D.estacions[i];
+  const steps = [];
+  e.preguntes.forEach(q => { if (q.tipus === 'passos') q.items.forEach((it, k) => steps.push({ ...it, ctx: q, k })); else steps.push(q); });
+  S = { i, steps, pos: 0, pts: 0 };
+  $('list').style.display = 'none'; $('play').style.display = 'block'; scrollTo(0, 0); show();
+}
+$('quit').onclick = list;
+
+function taula(t) { return t ? `<table class="tb"><tr>${t.cap.map(c => `<th>${c}</th>`).join('')}</tr>${t.files.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : ''; }
+function show() {
+  const q = S.steps[S.pos], c = $('card');
+  $('cnt').textContent = `${S.pos + 1} de ${S.steps.length}`; $('prog').style.width = (S.pos / S.steps.length * 100) + '%';
+  let head = '';
+  if (q.ctx) head = `<div class="txt">${q.ctx.lectura ? '<b style="color:var(--te)">Llegeix</b><br>' : ''}${q.ctx.text}</div>${taula(q.ctx.taula)}`;
+  else head = taula(q.taula);
+  c.innerHTML = head + render(q) + `<div class="fb" id="fb"></div><div class="act" id="act"></div>`;
+  bind(q);
+}
+function done(ok, q, extra = '') {
+  if (S.answered) return; S.answered = true;
+  if (ok) S.pts++;
+  const fb = $('fb'); fb.className = 'fb on ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = `<b>${ok ? 'Correcte!' : 'No és correcte'}</b>${extra}${q.explicacio ? `<div>${q.explicacio}</div>` : ''}`;
+  $('act').innerHTML = `<button class="btn pri" id="nx">${S.pos + 1 < S.steps.length ? 'Següent' : 'Veure el resultat'}</button>`;
+  $('nx').onclick = next; $('nx').focus();
+}
+function next() { S.answered = false; S.pos++; if (S.pos < S.steps.length) show(); else end(); }
+function end() {
+  const pct = Math.round(S.pts / S.steps.length * 100);
+  const r = estacioFeta('t1', S.i, pct);
+  $('prog').style.width = '100%'; $('cnt').textContent = '';
+  $('card').innerHTML = `<div class="end"><div class="k">${D.estacions[S.i].nom}</div><div class="big">${pct} %</div><p style="font-size:18px">${S.pts} de ${S.steps.length} encerts. ${pct >= 70 ? 'Estació superada!' : 'Necessites un 70 % per superar-la.'}</p><p style="color:var(--mu)">${r.n} de 3 estacions superades per al segell.</p><div class="act" style="justify-content:center"><button class="btn" id="rep">Torna-ho a provar</button><button class="btn pri" id="bk">Altres estacions</button></div></div>`;
+  if (r.nou) toast('Has guanyat el segell <b>Jocs</b> del T1!', 4000);
+  $('rep').onclick = () => start(S.i); $('bk').onclick = list;
+}
+
+function render(q) {
+  const en = `<p class="q">${q.enunciat || ''}</p>`;
+  switch (q.tipus) {
+    case 'test': return en + `<div class="ops">${shuffle(q.opcions).map(o => `<button class="op" data-v="${o.replace(/"/g, '&quot;')}">${o}</button>`).join('')}</div>`;
+    case 'vf': return `<p class="q">${q.enunciat}</p><div class="vf"><button class="op" data-v="1">Vertader</button><button class="op" data-v="0">Fals</button></div>`;
+    case 'oberta': return en + `<input class="in" id="ans" autocomplete="off" placeholder="Escriu la resposta"><div class="err" id="er"></div><div class="act"><button class="btn pri" id="chk">Comprova</button></div>`;
+    case 'completa': {
+      let k = 0; const t = q.enunciat.replace(/___/g, () => `<span class="blank" data-b="${k++}">&nbsp;</span>`);
+      return `<p class="q">Completa:</p><p class="q" style="font-weight:400">${t}</p><div class="bank">${shuffle([...q.respostes, ...q.distractors]).map(w => `<button class="wd">${w}</button>`).join('')}</div><div class="err" id="er"></div><div class="act"><button class="btn pri" id="chk">Comprova</button></div>`;
+    }
+    case 'parelles': return `<p class="q">${q.enunciat}</p><p style="color:var(--mu);margin-top:-8px">Toca un element de l'esquerra i després la seva parella.</p><div class="cols"><div class="ops">${shuffle(q.parelles).map(p => `<button class="op L" data-v="${p[0]}">${p[0]}</button>`).join('')}</div><div class="ops">${shuffle(q.parelles).map(p => `<button class="op R" data-v="${p[1]}">${p[1]}</button>`).join('')}</div></div>`;
+    case 'classificar': return `<p class="q">${q.enunciat}</p><p style="color:var(--mu);margin-top:-8px">Toca un element i després el grup on va.</p><div class="bank" id="pool">${shuffle(q.grups.flatMap(g => g.items)).map(w => `<button class="wd" data-v="${w}">${w}</button>`).join('')}</div><div class="gr">${q.grups.map((g, i) => `<div class="box" data-g="${i}"><h4>${g.nom}</h4></div>`).join('')}</div><div class="err" id="er"></div><div class="act"><button class="btn pri" id="chk">Comprova</button></div>`;
+    case 'ordenar': return `<p class="q">${q.enunciat}</p><p style="color:var(--mu);margin-top:-8px">Toca els passos en l'ordre correcte.</p><div class="seq" id="seq"></div><div class="ops" id="pool">${shuffle(q.ordre).map(o => `<button class="op" data-v="${o.replace(/"/g, '&quot;')}">${o}</button>`).join('')}</div><div class="err" id="er"></div><div class="act"><button class="btn" id="undo">Desfés</button><button class="btn pri" id="chk">Comprova</button></div>`;
+    case 'error': return `<p class="q">${q.enunciat}</p><div class="words">${q.frase.split(/\s+/).map(w => `<span data-v="${w.replace(/"/g, '&quot;')}">${w}</span>`).join(' ')}</div>`;
+  }
+  return en;
+}
+function bind(q) {
+  const c = $('card');
+  if (q.tipus === 'test') c.querySelectorAll('.op').forEach(b => b.onclick = () => { if (S.answered) return; const ok = b.dataset.v === q.correcta; b.classList.add(ok ? 'ok' : 'ko'); if (!ok) c.querySelectorAll('.op').forEach(x => { if (x.dataset.v === q.correcta) x.classList.add('ok'); }); done(ok, q); });
+  if (q.tipus === 'vf') c.querySelectorAll('.op').forEach(b => b.onclick = () => { if (S.answered) return; const ok = (b.dataset.v === '1') === q.correcta; b.classList.add(ok ? 'ok' : 'ko'); done(ok, q, ok ? '' : `<div>La resposta és: ${q.correcta ? 'Vertader' : 'Fals'}.</div>`); });
+  if (q.tipus === 'oberta') {
+    const go = () => { if (S.answered) return; const v = $('ans').value.trim(); if (!v) { $('er').textContent = 'Escriu una resposta primer.'; return; } const ok = q.respostes.some(r => norm(r) === norm(v)); $('ans').style.borderColor = ok ? 'var(--gr)' : 'var(--rd)'; done(ok, q, ok ? '' : `<div>Resposta: ${q.respostes[0]}</div>`); };
+    $('chk').onclick = go; $('ans').onkeydown = e => { if (e.key === 'Enter') go(); }; $('ans').oninput = () => $('er').textContent = ''; $('ans').focus();
+  }
+  if (q.tipus === 'completa') {
+    const bl = [...c.querySelectorAll('.blank')], fill = Array(bl.length).fill(null);
+    const paint = () => { bl.forEach((b, i) => b.innerHTML = fill[i] ? fill[i].textContent : '&nbsp;'); $('er').textContent = ''; };
+    c.querySelectorAll('.wd').forEach(w => w.onclick = () => { const i = fill.indexOf(null); if (i < 0) return; fill[i] = w; w.classList.add('used'); paint(); });
+    bl.forEach((b, i) => b.onclick = () => { if (S.answered || !fill[i]) return; fill[i].classList.remove('used'); fill[i] = null; paint(); });
+    $('chk').onclick = () => { if (S.answered) return; if (fill.includes(null)) { $('er').textContent = 'Omple tots els buits.'; return; } const ok = fill.every((w, i) => norm(w.textContent) === norm(q.respostes[i])); bl.forEach((b, i) => b.style.color = norm(fill[i].textContent) === norm(q.respostes[i]) ? 'var(--gr)' : 'var(--rd)'); done(ok, q, ok ? '' : `<div>Correcte: ${q.respostes.join(' · ')}</div>`); };
+  }
+  if (q.tipus === 'parelles') {
+    let L = null, errs = 0, made = 0; const map = Object.fromEntries(q.parelles);
+    c.querySelectorAll('.L').forEach(b => b.onclick = () => { c.querySelectorAll('.L').forEach(x => x.classList.remove('sel')); L = b; b.classList.add('sel'); });
+    c.querySelectorAll('.R').forEach(b => b.onclick = () => { if (!L) { toast('Primer toca un element de l\'esquerra'); return; } if (map[L.dataset.v] === b.dataset.v) { L.classList.remove('sel'); L.classList.add('ok', 'done'); b.classList.add('ok', 'done'); L = null; made++; if (made === q.parelles.length) done(errs <= 1, q, errs ? `<div>${errs} errada${errs > 1 ? 'es' : ''}.</div>` : ''); } else { errs++; b.classList.add('ko'); setTimeout(() => b.classList.remove('ko'), 500); } });
+  }
+  if (q.tipus === 'classificar') {
+    let pick = null; const where = new Map();
+    const pool = $('pool');
+    const sel = w => { c.querySelectorAll('.wd').forEach(x => x.style.borderColor = ''); pick = w; w.style.borderColor = 'var(--te)'; };
+    c.querySelectorAll('.wd').forEach(w => w.onclick = e => { e.stopPropagation(); if (S.answered) return; if (w.parentElement !== pool) { pool.appendChild(w); where.delete(w); } sel(w); });
+    c.querySelectorAll('.box').forEach(b => b.onclick = () => { if (!pick || S.answered) return; b.appendChild(pick); where.set(pick, +b.dataset.g); pick.style.borderColor = ''; pick = null; $('er').textContent = ''; });
+    $('chk').onclick = () => { if (S.answered) return; if (pool.children.length) { $('er').textContent = 'Col·loca tots els elements.'; return; } let ok = true; where.forEach((g, w) => { const good = q.grups[g].items.includes(w.dataset.v); w.style.borderColor = good ? 'var(--gr)' : 'var(--rd)'; if (!good) ok = false; }); done(ok, q); };
+  }
+  if (q.tipus === 'ordenar') {
+    const seq = []; const paint = () => { $('seq').innerHTML = seq.map((b, i) => `<div>${i + 1}. ${b.dataset.v}</div>`).join(''); $('er').textContent = ''; };
+    c.querySelectorAll('#pool .op').forEach(b => b.onclick = () => { if (S.answered) return; seq.push(b); b.classList.add('done'); paint(); });
+    $('undo').onclick = () => { if (S.answered) return; const b = seq.pop(); if (b) b.classList.remove('done'); paint(); };
+    $('chk').onclick = () => { if (S.answered) return; if (seq.length < q.ordre.length) { $('er').textContent = 'Ordena tots els passos.'; return; } const ok = seq.every((b, i) => b.dataset.v === q.ordre[i]); done(ok, q, ok ? '' : `<div>Ordre correcte:<br>${q.ordre.map((o, i) => `${i + 1}. ${o}`).join('<br>')}</div>`); };
+  }
+  if (q.tipus === 'error') c.querySelectorAll('.words span').forEach(s => s.onclick = () => { if (S.answered) return; const clean = x => norm(x.replace(/[.,;:«»]/g, '')); const ok = clean(s.dataset.v) === clean(q.mal); s.classList.add(ok ? 'ok' : 'ko'); c.querySelectorAll('.words span').forEach(x => { if (clean(x.dataset.v) === clean(q.mal)) x.classList.add('ok'); }); done(ok, q, `<div>La paraula correcta és: <b style="display:inline">${q.bona}</b></div>`); });
+}
+list();
+window.jocs = { start, show, get S() { return S; } };
+</script>
+</body>
+</html>

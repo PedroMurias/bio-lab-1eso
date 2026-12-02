@@ -1,0 +1,2378 @@
+{
+ "unitat": 6,
+ "titol": "Les plantes",
+ "estacions": [
+  {
+   "nom": "Què és una planta?",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Quines tres característiques tenen les plantes?",
+     "opcions": [
+      "Són pluricel·lulars, eucariotes i autòtrofes",
+      "Són unicel·lulars, procariotes i autòtrofes",
+      "Són pluricel·lulars, eucariotes i heteròtrofes",
+      "Són unicel·lulars, eucariotes i heteròtrofes"
+     ],
+     "correcta": "Són pluricel·lulars, eucariotes i autòtrofes",
+     "explicacio": "Tenen moltes cèl·lules amb nucli i fabriquen el seu propi aliment."
+    },
+    {
+     "n": 2,
+     "tipus": "oberta",
+     "enunciat": "Com es diu l'orgànul de les cèl·lules vegetals on es fa la fotosíntesi?",
+     "respostes": [
+      "cloroplast",
+      "cloroplasts"
+     ],
+     "explicacio": "Els cloroplasts contenen clorofil·la, que capta l'energia de la llum."
+    },
+    {
+     "n": 3,
+     "tipus": "vf",
+     "enunciat": "Les cèl·lules vegetals tenen una paret de cel·lulosa per fora de la membrana.",
+     "correcta": true,
+     "explicacio": "La paret de cel·lulosa dona rigidesa i forma a la cèl·lula vegetal."
+    },
+    {
+     "n": 4,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Arrel",
+       "Fixa la planta i absorbeix aigua i sals"
+      ],
+      [
+       "Tija",
+       "Sosté la planta i transporta la saba"
+      ],
+      [
+       "Fulla",
+       "Hi té lloc sobretot la fotosíntesi"
+      ],
+      [
+       "Flor",
+       "Òrgan de la reproducció sexual"
+      ]
+     ]
+    },
+    {
+     "n": 5,
+     "tipus": "completa",
+     "enunciat": "Les plantes són ___ perquè fabriquen la seva pròpia matèria orgànica. El pigment verd que capta la llum es diu ___.",
+     "respostes": [
+      "autòtrofes",
+      "clorofil·la"
+     ],
+     "distractors": [
+      "heteròtrofes",
+      "cel·lulosa"
+     ],
+     "explicacio": "Autòtrof vol dir «que s'alimenta a si mateix»; la clorofil·la és el pigment verd."
+    },
+    {
+     "n": 6,
+     "tipus": "test",
+     "enunciat": "Per què les fulles de la majoria de plantes són verdes?",
+     "opcions": [
+      "Perquè contenen clorofil·la",
+      "Perquè absorbeixen molta aigua",
+      "Perquè tenen paret de cel·lulosa",
+      "Perquè fan la respiració"
+     ],
+     "correcta": "Perquè contenen clorofil·la",
+     "explicacio": "La clorofil·la absorbeix sobretot llum vermella i blava i reflecteix la verda."
+    },
+    {
+     "n": 7,
+     "tipus": "passos",
+     "text": "Una alzina al pati. Al pati de l'institut hi ha una alzina que té més de cent anys. Sembla que no faci res, però treballa sense parar. Les seves arrels, enterrades a uns quants metres de fondària, absorbeixen aigua i sals minerals del sòl. Aquesta barreja puja pel tronc fins a les fulles, que són petites, dures i verdes tot l'any. A les fulles, gràcies a la llum del sol, l'alzina fabrica sucres a partir de l'aigua i del diòxid de carboni de l'aire, i allibera oxigen. Amb aquests sucres creix, fa glans i tanca les ferides de l'escorça. A l'estiu, la seva ombra fa baixar la temperatura del pati, i a les branques hi viuen ocells i insectes. Quan en Pau i la Fàtima la miren, no hi veuen una cosa quieta: hi veuen una fàbrica viva que funciona amb llum.",
+     "items": [
+      {
+       "enunciat": "Què absorbeixen les arrels de l'alzina, segons el text?",
+       "opcions": [
+        "Aigua i sals minerals",
+        "Sucres i oxigen",
+        "Diòxid de carboni i llum",
+        "Terra i glans"
+       ],
+       "correcta": "Aigua i sals minerals",
+       "explicacio": "El text diu que les arrels absorbeixen aigua i sals minerals del sòl.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què necessita l'alzina per fabricar sucres a les fulles?",
+       "opcions": [
+        "Llum, aigua i diòxid de carboni",
+        "Oxigen, sals minerals i ombra",
+        "Glans, aigua i oxigen",
+        "Només aigua i terra"
+       ],
+       "correcta": "Llum, aigua i diòxid de carboni",
+       "explicacio": "Segons el text, amb la llum fa sucres a partir d'aigua i diòxid de carboni.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què el text diu que l'alzina és «una fàbrica viva»?",
+       "opcions": [
+        "Perquè produeix el seu aliment i oxigen sense parar",
+        "Perquè fa soroll com una màquina",
+        "Perquè la va plantar una empresa",
+        "Perquè es desplaça seguint el sol"
+       ],
+       "correcta": "Perquè produeix el seu aliment i oxigen sense parar",
+       "explicacio": "L'alzina fabrica sucres i allibera oxigen: és un ésser viu autòtrof.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 8,
+     "tipus": "vf",
+     "enunciat": "Les plantes es desplacen d'un lloc a l'altre per buscar aliment.",
+     "correcta": false,
+     "explicacio": "Viuen fixades al sòl per les arrels i fabriquen l'aliment allà on són."
+    },
+    {
+     "n": 9,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests éssers vius és una planta?",
+     "opcions": [
+      "La molsa",
+      "El xampinyó",
+      "La medusa",
+      "El corall"
+     ],
+     "correcta": "La molsa",
+     "explicacio": "La molsa té clorofil·la i fa la fotosíntesi; el xampinyó és un fong."
+    },
+    {
+     "n": 10,
+     "tipus": "oberta",
+     "enunciat": "Quin òrgan de la planta la fixa al sòl i n'absorbeix l'aigua?",
+     "respostes": [
+      "arrel",
+      "arrels"
+     ],
+     "explicacio": "L'arrel ancora la planta i absorbeix aigua i sals minerals del sòl."
+    }
+   ]
+  },
+  {
+   "nom": "Relació i reproducció",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 11,
+     "tipus": "test",
+     "enunciat": "Una planta al costat d'una finestra inclina la tija cap al vidre. Com es diu aquesta resposta?",
+     "opcions": [
+      "Fototropisme positiu",
+      "Gravitropisme negatiu",
+      "Nàstia",
+      "Transpiració"
+     ],
+     "correcta": "Fototropisme positiu",
+     "explicacio": "La tija creix cap a la llum: és un fototropisme positiu."
+    },
+    {
+     "n": 12,
+     "tipus": "vf",
+     "enunciat": "Les arrels creixen cap avall perquè responen a la gravetat.",
+     "correcta": true,
+     "explicacio": "Les arrels tenen gravitropisme positiu: creixen en el sentit de la gravetat."
+    },
+    {
+     "n": 13,
+     "tipus": "test",
+     "enunciat": "Quan toques una mimosa púdica, plega les fulles de seguida, la toquis pel costat que la toquis. Això és…",
+     "opcions": [
+      "una nàstia",
+      "un fototropisme",
+      "un gravitropisme",
+      "una pol·linització"
+     ],
+     "correcta": "una nàstia",
+     "explicacio": "La resposta no depèn de la direcció de l'estímul: és una nàstia."
+    },
+    {
+     "n": 14,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Calze",
+       "Conjunt de sèpals"
+      ],
+      [
+       "Corol·la",
+       "Conjunt de pètals"
+      ],
+      [
+       "Estams",
+       "Produeixen el pol·len"
+      ],
+      [
+       "Pistil",
+       "Té l'ovari amb els òvuls"
+      ]
+     ]
+    },
+    {
+     "n": 15,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la part femenina de la flor, on hi ha l'ovari?",
+     "respostes": [
+      "pistil",
+      "pistils",
+      "gineceu"
+     ],
+     "explicacio": "El pistil té l'estigma, l'estil i l'ovari amb els òvuls."
+    },
+    {
+     "n": 16,
+     "tipus": "completa",
+     "enunciat": "Després de la fecundació, l'òvul es transforma en ___ i l'ovari, en ___.",
+     "respostes": [
+      "llavor",
+      "fruit"
+     ],
+     "distractors": [
+      "pètal",
+      "estam"
+     ],
+     "explicacio": "L'òvul fecundat esdevé llavor, i l'ovari creix i forma el fruit."
+    },
+    {
+     "n": 17,
+     "tipus": "test",
+     "enunciat": "La maduixera fa unes tiges llargues que s'arrosseguen per terra i, on toquen el sòl, fan arrels i una planta nova. Com es diuen?",
+     "opcions": [
+      "Estolons",
+      "Tubercles",
+      "Esqueixos",
+      "Bulbs"
+     ],
+     "correcta": "Estolons",
+     "explicacio": "Els estolons són tiges rastreres que formen plantes noves: reproducció asexual."
+    },
+    {
+     "n": 18,
+     "tipus": "classificar",
+     "enunciat": "Reproducció asexual o sexual?",
+     "grups": [
+      {
+       "nom": "Asexual",
+       "items": [
+        "Plantar un tros de patata amb un ull",
+        "Posar un esqueix de gerani en aigua",
+        "Estolons de la maduixera"
+       ]
+      },
+      {
+       "nom": "Sexual",
+       "items": [
+        "Sembrar llavors de gira-sol",
+        "Una abella porta pol·len d'una flor a una altra",
+        "Un pinyó germina sota el pi"
+       ]
+      }
+     ],
+     "explicacio": "L'asexual parteix d'un tros de la planta; la sexual passa per flors, pol·len i llavors."
+    },
+    {
+     "n": 19,
+     "tipus": "vf",
+     "enunciat": "Les plantes que neixen per reproducció asexual són genèticament iguals a la planta mare.",
+     "correcta": true,
+     "explicacio": "Provenen d'un sol progenitor i sense fecundació: són clons."
+    },
+    {
+     "n": 20,
+     "tipus": "test",
+     "enunciat": "Per què moltes flors pol·linitzades per insectes tenen pètals de colors i nèctar?",
+     "opcions": [
+      "Per atreure els insectes que transporten el pol·len",
+      "Per protegir-se del vent",
+      "Per fer més fotosíntesi",
+      "Per espantar els herbívors"
+     ],
+     "correcta": "Per atreure els insectes que transporten el pol·len",
+     "explicacio": "Colors, olors i nèctar atreuen insectes, que porten el pol·len d'una flor a una altra."
+    },
+    {
+     "n": 21,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el procés en què una llavor comença a créixer i en surt una planta nova?",
+     "respostes": [
+      "germinació"
+     ],
+     "explicacio": "A la germinació, l'embrió de la llavor es desenvolupa i forma una plàntula."
+    },
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "Quina diferència hi ha entre la pol·linització i la fecundació?",
+     "opcions": [
+      "La pol·linització porta el pol·len a l'estigma",
+      "la fecundació uneix les cèl·lules sexuals dins de l'òvul",
+      "Són dues paraules per al mateix procés",
+      "La fecundació passa abans que la pol·linització",
+      "La pol·linització només la fan els ocells"
+     ],
+     "correcta": "la fecundació uneix les cèl·lules sexuals dins de l'òvul",
+     "explicacio": "Primer arriba el pol·len (pol·linització) i després s'uneixen els gàmetes (fecundació)."
+    }
+   ]
+  },
+  {
+   "nom": "De la molsa a la flor",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "Per què les molses són petites i viuen en llocs humits?",
+     "opcions": [
+      "Perquè no tenen vasos conductors i l'aigua passa de cèl·lula a cèl·lula",
+      "Perquè no fan la fotosíntesi",
+      "Perquè tenen arrels molt llargues",
+      "Perquè fan llavors que necessiten aigua"
+     ],
+     "correcta": "Perquè no tenen vasos conductors i l'aigua passa de cèl·lula a cèl·lula",
+     "explicacio": "Sense vasos, l'aigua no pot arribar lluny: la molsa ha de ser petita i viure en humitat."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "Les falgueres poden créixer més que les molses perquè tenen vasos conductors.",
+     "correcta": true,
+     "explicacio": "Els vasos transporten aigua i sals lluny de l'arrel i ajuden a sostenir la planta."
+    },
+    {
+     "n": 25,
+     "tipus": "oberta",
+     "enunciat": "Com es diuen les cèl·lules reproductores que fan les molses i les falgueres en lloc de llavors?",
+     "respostes": [
+      "espores",
+      "espora"
+     ],
+     "explicacio": "Molses i falgueres es reprodueixen per espores, que formen plantes noves."
+    },
+    {
+     "n": 26,
+     "tipus": "test",
+     "enunciat": "Quina és la principal diferència entre gimnospermes i angiospermes?",
+     "opcions": [
+      "Les angiospermes tenen les llavors protegides dins d'un fruit",
+      "Les gimnospermes no tenen vasos conductors",
+      "Les angiospermes no fan llavors",
+      "Les gimnospermes es reprodueixen per espores"
+     ],
+     "correcta": "Les angiospermes tenen les llavors protegides dins d'un fruit",
+     "explicacio": "Totes dues fan llavors, però només les angiospermes les tanquen dins d'un fruit."
+    },
+    {
+     "n": 27,
+     "tipus": "completa",
+     "enunciat": "El pi és una ___: les seves llavors, els pinyons, es formen a les ___ i no queden tancades dins d'un fruit.",
+     "respostes": [
+      "gimnosperma",
+      "pinyes"
+     ],
+     "distractors": [
+      "angiosperma",
+      "arrels"
+     ],
+     "explicacio": "Les gimnospermes, com el pi, tenen les llavors nues a les pinyes."
+    },
+    {
+     "n": 28,
+     "tipus": "completa",
+     "enunciat": "Una llavor de blat té ___ cotilèdon, i les fulles de blat tenen la nervació ___.",
+     "respostes": [
+      "un",
+      "paral·lela"
+     ],
+     "distractors": [
+      "dos",
+      "reticulada"
+     ],
+     "explicacio": "El blat és monocotiledoni: un cotilèdon i nervis paral·lels."
+    },
+    {
+     "n": 29,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Les dicotiledònies solen tenir fulles amb nervació paral·lela i arrel pivotant",
+     "mal": "paral·lela",
+     "bona": "reticulada",
+     "explicacio": "Les dicotiledònies tenen nervació reticulada, amb nervis ramificats."
+    },
+    {
+     "n": 30,
+     "tipus": "test",
+     "enunciat": "Quina frase compara bé la fotosíntesi i la respiració?",
+     "opcions": [
+      "La fotosíntesi fabrica glucosa i allibera oxigen",
+      "la respiració gasta glucosa i oxigen per obtenir energia",
+      "Totes dues fabriquen glucosa",
+      "La respiració només la fan les arrels i la fotosíntesi, les flors",
+      "La fotosíntesi gasta oxigen i la respiració en produeix"
+     ],
+     "correcta": "la respiració gasta glucosa i oxigen per obtenir energia",
+     "explicacio": "Són processos oposats: un emmagatzema energia a la glucosa i l'altre l'allibera."
+    },
+    {
+     "n": 31,
+     "tipus": "vf",
+     "enunciat": "Les plantes fan servir part de la glucosa de la fotosíntesi per fabricar la cel·lulosa i créixer.",
+     "correcta": true,
+     "explicacio": "La glucosa és la matèria primera per fer cel·lulosa, midó i altres substàncies."
+    },
+    {
+     "n": 32,
+     "tipus": "test",
+     "enunciat": "D'on prové el midó que s'acumula a la patata?",
+     "opcions": [
+      "De la glucosa que la planta fabrica a les fulles",
+      "De la terra que absorbeix el tubercle",
+      "De les sals minerals del sòl",
+      "De l'oxigen que entra per l'arrel"
+     ],
+     "correcta": "De la glucosa que la planta fabrica a les fulles",
+     "explicacio": "La saba elaborada porta la glucosa de les fulles al tubercle, on s'acumula com a midó."
+    },
+    {
+     "n": 33,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Boscos",
+       "Regulen l'aigua i frenen l'erosió del sòl"
+      ],
+      [
+       "Plantes medicinals",
+       "Font de molts medicaments"
+      ],
+      [
+       "Cereals",
+       "Base de l'alimentació humana"
+      ],
+      [
+       "Fusta",
+       "Material per construir i fer paper"
+      ]
+     ]
+    },
+    {
+     "n": 34,
+     "tipus": "test",
+     "enunciat": "Per què els boscos ajuden a evitar l'erosió del sòl?",
+     "opcions": [
+      "Perquè les arrels subjecten el sòl i la pluja no l'arrossega tan fàcilment",
+      "Perquè les fulles absorbeixen tota la pluja",
+      "Perquè els arbres fan el sòl més dur que una roca",
+      "Perquè als boscos no hi plou mai"
+     ],
+     "correcta": "Perquè les arrels subjecten el sòl i la pluja no l'arrossega tan fàcilment",
+     "explicacio": "Les arrels formen una xarxa que aguanta la terra i les capçades frenen la pluja."
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de botànica",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 35,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Xilema",
+       "Vasos que porten la saba bruta"
+      ],
+      [
+       "Floema",
+       "Vasos que porten la saba elaborada"
+      ],
+      [
+       "Estoma",
+       "Porus de la fulla per on passen els gasos"
+      ],
+      [
+       "Cotilèdon",
+       "Fulla de l'embrió que sovint acumula reserves"
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "tipus": "test",
+     "enunciat": "El prefix «foto-» de «fotosíntesi» vol dir…",
+     "opcions": [
+      "llum",
+      "aigua",
+      "terra",
+      "calor"
+     ],
+     "correcta": "llum",
+     "explicacio": "Foto- ve del grec i vol dir «llum»: la fotosíntesi necessita l'energia de la llum."
+    },
+    {
+     "n": 37,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la barreja d'aigua i sals minerals que puja de l'arrel a les fulles? (dues paraules)",
+     "respostes": [
+      "saba bruta"
+     ],
+     "explicacio": "La saba bruta és aigua amb sals minerals i puja pel xilema."
+    },
+    {
+     "n": 38,
+     "tipus": "completa",
+     "enunciat": "La paraula ___ vol dir que un ésser viu fabrica el seu propi aliment; un animal, que s'alimenta d'altres éssers vius, és ___.",
+     "respostes": [
+      "autòtrof",
+      "heteròtrof"
+     ],
+     "distractors": [
+      "unicel·lular",
+      "inorgànic"
+     ],
+     "explicacio": "Auto- vol dir «un mateix», hetero- «un altre» i -trof «alimentació»."
+    },
+    {
+     "n": 39,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "hidro-",
+       "aigua"
+      ],
+      [
+       "fito-",
+       "planta"
+      ],
+      [
+       "geo-",
+       "terra"
+      ],
+      [
+       "-fag",
+       "que menja"
+      ]
+     ]
+    },
+    {
+     "n": 40,
+     "tipus": "test",
+     "enunciat": "Un insecte fitòfag és el que…",
+     "opcions": [
+      "s'alimenta de plantes",
+      "viu dins de l'aigua",
+      "pol·linitza les flors de nit",
+      "menja altres insectes"
+     ],
+     "correcta": "s'alimenta de plantes",
+     "explicacio": "Fito- vol dir «planta» i -fag, «que menja»."
+    },
+    {
+     "n": 41,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el transport del pol·len des dels estams fins al pistil?",
+     "respostes": [
+      "pol·linització"
+     ],
+     "explicacio": "La pol·linització porta el pol·len fins a l'estigma del pistil."
+    },
+    {
+     "n": 42,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un arbre és de fulla caduca?",
+     "opcions": [
+      "Que perd totes les fulles en una època de l'any",
+      "Que té fulles verdes tot l'any",
+      "Que les fulles només cauen quan l'arbre es mor",
+      "Que té fulles en forma d'agulla"
+     ],
+     "correcta": "Que perd totes les fulles en una època de l'any",
+     "explicacio": "Els arbres de fulla caduca, com el roure o el plàtan, perden les fulles a la tardor."
+    },
+    {
+     "n": 43,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "El floema transporta la saba bruta des de les fulles cap a tota la planta",
+     "mal": "bruta",
+     "bona": "elaborada",
+     "explicacio": "Des de les fulles surt la saba elaborada, rica en sucres, pel floema."
+    },
+    {
+     "n": 44,
+     "tipus": "completa",
+     "enunciat": "Una planta llenyosa alta, amb un sol tronc, és un ___; una planta llenyosa baixa, ramificada des de terra, és un ___; i una planta de tija tova i verda és una ___.",
+     "respostes": [
+      "arbre",
+      "arbust",
+      "herba"
+     ],
+     "distractors": [
+      "flor",
+      "llavor"
+     ],
+     "explicacio": "Arbres i arbustos tenen tiges llenyoses; les herbes, tiges toves i verdes."
+    },
+    {
+     "n": 45,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la part de la llavor que és la futura planta?",
+     "respostes": [
+      "embrió",
+      "embrions"
+     ],
+     "explicacio": "L'embrió és la planta en miniatura que hi ha dins de la llavor."
+    },
+    {
+     "n": 46,
+     "tipus": "test",
+     "enunciat": "Què vol dir la paraula «angiosperma»?",
+     "opcions": [
+      "Llavor dins d'un recipient, el fruit",
+      "Llavor nua, sense fruit",
+      "Planta sense llavors",
+      "Planta amb fulles en forma d'agulla"
+     ],
+     "correcta": "Llavor dins d'un recipient, el fruit",
+     "explicacio": "Del grec angeion, «recipient», i sperma, «llavor»: la llavor és dins del fruit."
+    }
+   ]
+  },
+  {
+   "nom": "Classifiquem plantes",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Fa llavors o no?",
+     "grups": [
+      {
+       "nom": "Sense llavors",
+       "items": [
+        "molsa",
+        "falguera"
+       ]
+      },
+      {
+       "nom": "Amb llavors",
+       "items": [
+        "pi",
+        "roure",
+        "blat",
+        "olivera"
+       ]
+      }
+     ],
+     "explicacio": "Molses i falgueres es reprodueixen per espores; la resta fan llavors."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "Gimnosperma o angiosperma?",
+     "grups": [
+      {
+       "nom": "Gimnosperma",
+       "items": [
+        "pi",
+        "avet",
+        "xiprer"
+       ]
+      },
+      {
+       "nom": "Angiosperma",
+       "items": [
+        "cirerer",
+        "gira-sol",
+        "olivera",
+        "blat de moro"
+       ]
+      }
+     ],
+     "explicacio": "Les gimnospermes no fan fruit veritable; les angiospermes tanquen les llavors dins d'un fruit."
+    },
+    {
+     "n": 49,
+     "tipus": "test",
+     "enunciat": "Clau dicotòmica. 1. Té flors i llavors? No → vés a 2. Sí → vés a 3. 2. Té vasos conductors? Sí → falguera. No → molsa. 3. Les llavors són dins d'un fruit? Sí → angiosperma. No → gimnosperma. Una planta fa llavors en pinyes, sense fruit. Què és?",
+     "opcions": [
+      "Gimnosperma",
+      "Angiosperma",
+      "Falguera",
+      "Molsa"
+     ],
+     "correcta": "Gimnosperma",
+     "explicacio": "Té llavors (pas 3), però no són dins d'un fruit: és una gimnosperma."
+    },
+    {
+     "n": 50,
+     "tipus": "passos",
+     "text": "Clau dicotòmica de fulles. 1a. Fulles en forma d'agulla → pi. 1b. Fulles planes → vés a 2. 2a. Fulla composta, formada per diversos folíols → garrofer. 2b. Fulla simple → vés a 3. 3a. Fulla caduca, gran, amb lòbuls en forma de mà → plàtan. 3b. Fulla perenne → vés a 4. 4a. Fulla estreta i allargada, verd fosc pel feix i platejada pel revers → olivera. 4b. Fulla ovalada i dura, sovint amb el marge dentat i el revers blanquinós i pelut → alzina.",
+     "items": [
+      {
+       "enunciat": "Una fulla és plana, simple, perenne, ovalada i dura, amb el revers blanquinós i pelut. De quin arbre és?",
+       "opcions": [
+        "Alzina",
+        "Olivera",
+        "Plàtan",
+        "Garrofer"
+       ],
+       "correcta": "Alzina",
+       "explicacio": "1b → 2b → 3b → 4b: és la fulla de l'alzina.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una fulla plana està formada per vuit folíols durs i brillants. De quin arbre és?",
+       "opcions": [
+        "Garrofer",
+        "Plàtan",
+        "Alzina",
+        "Pi"
+       ],
+       "correcta": "Garrofer",
+       "explicacio": "És plana (1b) i composta (2a): la clau porta al garrofer.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quantes parelles d'opcions has de llegir per arribar a l'olivera?",
+       "opcions": [
+        "4",
+        "2",
+        "3",
+        "5"
+       ],
+       "correcta": "4",
+       "explicacio": "Cal passar per 1b, 2b i 3b i arribar a 4a.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 51,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Molsa",
+       "No té vasos conductors"
+      ],
+      [
+       "Falguera",
+       "Espores als sorus del revers de les fulles"
+      ],
+      [
+       "Pi",
+       "Llavors en pinyes, sense fruit"
+      ],
+      [
+       "Cirerer",
+       "Llavors dins d'un fruit"
+      ]
+     ]
+    },
+    {
+     "n": 52,
+     "tipus": "classificar",
+     "enunciat": "Monocotiledònia o dicotiledònia?",
+     "grups": [
+      {
+       "nom": "Monocotiledònia",
+       "items": [
+        "blat",
+        "arròs",
+        "lliri",
+        "palmera"
+       ]
+      },
+      {
+       "nom": "Dicotiledònia",
+       "items": [
+        "fesol",
+        "roure",
+        "gira-sol"
+       ]
+      }
+     ],
+     "explicacio": "Cereals, lliris i palmeres tenen un cotilèdon; fesol, roure i gira-sol en tenen dos."
+    },
+    {
+     "n": 53,
+     "tipus": "test",
+     "enunciat": "Una planta té les fulles amb nervis paral·lels, arrel fasciculada i flors amb les peces de tres en tres. És…",
+     "opcions": [
+      "una monocotiledònia",
+      "una dicotiledònia",
+      "una gimnosperma",
+      "una falguera"
+     ],
+     "correcta": "una monocotiledònia",
+     "explicacio": "Nervació paral·lela, arrel fasciculada i peces de tres en tres són trets de monocotiledònia."
+    },
+    {
+     "n": 54,
+     "tipus": "test",
+     "enunciat": "Què tenen en comú les molses i les falgueres?",
+     "opcions": [
+      "Es reprodueixen per espores i no fan flors ni llavors",
+      "Tenen vasos conductors i arrels veritables",
+      "Fan pinyes amb llavors",
+      "Viuen sobretot en llocs secs i assolellats"
+     ],
+     "correcta": "Es reprodueixen per espores i no fan flors ni llavors",
+     "explicacio": "Totes dues són plantes sense llavors: es reprodueixen per espores."
+    },
+    {
+     "n": 55,
+     "tipus": "vf",
+     "enunciat": "El pi és una angiosperma perquè fa pinyons, que són llavors.",
+     "correcta": false,
+     "explicacio": "És gimnosperma: els pinyons són llavors nues a les pinyes, sense fruit veritable."
+    },
+    {
+     "n": 56,
+     "tipus": "test",
+     "enunciat": "Clau dicotòmica. 1a. Té vasos conductors → vés a 2. 1b. No en té → molsa. 2a. Fa llavors → vés a 3. 2b. No fa llavors → falguera. 3a. Llavors dins d'un fruit → angiosperma. 3b. Llavors nues → gimnosperma. Una planta té vasos conductors però no fa llavors. Què és?",
+     "opcions": [
+      "Falguera",
+      "Molsa",
+      "Gimnosperma",
+      "Angiosperma"
+     ],
+     "correcta": "Falguera",
+     "explicacio": "Té vasos (1a) però no fa llavors (2b): és una falguera."
+    }
+   ]
+  },
+  {
+   "nom": "La nutrició de les plantes",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el camí de l'aigua dins d'una planta.",
+     "ordre": [
+      "Els pèls de l'arrel absorbeixen aigua del sòl",
+      "L'aigua puja pel xilema de la tija",
+      "L'aigua arriba a les fulles",
+      "Una part surt en forma de vapor pels estomes"
+     ],
+     "explicacio": "L'aigua entra per l'arrel, puja pel xilema i gran part s'evapora per les fulles."
+    },
+    {
+     "n": 58,
+     "tipus": "completa",
+     "enunciat": "Fotosíntesi: diòxid de carboni + ___ + energia de la llum → ___ + oxigen.",
+     "respostes": [
+      "aigua",
+      "glucosa"
+     ],
+     "distractors": [
+      "nitrogen",
+      "sals minerals"
+     ],
+     "explicacio": "Amb CO₂, aigua i llum, els cloroplasts fabriquen glucosa i alliberen oxigen."
+    },
+    {
+     "n": 59,
+     "tipus": "test",
+     "enunciat": "Si untem amb vaselina el revers de les fulles d'una planta, què passarà?",
+     "opcions": [
+      "Es taparan gairebé tots els estomes i intercanviarà molts menys gasos",
+      "Absorbirà més aigua per les arrels",
+      "Farà més fotosíntesi perquè no perdrà aigua",
+      "No passarà res, perquè els estomes són a la tija"
+     ],
+     "correcta": "Es taparan gairebé tots els estomes i intercanviarà molts menys gasos",
+     "explicacio": "Al revers hi ha la majoria d'estomes, per on entra el CO₂ i surt el vapor."
+    },
+    {
+     "n": 60,
+     "tipus": "test",
+     "enunciat": "Quin gas allibera la planta a la fotosíntesi?",
+     "opcions": [
+      "Oxigen",
+      "Diòxid de carboni",
+      "Nitrogen",
+      "Metà"
+     ],
+     "correcta": "Oxigen",
+     "explicacio": "La fotosíntesi consumeix CO₂ i allibera oxigen a l'aire."
+    },
+    {
+     "n": 61,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les etapes de la nutrició d'una planta.",
+     "ordre": [
+      "Absorció d'aigua i sals minerals per l'arrel",
+      "Transport de la saba bruta pel xilema",
+      "Fotosíntesi a les fulles",
+      "Transport de la saba elaborada pel floema"
+     ],
+     "explicacio": "Primer s'absorbeixen els materials, després es fabrica l'aliment i finalment es reparteix."
+    },
+    {
+     "n": 62,
+     "tipus": "vf",
+     "enunciat": "Les plantes només respiren de nit, quan no fan la fotosíntesi.",
+     "correcta": false,
+     "explicacio": "Respiren dia i nit; de dia la fotosíntesi produeix més oxigen del que gasten."
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Per a què fa servir la planta la respiració cel·lular?",
+     "opcions": [
+      "Per obtenir energia de la glucosa amb l'ajuda de l'oxigen",
+      "Per fabricar glucosa amb la llum",
+      "Per absorbir aigua per l'arrel",
+      "Per eliminar les sals minerals"
+     ],
+     "correcta": "Per obtenir energia de la glucosa amb l'ajuda de l'oxigen",
+     "explicacio": "Als mitocondris, la glucosa i l'oxigen alliberen energia, CO₂ i aigua."
+    },
+    {
+     "n": 64,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la pèrdua de vapor d'aigua a través de les fulles?",
+     "respostes": [
+      "transpiració"
+     ],
+     "explicacio": "La transpiració és la sortida de vapor d'aigua, sobretot pels estomes."
+    },
+    {
+     "n": 65,
+     "tipus": "passos",
+     "text": "La Lucía tapa les fulles d'un gerani ben regat amb una bossa de plàstic transparent i la lliga al voltant de la tija. Al cap de tres hores, l'interior de la bossa és ple de gotetes d'aigua.",
+     "items": [
+      {
+       "enunciat": "D'on surt l'aigua de les gotetes?",
+       "opcions": [
+        "De les fulles, per transpiració",
+        "De l'aire de fora, que travessa el plàstic",
+        "Del plàstic, quan s'escalfa al sol"
+       ],
+       "correcta": "De les fulles, per transpiració",
+       "explicacio": "La planta perd vapor per les fulles, que es condensa al plàstic.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per on surt aquest vapor de la fulla?",
+       "opcions": [
+        "Pels estomes",
+        "Pels cloroplasts",
+        "Per la paret de cel·lulosa",
+        "Pels vasos del floema"
+       ],
+       "correcta": "Pels estomes",
+       "explicacio": "Els estomes són porus que deixen sortir el vapor d'aigua.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com ha arribat l'aigua des del test fins a les fulles?",
+       "opcions": [
+        "Ha pujat com a saba bruta pel xilema",
+        "Ha baixat com a saba elaborada pel floema",
+        "S'ha evaporat del test i ha entrat per les fulles"
+       ],
+       "correcta": "Ha pujat com a saba bruta pel xilema",
+       "explicacio": "L'arrel absorbeix l'aigua, que puja pel xilema fins a les fulles.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 66,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "A la fotosíntesi la planta consumeix diòxid de carboni i allibera nitrogen",
+     "mal": "nitrogen",
+     "bona": "oxigen",
+     "explicacio": "El gas que allibera la fotosíntesi és l'oxigen."
+    }
+   ]
+  },
+  {
+   "nom": "Del pol·len a la plàntula",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 67,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les etapes de la reproducció sexual d'una angiosperma.",
+     "ordre": [
+      "El pol·len es forma a les anteres dels estams",
+      "Pol·linització: el pol·len arriba a l'estigma",
+      "Fecundació dins de l'òvul",
+      "L'òvul es fa llavor i l'ovari, fruit",
+      "Dispersió i germinació de la llavor"
+     ],
+     "explicacio": "Sense pol·len no hi ha fecundació, i sense fecundació no hi ha llavor ni fruit."
+    },
+    {
+     "n": 68,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les fases de la germinació d'una mongeta.",
+     "ordre": [
+      "La llavor absorbeix aigua i s'infla",
+      "Es trenca la coberta i surt la radícula, la futura arrel",
+      "La tija creix cap amunt i surt de terra",
+      "Apareixen les primeres fulles verdes i comença la fotosíntesi"
+     ],
+     "explicacio": "Primer surt l'arrel per absorbir aigua; les fulles verdes arriben al final."
+    },
+    {
+     "n": 69,
+     "tipus": "test",
+     "enunciat": "Les llavors del pi tenen una ala prima i lleugera. Com es dispersen principalment?",
+     "opcions": [
+      "Pel vent",
+      "Per l'aigua dels rius",
+      "Enganxades al pèl dels animals",
+      "Amb una explosió del fruit"
+     ],
+     "correcta": "Pel vent",
+     "explicacio": "L'ala fa que la llavor planegi i el vent l'allunyi de l'arbre."
+    },
+    {
+     "n": 70,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Cirera",
+       "Animals que mengen el fruit i escampen la llavor"
+      ],
+      [
+       "Dent de lleó, amb plomall",
+       "Vent"
+      ],
+      [
+       "Coco, que sura",
+       "Aigua del mar"
+      ],
+      [
+       "Apegalós, amb ganxos",
+       "S'enganxa al pèl dels animals"
+      ]
+     ]
+    },
+    {
+     "n": 71,
+     "tipus": "test",
+     "enunciat": "Quines condicions necessita una llavor per germinar?",
+     "opcions": [
+      "Aigua, oxigen i una temperatura adequada",
+      "Llum, sals minerals i adob",
+      "Només terra i llum",
+      "Clorofil·la i diòxid de carboni"
+     ],
+     "correcta": "Aigua, oxigen i una temperatura adequada",
+     "explicacio": "Al principi l'embrió fa servir les reserves de la llavor: no necessita llum ni terra."
+    },
+    {
+     "n": 72,
+     "tipus": "completa",
+     "enunciat": "Una llavor té una ___ que la protegeix, un ___ que donarà la planta nova i reserves d'aliment als cotilèdons.",
+     "respostes": [
+      "coberta",
+      "embrió"
+     ],
+     "distractors": [
+      "estoma",
+      "pètal"
+     ],
+     "explicacio": "La coberta protegeix, l'embrió és la futura planta i els cotilèdons l'alimenten."
+    },
+    {
+     "n": 73,
+     "tipus": "test",
+     "enunciat": "Per què una plàntula que acaba de germinar pot créixer uns dies sota terra, a la foscor?",
+     "opcions": [
+      "Perquè fa servir les reserves d'aliment de la llavor",
+      "Perquè ja fa la fotosíntesi sota terra",
+      "Perquè absorbeix sucres del sòl",
+      "Perquè per créixer no necessita energia"
+     ],
+     "correcta": "Perquè fa servir les reserves d'aliment de la llavor",
+     "explicacio": "Els cotilèdons tenen reserves que alimenten la plàntula fins que pot fer la fotosíntesi."
+    },
+    {
+     "n": 74,
+     "tipus": "passos",
+     "text": "Un pagès vol que una prunera jove faci també albercocs. A finals d'hivern talla una branca d'albercoquer amb gemmes, la insereix en un tall d'una branca de la prunera i ho lliga ben fort.",
+     "items": [
+      {
+       "enunciat": "Com es diu aquesta tècnica?",
+       "respostes": [
+        "empelt",
+        "empelts"
+       ],
+       "explicacio": "Unir una part d'una planta a una altra perquè hi creixi és un empelt.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quin tipus de reproducció és?",
+       "opcions": [
+        "Asexual, perquè no hi ha fecundació ni llavors",
+        "Sexual, perquè s'uneixen dues plantes",
+        "Sexual, perquè després surten flors"
+       ],
+       "correcta": "Asexual, perquè no hi ha fecundació ni llavors",
+       "explicacio": "La branca empeltada és un tros de l'albercoquer: no hi ha cèl·lules sexuals.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quins fruits farà la branca empeltada quan creixi?",
+       "opcions": [
+        "Albercocs",
+        "Prunes",
+        "Fruits meitat pruna i meitat albercoc"
+       ],
+       "correcta": "Albercocs",
+       "explicacio": "La branca conserva la informació genètica de l'albercoquer d'on prové.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 75,
+     "tipus": "ordenar",
+     "enunciat": "Ordena què passa en un cirerer al llarg de l'any.",
+     "ordre": [
+      "A la primavera, el cirerer floreix",
+      "Les abelles hi porten pol·len d'altres flors",
+      "Cauen els pètals i l'ovari s'infla",
+      "Al començament de l'estiu, la cirera madura"
+     ],
+     "explicacio": "Flor, pol·linització, creixement de l'ovari i maduració del fruit."
+    },
+    {
+     "n": 76,
+     "tipus": "test",
+     "enunciat": "Si un pesticida elimina les abelles d'una zona de fruiters, què passarà?",
+     "opcions": [
+      "Hi haurà menys pol·linització i, per tant, menys fruits",
+      "Hi haurà més fruits perquè les abelles no se'ls menjaran",
+      "Els arbres faran més fotosíntesi",
+      "No canviarà res, perquè els fruits es fan sense flors"
+     ],
+     "correcta": "Hi haurà menys pol·linització i, per tant, menys fruits",
+     "explicacio": "Sense pol·linització no hi ha fecundació, i l'ovari no es transforma en fruit."
+    }
+   ]
+  },
+  {
+   "nom": "Al laboratori i al bosc",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 77,
+     "tipus": "passos",
+     "text": "Clau per identificar arbres d'un parc. 1a. Fulles en forma d'escata, petites i enganxades a la branca → xiprer. 1b. Fulles d'un altre tipus → vés a 2. 2a. Fulles en forma d'agulla → vés a 3. 2b. Fulles planes → vés a 4. 3a. Agulles agrupades de dues en dues → pi blanc. 3b. Agulles soles, una a una → avet. 4a. Fulla perenne, dura i coriàcia → alzina. 4b. Fulla caduca, amb el marge lobulat → roure.",
+     "items": [
+      {
+       "enunciat": "La Noa troba una branca amb agulles soles, una a una. Quin arbre és?",
+       "opcions": [
+        "Avet",
+        "Pi blanc",
+        "Xiprer",
+        "Alzina"
+       ],
+       "correcta": "Avet",
+       "explicacio": "1b → 2a → 3b: agulles soles, és un avet.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "L'Ibrahim troba una fulla plana i lobulada d'un arbre de fulla caduca. Quin arbre és?",
+       "opcions": [
+        "Roure",
+        "Alzina",
+        "Xiprer",
+        "Avet"
+       ],
+       "correcta": "Roure",
+       "explicacio": "1b → 2b → 4b: fulla plana, caduca i lobulada, és un roure.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina característica separa el pi blanc de l'avet en aquesta clau?",
+       "opcions": [
+        "Si les agulles van de dues en dues o soles",
+        "Si les fulles són perennes o caduques",
+        "Si el marge de la fulla és dentat o llis"
+       ],
+       "correcta": "Si les agulles van de dues en dues o soles",
+       "explicacio": "El pas 3 distingeix les agulles agrupades de dues en dues de les soles.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 78,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Fulla composta",
+       "Dividida en diversos folíols"
+      ],
+      [
+       "Nervació paral·lela",
+       "Nervis rectes de la base a la punta"
+      ],
+      [
+       "Fulla perenne",
+       "Es manté a l'arbre tot l'any"
+      ],
+      [
+       "Marge dentat",
+       "Vora amb dents com una serra"
+      ]
+     ]
+    },
+    {
+     "n": 79,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos per estudiar una flor de fora cap a dins.",
+     "ordre": [
+      "Separar els sèpals del calze",
+      "Treure els pètals de la corol·la",
+      "Separar els estams i mirar el pol·len amb la lupa",
+      "Tallar l'ovari del pistil per veure'n els òvuls"
+     ],
+     "explicacio": "Les peces de la flor s'ordenen en cercles: calze, corol·la, estams i pistil al centre."
+    },
+    {
+     "n": 80,
+     "tipus": "test",
+     "enunciat": "La Martina talla un préssec per la meitat: hi troba la pell, una polpa sucosa i un pinyol dur amb una llavor a dins. De quina part de la flor prové el préssec?",
+     "opcions": [
+      "De l'ovari",
+      "Del calze",
+      "Dels estams",
+      "De la corol·la"
+     ],
+     "correcta": "De l'ovari",
+     "explicacio": "El fruit es forma a partir de l'ovari, que creix i protegeix la llavor."
+    },
+    {
+     "n": 81,
+     "tipus": "test",
+     "enunciat": "En Joan posa una mongetera dins d'una caixa tancada amb un sol forat lateral. Quina hipòtesi vol comprovar?",
+     "opcions": [
+      "Si la llum entra per un costat, la tija creixerà inclinada cap a aquell costat",
+      "Les plantes creixen més amb música",
+      "A la foscor les plantes moren en un dia",
+      "Les plantes necessiten adob per créixer"
+     ],
+     "correcta": "Si la llum entra per un costat, la tija creixerà inclinada cap a aquell costat",
+     "explicacio": "L'experiment estudia el fototropisme: la resposta de la tija a la direcció de la llum."
+    },
+    {
+     "n": 82,
+     "tipus": "test",
+     "enunciat": "Volem saber si la llum és necessària per germinar. Posem llavors en dos plats amb cotó humit: un a la llum i l'altre dins d'un armari. Quina és la variable que canviem?",
+     "opcions": [
+      "La llum",
+      "La quantitat d'aigua",
+      "El tipus de llavor",
+      "El nombre de llavors"
+     ],
+     "correcta": "La llum",
+     "explicacio": "Només canviem la llum; l'aigua, les llavors i la temperatura han de ser iguals."
+    },
+    {
+     "n": 83,
+     "tipus": "test",
+     "enunciat": "En aquest experiment, per què els dos plats han de tenir el mateix tipus i nombre de llavors i la mateixa aigua?",
+     "opcions": [
+      "Perquè qualsevol diferència en el resultat només es pugui deure a la llum",
+      "Perquè així germinen més de pressa",
+      "Perquè ho exigeix una norma de seguretat",
+      "Perquè la llum no arribi a les llavors"
+     ],
+     "correcta": "Perquè qualsevol diferència en el resultat només es pugui deure a la llum",
+     "explicacio": "Si només canvia una variable, les diferències es poden atribuir a aquesta variable."
+    },
+    {
+     "n": 84,
+     "taula": {
+      "cap": [
+       "Distància a la làmpada",
+       "Bombolles per minut"
+      ],
+      "files": [
+       [
+        "10 cm",
+        "30"
+       ],
+       [
+        "20 cm",
+        "18"
+       ],
+       [
+        "40 cm",
+        "7"
+       ],
+       [
+        "Llum apagada",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons aquest experiment escolar amb una branca d'elodea (planta aquàtica), com més a prop de la llum és la planta, més oxigen desprèn.",
+     "correcta": true,
+     "explicacio": "Amb més llum la planta fa més fotosíntesi i desprèn més bombolles d'oxigen."
+    },
+    {
+     "n": 85,
+     "tipus": "test",
+     "enunciat": "Quina norma cal seguir en disseccionar una flor amb el bisturí?",
+     "opcions": [
+      "Tallar sobre una superfície ferma i en direcció contrària al cos",
+      "Tallar subjectant la flor amb la mà, a l'aire",
+      "Tastar les peces per saber si són dolces",
+      "Deixar el bisturí destapat a la taula per anar més de pressa"
+     ],
+     "correcta": "Tallar sobre una superfície ferma i en direcció contrària al cos",
+     "explicacio": "Tallar sobre la taula i lluny del cos evita talls a les mans."
+    },
+    {
+     "n": 86,
+     "tipus": "vf",
+     "enunciat": "Es poden tastar les baies d'una planta desconeguda del bosc si tenen colors vistosos.",
+     "correcta": false,
+     "explicacio": "Moltes baies vistoses són tòxiques: mai no s'ha de tastar una planta desconeguda."
+    }
+   ]
+  },
+  {
+   "nom": "Llegim dades",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Plat",
+       "Condicions",
+       "Llavors germinades (de 20)",
+       "Aspecte als 7 dies"
+      ],
+      "files": [
+       [
+        "A",
+        "Cotó humit, amb llum",
+        "18",
+        "Plançó verd, tija de 5 cm"
+       ],
+       [
+        "B",
+        "Cotó humit, a la foscor",
+        "19",
+        "Plançó groguenc, tija de 9 cm"
+       ],
+       [
+        "C",
+        "Cotó sec, amb llum",
+        "0",
+        "Llavors sense canvis"
+       ],
+       [
+        "D",
+        "Cotó sec, a la foscor",
+        "0",
+        "Llavors sense canvis"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "La taula mostra els resultats d'un experiment escolar de germinació de llavors de llentia. Quin percentatge de llavors van germinar al plat A?",
+     "respostes": [
+      "90"
+     ],
+     "explicacio": "18 de 20: 18 : 20 = 0,9, és a dir, el 90 %."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Plat",
+       "Condicions",
+       "Llavors germinades (de 20)",
+       "Aspecte als 7 dies"
+      ],
+      "files": [
+       [
+        "A",
+        "Cotó humit, amb llum",
+        "18",
+        "Plançó verd, tija de 5 cm"
+       ],
+       [
+        "B",
+        "Cotó humit, a la foscor",
+        "19",
+        "Plançó groguenc, tija de 9 cm"
+       ],
+       [
+        "C",
+        "Cotó sec, amb llum",
+        "0",
+        "Llavors sense canvis"
+       ],
+       [
+        "D",
+        "Cotó sec, a la foscor",
+        "0",
+        "Llavors sense canvis"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Experiment escolar amb llavors de llentia. Quina conclusió treus si compares els plats A i C?",
+     "opcions": [
+      "Les llavors necessiten aigua per germinar",
+      "Les llavors necessiten llum per germinar",
+      "La foscor impedeix germinar",
+      "El cotó fa germinar les llavors"
+     ],
+     "correcta": "Les llavors necessiten aigua per germinar",
+     "explicacio": "A i C només es diferencien per l'aigua: sense aigua no en germina cap."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Plat",
+       "Condicions",
+       "Llavors germinades (de 20)",
+       "Aspecte als 7 dies"
+      ],
+      "files": [
+       [
+        "A",
+        "Cotó humit, amb llum",
+        "18",
+        "Plançó verd, tija de 5 cm"
+       ],
+       [
+        "B",
+        "Cotó humit, a la foscor",
+        "19",
+        "Plançó groguenc, tija de 9 cm"
+       ],
+       [
+        "C",
+        "Cotó sec, amb llum",
+        "0",
+        "Llavors sense canvis"
+       ],
+       [
+        "D",
+        "Cotó sec, a la foscor",
+        "0",
+        "Llavors sense canvis"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "En aquest experiment escolar, comparant els plats A i B, es pot concloure que les llavors de llentia no necessiten llum per germinar.",
+     "correcta": true,
+     "explicacio": "A la foscor (B) en van germinar 19 de 20, gairebé com amb llum."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Plat",
+       "Condicions",
+       "Llavors germinades (de 20)",
+       "Aspecte als 7 dies"
+      ],
+      "files": [
+       [
+        "A",
+        "Cotó humit, amb llum",
+        "18",
+        "Plançó verd, tija de 5 cm"
+       ],
+       [
+        "B",
+        "Cotó humit, a la foscor",
+        "19",
+        "Plançó groguenc, tija de 9 cm"
+       ],
+       [
+        "C",
+        "Cotó sec, amb llum",
+        "0",
+        "Llavors sense canvis"
+       ],
+       [
+        "D",
+        "Cotó sec, a la foscor",
+        "0",
+        "Llavors sense canvis"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Experiment escolar amb llavors de llentia. Per què els plançons del plat B són groguencs?",
+     "opcions": [
+      "Perquè sense llum no fabriquen clorofil·la",
+      "Perquè tenen massa aigua",
+      "Perquè els han atacat fongs",
+      "Perquè són d'una altra espècie"
+     ],
+     "correcta": "Perquè sense llum no fabriquen clorofil·la",
+     "explicacio": "La clorofil·la verda es forma amb la llum; a la foscor el plançó queda groguenc."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Plat",
+       "Condicions",
+       "Llavors germinades (de 20)",
+       "Aspecte als 7 dies"
+      ],
+      "files": [
+       [
+        "A",
+        "Cotó humit, amb llum",
+        "18",
+        "Plançó verd, tija de 5 cm"
+       ],
+       [
+        "B",
+        "Cotó humit, a la foscor",
+        "19",
+        "Plançó groguenc, tija de 9 cm"
+       ],
+       [
+        "C",
+        "Cotó sec, amb llum",
+        "0",
+        "Llavors sense canvis"
+       ],
+       [
+        "D",
+        "Cotó sec, a la foscor",
+        "0",
+        "Llavors sense canvis"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Experiment escolar amb llavors de llentia. Quants centímetres més llarga és la tija dels plançons del plat B que la dels del plat A?",
+     "respostes": [
+      "4 cm"
+     ],
+     "explicacio": "9 cm − 5 cm = 4 cm: a la foscor les tiges s'allarguen buscant la llum."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Setmana",
+       "Alçada de la mongetera (cm)"
+      ],
+      "files": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "2"
+       ],
+       [
+        "2",
+        "6"
+       ],
+       [
+        "3",
+        "11"
+       ],
+       [
+        "4",
+        "17"
+       ],
+       [
+        "5",
+        "22"
+       ],
+       [
+        "6",
+        "24"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Dades d'un experiment escolar. Segons la taula, quants centímetres va créixer la mongetera entre la setmana 3 i la setmana 4?",
+     "respostes": [
+      "6"
+     ],
+     "explicacio": "17 cm − 11 cm = 6 cm."
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Setmana",
+       "Alçada de la mongetera (cm)"
+      ],
+      "files": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "2"
+       ],
+       [
+        "2",
+        "6"
+       ],
+       [
+        "3",
+        "11"
+       ],
+       [
+        "4",
+        "17"
+       ],
+       [
+        "5",
+        "22"
+       ],
+       [
+        "6",
+        "24"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Dades d'un experiment escolar. Entre quines setmanes va créixer més la mongetera?",
+     "opcions": [
+      "Entre la 3 i la 4",
+      "Entre la 0 i la 1",
+      "Entre la 5 i la 6",
+      "Entre la 1 i la 2"
+     ],
+     "correcta": "Entre la 3 i la 4",
+     "explicacio": "Cada setmana creix 2, 4, 5, 6, 5 i 2 cm: el màxim és 6 cm."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Setmana",
+       "Alçada de la mongetera (cm)"
+      ],
+      "files": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "2"
+       ],
+       [
+        "2",
+        "6"
+       ],
+       [
+        "3",
+        "11"
+       ],
+       [
+        "4",
+        "17"
+       ],
+       [
+        "5",
+        "22"
+       ],
+       [
+        "6",
+        "24"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Dades d'un experiment escolar. Quina va ser la mitjana de creixement de la mongetera per setmana durant les 6 setmanes (en cm)?",
+     "respostes": [
+      "4"
+     ],
+     "explicacio": "Va créixer 24 cm en 6 setmanes: 24 : 6 = 4 cm per setmana."
+    },
+    {
+     "n": 95,
+     "taula": {
+      "cap": [
+       "Setmana",
+       "Alçada de la mongetera (cm)"
+      ],
+      "files": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "2"
+       ],
+       [
+        "2",
+        "6"
+       ],
+       [
+        "3",
+        "11"
+       ],
+       [
+        "4",
+        "17"
+       ],
+       [
+        "5",
+        "22"
+       ],
+       [
+        "6",
+        "24"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula d'aquest experiment escolar, la mongetera creix la mateixa quantitat cada setmana.",
+     "correcta": false,
+     "explicacio": "Els augments són 2, 4, 5, 6, 5 i 2 cm: primer s'acceleren i després s'alenteixen."
+    },
+    {
+     "n": 96,
+     "taula": {
+      "cap": [
+       "Planta",
+       "Estomes al feix",
+       "Estomes al revers"
+      ],
+      "files": [
+       [
+        "Gerani",
+        "6",
+        "24"
+       ],
+       [
+        "Alzina",
+        "0",
+        "41"
+       ],
+       [
+        "Nenúfar",
+        "22",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "En una classe han comptat els estomes d'un tros de fulla de tres plantes al microscopi (dades de la taula). El nenúfar té les fulles surant sobre l'aigua. On té els estomes i per què?",
+     "opcions": [
+      "Al feix, perquè el revers toca l'aigua i no podria intercanviar gasos amb l'aire",
+      "Al revers, perquè així absorbeix l'aigua del llac",
+      "Al feix i al revers per igual, com totes les plantes",
+      "No en té, perquè les plantes aquàtiques no respiren"
+     ],
+     "correcta": "Al feix, perquè el revers toca l'aigua i no podria intercanviar gasos amb l'aire",
+     "explicacio": "Els gasos s'intercanvien amb l'aire, i només el feix del nenúfar toca l'aire."
+    },
+    {
+     "n": 97,
+     "taula": {
+      "cap": [
+       "Planta",
+       "Estomes al feix",
+       "Estomes al revers"
+      ],
+      "files": [
+       [
+        "Gerani",
+        "6",
+        "24"
+       ],
+       [
+        "Alzina",
+        "0",
+        "41"
+       ],
+       [
+        "Nenúfar",
+        "22",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Recompte d'estomes fet en una classe. Quin percentatge dels estomes comptats al gerani són al revers?",
+     "respostes": [
+      "80"
+     ],
+     "explicacio": "Total: 6 + 24 = 30 estomes; 24 : 30 = 0,8 = 80 %."
+    },
+    {
+     "n": 98,
+     "taula": {
+      "cap": [
+       "Planta",
+       "Estomes al feix",
+       "Estomes al revers"
+      ],
+      "files": [
+       [
+        "Gerani",
+        "6",
+        "24"
+       ],
+       [
+        "Alzina",
+        "0",
+        "41"
+       ],
+       [
+        "Nenúfar",
+        "22",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Recompte d'estomes fet en una classe. L'alzina viu en llocs de clima sec i té tots els estomes al revers. Quina explicació és més raonable?",
+     "opcions": [
+      "Al revers, a l'ombra i protegits pels pèls, els estomes perden menys aigua",
+      "Al revers hi toca més el sol i fan més fotosíntesi",
+      "Els insectes es mengen els estomes del feix",
+      "L'alzina no transpira mai"
+     ],
+     "correcta": "Al revers, a l'ombra i protegits pels pèls, els estomes perden menys aigua",
+     "explicacio": "Amagar els estomes al revers pelut redueix la transpiració en climes secs."
+    }
+   ]
+  },
+  {
+   "nom": "Mites sobre les plantes",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "Si empeltes una branca d'albercoquer en una prunera, tota la prunera es converteix en un albercoquer.",
+     "correcta": false,
+     "explicacio": "Només la branca empeltada fa albercocs; la resta de l'arbre continua sent prunera i fa prunes."
+    },
+    {
+     "n": 100,
+     "tipus": "passos",
+     "text": "Missatge viral: «INCREÏBLE! Al meu hort tinc una prunera que fa albercocs! Fa tres anys l'avi hi va posar una branca d'albercoquer i ara l'arbre ha canviat d'espècie. I si plantes un pinyol d'aquests albercocs, et sortirà una prunera que fa albercocs. Comparteix-ho abans que ho esborrin!»",
+     "items": [
+      {
+       "enunciat": "Què va fer realment l'avi?",
+       "opcions": [
+        "Un empelt: va unir una branca d'albercoquer a la prunera",
+        "Va regar la prunera amb suc d'albercoc",
+        "Va sembrar un pinyol d'albercoc dins del tronc",
+        "Va canviar la terra de la prunera"
+       ],
+       "correcta": "Un empelt: va unir una branca d'albercoquer a la prunera",
+       "explicacio": "Posar una branca d'una planta sobre una altra perquè hi creixi és fer un empelt.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Si plantes el pinyol d'un d'aquests albercocs, què és més probable que en surti?",
+       "opcions": [
+        "Un albercoquer",
+        "Una prunera que fa albercocs",
+        "Una prunera normal",
+        "Un arbre que fa prunes i albercocs barrejats"
+       ],
+       "correcta": "Un albercoquer",
+       "explicacio": "El pinyol es forma en una flor de la branca empeltada, que és d'albercoquer.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina afirmació del missatge és falsa?",
+       "opcions": [
+        "L'arbre ha canviat d'espècie",
+        "L'avi hi va posar una branca d'albercoquer",
+        "La branca fa albercocs",
+        "L'empelt es va fer fa tres anys"
+       ],
+       "correcta": "L'arbre ha canviat d'espècie",
+       "explicacio": "La prunera continua sent prunera; només la branca empeltada és albercoquer.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin senyal del missatge t'hauria de fer desconfiar?",
+       "opcions": [
+        "Demana compartir-lo de pressa i no dona cap prova ni font",
+        "Parla d'un avi",
+        "Esmenta un hort",
+        "Diu de quina fruita es tracta"
+       ],
+       "correcta": "Demana compartir-lo de pressa i no dona cap prova ni font",
+       "explicacio": "Les presses i la manca de proves són típiques dels missatges enganyosos.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 101,
+     "tipus": "vf",
+     "enunciat": "Les plantes s'alimenten de la terra: la major part de la seva massa surt del sòl.",
+     "correcta": false,
+     "explicacio": "La major part de la massa ve del CO₂ de l'aire i de l'aigua, per la fotosíntesi."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Al segle XVII, Jan Baptist van Helmont va plantar un salze petit en un test. Cinc anys després, l'arbre havia guanyat uns 74 kg i la terra només havia perdut uns 60 g. Què demostra?",
+     "opcions": [
+      "Que la planta no creix menjant-se la terra",
+      "Que el salze s'alimentava de terra",
+      "Que la terra seca pesa més",
+      "Que els arbres no poden créixer en testos"
+     ],
+     "correcta": "Que la planta no creix menjant-se la terra",
+     "explicacio": "Si mengés terra, el test hauria perdut molts quilos; la massa ve de l'aire i l'aigua."
+    },
+    {
+     "n": 103,
+     "tipus": "vf",
+     "enunciat": "Parlar a les plantes cada dia les fa créixer molt més.",
+     "correcta": false,
+     "explicacio": "No hi ha experiments controlats i repetits que ho demostrin; calen proves, no anècdotes."
+    },
+    {
+     "n": 104,
+     "tipus": "test",
+     "enunciat": "Com s'hauria de comprovar si parlar a les plantes les fa créixer més?",
+     "opcions": [
+      "Amb molts tests iguals, la meitat amb veu i la meitat sense, mesurant-ne el creixement",
+      "Preguntant a gent que té plantes si ho nota",
+      "Parlant a una sola planta i mirant si és bonica",
+      "Buscant un vídeo amb molts m'agrada"
+     ],
+     "correcta": "Amb molts tests iguals, la meitat amb veu i la meitat sense, mesurant-ne el creixement",
+     "explicacio": "Un experiment controlat compara grups iguals que només es diferencien en una variable."
+    },
+    {
+     "n": 105,
+     "tipus": "vf",
+     "enunciat": "És perillós dormir amb una planta a l'habitació perquè de nit et pren l'oxigen.",
+     "correcta": false,
+     "explicacio": "De nit respira, però consumeix moltíssim menys oxigen que una persona."
+    },
+    {
+     "n": 106,
+     "tipus": "vf",
+     "enunciat": "Tot l'oxigen que respirem el produeixen els arbres de la selva amazònica.",
+     "correcta": false,
+     "explicacio": "Aproximadament la meitat el fa el fitoplàncton marí (algues i bacteris); la resta, plantes terrestres."
+    },
+    {
+     "n": 107,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes fonts és més fiable per saber si un remei fet amb plantes funciona?",
+     "opcions": [
+      "Un estudi científic revisat per altres experts",
+      "Un vídeo d'un influencer",
+      "Un anunci de la marca que el ven",
+      "El comentari d'un veí"
+     ],
+     "correcta": "Un estudi científic revisat per altres experts",
+     "explicacio": "Els estudis revisats per experts es basen en experiments i proves comprovables."
+    },
+    {
+     "n": 108,
+     "tipus": "vf",
+     "enunciat": "Una planta, pel fet de ser natural, és sempre segura i no pot fer mal.",
+     "correcta": false,
+     "explicacio": "Moltes plantes són tòxiques, com la cicuta o el baladre: natural no vol dir innocu."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per resoldre",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 109,
+     "tipus": "passos",
+     "text": "La Júlia té una planta en un racó fosc del pis. Les fulles s'han tornat grogues i la tija ha crescut llarga i prima, inclinada cap a la finestra.",
+     "items": [
+      {
+       "enunciat": "Per què la tija s'inclina cap a la finestra?",
+       "opcions": [
+        "Per fototropisme positiu",
+        "Per gravitropisme",
+        "Per una nàstia"
+       ],
+       "correcta": "Per fototropisme positiu",
+       "explicacio": "La tija creix cap a la llum que entra per la finestra.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què les fulles es tornen grogues?",
+       "opcions": [
+        "Perquè amb poca llum fa menys clorofil·la i menys fotosíntesi",
+        "Perquè té massa llum",
+        "Perquè absorbeix massa sals minerals"
+       ],
+       "correcta": "Perquè amb poca llum fa menys clorofil·la i menys fotosíntesi",
+       "explicacio": "Sense prou llum, la planta perd clorofil·la i no fabrica prou aliment.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què li recomanaries?",
+       "opcions": [
+        "Posar-la a prop de la finestra i girar-la de tant en tant",
+        "Regar-la el doble",
+        "Posar-hi més terra",
+        "Tapar-la amb una bossa de plàstic"
+       ],
+       "correcta": "Posar-la a prop de la finestra i girar-la de tant en tant",
+       "explicacio": "Amb més llum farà fotosíntesi; girar-la fa que creixi recta.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 110,
+     "tipus": "oberta",
+     "enunciat": "Suposem que un roure absorbeix 200 litres d'aigua en un dia d'estiu i que el 95 % la perd per transpiració. Quants litres transpira aquell dia?",
+     "respostes": [
+      "190"
+     ],
+     "explicacio": "200 · 0,95 = 190 litres; només uns 10 litres es queden a la planta."
+    },
+    {
+     "n": 111,
+     "tipus": "passos",
+     "text": "En una finca hi ha 50 pomeres i cadascuna dona 40 kg de pomes. Suposem que, si desapareixen els insectes pol·linitzadors, la collita baixa un 60 %.",
+     "items": [
+      {
+       "enunciat": "Quants quilos de pomes es cullen amb pol·linitzadors?",
+       "respostes": [
+        "2000",
+        "2.000",
+        "2,000"
+       ],
+       "explicacio": "50 pomeres · 40 kg = 2.000 kg.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants quilos es perdrien sense pol·linitzadors?",
+       "respostes": [
+        "1200",
+        "1.200",
+        "1,200"
+       ],
+       "explicacio": "El 60 % de 2.000 kg: 2.000 · 0,6 = 1.200 kg.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Per què baixa la collita?",
+       "opcions": [
+        "Perquè moltes flors no reben pol·len i no es formen fruits",
+        "Perquè els insectes regaven els arbres",
+        "Perquè els insectes feien la fotosíntesi de les fulles"
+       ],
+       "correcta": "Perquè moltes flors no reben pol·len i no es formen fruits",
+       "explicacio": "Sense pol·linització no hi ha fecundació i l'ovari no es fa fruit.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 112,
+     "tipus": "test",
+     "enunciat": "En una roca humida i ombrívola, la Carla troba una planta petita i verda que forma una catifa tova. No té flors ni arrels veritables. Què és, probablement?",
+     "opcions": [
+      "Una molsa",
+      "Una falguera",
+      "Una gimnosperma",
+      "Una monocotiledònia"
+     ],
+     "correcta": "Una molsa",
+     "explicacio": "Petita, sense arrels veritables ni flors i en un lloc humit: és una molsa."
+    },
+    {
+     "n": 113,
+     "tipus": "test",
+     "enunciat": "Un arbre té fulles en forma d'agulla, fa pinyes i és verd tot l'any. Quina afirmació és certa?",
+     "opcions": [
+      "És una gimnosperma i les seves llavors no són dins d'un fruit",
+      "És una angiosperma perquè fa pinyes",
+      "És una falguera perquè té fulles primes",
+      "És de fulla caduca perquè té agulles"
+     ],
+     "correcta": "És una gimnosperma i les seves llavors no són dins d'un fruit",
+     "explicacio": "Agulles i pinyes amb llavors nues són trets de les gimnospermes, com el pi."
+    },
+    {
+     "n": 114,
+     "tipus": "oberta",
+     "enunciat": "Una espiga de blat té 40 grans. Si es sembren tots i cada gra fa una planta amb 2 espigues de 40 grans, quants grans s'obtenen?",
+     "respostes": [
+      "3200"
+     ],
+     "explicacio": "40 plantes · 2 espigues = 80 espigues; 80 · 40 = 3.200 grans."
+    },
+    {
+     "n": 115,
+     "tipus": "test",
+     "enunciat": "En Marc rega cada dia el seu cactus amb molta aigua i se li podreixen les arrels. Per què?",
+     "opcions": [
+      "L'excés d'aigua deixa les arrels sense oxigen i afavoreix els fongs",
+      "Els cactus no tenen arrels",
+      "L'aigua dissol la clorofil·la de les arrels",
+      "Les arrels fan massa fotosíntesi i es cremen"
+     ],
+     "correcta": "L'excés d'aigua deixa les arrels sense oxigen i afavoreix els fongs",
+     "explicacio": "Les arrels respiren: en un sòl inundat els falta oxigen i es podreixen."
+    },
+    {
+     "n": 116,
+     "tipus": "vf",
+     "enunciat": "Si arrenquem un anell sencer d'escorça al voltant del tronc d'un arbre, l'arbre acaba morint.",
+     "correcta": true,
+     "explicacio": "Es talla el floema: la saba elaborada no arriba a les arrels i moren sense aliment."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: el món vegetal",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 117,
+     "tipus": "test",
+     "enunciat": "Quin és el camí del carboni des del CO₂ de l'aire fins a la fusta d'un arbre?",
+     "opcions": [
+      "Estomes → fotosíntesi als cloroplasts → glucosa a la saba elaborada → cel·lulosa de la fusta",
+      "Arrel → saba bruta → cloroplasts → oxigen de la fusta",
+      "Estomes → respiració als mitocondris → saba bruta → fusta",
+      "Sòl → xilema → floema → cel·lulosa de les arrels"
+     ],
+     "correcta": "Estomes → fotosíntesi als cloroplasts → glucosa a la saba elaborada → cel·lulosa de la fusta",
+     "explicacio": "El CO₂ entra pels estomes i amb la fotosíntesi es fa glucosa, que forma la cel·lulosa."
+    },
+    {
+     "n": 118,
+     "tipus": "vf",
+     "enunciat": "Una falguera i un pi tenen vasos conductors, però només el pi fa llavors.",
+     "correcta": true,
+     "explicacio": "Totes dues tenen vasos; la falguera es reprodueix per espores i el pi, per llavors."
+    },
+    {
+     "n": 119,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els cotilèdons tenen reserves que alimenten l'embrió fins que la plàntula fa la respiració",
+     "mal": "respiració",
+     "bona": "fotosíntesi",
+     "explicacio": "Quan té fulles verdes, la plàntula ja fabrica el seu aliment per fotosíntesi."
+    },
+    {
+     "n": 120,
+     "tipus": "passos",
+     "text": "Suposem que en un hivernacle amb llum artificial, cada tomaquera fa 2 kg de tomàquets amb 8 hores de llum al dia, i 3 kg amb 12 hores de llum. Tota la resta es manté igual.",
+     "items": [
+      {
+       "enunciat": "Quina és la variable que ha canviat el pagès?",
+       "opcions": [
+        "Les hores de llum",
+        "La quantitat d'aigua",
+        "El tipus de tomaquera"
+       ],
+       "correcta": "Les hores de llum",
+       "explicacio": "Totes les condicions són iguals excepte les hores de llum.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "En quin percentatge augmenta la collita per planta?",
+       "respostes": [
+        "50",
+        "50 %",
+        "50%"
+       ],
+       "explicacio": "Passa de 2 a 3 kg: 1 kg més sobre 2 kg és un 50 %.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quina n'és l'explicació científica?",
+       "opcions": [
+        "Amb més llum, més fotosíntesi i més glucosa per fer fruits",
+        "La llum escalfa els tomàquets i els infla d'aigua",
+        "La llum fa que les arrels absorbeixin terra"
+       ],
+       "correcta": "Amb més llum, més fotosíntesi i més glucosa per fer fruits",
+       "explicacio": "La llum és l'energia de la fotosíntesi, que fabrica la matèria dels fruits.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 121,
+     "tipus": "classificar",
+     "enunciat": "On té lloc principalment?",
+     "grups": [
+      {
+       "nom": "Arrel",
+       "items": [
+        "Absorció d'aigua i sals",
+        "Pèls absorbents"
+       ]
+      },
+      {
+       "nom": "Fulla",
+       "items": [
+        "Fotosíntesi",
+        "Estomes"
+       ]
+      },
+      {
+       "nom": "Flor",
+       "items": [
+        "Formació del pol·len",
+        "Pol·linització",
+        "Ovari amb òvuls"
+       ]
+      }
+     ],
+     "explicacio": "L'arrel absorbeix, la fulla fabrica l'aliment i la flor s'encarrega de la reproducció."
+    },
+    {
+     "n": 122,
+     "tipus": "test",
+     "enunciat": "Fa molta calor i l'aire és molt sec, i una planta manté els estomes tancats durant hores. Quina conseqüència té?",
+     "opcions": [
+      "Perd menys aigua, però també hi entra menys CO₂ i fa menys fotosíntesi",
+      "Perd més aigua i fa més fotosíntesi",
+      "Fa més fotosíntesi perquè conserva l'oxigen",
+      "Deixa de tenir saba bruta per sempre"
+     ],
+     "correcta": "Perd menys aigua, però també hi entra menys CO₂ i fa menys fotosíntesi",
+     "explicacio": "Pels estomes surt l'aigua i entra el CO₂: tancar-los estalvia aigua però frena la fotosíntesi."
+    },
+    {
+     "n": 123,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el teixit conductor que porta la saba elaborada per tota la planta?",
+     "respostes": [
+      "floema"
+     ],
+     "explicacio": "El floema transporta la saba elaborada, rica en sucres, des de les fulles."
+    },
+    {
+     "n": 124,
+     "taula": {
+      "cap": [
+       "Planta",
+       "Cotilèdons",
+       "Nervació",
+       "Pètals"
+      ],
+      "files": [
+       [
+        "X",
+        "1",
+        "Paral·lela",
+        "6"
+       ],
+       [
+        "Y",
+        "2",
+        "Reticulada",
+        "5"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, la planta X és una monocotiledònia, com el lliri.",
+     "correcta": true,
+     "explicacio": "Un cotilèdon, nervació paral·lela i peces de tres en tres són trets de monocotiledònia."
+    },
+    {
+     "n": 125,
+     "tipus": "test",
+     "enunciat": "Un amic diu: «Les plantes fan oxigen, així que no respiren». Què li respons?",
+     "opcions": [
+      "Totes les cèl·lules vives respiren",
+      "de dia la planta fa més oxigen del que gasta",
+      "Té raó: les plantes només fan fotosíntesi",
+      "Les plantes només respiren quan estan malaltes",
+      "Les plantes respiren diòxid de carboni i no gasten oxigen"
+     ],
+     "correcta": "de dia la planta fa més oxigen del que gasta",
+     "explicacio": "Les plantes respiren sempre; de dia la fotosíntesi supera la respiració."
+    },
+    {
+     "n": 126,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests moviments és una nàstia i no un tropisme?",
+     "opcions": [
+      "Les flors de la margarideta s'obren de dia i es tanquen de nit",
+      "La tija d'un gira-sol jove s'inclina cap a la llum",
+      "L'arrel creix cap avall",
+      "Una arrel creix cap a una zona humida del sòl"
+     ],
+     "correcta": "Les flors de la margarideta s'obren de dia i es tanquen de nit",
+     "explicacio": "Obrir-se i tancar-se no s'orienta segons la direcció de l'estímul: és una nàstia."
+    }
+   ]
+  }
+ ]
+}

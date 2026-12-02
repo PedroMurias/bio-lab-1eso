@@ -1,0 +1,2228 @@
+{
+ "unitat": 5,
+ "titol": "Moneres, protoctists i fongs",
+ "estacions": [
+  {
+   "nom": "Què són els microorganismes",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Què és un microorganisme?",
+     "opcions": [
+      "Un ésser viu tan petit que només es pot veure amb microscopi",
+      "Qualsevol animal petit, com una formiga",
+      "Una partícula de pols que sura a l'aire"
+     ],
+     "correcta": "Un ésser viu tan petit que només es pot veure amb microscopi",
+     "explicacio": "Micro- vol dir «petit»: sense microscopi no els podem veure."
+    },
+    {
+     "n": 2,
+     "tipus": "vf",
+     "enunciat": "Els microorganismes només viuen en llocs bruts i sempre són perjudicials.",
+     "correcta": false,
+     "explicacio": "Viuen a tot arreu, fins i tot dins nostre, i molts són beneficiosos."
+    },
+    {
+     "n": 3,
+     "tipus": "test",
+     "enunciat": "En quants regnes classifiquem els éssers vius?",
+     "opcions": [
+      "Cinc: moneres, protoctists, fongs, plantes i animals",
+      "Tres: animals, plantes i fongs",
+      "Quatre: bacteris, virus, plantes i animals"
+     ],
+     "correcta": "Cinc: moneres, protoctists, fongs, plantes i animals",
+     "explicacio": "La classificació en cinc regnes es basa en el tipus de cèl·lula i la nutrició."
+    },
+    {
+     "n": 4,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el regne que agrupa els bacteris? Escriu només el nom del regne.",
+     "respostes": [
+      "moneres",
+      "monera"
+     ],
+     "explicacio": "Les moneres són els éssers procariotes: els bacteris, inclosos els cianobacteris."
+    },
+    {
+     "n": 5,
+     "tipus": "test",
+     "enunciat": "Per què diem que els bacteris són procariotes?",
+     "opcions": [
+      "Perquè les seves cèl·lules no tenen nucli",
+      "Perquè són pluricel·lulars",
+      "Perquè fan la fotosíntesi",
+      "Perquè no tenen material genètic"
+     ],
+     "correcta": "Perquè les seves cèl·lules no tenen nucli",
+     "explicacio": "En els procariotes, l'ADN és lliure al citoplasma, sense membrana nuclear."
+    },
+    {
+     "n": 6,
+     "tipus": "completa",
+     "enunciat": "Els virus ___ són cèl·lules i, per reproduir-se, necessiten entrar dins d'una ___ viva.",
+     "respostes": [
+      "no",
+      "cèl·lula"
+     ],
+     "distractors": [
+      "sempre",
+      "roca"
+     ],
+     "explicacio": "Els virus no són cèl·lules: fora d'una cèl·lula viva no es poden multiplicar."
+    },
+    {
+     "n": 7,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Bacteri",
+       "Moneres"
+      ],
+      [
+       "Ameba",
+       "Protoctists"
+      ],
+      [
+       "Llevat",
+       "Fongs"
+      ],
+      [
+       "Virus de la grip",
+       "Cap regne: no és una cèl·lula"
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests és un benefici dels microorganismes per a la natura?",
+     "opcions": [
+      "Descomponen les restes d'éssers vius i reciclen la matèria",
+      "Provoquen la grip, la tuberculosi i la malària",
+      "Fan que els aliments es floreixin i es facin malbé"
+     ],
+     "correcta": "Descomponen les restes d'éssers vius i reciclen la matèria",
+     "explicacio": "Els descomponedors retornen la matèria al sòl perquè les plantes la tornin a aprofitar."
+    },
+    {
+     "n": 9,
+     "tipus": "vf",
+     "enunciat": "Els fongs fan la fotosíntesi, com les plantes.",
+     "correcta": false,
+     "explicacio": "Els fongs no tenen clorofil·la: són heteròtrofs i s'alimenten per absorció."
+    },
+    {
+     "n": 10,
+     "tipus": "test",
+     "enunciat": "Quin instrument necessites per veure un bacteri?",
+     "opcions": [
+      "Un microscopi",
+      "Una lupa de mà",
+      "Uns prismàtics",
+      "Un telescopi"
+     ],
+     "correcta": "Un microscopi",
+     "explicacio": "Un bacteri mesura poques micres: només el microscopi l'augmenta prou."
+    },
+    {
+     "n": 11,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el fong unicel·lular que fa pujar la massa del pa?",
+     "respostes": [
+      "llevat",
+      "llevats"
+     ],
+     "explicacio": "El llevat fermenta els sucres i allibera diòxid de carboni, que infla la massa."
+    },
+    {
+     "n": 12,
+     "tipus": "test",
+     "enunciat": "On podem trobar microorganismes?",
+     "opcions": [
+      "A l'aire, a l'aigua, al sòl i dins del nostre cos",
+      "Només a l'aigua dels tolls i les basses",
+      "Només als hospitals i als aliments podrits"
+     ],
+     "correcta": "A l'aire, a l'aigua, al sòl i dins del nostre cos",
+     "explicacio": "Els microorganismes colonitzen gairebé tots els ambients de la Terra, també el nostre cos."
+    }
+   ]
+  },
+  {
+   "nom": "Bacteris, virus i antibiòtics",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 13,
+     "tipus": "passos",
+     "text": "L'any 1928, el metge escocès Alexander Fleming estudiava bacteris al seu laboratori de Londres. Abans de marxar de vacances, va deixar unes plaques amb colònies de bacteris sobre la taula. Quan va tornar, va veure que en una placa hi havia crescut una floridura i que, al seu voltant, els bacteris havien desaparegut. En lloc de llençar-la, es va preguntar què havia passat. Va descobrir que aquell fong, del gènere Penicillium, fabricava una substància que matava molts bacteris i la va anomenar penicil·lina. Durant uns quants anys va ser molt difícil obtenir-ne en quantitat, però als anys quaranta altres científics van aconseguir produir-la a gran escala, i ha salvat milions de vides. Avui sabem que els antibiòtics són eficaços contra els bacteris, però no contra els virus. A més, si se'n fa un mal ús, alguns bacteris es tornen resistents i els medicaments deixen de funcionar.",
+     "items": [
+      {
+       "enunciat": "Què va observar Fleming en tornar de vacances?",
+       "opcions": [
+        "Que al voltant d'una floridura els bacteris havien desaparegut",
+        "Que els bacteris s'havien multiplicat per tota la placa",
+        "Que la floridura s'havia menjat les plaques de vidre"
+       ],
+       "correcta": "Que al voltant d'una floridura els bacteris havien desaparegut",
+       "explicacio": "El text diu: «al seu voltant, els bacteris havien desaparegut».",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin tipus d'ésser viu és el Penicillium?",
+       "opcions": [
+        "Un fong",
+        "Un bacteri",
+        "Un protozou"
+       ],
+       "correcta": "Un fong",
+       "explicacio": "El text diu que la floridura era un fong del gènere Penicillium.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què l'actitud de Fleming és un bon exemple de mètode científic?",
+       "opcions": [
+        "Va observar un fet inesperat i s'hi va fer preguntes",
+        "Va seguir exactament les instruccions d'un llibre",
+        "Va llençar la placa contaminada per repetir l'experiment"
+       ],
+       "correcta": "Va observar un fet inesperat i s'hi va fer preguntes",
+       "explicacio": "La ciència comença amb l'observació i les preguntes: «es va preguntar què havia passat».",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Segons el text, què pot passar si es fa mal ús dels antibiòtics?",
+       "opcions": [
+        "Que alguns bacteris es tornin resistents",
+        "Que els virus es facin més petits",
+        "Que la penicil·lina es converteixi en un fong"
+       ],
+       "correcta": "Que alguns bacteris es tornin resistents",
+       "explicacio": "El text diu: «alguns bacteris es tornen resistents i els medicaments deixen de funcionar».",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 14,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes estructures NO té un bacteri?",
+     "opcions": [
+      "Nucli",
+      "Paret cel·lular",
+      "Membrana plasmàtica",
+      "Citoplasma"
+     ],
+     "correcta": "Nucli",
+     "explicacio": "Els bacteris són procariotes: el seu ADN no està envoltat per cap membrana nuclear."
+    },
+    {
+     "n": 15,
+     "tipus": "oberta",
+     "enunciat": "Com es diu l'estructura llarga, en forma de fuet, que alguns bacteris fan servir per desplaçar-se?",
+     "respostes": [
+      "flagel",
+      "flagels"
+     ],
+     "explicacio": "El flagel gira com una hèlix i empeny el bacteri dins del líquid."
+    },
+    {
+     "n": 16,
+     "tipus": "vf",
+     "enunciat": "En general, els virus són molt més petits que els bacteris.",
+     "correcta": true,
+     "explicacio": "La majoria de virus mesuren desenes o centenars de nanòmetres; els bacteris, unes quantes micres."
+    },
+    {
+     "n": 17,
+     "tipus": "vf",
+     "enunciat": "Els antibiòtics serveixen per curar malalties causades per virus, com el refredat.",
+     "correcta": false,
+     "explicacio": "Els antibiòtics ataquen estructures dels bacteris que els virus no tenen."
+    },
+    {
+     "n": 18,
+     "tipus": "test",
+     "enunciat": "Quins bacteris fan la fotosíntesi?",
+     "opcions": [
+      "Els cianobacteris",
+      "Els bacils de la tuberculosi",
+      "Els bacteris del iogurt"
+     ],
+     "correcta": "Els cianobacteris",
+     "explicacio": "Els cianobacteris tenen clorofil·la i alliberen oxigen, com les plantes."
+    },
+    {
+     "n": 19,
+     "tipus": "completa",
+     "enunciat": "La ___ intestinal (abans en dèiem «flora intestinal») és el conjunt de bacteris del nostre intestí; ens ajuda a digerir part de la fibra i fabrica algunes ___, com la K.",
+     "respostes": [
+      "microbiota",
+      "vitamines"
+     ],
+     "distractors": [
+      "miceli",
+      "hormones"
+     ],
+     "explicacio": "Els bacteris intestinals descomponen part de la fibra i fabriquen algunes vitamines, com la K."
+    },
+    {
+     "n": 20,
+     "tipus": "test",
+     "enunciat": "Per què un virus necessita una cèl·lula?",
+     "opcions": [
+      "Perquè no té els mecanismes per fabricar còpies de si mateix",
+      "Perquè necessita la llum de la cèl·lula per fer la fotosíntesi",
+      "Perquè es menja el citoplasma per créixer"
+     ],
+     "correcta": "Perquè no té els mecanismes per fabricar còpies de si mateix",
+     "explicacio": "El virus només porta material genètic i una coberta; la cèl·lula fa la feina."
+    },
+    {
+     "n": 21,
+     "tipus": "vf",
+     "enunciat": "La majoria de bacteris són inofensius o beneficiosos per a les persones.",
+     "correcta": true,
+     "explicacio": "Només una petita part dels bacteris són patògens; molts són imprescindibles per a la vida."
+    }
+   ]
+  },
+  {
+   "nom": "Fongs, algues i ecosistemes",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "Per què els fongs no es classifiquen com a plantes?",
+     "opcions": [
+      "Perquè són heteròtrofs, no tenen clorofil·la i la seva paret és de quitina",
+      "Perquè no tenen cèl·lules",
+      "Perquè són procariotes"
+     ],
+     "correcta": "Perquè són heteròtrofs, no tenen clorofil·la i la seva paret és de quitina",
+     "explicacio": "Les plantes fan la fotosíntesi i tenen paret de cel·lulosa; els fongs, no."
+    },
+    {
+     "n": 23,
+     "tipus": "oberta",
+     "enunciat": "Quina substància forma la paret cel·lular dels fongs (la mateixa que trobem a l'esquelet extern dels insectes)?",
+     "respostes": [
+      "quitina"
+     ],
+     "explicacio": "La quitina és un material resistent present als fongs i als artròpodes."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "Un liquen és una associació entre un fong i una alga (o un cianobacteri) en què tots dos hi surten guanyant.",
+     "correcta": true,
+     "explicacio": "L'alga fa la fotosíntesi i el fong li dona protecció i aigua: és una simbiosi."
+    },
+    {
+     "n": 25,
+     "tipus": "test",
+     "enunciat": "El fong que causa el peu d'atleta viu sobre la pell d'una persona i la perjudica. De quin tipus és?",
+     "opcions": [
+      "Paràsit",
+      "Sapròfit",
+      "Simbiòtic"
+     ],
+     "correcta": "Paràsit",
+     "explicacio": "Un paràsit viu a costa d'un altre ésser viu i li fa mal."
+    },
+    {
+     "n": 26,
+     "tipus": "test",
+     "enunciat": "A quin grup d'algues pertanyen les laminàries, unes algues grans de les costes atlàntiques?",
+     "opcions": [
+      "Algues brunes",
+      "Algues verdes",
+      "Algues vermelles"
+     ],
+     "correcta": "Algues brunes",
+     "explicacio": "Les laminàries són algues brunes pluricel·lulars que poden fer diversos metres."
+    },
+    {
+     "n": 27,
+     "tipus": "completa",
+     "enunciat": "Els fongs ___ descomponen la matèria morta; els ___ viuen a costa d'un altre ésser viu i el perjudiquen; els ___ s'associen amb un altre ésser i tots dos en surten beneficiats.",
+     "respostes": [
+      "sapròfits",
+      "paràsits",
+      "simbiòtics"
+     ],
+     "distractors": [
+      "autòtrofs"
+     ],
+     "explicacio": "Són els tres tipus de nutrició dels fongs segons la seva relació amb altres éssers."
+    },
+    {
+     "n": 28,
+     "tipus": "test",
+     "enunciat": "Què passaria en un bosc si desapareguessin tots els fongs i bacteris descomponedors?",
+     "opcions": [
+      "Les restes d'éssers vius s'acumularien i el sòl perdria nutrients",
+      "Les plantes creixerien més perquè tindrien menys competència",
+      "No passaria res, perquè els animals ja s'encarreguen de les restes"
+     ],
+     "correcta": "Les restes d'éssers vius s'acumularien i el sòl perdria nutrients",
+     "explicacio": "Sense descomponedors, la matèria no es recicla i les plantes no tenen sals minerals."
+    },
+    {
+     "n": 29,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el procés pel qual el llevat transforma els sucres en alcohol i diòxid de carboni?",
+     "respostes": [
+      "fermentació",
+      "fermentació alcohòlica"
+     ],
+     "explicacio": "És la fermentació alcohòlica, la base del pa, el vi i la cervesa."
+    },
+    {
+     "n": 30,
+     "tipus": "test",
+     "enunciat": "Per què les algues són tan importants per a la vida a la Terra?",
+     "opcions": [
+      "Perquè fan la fotosíntesi i produeixen una gran part de l'oxigen",
+      "Perquè descomponen els cadàvers dels peixos",
+      "Perquè absorbeixen tot el nitrogen de l'aire"
+     ],
+     "correcta": "Perquè fan la fotosíntesi i produeixen una gran part de l'oxigen",
+     "explicacio": "Les algues del plàncton marí produeixen una part molt important de l'oxigen del planeta."
+    },
+    {
+     "n": 31,
+     "tipus": "vf",
+     "enunciat": "Els protozous són animals molt petits.",
+     "correcta": false,
+     "explicacio": "Són protoctists unicel·lulars; els animals són pluricel·lulars i formen teixits."
+    },
+    {
+     "n": 32,
+     "tipus": "test",
+     "enunciat": "Un bacteri i un llevat són tots dos unicel·lulars. Quina diferència hi ha entre ells?",
+     "opcions": [
+      "El bacteri és procariota i el llevat és eucariota",
+      "El bacteri té nucli i el llevat no",
+      "El llevat és un virus i el bacteri no"
+     ],
+     "correcta": "El bacteri és procariota i el llevat és eucariota",
+     "explicacio": "El llevat és un fong: les seves cèl·lules tenen nucli; les del bacteri, no."
+    },
+    {
+     "n": 33,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Pa",
+       "Llevat"
+      ],
+      [
+       "Iogurt",
+       "Bacteris làctics"
+      ],
+      [
+       "Penicil·lina",
+       "Floridura Penicillium"
+      ],
+      [
+       "Depuradora d'aigües",
+       "Bacteris descomponedors"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Paraules del món microscòpic",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 34,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "micro-",
+       "petit"
+      ],
+      [
+       "pato-",
+       "malaltia"
+      ],
+      [
+       "anti-",
+       "contra"
+      ],
+      [
+       "hetero-",
+       "un altre, diferent"
+      ]
+     ]
+    },
+    {
+     "n": 35,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Hifa",
+       "Filament que forma el cos d'un fong"
+      ],
+      [
+       "Espora",
+       "Cèl·lula reproductora que origina un nou individu"
+      ],
+      [
+       "Pseudòpode",
+       "Prolongació del citoplasma que fa servir l'ameba"
+      ],
+      [
+       "Cili",
+       "Pèl curt que fa moure alguns protozous"
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena un microorganisme que causa malalties? (pato- + -gen)",
+     "respostes": [
+      "patogen",
+      "patògens"
+     ],
+     "explicacio": "Pato- (malaltia) + -gen (que genera): un microorganisme que provoca malalties."
+    },
+    {
+     "n": 37,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un fong és sapròfit?",
+     "opcions": [
+      "Que s'alimenta de matèria orgànica morta o en descomposició",
+      "Que viu dins d'un altre ésser viu i el perjudica",
+      "Que fabrica el seu propi aliment amb la llum"
+     ],
+     "correcta": "Que s'alimenta de matèria orgànica morta o en descomposició",
+     "explicacio": "Sapro- vol dir «podrit»: els sapròfits descomponen restes d'éssers vius."
+    },
+    {
+     "n": 38,
+     "tipus": "completa",
+     "enunciat": "Els bacteris són ___ perquè no tenen nucli; les cèl·lules dels fongs són ___ perquè sí que en tenen.",
+     "respostes": [
+      "procariotes",
+      "eucariotes"
+     ],
+     "distractors": [
+      "pluricel·lulars",
+      "autòtrofes"
+     ],
+     "explicacio": "Pro- (abans) i eu- (veritable) + carió (nucli): sense nucli o amb nucli veritable."
+    },
+    {
+     "n": 39,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena una substància, com la penicil·lina, que mata els bacteris o n'atura el creixement?",
+     "respostes": [
+      "antibiòtic",
+      "antibiòtics"
+     ],
+     "explicacio": "Anti- (contra) + bio- (vida): actua contra els bacteris."
+    },
+    {
+     "n": 40,
+     "tipus": "test",
+     "enunciat": "Què és un bactericida?",
+     "opcions": [
+      "Una substància que mata bacteris",
+      "Un bacteri que viu en aigües calentes",
+      "Un aparell per comptar bacteris"
+     ],
+     "correcta": "Una substància que mata bacteris",
+     "explicacio": "El sufix -cida vol dir «que mata», com en insecticida o fungicida."
+    },
+    {
+     "n": 41,
+     "tipus": "test",
+     "enunciat": "Què és un microorganisme extremòfil?",
+     "opcions": [
+      "Un microorganisme que viu en condicions extremes de calor, acidesa o sal",
+      "Un animal que viu als extrems dels continents",
+      "Un bacteri que mor amb qualsevol canvi de temperatura"
+     ],
+     "correcta": "Un microorganisme que viu en condicions extremes de calor, acidesa o sal",
+     "explicacio": "El sufix -fil vol dir «que estima»: estima els ambients extrems."
+    },
+    {
+     "n": 42,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Coc",
+       "Bacteri esfèric"
+      ],
+      [
+       "Bacil",
+       "Bacteri en forma de bastonet"
+      ],
+      [
+       "Espiril",
+       "Bacteri en forma d'espiral"
+      ],
+      [
+       "Vibrió",
+       "Bacteri en forma de coma"
+      ]
+     ]
+    },
+    {
+     "n": 43,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el conjunt d'hifes que forma el cos d'un fong, sovint amagat sota terra?",
+     "respostes": [
+      "miceli",
+      "micelis"
+     ],
+     "explicacio": "Les hifes s'entrellacen i formen el miceli; el bolet només n'és una part."
+    },
+    {
+     "n": 44,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un ésser viu és heteròtrof?",
+     "opcions": [
+      "Que s'alimenta de matèria orgànica feta per altres éssers vius",
+      "Que fabrica el seu propi aliment amb la llum del sol",
+      "Que pot viure sense alimentar-se"
+     ],
+     "correcta": "Que s'alimenta de matèria orgànica feta per altres éssers vius",
+     "explicacio": "Hetero- (un altre) + -trof (alimentació): s'alimenta del que fan altres éssers."
+    },
+    {
+     "n": 45,
+     "tipus": "error",
+     "enunciat": "Toca la paraula que fa falsa la frase.",
+     "frase": "Els bacteris es reprodueixen per bipartició: una cèl·lula es divideix en tres cèl·lules filles iguals.",
+     "mal": "tres",
+     "bona": "dues",
+     "explicacio": "Bi- vol dir «dos»: la bipartició dona dues cèl·lules filles idèntiques."
+    }
+   ]
+  },
+  {
+   "nom": "Cada microbi al seu regne",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada ésser viu en el seu regne.",
+     "grups": [
+      {
+       "nom": "Moneres",
+       "items": [
+        "Bacteri del iogurt",
+        "Cianobacteri"
+       ]
+      },
+      {
+       "nom": "Protoctists",
+       "items": [
+        "Ameba",
+        "Parameci",
+        "Laminària (alga bruna)"
+       ]
+      },
+      {
+       "nom": "Fongs",
+       "items": [
+        "Llevat",
+        "Floridura del pa",
+        "Rovelló"
+       ]
+      }
+     ],
+     "explicacio": "Moneres: procariotes; protoctists: eucariotes senzills; fongs: heteròtrofs amb hifes o llevats."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Quin tipus de microorganisme causa cada malaltia?",
+     "grups": [
+      {
+       "nom": "Bacteri",
+       "items": [
+        "Tuberculosi",
+        "Tètanus",
+        "Salmonel·losi"
+       ]
+      },
+      {
+       "nom": "Virus",
+       "items": [
+        "Grip",
+        "Varicel·la",
+        "Xarampió",
+        "Refredat comú"
+       ]
+      }
+     ],
+     "explicacio": "Tuberculosi, tètanus i salmonel·losi són bacterianes; grip, varicel·la, xarampió i refredat, víriques."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "Aquest ésser viu és beneficiós o perjudicial per a les persones?",
+     "grups": [
+      {
+       "nom": "Beneficiós",
+       "items": [
+        "Bacteris del iogurt",
+        "Microbiota intestinal",
+        "Llevat de la cervesa",
+        "Bacteris fixadors de nitrogen de les arrels de les lleguminoses"
+       ]
+      },
+      {
+       "nom": "Perjudicial",
+       "items": [
+        "Plasmodi de la malària",
+        "Bacteri del tètanus",
+        "Farinera borda (bolet mortal)"
+       ]
+      }
+     ],
+     "explicacio": "Molts microbis ens ajuden; uns quants causen malalties o són verinosos."
+    },
+    {
+     "n": 49,
+     "tipus": "test",
+     "enunciat": "Clau: 1a. Les cèl·lules no tenen nucli → Moneres. 1b. Tenen nucli → 2. 2a. És heteròtrof, s'alimenta per absorció i té paret de quitina → Fongs. 2b. No compleix 2a → Protoctists. Un ésser unicel·lular té nucli, no té paret i captura partícules d'aliment amb pseudòpodes. On va?",
+     "opcions": [
+      "Protoctists",
+      "Moneres",
+      "Fongs"
+     ],
+     "correcta": "Protoctists",
+     "explicacio": "Té nucli (1b) i no s'alimenta per absorció (2b): és un protozou, l'ameba."
+    },
+    {
+     "n": 50,
+     "tipus": "test",
+     "enunciat": "Clau: 1a. Les cèl·lules no tenen nucli → Moneres. 1b. Tenen nucli → 2. 2a. És heteròtrof, s'alimenta per absorció i té paret de quitina → Fongs. 2b. No compleix 2a → Protoctists. Un ésser unicel·lular sense nucli, amb paret cel·lular i forma de bastonet. On va?",
+     "opcions": [
+      "Moneres",
+      "Protoctists",
+      "Fongs"
+     ],
+     "correcta": "Moneres",
+     "explicacio": "No té nucli (1a): és un bacteri de tipus bacil."
+    },
+    {
+     "n": 51,
+     "tipus": "test",
+     "enunciat": "Clau: 1a. Les cèl·lules no tenen nucli → Moneres. 1b. Tenen nucli → 2. 2a. És heteròtrof, s'alimenta per absorció i té paret de quitina → Fongs. 2b. No compleix 2a → Protoctists. Un ésser unicel·lular amb nucli i paret de quitina que absorbeix sucres i fa pujar el pa. On va?",
+     "opcions": [
+      "Fongs",
+      "Moneres",
+      "Protoctists"
+     ],
+     "correcta": "Fongs",
+     "explicacio": "Té nucli, és heteròtrof per absorció i té quitina (2a): és un llevat."
+    },
+    {
+     "n": 52,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Ameba",
+       "Protozou que es mou amb pseudòpodes"
+      ],
+      [
+       "Parameci",
+       "Protozou que es mou amb cilis"
+      ],
+      [
+       "Enciam de mar",
+       "Alga verda"
+      ],
+      [
+       "Laminària",
+       "Alga bruna"
+      ]
+     ]
+    },
+    {
+     "n": 53,
+     "tipus": "passos",
+     "text": "Clau de fongs: 1a. Unicel·lular → llevat. 1b. Pluricel·lular → 2. 2a. Forma un cos fructífer gran, amb barret i peu → bolet. 2b. Només forma una capa de filaments i espores sobre els aliments → floridura.",
+     "items": [
+      {
+       "enunciat": "Una taca verda i peluda creix sobre una taronja vella. Què és?",
+       "opcions": [
+        "Floridura",
+        "Llevat",
+        "Bolet"
+       ],
+       "correcta": "Floridura",
+       "explicacio": "És pluricel·lular (1b) i només fa una capa de filaments i espores (2b).",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un fong d'una sola cèl·lula fa fermentar el most per fer vi. Què és?",
+       "opcions": [
+        "Llevat",
+        "Floridura",
+        "Bolet"
+       ],
+       "correcta": "Llevat",
+       "explicacio": "Té una sola cèl·lula (1a): és un llevat.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "El rovelló, amb barret i peu, surt a la tardor als pinars. Què és?",
+       "opcions": [
+        "Bolet",
+        "Llevat",
+        "Floridura"
+       ],
+       "correcta": "Bolet",
+       "explicacio": "És pluricel·lular i forma un cos fructífer amb barret i peu (2a).",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 54,
+     "tipus": "classificar",
+     "enunciat": "Protozou o alga?",
+     "grups": [
+      {
+       "nom": "Protozou",
+       "items": [
+        "Ameba",
+        "Parameci",
+        "Plasmodi"
+       ]
+      },
+      {
+       "nom": "Alga",
+       "items": [
+        "Diatomea",
+        "Laminària",
+        "Enciam de mar"
+       ]
+      }
+     ],
+     "explicacio": "Les algues fan la fotosíntesi (autòtrofes); els protozous són heteròtrofs."
+    },
+    {
+     "n": 55,
+     "tipus": "test",
+     "enunciat": "Per què els virus no formen part de cap dels cinc regnes?",
+     "opcions": [
+      "Perquè no són cèl·lules i no es poden reproduir pel seu compte",
+      "Perquè són massa petits per veure'ls",
+      "Perquè només n'hi ha una espècie"
+     ],
+     "correcta": "Perquè no són cèl·lules i no es poden reproduir pel seu compte",
+     "explicacio": "Els regnes classifiquen éssers fets de cèl·lules; els virus són acel·lulars."
+    }
+   ]
+  },
+  {
+   "nom": "Com viuen i es reprodueixen",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 56,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les fases de la bipartició d'un bacteri.",
+     "ordre": [
+      "El bacteri creix i fa una còpia del seu ADN",
+      "Cada còpia d'ADN es col·loca a un extrem de la cèl·lula",
+      "La cèl·lula s'estreny pel mig",
+      "Es formen dues cèl·lules filles idèntiques"
+     ],
+     "explicacio": "Primer es copia l'ADN; després la cèl·lula es parteix en dues cèl·lules iguals."
+    },
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el cicle de vida d'un bolet.",
+     "ordre": [
+      "Una espora cau en un sòl humit",
+      "L'espora germina i forma hifes",
+      "Les hifes s'entrellacen i formen el miceli",
+      "El miceli forma el bolet (cos fructífer)",
+      "El bolet allibera noves espores"
+     ],
+     "explicacio": "Les espores originen hifes; el miceli fa el bolet, que escampa noves espores."
+    },
+    {
+     "n": 58,
+     "tipus": "completa",
+     "enunciat": "Els fongs digereixen l'aliment ___ del seu cos i després l'___ a través de les hifes.",
+     "respostes": [
+      "fora",
+      "absorbeixen"
+     ],
+     "distractors": [
+      "dins",
+      "mengen"
+     ],
+     "explicacio": "Els fongs aboquen enzims digestius a l'exterior i absorbeixen les substàncies desfetes."
+    },
+    {
+     "n": 59,
+     "tipus": "test",
+     "enunciat": "Deixem una llesca de pa en un lloc humit i calent durant uns dies. Què hi passarà?",
+     "opcions": [
+      "Hi creixerà floridura",
+      "S'assecarà i es convertirà en pedra",
+      "Es farà més tendra i saborosa"
+     ],
+     "correcta": "Hi creixerà floridura",
+     "explicacio": "Les espores de l'aire germinen amb la humitat i la calor."
+    },
+    {
+     "n": 60,
+     "tipus": "test",
+     "enunciat": "Per què la massa de pa amb llevat s'infla?",
+     "opcions": [
+      "El llevat fermenta els sucres i allibera diòxid de carboni, que forma bombolles",
+      "El llevat absorbeix aigua i es fa més gros",
+      "La farina reacciona amb l'oxigen del forn"
+     ],
+     "correcta": "El llevat fermenta els sucres i allibera diòxid de carboni, que forma bombolles",
+     "explicacio": "El gas que fa el llevat queda atrapat a la massa i la fa esponjosa."
+    },
+    {
+     "n": 61,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com es multiplica un virus.",
+     "ordre": [
+      "El virus s'enganxa a una cèl·lula",
+      "Hi introdueix el seu material genètic",
+      "La cèl·lula fabrica còpies del virus",
+      "Els nous virus surten i infecten altres cèl·lules"
+     ],
+     "explicacio": "El virus fa servir la maquinària de la cèl·lula per fer-ne còpies."
+    },
+    {
+     "n": 62,
+     "tipus": "test",
+     "enunciat": "Com es desplaça un parameci?",
+     "opcions": [
+      "Amb cilis, uns pèls curts que bateguen",
+      "Amb pseudòpodes",
+      "Amb hifes",
+      "No es mou mai"
+     ],
+     "correcta": "Amb cilis, uns pèls curts que bateguen",
+     "explicacio": "Els cilis cobreixen la seva superfície i bateguen de manera coordinada."
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Com captura l'aliment una ameba?",
+     "opcions": [
+      "L'envolta amb pseudòpodes i el tanca dins d'un vacúol digestiu",
+      "Fa la fotosíntesi amb cloroplasts",
+      "L'absorbeix a través d'hifes"
+     ],
+     "correcta": "L'envolta amb pseudòpodes i el tanca dins d'un vacúol digestiu",
+     "explicacio": "L'ameba és heteròtrofa: engoleix partícules d'aliment amb els pseudòpodes."
+    },
+    {
+     "n": 64,
+     "tipus": "completa",
+     "enunciat": "Les algues i els cianobacteris són ___: fan la fotosíntesi i alliberen ___ a l'aigua i a l'aire.",
+     "respostes": [
+      "autòtrofs",
+      "oxigen"
+     ],
+     "distractors": [
+      "heteròtrofs",
+      "nitrogen"
+     ],
+     "explicacio": "Amb la clorofil·la fabriquen matèria orgànica i desprenen oxigen."
+    },
+    {
+     "n": 65,
+     "tipus": "test",
+     "enunciat": "Què fa una vacuna?",
+     "opcions": [
+      "Ensenya el sistema immunitari a reconèixer un microorganisme abans de patir la malaltia",
+      "Mata tots els virus que ja tenim al cos",
+      "Substitueix els antibiòtics quan ja estem malalts"
+     ],
+     "correcta": "Ensenya el sistema immunitari a reconèixer un microorganisme abans de patir la malaltia",
+     "explicacio": "La vacuna prepara les defenses; si arriba el microbi, responen de pressa."
+    },
+    {
+     "n": 66,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos per fer iogurt a casa.",
+     "ordre": [
+      "Escalfar la llet i deixar-la refredar fins a uns 40–45 °C",
+      "Afegir-hi una cullerada de iogurt amb bacteris vius",
+      "Mantenir-la tèbia unes hores sense remenar",
+      "Guardar-lo a la nevera quan ja s'ha espessit"
+     ],
+     "explicacio": "Els bacteris fermenten amb calor moderada; el fred atura el procés."
+    },
+    {
+     "n": 67,
+     "tipus": "test",
+     "enunciat": "Com arriba el plasmodi de la malària a una persona?",
+     "opcions": [
+      "Amb la picada d'un mosquit femella infectat",
+      "Bevent aigua d'un toll",
+      "Per l'aire, quan algú esternuda"
+     ],
+     "correcta": "Amb la picada d'un mosquit femella infectat",
+     "explicacio": "Les femelles del mosquit Anopheles transmeten el plasmodi en picar."
+    }
+   ]
+  },
+  {
+   "nom": "Infeccions i defenses",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 68,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com apareix una resistència als antibiòtics.",
+     "ordre": [
+      "En una infecció hi ha milions de bacteris i uns pocs són resistents per atzar",
+      "Es pren un antibiòtic i moren els bacteris sensibles",
+      "Els bacteris resistents sobreviuen i es multipliquen",
+      "La nova població de bacteris ja no respon a l'antibiòtic"
+     ],
+     "explicacio": "L'antibiòtic selecciona els bacteris resistents, que són els que es multipliquen."
+    },
+    {
+     "n": 69,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com actua una vacuna.",
+     "ordre": [
+      "S'introdueix un microorganisme mort o debilitat, o una part d'ell",
+      "El sistema immunitari el reconeix i fabrica anticossos",
+      "El cos en guarda memòria",
+      "Si arriba el microorganisme real, les defenses responen ràpidament"
+     ],
+     "explicacio": "La vacuna entrena el sistema immunitari sense haver de patir la malaltia."
+    },
+    {
+     "n": 70,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el cicle de la malària.",
+     "ordre": [
+      "Un mosquit infectat pica una persona i li passa el plasmodi",
+      "El plasmodi es multiplica al fetge",
+      "Després infecta els glòbuls vermells i provoca febre",
+      "Un altre mosquit pica la persona i s'emporta el paràsit"
+     ],
+     "explicacio": "El plasmodi necessita el mosquit i la persona per completar el seu cicle."
+    },
+    {
+     "n": 71,
+     "tipus": "completa",
+     "enunciat": "Les malalties ___ es poden contagiar d'una persona a una altra. Les causades per bacteris es poden tractar amb ___, però les causades per virus no.",
+     "respostes": [
+      "infeccioses",
+      "antibiòtics"
+     ],
+     "distractors": [
+      "hereditàries",
+      "vitamines"
+     ],
+     "explicacio": "Les infeccioses les causen microorganismes; els antibiòtics només actuen contra bacteris."
+    },
+    {
+     "n": 72,
+     "tipus": "test",
+     "enunciat": "Per què els aliments en salaó o amb molt sucre, com la melmelada, es conserven molt de temps?",
+     "opcions": [
+      "La sal i el sucre treuen aigua als microorganismes i n'impedeixen el creixement",
+      "La sal i el sucre són antibiòtics",
+      "La sal i el sucre fan l'aliment més calent"
+     ],
+     "correcta": "La sal i el sucre treuen aigua als microorganismes i n'impedeixen el creixement",
+     "explicacio": "Sense prou aigua disponible, els microorganismes no es poden multiplicar."
+    },
+    {
+     "n": 73,
+     "tipus": "passos",
+     "text": "Dilluns, la Martina té grip i esternuda a classe sense tapar-se. Dimecres, tres companys que seien a prop seu tenen febre i tos.",
+     "items": [
+      {
+       "enunciat": "Quin tipus de microorganisme causa la grip?",
+       "opcions": [
+        "Un virus",
+        "Un bacteri",
+        "Un fong"
+       ],
+       "correcta": "Un virus",
+       "explicacio": "La grip és una malaltia vírica.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per quina via s'han contagiat els companys?",
+       "opcions": [
+        "Per les gotetes que la Martina expulsa en esternudar",
+        "Per menjar aliments en mal estat",
+        "Per la picada d'un mosquit"
+       ],
+       "correcta": "Per les gotetes que la Martina expulsa en esternudar",
+       "explicacio": "El virus de la grip viatja en les gotetes que expulsem en tossir o esternudar.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina mesura hauria reduït el contagi?",
+       "opcions": [
+        "Tapar-se amb el colze en esternudar i ventilar l'aula",
+        "Prendre un antibiòtic abans d'anar a classe",
+        "Tancar les finestres perquè no entri fred"
+       ],
+       "correcta": "Tapar-se amb el colze en esternudar i ventilar l'aula",
+       "explicacio": "El colze frena les gotetes i ventilar redueix els virus que hi ha a l'aire.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un company es vacuna cada any contra la grip. Què és més probable?",
+       "opcions": [
+        "Que tingui menys risc d'emmalaltir o que la passi més lleu",
+        "Que no pugui agafar cap altra malaltia",
+        "Que la vacuna li curi la grip que ja té"
+       ],
+       "correcta": "Que tingui menys risc d'emmalaltir o que la passi més lleu",
+       "explicacio": "La vacuna prepara les defenses contra aquell virus concret; no cura ni protegeix de tot.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Per què es pasteuritza la llet?",
+     "opcions": [
+      "Perquè escalfar-la una estona elimina la majoria de microorganismes patògens sense arribar a bullir-la",
+      "Perquè així la llet té més vitamines",
+      "Perquè així es converteix en iogurt"
+     ],
+     "correcta": "Perquè escalfar-la una estona elimina la majoria de microorganismes patògens sense arribar a bullir-la",
+     "explicacio": "La calor moderada mata la majoria de microbis perjudicials i allarga la conservació."
+    },
+    {
+     "n": 75,
+     "tipus": "test",
+     "enunciat": "En el cicle de la matèria d'un bosc, quin paper fan els fongs i els bacteris descomponedors?",
+     "opcions": [
+      "Transformen la matèria orgànica morta en sals minerals que aprofiten les plantes",
+      "Fabriquen matèria orgànica amb la llum",
+      "Es mengen els herbívors vius"
+     ],
+     "correcta": "Transformen la matèria orgànica morta en sals minerals que aprofiten les plantes",
+     "explicacio": "Els descomponedors tanquen el cicle: retornen al sòl els nutrients de les restes."
+    },
+    {
+     "n": 76,
+     "tipus": "ordenar",
+     "enunciat": "Ordena de més petit a més gran.",
+     "ordre": [
+      "Virus de la grip",
+      "Bacteri Escherichia coli",
+      "Llevat",
+      "Parameci",
+      "Rovelló"
+     ],
+     "explicacio": "Virus: nanòmetres; bacteri i llevat: micres (el llevat, més gran); parameci: dècimes de mm; rovelló: centímetres."
+    }
+   ]
+  },
+  {
+   "nom": "Laboratori de microbis",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "La Jana vol saber si la temperatura influeix en la formació del iogurt. Quina és una bona hipòtesi?",
+     "opcions": [
+      "Si la llet amb iogurt es manté a uns 40 °C, s'espessirà més que a 5 °C",
+      "El iogurt és bo per a la salut",
+      "Quina temperatura és la millor per fer iogurt?"
+     ],
+     "correcta": "Si la llet amb iogurt es manté a uns 40 °C, s'espessirà més que a 5 °C",
+     "explicacio": "Una hipòtesi és una resposta provisional que es pot comprovar amb un experiment."
+    },
+    {
+     "n": 78,
+     "tipus": "test",
+     "enunciat": "La Jana posa pots iguals de llet amb una cullerada de iogurt a 5, 25, 42 i 70 °C durant 8 hores per saber si la temperatura influeix en la formació del iogurt. Quina és la variable que la Jana canvia?",
+     "opcions": [
+      "La temperatura",
+      "La quantitat de llet de cada pot",
+      "El tipus de iogurt que hi afegeix"
+     ],
+     "correcta": "La temperatura",
+     "explicacio": "La variable que es canvia ha de ser una de sola: aquí, la temperatura."
+    },
+    {
+     "n": 79,
+     "tipus": "test",
+     "enunciat": "La Jana posa pots iguals de llet amb una cullerada de iogurt a 5, 25, 42 i 70 °C durant 8 hores per saber si la temperatura influeix en la formació del iogurt. Quina és la variable que es mesura?",
+     "opcions": [
+      "Com d'espessa i àcida queda la llet",
+      "La temperatura de cada pot",
+      "La marca de la llet"
+     ],
+     "correcta": "Com d'espessa i àcida queda la llet",
+     "explicacio": "Es mesura el resultat que depèn de la temperatura: l'espessor i l'acidesa."
+    },
+    {
+     "n": 80,
+     "tipus": "test",
+     "enunciat": "La Jana posa pots iguals de llet amb una cullerada de iogurt a 5, 25, 42 i 70 °C durant 8 hores per saber si la temperatura influeix en la formació del iogurt. Per què tots els pots han de tenir la mateixa quantitat de llet i de iogurt?",
+     "opcions": [
+      "Perquè només canviï la temperatura i es puguin comparar els resultats",
+      "Perquè així el iogurt surt més dolç",
+      "Perquè així l'experiment acaba abans"
+     ],
+     "correcta": "Perquè només canviï la temperatura i es puguin comparar els resultats",
+     "explicacio": "Si canviés més d'una cosa, no sabríem quina ha causat la diferència."
+    },
+    {
+     "n": 81,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos de l'experiment del iogurt.",
+     "ordre": [
+      "Escalfar la llet i refredar-la fins a uns 40 °C",
+      "Repartir-la en pots iguals amb una cullerada de iogurt",
+      "Posar cada pot a una temperatura diferent durant 8 hores",
+      "Observar l'espessor i mesurar l'acidesa de cada pot",
+      "Comparar els resultats i treure'n conclusions"
+     ],
+     "explicacio": "Es prepara, es canvia la variable, es mesura i, finalment, es conclou."
+    },
+    {
+     "n": 82,
+     "tipus": "test",
+     "enunciat": "La Jana posa pots iguals de llet amb una cullerada de iogurt a 5, 25, 42 i 70 °C durant 8 hores per saber si la temperatura influeix en la formació del iogurt. El pot de 5 °C continua líquid. Per què?",
+     "opcions": [
+      "Perquè el fred alenteix moltíssim l'activitat dels bacteris",
+      "Perquè el fred mata tots els bacteris del iogurt",
+      "Perquè la llet freda no té sucres"
+     ],
+     "correcta": "Perquè el fred alenteix moltíssim l'activitat dels bacteris",
+     "explicacio": "A la nevera els bacteris sobreviuen, però gairebé no fermenten."
+    },
+    {
+     "n": 83,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com es prepara una gota d'aigua de toll per observar protoctists al microscopi.",
+     "ordre": [
+      "Posar una gota d'aigua de toll sobre el portaobjectes",
+      "Tapar-la amb un cobreobjectes sense fer bombolles",
+      "Col·locar la preparació a la platina del microscopi",
+      "Enfocar primer amb l'objectiu de menys augments",
+      "Canviar a més augments per veure'n els detalls"
+     ],
+     "explicacio": "Es comença amb pocs augments per trobar la mostra i després s'amplia."
+    },
+    {
+     "n": 84,
+     "tipus": "test",
+     "enunciat": "Observant aigua de toll al microscopi, la Salma veu un ésser unicel·lular verd que neda amb un flagel. Què és el més probable?",
+     "opcions": [
+      "Un protoctist, com l'euglena",
+      "Un fong, com el llevat",
+      "Un virus"
+     ],
+     "correcta": "Un protoctist, com l'euglena",
+     "explicacio": "L'euglena és un protoctist unicel·lular amb cloroplasts i un flagel."
+    },
+    {
+     "n": 85,
+     "tipus": "test",
+     "enunciat": "Quina norma de seguretat cal seguir quan es manipula aigua de toll?",
+     "opcions": [
+      "Fer servir guants o rentar-se bé les mans després, i no tocar-se la boca ni els ulls",
+      "Tastar-la per saber si té microorganismes",
+      "Olorar-la de ben a prop per detectar bacteris"
+     ],
+     "correcta": "Fer servir guants o rentar-se bé les mans després, i no tocar-se la boca ni els ulls",
+     "explicacio": "L'aigua estancada pot contenir microorganismes patògens: cal evitar el contacte amb la boca."
+    },
+    {
+     "n": 86,
+     "tipus": "passos",
+     "text": "L'Arnau prepara tres boles de massa iguals (farina, aigua i sucre). A la A hi posa llevat fresc de forner; a la B, llevat químic (impulsor); a la C, llevat fresc que abans ha bullit. Les deixa reposar 1 hora a 30 °C.",
+     "items": [
+      {
+       "enunciat": "Quina massa creix més durant el repòs a 30 °C?",
+       "opcions": [
+        "La A",
+        "La B",
+        "La C"
+       ],
+       "correcta": "La A",
+       "explicacio": "El llevat fresc és un fong viu que fermenta els sucres i desprèn CO₂.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què la massa C no creix gens?",
+       "opcions": [
+        "Perquè en bullir el llevat se n'han mort les cèl·lules",
+        "Perquè li falta sucre",
+        "Perquè el llevat bullit es converteix en llevat químic"
+       ],
+       "correcta": "Perquè en bullir el llevat se n'han mort les cèl·lules",
+       "explicacio": "Les altes temperatures maten els éssers vius, també els llevats.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La massa B creix sobretot quan entra al forn. Què diferencia el llevat químic del fresc?",
+       "opcions": [
+        "No és un ésser viu: és una mescla que fa una reacció química i desprèn CO₂",
+        "És un fong més ràpid que el llevat fresc",
+        "Conté bacteris que s'activen amb la calor"
+       ],
+       "correcta": "No és un ésser viu: és una mescla que fa una reacció química i desprèn CO₂",
+       "explicacio": "L'impulsor porta bicarbonat i un àcid; amb humitat i calor reaccionen i fan gas.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Els microbis en xifres",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin bacteri de la taula es reprodueix més lentament?",
+     "opcions": [
+      "Mycobacterium tuberculosis",
+      "Vibrio natriegens",
+      "Escherichia coli",
+      "Staphylococcus aureus"
+     ],
+     "correcta": "Mycobacterium tuberculosis",
+     "explicacio": "Tarda unes 18 hores a duplicar-se, molt més que els altres."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Partint d'un sol bacteri Escherichia coli en condicions ideals, quants n'hi haurà al cap d'1 hora?",
+     "respostes": [
+      "8"
+     ],
+     "explicacio": "60 : 20 = 3 duplicacions → 2³ = 8 bacteris."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Partint d'un sol bacteri Escherichia coli en condicions ideals, quants n'hi haurà al cap de 2 hores?",
+     "respostes": [
+      "64"
+     ],
+     "explicacio": "120 : 20 = 6 duplicacions → 2⁶ = 64 bacteris."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Partint d'un sol Staphylococcus aureus en condicions ideals, quants n'hi haurà al cap de 2 hores?",
+     "respostes": [
+      "16"
+     ],
+     "explicacio": "120 : 30 = 4 duplicacions → 2⁴ = 16 bacteris."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes vegades es duplica Vibrio natriegens en 1 hora?",
+     "respostes": [
+      "6",
+      "sis"
+     ],
+     "explicacio": "60 min : 10 min = 6 duplicacions."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Partint d'un sol Mycobacterium tuberculosis, quants n'hi haurà al cap de 54 hores?",
+     "respostes": [
+      "8"
+     ],
+     "explicacio": "54 : 18 = 3 duplicacions → 2³ = 8 bacteris."
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Bacteri",
+       "Temps de duplicació aproximat (condicions ideals)"
+      ],
+      "files": [
+       [
+        "Vibrio natriegens",
+        "10 min"
+       ],
+       [
+        "Escherichia coli",
+        "20 min"
+       ],
+       [
+        "Staphylococcus aureus",
+        "30 min"
+       ],
+       [
+        "Mycobacterium tuberculosis",
+        "18 h"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, Escherichia coli es duplica el doble de ràpid que Staphylococcus aureus.",
+     "correcta": false,
+     "explicacio": "30 : 20 = 1,5: és una vegada i mitja més ràpid, no el doble."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Temperatura (°C)",
+       "Aspecte després de 8 h",
+       "pH final"
+      ],
+      "files": [
+       [
+        "5",
+        "líquid",
+        "6,6"
+       ],
+       [
+        "25",
+        "una mica espès",
+        "5,6"
+       ],
+       [
+        "35",
+        "espès",
+        "5,0"
+       ],
+       [
+        "42",
+        "espès i cremós",
+        "4,6"
+       ],
+       [
+        "70",
+        "líquid",
+        "6,6"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Experiment escolar d'un grup de 1r d'ESO: pots iguals de llet (pH inicial 6,6) amb una cullerada de iogurt, 8 hores a diferents temperatures. A quina temperatura s'ha format millor el iogurt?",
+     "opcions": [
+      "42 °C",
+      "35 °C",
+      "70 °C",
+      "5 °C"
+     ],
+     "correcta": "42 °C",
+     "explicacio": "A 42 °C la llet és la més espessa i té el pH més baix (més àcida)."
+    },
+    {
+     "n": 95,
+     "taula": {
+      "cap": [
+       "Temperatura (°C)",
+       "Aspecte després de 8 h",
+       "pH final"
+      ],
+      "files": [
+       [
+        "5",
+        "líquid",
+        "6,6"
+       ],
+       [
+        "25",
+        "una mica espès",
+        "5,6"
+       ],
+       [
+        "35",
+        "espès",
+        "5,0"
+       ],
+       [
+        "42",
+        "espès i cremós",
+        "4,6"
+       ],
+       [
+        "70",
+        "líquid",
+        "6,6"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Experiment escolar d'un grup de 1r d'ESO: pots iguals de llet (pH inicial 6,6) amb una cullerada de iogurt, 8 hores a diferents temperatures. Quantes unitats ha baixat el pH a 42 °C respecte de la llet inicial?",
+     "respostes": [
+      "2"
+     ],
+     "explicacio": "6,6 − 4,6 = 2 unitats de pH."
+    },
+    {
+     "n": 96,
+     "taula": {
+      "cap": [
+       "Temperatura (°C)",
+       "Aspecte després de 8 h",
+       "pH final"
+      ],
+      "files": [
+       [
+        "5",
+        "líquid",
+        "6,6"
+       ],
+       [
+        "25",
+        "una mica espès",
+        "5,6"
+       ],
+       [
+        "35",
+        "espès",
+        "5,0"
+       ],
+       [
+        "42",
+        "espès i cremós",
+        "4,6"
+       ],
+       [
+        "70",
+        "líquid",
+        "6,6"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Experiment escolar d'un grup de 1r d'ESO: pots iguals de llet (pH inicial 6,6) amb una cullerada de iogurt, 8 hores a diferents temperatures. Per què el pH a 70 °C és igual que el de la llet inicial?",
+     "opcions": [
+      "Perquè la calor ha matat els bacteris i no hi ha hagut fermentació",
+      "Perquè a 70 °C els bacteris fermenten tan de pressa que el pH torna a pujar",
+      "Perquè la llet calenta no té pH"
+     ],
+     "correcta": "Perquè la calor ha matat els bacteris i no hi ha hagut fermentació",
+     "explicacio": "Sense bacteris vius no es produeix àcid làctic i el pH no baixa."
+    },
+    {
+     "n": 97,
+     "taula": {
+      "cap": [
+       "Temperatura (°C)",
+       "Aspecte després de 8 h",
+       "pH final"
+      ],
+      "files": [
+       [
+        "5",
+        "líquid",
+        "6,6"
+       ],
+       [
+        "25",
+        "una mica espès",
+        "5,6"
+       ],
+       [
+        "35",
+        "espès",
+        "5,0"
+       ],
+       [
+        "42",
+        "espès i cremós",
+        "4,6"
+       ],
+       [
+        "70",
+        "líquid",
+        "6,6"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Experiment escolar d'un grup de 1r d'ESO: pots iguals de llet (pH inicial 6,6) amb una cullerada de iogurt, 8 hores a diferents temperatures. Les dades indiquen que, com més alta és la temperatura, més iogurt es forma.",
+     "correcta": false,
+     "explicacio": "Fins a 42 °C millora, però a 70 °C no se'n forma: hi ha una temperatura òptima."
+    },
+    {
+     "n": 98,
+     "taula": {
+      "cap": [
+       "Temperatura (°C)",
+       "Aspecte després de 8 h",
+       "pH final"
+      ],
+      "files": [
+       [
+        "5",
+        "líquid",
+        "6,6"
+       ],
+       [
+        "25",
+        "una mica espès",
+        "5,6"
+       ],
+       [
+        "35",
+        "espès",
+        "5,0"
+       ],
+       [
+        "42",
+        "espès i cremós",
+        "4,6"
+       ],
+       [
+        "70",
+        "líquid",
+        "6,6"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Experiment escolar d'un grup de 1r d'ESO: pots iguals de llet (pH inicial 6,6) amb una cullerada de iogurt, 8 hores a diferents temperatures. A quina temperatura la llet ha quedat «una mica espessa»?",
+     "respostes": [
+      "25 °C"
+     ],
+     "explicacio": "La fila de 25 °C diu «una mica espès»."
+    }
+   ]
+  },
+  {
+   "nom": "Mites sobre microbis",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "El riu Tinto (Huelva) és vermell només per culpa de la contaminació de les mines.",
+     "correcta": false,
+     "explicacio": "El ferro dissolt en aigua molt àcida li dona el color; hi intervenen microorganismes, no només les mines."
+    },
+    {
+     "n": 100,
+     "tipus": "passos",
+     "text": "Missatge que corre per un xat: «INCREÏBLE!!! El riu Tinto és vermell sang perquè les mines han abocat verí al riu durant anys. És el riu més contaminat del món i allà no hi pot viure ni un microbi. COMPARTEIX-HO!!!» Resposta d'una geòloga: «A la zona fa milers d'anys que hi ha mines, i han deixat petjada. Però el color del riu s'explica sobretot pel ferro dissolt en una aigua molt àcida. En aquestes condicions extremes hi viuen molts microorganismes que obtenen energia del ferro i del sofre. Per això el riu interessa als científics que estudien si hi podria haver vida en llocs com Mart.»",
+     "items": [
+      {
+       "enunciat": "Quina afirmació del missatge contradiu directament la geòloga?",
+       "opcions": [
+        "Que allà no hi pot viure cap microbi",
+        "Que el riu és vermell",
+        "Que a la zona hi ha mines"
+       ],
+       "correcta": "Que allà no hi pot viure cap microbi",
+       "explicacio": "La geòloga explica que hi viuen molts microorganismes adaptats a condicions extremes.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quins indicis fan sospitar del missatge?",
+       "opcions": [
+        "Exageracions, molts signes d'exclamació i cap font",
+        "Que parla d'un riu que existeix",
+        "Que està escrit en català"
+       ],
+       "correcta": "Exageracions, molts signes d'exclamació i cap font",
+       "explicacio": "Els missatges virals poc fiables exageren, criden i no citen cap estudi ni expert.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què el riu Tinto interessa als científics que estudien la vida en altres llocs, com Mart?",
+       "opcions": [
+        "Perquè hi viuen microorganismes en condicions extremes",
+        "Perquè la seva aigua ve de l'espai",
+        "Perquè és el riu més llarg del món"
+       ],
+       "correcta": "Perquè hi viuen microorganismes en condicions extremes",
+       "explicacio": "Si hi ha vida en ambients tan extrems a la Terra, potser n'hi pot haver en altres llocs.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 101,
+     "tipus": "vf",
+     "enunciat": "Els antibiòtics curen la grip.",
+     "correcta": false,
+     "explicacio": "La grip la causa un virus, i els antibiòtics només actuen contra els bacteris."
+    },
+    {
+     "n": 102,
+     "tipus": "vf",
+     "enunciat": "Els bolets de colors vistosos són verinosos, i els de colors apagats són comestibles.",
+     "correcta": false,
+     "explicacio": "El color no indica res: la farinera borda, mortal, té un color apagat."
+    },
+    {
+     "n": 103,
+     "tipus": "test",
+     "enunciat": "Què has de fer si trobes bolets al bosc i no saps de quina espècie són?",
+     "opcions": [
+      "No collir-los per menjar i consultar un expert o una societat micològica",
+      "Tastar-ne un tros petit per veure si pica",
+      "Coure'ls bé, perquè la cocció elimina tots els verins"
+     ],
+     "correcta": "No collir-los per menjar i consultar un expert o una societat micològica",
+     "explicacio": "Molts verins dels bolets resisteixen la cocció i poden ser mortals."
+    },
+    {
+     "n": 104,
+     "tipus": "test",
+     "enunciat": "Per què no s'han de prendre antibiòtics que han sobrat a casa sense que t'ho digui el metge?",
+     "opcions": [
+      "Perquè poden no servir per a la teva malaltia i un mal ús fa aparèixer bacteris resistents",
+      "Perquè els antibiòtics fan engreixar",
+      "Perquè els antibiòtics caduquen l'endemà d'obrir la capsa"
+     ],
+     "correcta": "Perquè poden no servir per a la teva malaltia i un mal ús fa aparèixer bacteris resistents",
+     "explicacio": "Cada infecció necessita un diagnòstic; l'abús d'antibiòtics afavoreix les resistències."
+    },
+    {
+     "n": 105,
+     "tipus": "vf",
+     "enunciat": "Si et trobes millor, pots deixar l'antibiòtic pel teu compte, encara que el metge t'hagi dit que el prenguis més dies.",
+     "correcta": false,
+     "explicacio": "Cal seguir les indicacions del metge: si el deixes abans, la infecció podria no curar-se del tot."
+    },
+    {
+     "n": 106,
+     "tipus": "test",
+     "enunciat": "Un anunci diu que un producte «elimina el 100 % dels virus del cos en 24 hores». Què hauries de preguntar-te abans de creure-te'l?",
+     "opcions": [
+      "Quins estudis científics, publicats i revisats per experts, ho demostren",
+      "Quants famosos el fan servir",
+      "De quin color és l'envàs"
+     ],
+     "correcta": "Quins estudis científics, publicats i revisats per experts, ho demostren",
+     "explicacio": "Una afirmació científica necessita proves d'experiments controlats, no opinions ni publicitat."
+    },
+    {
+     "n": 107,
+     "tipus": "vf",
+     "enunciat": "Rentar-se les mans amb aigua i sabó ajuda a prevenir moltes malalties infeccioses.",
+     "correcta": true,
+     "explicacio": "El sabó arrossega els microorganismes de la pell i en redueix el contagi."
+    },
+    {
+     "n": 108,
+     "tipus": "vf",
+     "enunciat": "Menjar molts iogurts protegeix contra totes les infeccions i fa innecessàries les vacunes.",
+     "correcta": false,
+     "explicacio": "Els bacteris del iogurt no creen defenses específiques contra cada malaltia, com fan les vacunes."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per resoldre",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 109,
+     "tipus": "passos",
+     "text": "Una gota de llet que s'ha quedat fora de la nevera conté 10 bacteris. A temperatura ambient, aquests bacteris es dupliquen cada 30 minuts.",
+     "items": [
+      {
+       "enunciat": "Quantes vegades es duplicaran en 2 hores?",
+       "respostes": [
+        "4",
+        "quatre"
+       ],
+       "explicacio": "120 min : 30 min = 4 duplicacions.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants bacteris hi haurà al cap de 2 hores?",
+       "respostes": [
+        "160"
+       ],
+       "explicacio": "10 · 2⁴ = 10 · 16 = 160 bacteris.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Si posem la llet a la nevera, què passarà amb els bacteris?",
+       "opcions": [
+        "Es duplicaran molt més lentament",
+        "Es duplicaran cada 15 minuts",
+        "Moriran tots immediatament"
+       ],
+       "correcta": "Es duplicaran molt més lentament",
+       "explicacio": "El fred alenteix la multiplicació dels bacteris, però no els mata.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 110,
+     "tipus": "passos",
+     "text": "Després d'un sopar d'estiu de sis persones, quatre tenen mal de panxa, vòmits i febre. Totes quatre han menjat maionesa casolana que va estar tota la tarda al sol. Les altres dues, que no en van menjar, estan bé.",
+     "items": [
+      {
+       "enunciat": "Quin és l'aliment sospitós?",
+       "opcions": [
+        "La maionesa casolana",
+        "El pa",
+        "L'aigua"
+       ],
+       "correcta": "La maionesa casolana",
+       "explicacio": "Només van emmalaltir els qui en van menjar.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin microorganisme és un sospitós habitual en ous mal conservats?",
+       "opcions": [
+        "La salmonel·la, un bacteri",
+        "El virus de la grip",
+        "El llevat"
+       ],
+       "correcta": "La salmonel·la, un bacteri",
+       "explicacio": "La salmonel·la és un bacteri que pot contaminar els ous i causa salmonel·losi.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què la calor de la tarda va empitjorar la situació?",
+       "opcions": [
+        "La calor afavoreix que els bacteris es multipliquin ràpidament",
+        "El sol converteix la maionesa en un verí sense bacteris",
+        "El sol mata els bacteris bons de la maionesa"
+       ],
+       "correcta": "La calor afavoreix que els bacteris es multipliquin ràpidament",
+       "explicacio": "A temperatura càlida els bacteris es dupliquen molt més de pressa que a la nevera.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 111,
+     "tipus": "passos",
+     "text": "Un parameci mesura 0,2 mm. L'Iker l'observa al microscopi amb 100 augments (es veu 100 vegades més gran).",
+     "items": [
+      {
+       "enunciat": "Quina mida aparent tindrà el parameci, en mm?",
+       "respostes": [
+        "20"
+       ],
+       "explicacio": "0,2 mm · 100 = 20 mm.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Un bacteri mesura 0,002 mm. Amb els mateixos augments, quina mida aparent tindrà, en mm?",
+       "respostes": [
+        "0,2",
+        "0.2",
+        "0.2",
+        "0,2"
+       ],
+       "explicacio": "0,002 mm · 100 = 0,2 mm: és gairebé un punt.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Què necessitaria l'Iker per veure bé el bacteri?",
+       "opcions": [
+        "Més augments",
+        "Menys augments",
+        "Una llanterna més potent"
+       ],
+       "correcta": "Més augments",
+       "explicacio": "Com més augments, més gran es veu la mostra.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 112,
+     "tipus": "test",
+     "enunciat": "En Biel veu floridura en un racó d'una llesca de pa de motlle. Què és més prudent?",
+     "opcions": [
+      "Llençar tot el pa, perquè les hifes poden haver arribat més enllà de la taca visible",
+      "Treure la part florida i menjar-se la resta",
+      "Torrar-lo, perquè la calor elimina tots els perills"
+     ],
+     "correcta": "Llençar tot el pa, perquè les hifes poden haver arribat més enllà de la taca visible",
+     "explicacio": "El miceli s'estén per dins del pa i algunes floridures fan substàncies tòxiques."
+    },
+    {
+     "n": 113,
+     "tipus": "oberta",
+     "enunciat": "Una recepta de iogurt diu: 1 cullerada de iogurt per cada 250 mL de llet. Quantes cullerades calen per a 1,5 L de llet?",
+     "respostes": [
+      "6"
+     ],
+     "explicacio": "1,5 L = 1.500 mL; 1.500 : 250 = 6 cullerades."
+    },
+    {
+     "n": 114,
+     "tipus": "test",
+     "enunciat": "Planten llavors de mongeta en dos testos: un amb terra normal i l'altre amb terra esterilitzada (sense bacteris). Les plantes de la terra normal creixen més. Quina explicació és la més raonable?",
+     "opcions": [
+      "A la terra normal hi ha bacteris beneficiosos que aporten nitrogen a les plantes",
+      "La terra esterilitzada té massa nutrients",
+      "Els bacteris fan la fotosíntesi en lloc de la planta"
+     ],
+     "correcta": "A la terra normal hi ha bacteris beneficiosos que aporten nitrogen a les plantes",
+     "explicacio": "Alguns bacteris de les arrels de les lleguminoses fixen el nitrogen de l'aire."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: el món microscòpic",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 115,
+     "tipus": "test",
+     "enunciat": "Quina afirmació és CORRECTA?",
+     "opcions": [
+      "Hi ha bacteris i fongs que són descomponedors",
+      "Tots els protoctists són unicel·lulars",
+      "Els virus són les moneres més petites"
+     ],
+     "correcta": "Hi ha bacteris i fongs que són descomponedors",
+     "explicacio": "Hi ha algues pluricel·lulars i els virus no són moneres; molts bacteris i fongs descomponen."
+    },
+    {
+     "n": 116,
+     "tipus": "error",
+     "enunciat": "Toca la paraula que fa falsa la frase.",
+     "frase": "Els llevats són bacteris unicel·lulars que fermenten els sucres i fan pujar el pa.",
+     "mal": "bacteris",
+     "bona": "fongs",
+     "explicacio": "Els llevats són fongs unicel·lulars eucariotes, no bacteris."
+    },
+    {
+     "n": 117,
+     "tipus": "error",
+     "enunciat": "Toca la paraula que fa falsa la frase.",
+     "frase": "Les amebes es desplacen gràcies als cilis que cobreixen la seva cèl·lula.",
+     "mal": "cilis",
+     "bona": "pseudòpodes",
+     "explicacio": "L'ameba es mou amb pseudòpodes; els cilis són propis del parameci."
+    },
+    {
+     "n": 118,
+     "tipus": "vf",
+     "enunciat": "Un bacteri i una cèl·lula del nostre cos tenen membrana plasmàtica, citoplasma i material genètic.",
+     "correcta": true,
+     "explicacio": "Totes les cèl·lules tenen aquestes tres parts; la diferència és que el bacteri no té nucli."
+    },
+    {
+     "n": 119,
+     "taula": {
+      "cap": [
+       "Organisme",
+       "Nucli",
+       "Nutrició",
+       "Cèl·lules"
+      ],
+      "files": [
+       [
+        "X",
+        "No",
+        "Autòtrofa (fotosíntesi)",
+        "Una"
+       ],
+       [
+        "Y",
+        "Sí",
+        "Heteròtrofa per absorció",
+        "Moltes, formant hifes"
+       ],
+       [
+        "Z",
+        "Sí",
+        "Heteròtrofa, captura l'aliment",
+        "Una, coberta de cilis"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Llegeix les característiques dels tres organismes de la taula i identifica'ls.",
+     "items": [
+      {
+       "enunciat": "Quin pot ser l'organisme X?",
+       "opcions": [
+        "Un cianobacteri",
+        "Una floridura",
+        "Un parameci"
+       ],
+       "correcta": "Un cianobacteri",
+       "explicacio": "Sense nucli i fent la fotosíntesi: és una monera autòtrofa.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin pot ser l'organisme Y?",
+       "opcions": [
+        "Una floridura",
+        "Un cianobacteri",
+        "Un parameci"
+       ],
+       "correcta": "Una floridura",
+       "explicacio": "Té nucli, hifes i s'alimenta per absorció: és un fong.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin pot ser l'organisme Z?",
+       "opcions": [
+        "Un parameci",
+        "Un cianobacteri",
+        "Una floridura"
+       ],
+       "correcta": "Un parameci",
+       "explicacio": "Unicel·lular amb nucli i cilis, que captura l'aliment: és un protozou.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 120,
+     "tipus": "test",
+     "enunciat": "Una persona té una infecció per fongs a les ungles. Quin tractament és el més adequat?",
+     "opcions": [
+      "Un antifúngic receptat pel metge",
+      "Un antibiòtic contra bacteris",
+      "La vacuna de la grip"
+     ],
+     "correcta": "Un antifúngic receptat pel metge",
+     "explicacio": "Cada tipus de microorganisme necessita un medicament específic; contra els fongs, antifúngics."
+    },
+    {
+     "n": 121,
+     "tipus": "vf",
+     "enunciat": "Els virus no es consideren éssers vius en sentit estricte perquè no tenen metabolisme propi ni es poden reproduir sols.",
+     "correcta": true,
+     "explicacio": "Fora d'una cèl·lula no s'alimenten ni es multipliquen: depenen totalment d'ella."
+    },
+    {
+     "n": 122,
+     "tipus": "oberta",
+     "enunciat": "Quin científic francès del segle XIX va demostrar que els microorganismes causen fermentacions i malalties, i dona nom a la pasteurització? Escriu-ne el cognom.",
+     "respostes": [
+      "Pasteur",
+      "Louis Pasteur"
+     ],
+     "explicacio": "Louis Pasteur va estudiar les fermentacions i va desenvolupar diverses vacunes."
+    },
+    {
+     "n": 123,
+     "tipus": "test",
+     "enunciat": "Quina parella organisme–característica és INCORRECTA?",
+     "opcions": [
+      "Llevat – procariota",
+      "Bacil – forma de bastonet",
+      "Laminària – alga bruna pluricel·lular",
+      "Liquen – simbiosi entre un fong i una alga"
+     ],
+     "correcta": "Llevat – procariota",
+     "explicacio": "El llevat és un fong, i per tant eucariota."
+    },
+    {
+     "n": 124,
+     "tipus": "oberta",
+     "enunciat": "Un bacteri es duplica cada 20 minuts. Partint d'un sol bacteri, quantes hores calen per arribar a 512 bacteris?",
+     "respostes": [
+      "3"
+     ],
+     "explicacio": "512 = 2⁹: 9 duplicacions · 20 min = 180 min = 3 h."
+    }
+   ]
+  }
+ ]
+}

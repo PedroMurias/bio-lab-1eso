@@ -1,0 +1,2447 @@
+{
+ "unitat": 8,
+ "titol": "Els animals vertebrats",
+ "estacions": [
+  {
+   "nom": "Què és un vertebrat?",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "passos",
+     "text": "La Nora ha trobat a la platja l'esquelet d'un peix: una tira llarga de peces petites, unides com les baules d'una cadena, i un cap ple d'ossets. Aquella tira és la columna vertebral, i cada peça és una vèrtebra. La columna vertebral és el tret que dona nom als vertebrats: peixos, amfibis, rèptils, ocells i mamífers. Els vertebrats tenen un esquelet intern, que creix amb l'animal i li fa de suport. Pot ser d'os o de cartílag, un material més flexible: el dels taurons, per exemple, és de cartílag. Dins de la columna hi ha la medul·la espinal, i el crani protegeix l'encèfal. Gràcies a aquest sistema nerviós tan desenvolupat, molts vertebrats tenen uns sentits molt fins i un comportament complex. El cos se sol dividir en cap, tronc i extremitats, que poden ser aletes, potes o ales. En canvi, els animals sense columna, com el pop o la gamba, són invertebrats.",
+     "items": [
+      {
+       "enunciat": "Com es diu cada peça de la columna vertebral?",
+       "opcions": [
+        "Vèrtebra",
+        "Costella",
+        "Cartílag",
+        "Medul·la"
+       ],
+       "correcta": "Vèrtebra",
+       "explicacio": "El text diu que cada peça de la columna és una vèrtebra.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Segons el text, què protegeix el crani?",
+       "opcions": [
+        "L'encèfal",
+        "La medul·la espinal",
+        "El cor",
+        "Els pulmons"
+       ],
+       "correcta": "L'encèfal",
+       "explicacio": "El text diu: «el crani protegeix l'encèfal».",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què el pop és un invertebrat?",
+       "opcions": [
+        "Perquè no té columna vertebral",
+        "Perquè viu al mar",
+        "Perquè no té cap",
+        "Perquè no té sistema nerviós"
+       ],
+       "correcta": "Perquè no té columna vertebral",
+       "explicacio": "Els animals sense columna vertebral són invertebrats, encara que tinguin cap i sistema nerviós.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 2,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests animals és un vertebrat?",
+     "opcions": [
+      "Sargantana",
+      "Cargol",
+      "Aranya",
+      "Estrella de mar"
+     ],
+     "correcta": "Sargantana",
+     "explicacio": "La sargantana és un rèptil: té columna vertebral i esquelet intern."
+    },
+    {
+     "n": 3,
+     "tipus": "vf",
+     "enunciat": "Els vertebrats tenen un esquelet intern que creix amb l'animal.",
+     "correcta": true,
+     "explicacio": "L'esquelet intern creix amb el cos; no cal canviar-lo com l'exoesquelet dels artròpodes."
+    },
+    {
+     "n": 4,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el conjunt de vèrtebres que recorre l'esquena dels vertebrats? (dues paraules)",
+     "respostes": [
+      "columna vertebral",
+      "columna"
+     ],
+     "explicacio": "Les vèrtebres encaixades formen la columna vertebral, eix de l'esquelet."
+    },
+    {
+     "n": 5,
+     "tipus": "completa",
+     "enunciat": "El cos dels vertebrats es divideix en ___, tronc i ___. Les extremitats poden ser aletes, potes o ___.",
+     "respostes": [
+      "cap",
+      "extremitats",
+      "ales"
+     ],
+     "distractors": [
+      "closca",
+      "antenes"
+     ],
+     "explicacio": "Cap, tronc i extremitats; les extremitats s'adapten al medi: aletes, potes o ales."
+    },
+    {
+     "n": 6,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Peix",
+       "Tonyina"
+      ],
+      [
+       "Amfibi",
+       "Granota"
+      ],
+      [
+       "Rèptil",
+       "Tortuga"
+      ],
+      [
+       "Ocell",
+       "Pardal"
+      ]
+     ]
+    },
+    {
+     "n": 7,
+     "tipus": "test",
+     "enunciat": "Quins són els cinc grups de vertebrats?",
+     "opcions": [
+      "Peixos, amfibis, rèptils, ocells i mamífers",
+      "Peixos, insectes, rèptils, ocells i mamífers",
+      "Peixos, amfibis, mol·luscs, ocells i mamífers",
+      "Peixos, amfibis, rèptils, ocells i cucs"
+     ],
+     "correcta": "Peixos, amfibis, rèptils, ocells i mamífers",
+     "explicacio": "Insectes, mol·luscs i cucs són invertebrats: no tenen columna vertebral."
+    },
+    {
+     "n": 8,
+     "tipus": "vf",
+     "enunciat": "Tots els vertebrats tenen quatre potes.",
+     "correcta": false,
+     "explicacio": "Els peixos tenen aletes, els ocells tenen dues potes i dues ales, i les serps no tenen potes."
+    },
+    {
+     "n": 9,
+     "tipus": "test",
+     "enunciat": "A més de sostenir el cos, quina funció té la columna vertebral?",
+     "opcions": [
+      "Protegir la medul·la espinal",
+      "Fabricar l'aliment",
+      "Fer la digestió",
+      "Bombar la sang"
+     ],
+     "correcta": "Protegir la medul·la espinal",
+     "explicacio": "La medul·la espinal passa per dins de les vèrtebres, que la protegeixen."
+    },
+    {
+     "n": 10,
+     "tipus": "classificar",
+     "enunciat": "Vertebrat o invertebrat?",
+     "grups": [
+      {
+       "nom": "Vertebrat",
+       "items": [
+        "Senglar",
+        "Guineu",
+        "Tauró",
+        "Salamandra"
+       ]
+      },
+      {
+       "nom": "Invertebrat",
+       "items": [
+        "Pop",
+        "Abella",
+        "Musclo",
+        "Gamba"
+       ]
+      }
+     ],
+     "explicacio": "Els vertebrats tenen columna vertebral; el pop, l'abella, el musclo i la gamba no en tenen."
+    }
+   ]
+  },
+  {
+   "nom": "Els cinc grups a fons",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 11,
+     "tipus": "test",
+     "enunciat": "Quina funció té la bufeta natatòria dels peixos ossis?",
+     "opcions": [
+      "Regular la flotació per pujar o baixar sense esforç",
+      "Digerir l'aliment",
+      "Guardar els ous",
+      "Detectar vibracions"
+     ],
+     "correcta": "Regular la flotació per pujar o baixar sense esforç",
+     "explicacio": "És un sac de gas: variant-ne el volum, el peix ajusta la flotació."
+    },
+    {
+     "n": 12,
+     "tipus": "oberta",
+     "enunciat": "Quin òrgan dels peixos, en forma de línia als costats del cos, detecta vibracions i corrents de l'aigua? (dues paraules)",
+     "respostes": [
+      "línia lateral"
+     ],
+     "explicacio": "La línia lateral té cèl·lules sensorials que capten moviments i vibracions de l'aigua."
+    },
+    {
+     "n": 13,
+     "tipus": "vf",
+     "enunciat": "Els taurons no tenen bufeta natatòria.",
+     "correcta": true,
+     "explicacio": "En lloc de bufeta, tenen un fetge gros i ric en olis que els ajuda a flotar."
+    },
+    {
+     "n": 14,
+     "tipus": "test",
+     "enunciat": "Quina característica fa més lleugers els ocells i els ajuda a volar?",
+     "opcions": [
+      "Ossos pneumàtics, buits i plens d'aire",
+      "Bec amb dents",
+      "Ossos massissos i gruixuts",
+      "Escates còrnies a les ales"
+     ],
+     "correcta": "Ossos pneumàtics, buits i plens d'aire",
+     "explicacio": "Els ossos amb cavitats d'aire pesen poc i, alhora, són resistents."
+    },
+    {
+     "n": 15,
+     "tipus": "completa",
+     "enunciat": "Els mamífers tenen el cos cobert de ___ i les femelles alimenten les cries amb la llet de les glàndules ___. Tenen dents diferenciades: incisives, ___, premolars i molars.",
+     "respostes": [
+      "pèl",
+      "mamàries",
+      "canines"
+     ],
+     "distractors": [
+      "plomes",
+      "salivals"
+     ],
+     "explicacio": "Pèl, glàndules mamàries i dents diferenciades són trets dels mamífers."
+    },
+    {
+     "n": 16,
+     "tipus": "test",
+     "enunciat": "Com respira una granota adulta?",
+     "opcions": [
+      "Amb pulmons i a través de la pell",
+      "Només amb brànquies",
+      "Només amb pulmons",
+      "Amb sacs aeris"
+     ],
+     "correcta": "Amb pulmons i a través de la pell",
+     "explicacio": "Els amfibis adults combinen respiració pulmonar i cutània."
+    },
+    {
+     "n": 17,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Bec ganxut i fort",
+       "Àguila (carnívora)"
+      ],
+      [
+       "Bec curt i gruixut",
+       "Pinsà (menja llavors)"
+      ],
+      [
+       "Bec ample i pla",
+       "Ànec (filtra a l'aigua)"
+      ],
+      [
+       "Bec llarg i prim",
+       "Colibrí (xucla nèctar)"
+      ]
+     ]
+    },
+    {
+     "n": 18,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Potes palmades",
+       "Ànec (nedador)"
+      ],
+      [
+       "Potes amb urpes fortes",
+       "Àguila (caçadora)"
+      ],
+      [
+       "Dos dits endavant i dos enrere",
+       "Picot (s'enfila als troncs)"
+      ],
+      [
+       "Potes llargues i fortes",
+       "Estruç (corredor)"
+      ]
+     ]
+    },
+    {
+     "n": 19,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el grup de mamífers marins al qual pertanyen la balena i el dofí?",
+     "respostes": [
+      "cetacis",
+      "cetaci"
+     ],
+     "explicacio": "Els cetacis són mamífers adaptats a la vida aquàtica: respiren aire i alleten."
+    },
+    {
+     "n": 20,
+     "tipus": "test",
+     "enunciat": "Quin és l'únic grup de mamífers capaç de volar activament?",
+     "opcions": [
+      "Els ratpenats (quiròpters)",
+      "Els esquirols voladors",
+      "Els lèmurs",
+      "Els marsupials"
+     ],
+     "correcta": "Els ratpenats (quiròpters)",
+     "explicacio": "Els ratpenats tenen ales de pell entre els dits; els esquirols voladors només planegen."
+    },
+    {
+     "n": 21,
+     "tipus": "vf",
+     "enunciat": "Els rèptils tenen la pell humida i respiren per la pell, com els amfibis.",
+     "correcta": false,
+     "explicacio": "Tenen la pell seca, coberta d'escates còrnies, i respiren amb pulmons."
+    },
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "Quina és la diferència principal entre un ou de gallina i un ou de granota?",
+     "opcions": [
+      "L'ou de gallina té closca i membranes que el protegeixen de la sequedat",
+      "L'ou de granota és molt més gran",
+      "L'ou de gallina es desenvolupa dins l'aigua",
+      "L'ou de granota té una closca dura"
+     ],
+     "correcta": "L'ou de gallina té closca i membranes que el protegeixen de la sequedat",
+     "explicacio": "La closca permet que l'ou dels ocells i rèptils es desenvolupi a terra."
+    }
+   ]
+  },
+  {
+   "nom": "Adaptacions i comparacions",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "Els ocells tenen sacs aeris connectats als pulmons. Quin avantatge els dona?",
+     "opcions": [
+      "Una respiració molt eficient, que aporta l'oxigen que exigeix el vol",
+      "Poder respirar sota l'aigua",
+      "No haver de menjar",
+      "Escalfar els ous"
+     ],
+     "correcta": "Una respiració molt eficient, que aporta l'oxigen que exigeix el vol",
+     "explicacio": "L'aire circula pels sacs aeris i els pulmons i en capten molt oxigen."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "Ser homeoterm té avantatges i inconvenients: permet estar actiu amb fred, però obliga a menjar molt.",
+     "correcta": true,
+     "explicacio": "Mantenir la temperatura constant consumeix molta energia, que s'obté de l'aliment."
+    },
+    {
+     "n": 25,
+     "tipus": "test",
+     "enunciat": "Els cetacis tenen pulmons però viuen sempre a l'aigua. Com respiren?",
+     "opcions": [
+      "Pugen a la superfície i agafen aire per l'espiracle",
+      "Filtren l'oxigen de l'aigua amb brànquies",
+      "Respiren per la pell, com les granotes",
+      "No respiren mentre neden"
+     ],
+     "correcta": "Pugen a la superfície i agafen aire per l'espiracle",
+     "explicacio": "L'espiracle és l'orifici nasal, situat a dalt del cap, que obren en sortir a respirar."
+    },
+    {
+     "n": 26,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el grup de mamífers que ponen ous, com l'ornitorinc i l'equidna?",
+     "respostes": [
+      "monotremes",
+      "monotrema"
+     ],
+     "explicacio": "Els monotremes són els únics mamífers ovípars; viuen a Oceania."
+    },
+    {
+     "n": 27,
+     "tipus": "test",
+     "enunciat": "El tauró (peix) i el dofí (mamífer) tenen una forma del cos molt semblant. Per què?",
+     "opcions": [
+      "Perquè tots dos estan adaptats a nedar ràpid a l'aigua",
+      "Perquè són del mateix grup",
+      "Perquè el dofí és fill del tauró",
+      "Perquè tots dos respiren amb brànquies"
+     ],
+     "correcta": "Perquè tots dos estan adaptats a nedar ràpid a l'aigua",
+     "explicacio": "La forma hidrodinàmica és útil a l'aigua i ha aparegut en grups diferents."
+    },
+    {
+     "n": 28,
+     "tipus": "completa",
+     "enunciat": "Els peixos, els amfibis i els rèptils són ___: la seva temperatura depèn de l'ambient. Els ocells i els mamífers són ___: produeixen calor i la conserven gràcies a les ___ i al ___.",
+     "respostes": [
+      "poiquiloterms",
+      "homeoterms",
+      "plomes",
+      "pèl"
+     ],
+     "distractors": [
+      "escates",
+      "vivípars"
+     ],
+     "explicacio": "Plomes i pèl retenen aire i aïllen; les escates no fan d'abric."
+    },
+    {
+     "n": 29,
+     "tipus": "test",
+     "enunciat": "Quin avantatge va suposar l'ou amb closca per als rèptils?",
+     "opcions": [
+      "Poder reproduir-se lluny de l'aigua",
+      "Tenir moltes més cries a cada posta",
+      "Que les cries neixin amb plomes",
+      "Que els pares no hagin de menjar"
+     ],
+     "correcta": "Poder reproduir-se lluny de l'aigua",
+     "explicacio": "La closca i les membranes eviten que l'embrió s'assequi fora de l'aigua."
+    },
+    {
+     "n": 30,
+     "tipus": "vf",
+     "enunciat": "Els amfibis viuen entre l'aigua i la terra, i la majoria necessiten l'aigua per reproduir-se.",
+     "correcta": true,
+     "explicacio": "Els seus ous no tenen closca i les larves viuen a l'aigua."
+    },
+    {
+     "n": 31,
+     "tipus": "test",
+     "enunciat": "Per què els mamífers tenen dents diferenciades: incisives, canines, premolars i molars?",
+     "opcions": [
+      "Perquè cada tipus fa una funció: tallar, esquinçar o triturar",
+      "Per respirar millor",
+      "Perquè tenen bec",
+      "Per poder caçar sense potes"
+     ],
+     "correcta": "Perquè cada tipus fa una funció: tallar, esquinçar o triturar",
+     "explicacio": "Les incisives tallen, les canines esquincen i premolars i molars trituren."
+    },
+    {
+     "n": 32,
+     "tipus": "passos",
+     "text": "Un ocell té les potes llargues i primes, el coll llarg i un bec llarg i punxegut. Viu a les vores de les llacunes i dels rius.",
+     "items": [
+      {
+       "enunciat": "Com deu obtenir l'aliment?",
+       "opcions": [
+        "Pescant peixos i granotes a l'aigua poc fonda",
+        "Trencant llavors dures",
+        "Xuclant nèctar de les flors"
+       ],
+       "correcta": "Pescant peixos i granotes a l'aigua poc fonda",
+       "explicacio": "Un bec llarg i punxegut serveix per atrapar preses a l'aigua.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per a què li serveixen les potes llargues?",
+       "opcions": [
+        "Per caminar per l'aigua sense mullar-se el cos",
+        "Per nedar sota l'aigua",
+        "Per enfilar-se als arbres"
+       ],
+       "correcta": "Per caminar per l'aigua sense mullar-se el cos",
+       "explicacio": "Les potes llargues el deixen entrar a l'aigua poc fonda.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin d'aquests ocells podria ser?",
+       "opcions": [
+        "Un bernat pescaire",
+        "Un pinsà",
+        "Una àguila",
+        "Un picot"
+       ],
+       "correcta": "Un bernat pescaire",
+       "explicacio": "El bernat pescaire té coll, potes i bec llargs i pesca a les zones humides.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de vertebrats",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 33,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Vivípar",
+       "L'embrió es desenvolupa dins la mare"
+      ],
+      [
+       "Ovípar",
+       "Neix d'un ou post fora de la mare"
+      ],
+      [
+       "Homeoterm",
+       "Temperatura del cos constant"
+      ],
+      [
+       "Poiquiloterm",
+       "Temperatura del cos variable"
+      ]
+     ]
+    },
+    {
+     "n": 34,
+     "tipus": "test",
+     "enunciat": "Què vol dir «herbívor»?",
+     "opcions": [
+      "Que s'alimenta de plantes",
+      "Que viu entre l'herba",
+      "Que s'alimenta de carn",
+      "Que menja de tot"
+     ],
+     "correcta": "Que s'alimenta de plantes",
+     "explicacio": "El sufix -vor vol dir «que menja» i herbi- ve d'«herba»."
+    },
+    {
+     "n": 35,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena un animal que s'alimenta de carn?",
+     "respostes": [
+      "carnívor",
+      "carnívors",
+      "carnívora"
+     ],
+     "explicacio": "Carni- (carn) + -vor (que menja): carnívor, com la guineu o l'àguila."
+    },
+    {
+     "n": 36,
+     "tipus": "completa",
+     "enunciat": "Les ___ són els òrgans amb què respiren els peixos, i l'___ és la tapa que les cobreix en els peixos ossis.",
+     "respostes": [
+      "brànquies",
+      "opercle"
+     ],
+     "distractors": [
+      "escates",
+      "aletes"
+     ],
+     "explicacio": "Les brànquies capten l'oxigen de l'aigua; l'opercle les protegeix."
+    },
+    {
+     "n": 37,
+     "tipus": "test",
+     "enunciat": "El prefix homeo- vol dir «igual». Per què els ocells són homeoterms?",
+     "opcions": [
+      "Perquè mantenen la temperatura del cos sempre igual",
+      "Perquè tenen la mateixa temperatura que l'ambient",
+      "Perquè el mascle i la femella són iguals",
+      "Perquè tenen les ales iguals que les potes"
+     ],
+     "correcta": "Perquè mantenen la temperatura del cos sempre igual",
+     "explicacio": "Homeo- (igual) i -term (calor): temperatura corporal constant."
+    },
+    {
+     "n": 38,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena la larva de la granota, que viu a l'aigua i respira amb brànquies?",
+     "respostes": [
+      "capgròs",
+      "capgrossos"
+     ],
+     "explicacio": "El capgròs és la fase larvària dels anurs; després fa la metamorfosi."
+    },
+    {
+     "n": 39,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Ictiologia",
+       "Estudi dels peixos"
+      ],
+      [
+       "Ornitologia",
+       "Estudi dels ocells"
+      ],
+      [
+       "Herpetologia",
+       "Estudi d'amfibis i rèptils"
+      ],
+      [
+       "Mastozoologia",
+       "Estudi dels mamífers"
+      ]
+     ]
+    },
+    {
+     "n": 40,
+     "tipus": "test",
+     "enunciat": "Què vol dir la paraula «amfibi»?",
+     "opcions": [
+      "Doble vida: a l'aigua i a la terra",
+      "Sense pell",
+      "Cobert d'escates",
+      "Que viu sota terra"
+     ],
+     "correcta": "Doble vida: a l'aigua i a la terra",
+     "explicacio": "Amfi- vol dir «de les dues bandes» i bio-, «vida»: aquàtica i terrestre."
+    },
+    {
+     "n": 41,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els rèptils tenen la pell seca i coberta de plomes còrnies",
+     "mal": "plomes",
+     "bona": "escates",
+     "explicacio": "Els rèptils tenen escates còrnies; les plomes són exclusives dels ocells."
+    },
+    {
+     "n": 42,
+     "tipus": "oberta",
+     "enunciat": "Completa el nom de les glàndules que fabriquen la llet dels mamífers: glàndules…",
+     "respostes": [
+      "mamàries"
+     ],
+     "explicacio": "Les glàndules mamàries produeixen llet; d'aquí ve el nom de mamífer."
+    },
+    {
+     "n": 43,
+     "tipus": "test",
+     "enunciat": "Com s'anomena el grup de rèptils al qual pertanyen les serps?",
+     "opcions": [
+      "Ofidis",
+      "Saures",
+      "Quelonis",
+      "Urodels"
+     ],
+     "correcta": "Ofidis",
+     "explicacio": "Els ofidis són els rèptils sense potes: les serps, com l'escurçó."
+    },
+    {
+     "n": 44,
+     "tipus": "completa",
+     "enunciat": "Els ossos ___ dels ocells són buits i plens d'aire; per això pesen poc.",
+     "respostes": [
+      "pneumàtics"
+     ],
+     "distractors": [
+      "cartilaginosos",
+      "massissos"
+     ],
+     "explicacio": "Pneumo- vol dir «aire»: ossos amb cavitats d'aire que alleugereixen el cos."
+    }
+   ]
+  },
+  {
+   "nom": "Cada grup al seu lloc",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 45,
+     "tipus": "classificar",
+     "enunciat": "Temperatura constant o variable?",
+     "grups": [
+      {
+       "nom": "Constant (homeoterm)",
+       "items": [
+        "Ratpenat",
+        "Pingüí",
+        "Dofí",
+        "Mussol"
+       ]
+      },
+      {
+       "nom": "Variable (poiquiloterm)",
+       "items": [
+        "Sardina",
+        "Tritó",
+        "Escurçó",
+        "Tortuga"
+       ]
+      }
+     ],
+     "explicacio": "Ocells i mamífers són homeoterms; peixos, amfibis i rèptils, poiquiloterms."
+    },
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Peix, amfibi o rèptil?",
+     "grups": [
+      {
+       "nom": "Peix",
+       "items": [
+        "Tauró",
+        "Cavallet de mar"
+       ]
+      },
+      {
+       "nom": "Amfibi",
+       "items": [
+        "Gripau",
+        "Salamandra"
+       ]
+      },
+      {
+       "nom": "Rèptil",
+       "items": [
+        "Cocodril",
+        "Camaleó",
+        "Tortuga"
+       ]
+      }
+     ],
+     "explicacio": "Aletes i brànquies: peix; pell nua i humida: amfibi; escates còrnies seques: rèptil."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Ocell o mamífer?",
+     "grups": [
+      {
+       "nom": "Ocell",
+       "items": [
+        "Pingüí",
+        "Estruç",
+        "Pinsà",
+        "Gallina"
+       ]
+      },
+      {
+       "nom": "Mamífer",
+       "items": [
+        "Ratpenat",
+        "Ornitorinc",
+        "Dofí"
+       ]
+      }
+     ],
+     "explicacio": "Plomes: ocell; pèl i llet: mamífer, encara que voli, nedi o pongui ous."
+    },
+    {
+     "n": 48,
+     "tipus": "passos",
+     "text": "Clau dicotòmica dels vertebrats. 1a) Té plomes → ocell. 1b) No en té → vés al 2. 2a) Té pèl → mamífer. 2b) No en té → vés al 3. 3a) Té aletes i respira amb brànquies tota la vida → peix. 3b) No → vés al 4. 4a) Té la pell nua i humida → amfibi. 4b) Té la pell seca amb escates còrnies → rèptil.",
+     "items": [
+      {
+       "enunciat": "Una sargantana no té plomes ni pèl, té potes i la pell seca amb escates. On acabes?",
+       "opcions": [
+        "Al 4b: és un rèptil",
+        "Al 3a: és un peix",
+        "Al 4a: és un amfibi"
+       ],
+       "correcta": "Al 4b: és un rèptil",
+       "explicacio": "No té plomes, pèl ni aletes, i té escates còrnies seques: 4b.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un tritó adult té potes, cua i la pell llisa i humida, sense escates. On acabes?",
+       "opcions": [
+        "Al 4a: és un amfibi",
+        "Al 4b: és un rèptil",
+        "Al 3a: és un peix"
+       ],
+       "correcta": "Al 4a: és un amfibi",
+       "explicacio": "Sense plomes, pèl ni brànquies tota la vida, i amb pell nua: 4a.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un ornitorinc té pèl, bec i pon ous. A quin pas t'atures?",
+       "opcions": [
+        "Al 2a: és un mamífer",
+        "Al 1a: és un ocell",
+        "Al 4b: és un rèptil"
+       ],
+       "correcta": "Al 2a: és un mamífer",
+       "explicacio": "La clau mira el pèl, no el bec ni els ous: 2a, mamífer.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 49,
+     "tipus": "test",
+     "enunciat": "Un animal té escates, respira amb pulmons tota la vida i pon a terra ous amb closca. A quin grup pertany?",
+     "opcions": [
+      "Rèptils",
+      "Peixos",
+      "Amfibis",
+      "Ocells"
+     ],
+     "correcta": "Rèptils",
+     "explicacio": "Escates còrnies, pulmons i ous amb closca: trets dels rèptils."
+    },
+    {
+     "n": 50,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Anurs",
+       "Granota"
+      ],
+      [
+       "Urodels",
+       "Salamandra"
+      ],
+      [
+       "Quelonis",
+       "Tortuga"
+      ],
+      [
+       "Saures",
+       "Sargantana"
+      ]
+     ]
+    },
+    {
+     "n": 51,
+     "tipus": "classificar",
+     "enunciat": "Peix ossi o cartilaginós?",
+     "grups": [
+      {
+       "nom": "Ossi",
+       "items": [
+        "Sardina",
+        "Tonyina",
+        "Llobarro",
+        "Lluç"
+       ]
+      },
+      {
+       "nom": "Cartilaginós",
+       "items": [
+        "Tauró blanc",
+        "Rajada",
+        "Tauró martell"
+       ]
+      }
+     ],
+     "explicacio": "Taurons i rajades tenen l'esquelet de cartílag; la resta, d'os."
+    },
+    {
+     "n": 52,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests mamífers és un monotrema, és a dir, pon ous?",
+     "opcions": [
+      "Ornitorinc",
+      "Cangur",
+      "Koala",
+      "Ratpenat"
+     ],
+     "correcta": "Ornitorinc",
+     "explicacio": "Els monotremes, com l'ornitorinc i l'equidna, són mamífers ovípars."
+    },
+    {
+     "n": 53,
+     "tipus": "vf",
+     "enunciat": "La rajada és un peix ossi perquè és plana.",
+     "correcta": false,
+     "explicacio": "La rajada té l'esquelet de cartílag: és un peix cartilaginós, com el tauró."
+    },
+    {
+     "n": 54,
+     "tipus": "test",
+     "enunciat": "Un animal marí respira aire per un orifici del cap, té la temperatura constant i alleta les cries. On el classifiques?",
+     "opcions": [
+      "Mamífers (cetacis)",
+      "Peixos cartilaginosos",
+      "Amfibis",
+      "Rèptils marins"
+     ],
+     "correcta": "Mamífers (cetacis)",
+     "explicacio": "Pulmons i alletament són trets de mamífer; els mamífers marins com el dofí són cetacis."
+    }
+   ]
+  },
+  {
+   "nom": "Cicles de vida",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 55,
+     "tipus": "ordenar",
+     "enunciat": "Ordena la metamorfosi de la granota.",
+     "ordre": [
+      "Ous dins d'una massa gelatinosa a l'aigua",
+      "Capgròs amb brànquies i cua",
+      "Capgròs amb potes posteriors",
+      "Granoteta amb quatre potes i restes de cua",
+      "Granota adulta que respira amb pulmons i per la pell"
+     ],
+     "explicacio": "El capgròs desenvolupa potes, perd la cua i les brànquies i passa a respirar aire."
+    },
+    {
+     "n": 56,
+     "tipus": "completa",
+     "enunciat": "Durant la metamorfosi, el capgròs perd la ___, li surten les ___ i les brànquies són substituïdes per ___.",
+     "respostes": [
+      "cua",
+      "potes",
+      "pulmons"
+     ],
+     "distractors": [
+      "escates",
+      "aletes"
+     ],
+     "explicacio": "La granota adulta no té cua, té quatre potes i respira amb pulmons i per la pell."
+    },
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el desenvolupament d'un ocell.",
+     "ordre": [
+      "Fecundació interna",
+      "La femella pon l'ou amb closca",
+      "Incubació: els pares escalfen l'ou",
+      "El pollet trenca la closca",
+      "El pollet creix fins que es val per si mateix"
+     ],
+     "explicacio": "Els ocells són ovípars: l'embrió es desenvolupa dins l'ou mentre l'incuben."
+    },
+    {
+     "n": 58,
+     "tipus": "test",
+     "enunciat": "Per què els amfibis han de viure en llocs humits?",
+     "opcions": [
+      "Perquè respiren en part per la pell, que ha d'estar humida",
+      "Perquè no tenen pulmons",
+      "Perquè tenen escates que s'assequen",
+      "Perquè són homeoterms"
+     ],
+     "correcta": "Perquè respiren en part per la pell, que ha d'estar humida",
+     "explicacio": "La respiració cutània només funciona si la pell es manté humida."
+    },
+    {
+     "n": 59,
+     "tipus": "test",
+     "enunciat": "Per què els ous dels rèptils poden desenvolupar-se a terra i els de les granotes no?",
+     "opcions": [
+      "Perquè tenen una closca i membranes que eviten que s'assequin",
+      "Perquè són més petits",
+      "Perquè els rèptils els ponen a l'aigua",
+      "Perquè els ous de granota tenen closca massa dura"
+     ],
+     "correcta": "Perquè tenen una closca i membranes que eviten que s'assequin",
+     "explicacio": "Els ous de granota no tenen closca i s'assecarien fora de l'aigua."
+    },
+    {
+     "n": 60,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el desenvolupament d'un mamífer placentari, com el gos.",
+     "ordre": [
+      "Fecundació interna",
+      "L'embrió es desenvolupa dins l'úter de la mare",
+      "Part: la cria neix",
+      "La cria s'alimenta de llet materna"
+     ],
+     "explicacio": "Són vivípars: l'embrió creix dins la mare i, en néixer, mama."
+    },
+    {
+     "n": 61,
+     "tipus": "test",
+     "enunciat": "Què passa amb la temperatura del cos d'una sargantana quan arriba una nit freda?",
+     "opcions": [
+      "Baixa, i la sargantana es torna més lenta",
+      "Puja, perquè crema més aliment",
+      "Es manté a 37 °C",
+      "Puja perquè tremola"
+     ],
+     "correcta": "Baixa, i la sargantana es torna més lenta",
+     "explicacio": "És poiquiloterm: la seva temperatura segueix la de l'ambient."
+    },
+    {
+     "n": 62,
+     "tipus": "passos",
+     "text": "Un ratolí i una sargantana pesen gairebé el mateix. El ratolí, però, menja cada dia molt més que la sargantana.",
+     "items": [
+      {
+       "enunciat": "Quin dels dos manté la temperatura del cos constant?",
+       "opcions": [
+        "El ratolí",
+        "La sargantana",
+        "Tots dos"
+       ],
+       "correcta": "El ratolí",
+       "explicacio": "Els mamífers són homeoterms; els rèptils, poiquiloterms.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "D'on treu el ratolí l'energia per mantenir-se calent?",
+       "opcions": [
+        "De l'aliment, que les cèl·lules fan servir a la respiració cel·lular",
+        "Del sol, com la sargantana",
+        "De l'aire, sense necessitat de menjar"
+       ],
+       "correcta": "De l'aliment, que les cèl·lules fan servir a la respiració cel·lular",
+       "explicacio": "La respiració cel·lular allibera l'energia de l'aliment i produeix calor.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per tant, per què menja més el ratolí?",
+       "opcions": [
+        "Perquè gasta molta energia a produir calor",
+        "Perquè és més gran",
+        "Perquè no pot fer la digestió"
+       ],
+       "correcta": "Perquè gasta molta energia a produir calor",
+       "explicacio": "Mantenir la temperatura constant consumeix molta energia, que surt de l'aliment.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Què és la muda en les serps i les sargantanes?",
+     "opcions": [
+      "Desprendre's de la capa externa de la pell, que es renova",
+      "Canviar les plomes a la tardor",
+      "Perdre la cua per sempre",
+      "Canviar de color segons l'estació"
+     ],
+     "correcta": "Desprendre's de la capa externa de la pell, que es renova",
+     "explicacio": "Periòdicament es desprenen de la capa còrnia vella de la pell."
+    },
+    {
+     "n": 64,
+     "tipus": "vf",
+     "enunciat": "Les granotes adultes respiren amb brànquies, com els capgrossos.",
+     "correcta": false,
+     "explicacio": "Després de la metamorfosi respiren amb pulmons i a través de la pell."
+    }
+   ]
+  },
+  {
+   "nom": "Respirar, néixer i créixer",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 65,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els grups de vertebrats segons quan van aparèixer a la Terra, del més antic al més recent.",
+     "ordre": [
+      "Peixos",
+      "Amfibis",
+      "Rèptils",
+      "Ocells"
+     ],
+     "explicacio": "Els fòssils mostren primer peixos, després amfibis i rèptils; els ocells provenen de dinosaures."
+    },
+    {
+     "n": 66,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el camí de l'oxigen en un mamífer.",
+     "ordre": [
+      "L'aire entra pel nas",
+      "Passa per la tràquea i els bronquis",
+      "Arriba als alvèols dels pulmons",
+      "L'oxigen passa a la sang",
+      "La sang porta l'oxigen a les cèl·lules"
+     ],
+     "explicacio": "Als alvèols l'oxigen passa a la sang, que el reparteix a totes les cèl·lules."
+    },
+    {
+     "n": 67,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el desenvolupament d'un cangur, un marsupial.",
+     "ordre": [
+      "Fecundació interna",
+      "Breu desenvolupament dins l'úter",
+      "Neix una cria molt petita i poc formada",
+      "La cria s'arrossega fins al marsupi",
+      "Creix dins el marsupi mamant"
+     ],
+     "explicacio": "Els marsupials neixen molt immadurs i acaben el desenvolupament al marsupi."
+    },
+    {
+     "n": 68,
+     "tipus": "test",
+     "enunciat": "Què li passa a un peix si queda fora de l'aigua?",
+     "opcions": [
+      "Les brànquies s'enganxen i s'assequen, i no pot captar oxigen",
+      "Respira millor, perquè l'aire té més oxigen",
+      "Fa servir la bufeta natatòria com a pulmó",
+      "Comença a respirar per la pell com una granota"
+     ],
+     "correcta": "Les brànquies s'enganxen i s'assequen, i no pot captar oxigen",
+     "explicacio": "Fora de l'aigua els filaments branquials s'aplanen i s'assequen."
+    },
+    {
+     "n": 69,
+     "tipus": "completa",
+     "enunciat": "En els peixos i la majoria d'amfibis la fecundació és ___ i té lloc a l'aigua. En rèptils, ocells i mamífers és ___, dins del cos de la femella, i això els permet reproduir-se en el medi ___.",
+     "respostes": [
+      "externa",
+      "interna",
+      "terrestre"
+     ],
+     "distractors": [
+      "aquàtic",
+      "aeri"
+     ],
+     "explicacio": "La fecundació interna no necessita l'aigua per unir els gàmetes."
+    },
+    {
+     "n": 70,
+     "tipus": "passos",
+     "text": "Al matí, una sargantana surt del cau amb el cos a 15 °C. Es posa al sol una estona i el cos li arriba a uns 30 °C. Al migdia d'estiu, quan les pedres cremen, s'amaga a l'ombra.",
+     "items": [
+      {
+       "enunciat": "Per què es posa al sol al matí?",
+       "opcions": [
+        "Per escalfar el cos, perquè no produeix prou calor pròpia",
+        "Per secar-se la pell humida",
+        "Per buscar ocells per menjar"
+       ],
+       "correcta": "Per escalfar el cos, perquè no produeix prou calor pròpia",
+       "explicacio": "És poiquiloterm: necessita la calor de l'ambient per estar activa.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quants graus ha pujat la temperatura del seu cos?",
+       "respostes": [
+        "15"
+       ],
+       "explicacio": "30 − 15 = 15 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Per què s'amaga a l'ombra al migdia?",
+       "opcions": [
+        "Per evitar escalfar-se massa",
+        "Per caçar ocells",
+        "Perquè fa la muda"
+       ],
+       "correcta": "Per evitar escalfar-se massa",
+       "explicacio": "Si el cos s'escalfa massa, l'animal pot morir: busca l'ombra per refrescar-se.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 71,
+     "tipus": "test",
+     "enunciat": "Com manté un ocell la temperatura del cos a l'hivern?",
+     "opcions": [
+      "Estufant les plomes per atrapar aire i menjant més",
+      "Deixant que el cos es refredi com el d'una sargantana",
+      "Perdent les plomes",
+      "Bevent molta aigua freda"
+     ],
+     "correcta": "Estufant les plomes per atrapar aire i menjant més",
+     "explicacio": "L'aire entre les plomes aïlla i l'aliment aporta energia per fer calor."
+    },
+    {
+     "n": 72,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "En la metamorfosi de la granota, les brànquies del capgròs són substituïdes per escates",
+     "mal": "escates",
+     "bona": "pulmons",
+     "explicacio": "La granota adulta respira amb pulmons i per la pell; no té escates."
+    },
+    {
+     "n": 73,
+     "tipus": "vf",
+     "enunciat": "Una sardina pon milers d'ous i una vaca sol tenir una sola cria per part. Això té relació amb la cura de les cries.",
+     "correcta": true,
+     "explicacio": "Sense cura dels pares moren molts ous; amb molta cura, n'hi ha prou amb poques cries."
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Quina estructura alimenta l'embrió dins l'úter dels mamífers placentaris?",
+     "opcions": [
+      "La placenta",
+      "El marsupi",
+      "Les glàndules mamàries",
+      "La closca de l'ou"
+     ],
+     "correcta": "La placenta",
+     "explicacio": "La placenta passa nutrients i oxigen de la sang de la mare a l'embrió."
+    }
+   ]
+  },
+  {
+   "nom": "Estudiem un peix ossi",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 75,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos de la dissecció d'un llobarro comprat a la peixateria.",
+     "ordre": [
+      "Posar-se la bata, els guants i les ulleres",
+      "Col·locar el peix sobre la safata de dissecció",
+      "Observar i anotar la morfologia externa",
+      "Obrir el ventre amb les tisores de punta roma, seguint les indicacions",
+      "Llençar les restes al contenidor indicat i rentar-se les mans"
+     ],
+     "explicacio": "Primer seguretat, després observació externa, interna i, al final, neteja."
+    },
+    {
+     "n": 76,
+     "tipus": "passos",
+     "text": "L'Arnau observa el llobarro sobre la safata i anota: dues aletes al llom, una a la cua, una a la part de sota prop de la cua i dues parelles d'aletes més, una darrere del cap i una altra sota el ventre. Pels costats hi veu una línia fosca del cap a la cua. Darrere dels ulls hi ha una tapa dura.",
+     "items": [
+      {
+       "enunciat": "Quines aletes són parelles, a banda i banda del cos?",
+       "opcions": [
+        "Les pectorals i les pelvianes",
+        "La dorsal i la caudal",
+        "L'anal i la caudal"
+       ],
+       "correcta": "Les pectorals i les pelvianes",
+       "explicacio": "Les pectorals i les pelvianes estan repetides als dos costats, com les nostres extremitats.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per a què serveix sobretot l'aleta caudal?",
+       "opcions": [
+        "Per impulsar el peix endavant",
+        "Per respirar",
+        "Per detectar vibracions"
+       ],
+       "correcta": "Per impulsar el peix endavant",
+       "explicacio": "Els cops de cua empenyen l'aigua i fan avançar el peix.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com s'anomena la tapa dura que hi ha darrere dels ulls?",
+       "respostes": [
+        "opercle",
+        "opercles"
+       ],
+       "explicacio": "L'opercle cobreix i protegeix les brànquies dels peixos ossis.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Què és la línia fosca dels costats?",
+       "opcions": [
+        "La línia lateral, que detecta vibracions de l'aigua",
+        "La columna vertebral vista a través de la pell",
+        "Una cicatriu feta per l'ham"
+       ],
+       "correcta": "La línia lateral, que detecta vibracions de l'aigua",
+       "explicacio": "La línia lateral és un òrgan sensorial propi dels peixos.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "En aixecar l'opercle, l'Arnau veu unes làmines de color vermell intens. Per què són vermelles?",
+     "opcions": [
+      "Perquè tenen molts vasos sanguinis plens de sang",
+      "Perquè estan plenes d'aliment",
+      "Perquè s'han cremat amb l'aire",
+      "Perquè són els músculs de les aletes"
+     ],
+     "correcta": "Perquè tenen molts vasos sanguinis plens de sang",
+     "explicacio": "Les brànquies tenen molts capil·lars: la sang hi capta l'oxigen de l'aigua."
+    },
+    {
+     "n": 78,
+     "tipus": "vf",
+     "enunciat": "El sac platejat ple de gas que hi ha sota la columna vertebral del llobarro és un pulmó.",
+     "correcta": false,
+     "explicacio": "És la bufeta natatòria: regula la flotació, no serveix per respirar."
+    },
+    {
+     "n": 79,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes normes de laboratori és correcta durant la dissecció?",
+     "opcions": [
+      "Tallar amb la punta de les tisores en direcció contrària al cos",
+      "Tastar el peix per saber si és fresc",
+      "Llençar les restes a la pica",
+      "Treure's els guants per tocar millor les brànquies"
+     ],
+     "correcta": "Tallar amb la punta de les tisores en direcció contrària al cos",
+     "explicacio": "Tallar cap enfora evita ferides; mai no es tasta res al laboratori."
+    },
+    {
+     "n": 80,
+     "taula": {
+      "cap": [
+       "Observació",
+       "Llobarro",
+       "Gat (tauró petit)"
+      ],
+      "files": [
+       [
+        "Opercle",
+        "Sí",
+        "No"
+       ],
+       [
+        "Escletxes branquials visibles",
+        "No",
+        "Sí, cinc a cada costat"
+       ],
+       [
+        "Bufeta natatòria",
+        "Sí",
+        "No"
+       ],
+       [
+        "Tacte de la pell",
+        "Escates llises",
+        "Aspre, com paper de vidre"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "La classe compara el llobarro amb un gat (petit tauró) que també es ven a la peixateria. Quina conclusió treus de la taula?",
+     "opcions": [
+      "El gat (petit tauró) és un peix cartilaginós i el llobarro, un peix ossi",
+      "Tots dos són peixos ossis",
+      "Tots dos són peixos cartilaginosos",
+      "El llobarro és cartilaginós i el gat (petit tauró), ossi"
+     ],
+     "correcta": "El gat (petit tauró) és un peix cartilaginós i el llobarro, un peix ossi",
+     "explicacio": "Sense opercle ni bufeta i amb escletxes branquials: trets dels peixos cartilaginosos."
+    },
+    {
+     "n": 81,
+     "taula": {
+      "cap": [
+       "Temperatura de l'aigua (°C)",
+       "Moviments de l'opercle per minut (dades d'exemple)"
+      ],
+      "files": [
+       [
+        "15",
+        "40"
+       ],
+       [
+        "20",
+        "58"
+       ],
+       [
+        "25",
+        "76"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La Laia planteja com estudiaria un peix vermell d'aquari comptant quantes vegades per minut mou l'opercle. La seva hipòtesi és: «Com més calenta és l'aigua, més ràpid respira el peix». Canviaria la temperatura poc a poc, sense sortir del marge que el peix tolera. La taula mostra uns resultats inventats d'exemple, no mesures reals.",
+     "items": [
+      {
+       "enunciat": "Quina variable canvia la Laia i quina mesura?",
+       "opcions": [
+        "Canvia la temperatura de l'aigua i mesura els moviments de l'opercle",
+        "Canvia els moviments de l'opercle i mesura la temperatura",
+        "Canvia la mida del peix i mesura la temperatura"
+       ],
+       "correcta": "Canvia la temperatura de l'aigua i mesura els moviments de l'opercle",
+       "explicacio": "La variable que es canvia és la temperatura; la que es mesura, la respiració.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Per què ha de fer servir sempre el mateix peix i comptar durant un minut a cada temperatura?",
+       "opcions": [
+        "Perquè només ha de canviar una variable, la temperatura",
+        "Perquè així acaba abans",
+        "Perquè els peixos vermells no es poden tocar"
+       ],
+       "correcta": "Perquè només ha de canviar una variable, la temperatura",
+       "explicacio": "Si canviessin altres coses, no sabríem què provoca la diferència.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Els resultats d'exemple de la taula confirmarien la hipòtesi?",
+       "opcions": [
+        "Sí: de 15 °C a 25 °C els moviments passen de 40 a 76 per minut",
+        "No: els moviments baixen quan l'aigua s'escalfa",
+        "No: els moviments no canvien"
+       ],
+       "correcta": "Sí: de 15 °C a 25 °C els moviments passen de 40 a 76 per minut",
+       "explicacio": "Els moviments augmenten quan puja la temperatura, tal com deia la hipòtesi.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Xifres del món vertebrat",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 82,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Cobertura del cos",
+       "Respiració",
+       "Reproducció",
+       "Temperatura del cos"
+      ],
+      "files": [
+       [
+        "Peixos",
+        "Escates",
+        "Brànquies",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Amfibis",
+        "Pell nua i humida",
+        "Brànquies (larva); pulmons i pell (adult)",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Rèptils",
+        "Escates còrnies",
+        "Pulmons",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Ocells",
+        "Plomes",
+        "Pulmons i sacs aeris",
+        "Ovípars",
+        "Constant"
+       ],
+       [
+        "Mamífers",
+        "Pèl",
+        "Pulmons",
+        "Vivípars (la majoria)",
+        "Constant"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quins grups mantenen la temperatura del cos constant?",
+     "opcions": [
+      "Ocells i mamífers",
+      "Peixos i amfibis",
+      "Rèptils i ocells",
+      "Tots els que respiren amb pulmons"
+     ],
+     "correcta": "Ocells i mamífers",
+     "explicacio": "La taula marca «Constant» només a ocells i mamífers: són homeoterms."
+    },
+    {
+     "n": 83,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Cobertura del cos",
+       "Respiració",
+       "Reproducció",
+       "Temperatura del cos"
+      ],
+      "files": [
+       [
+        "Peixos",
+        "Escates",
+        "Brànquies",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Amfibis",
+        "Pell nua i humida",
+        "Brànquies (larva); pulmons i pell (adult)",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Rèptils",
+        "Escates còrnies",
+        "Pulmons",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Ocells",
+        "Plomes",
+        "Pulmons i sacs aeris",
+        "Ovípars",
+        "Constant"
+       ],
+       [
+        "Mamífers",
+        "Pèl",
+        "Pulmons",
+        "Vivípars (la majoria)",
+        "Constant"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, tots els grups que respiren amb pulmons de grans tenen la temperatura constant.",
+     "correcta": false,
+     "explicacio": "Rèptils i amfibis adults també respiren amb pulmons, però tenen temperatura variable."
+    },
+    {
+     "n": 84,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Cobertura del cos",
+       "Respiració",
+       "Reproducció",
+       "Temperatura del cos"
+      ],
+      "files": [
+       [
+        "Peixos",
+        "Escates",
+        "Brànquies",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Amfibis",
+        "Pell nua i humida",
+        "Brànquies (larva); pulmons i pell (adult)",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Rèptils",
+        "Escates còrnies",
+        "Pulmons",
+        "Ovípars (la majoria)",
+        "Variable"
+       ],
+       [
+        "Ocells",
+        "Plomes",
+        "Pulmons i sacs aeris",
+        "Ovípars",
+        "Constant"
+       ],
+       [
+        "Mamífers",
+        "Pèl",
+        "Pulmons",
+        "Vivípars (la majoria)",
+        "Constant"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin grup canvia d'òrgans respiratoris al llarg de la vida?",
+     "respostes": [
+      "amfibis",
+      "amfibi",
+      "els amfibis"
+     ],
+     "explicacio": "Les larves d'amfibi respiren amb brànquies; els adults, amb pulmons i per la pell."
+    },
+    {
+     "n": 85,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Velocitat màxima aproximada (km/h)"
+      ],
+      "files": [
+       [
+        "Falcó pelegrí (en picat)",
+        "Ocell",
+        "300"
+       ],
+       [
+        "Guepard",
+        "Mamífer",
+        "100"
+       ],
+       [
+        "Estruç",
+        "Ocell",
+        "70"
+       ],
+       [
+        "Persona (rècord mundial)",
+        "Mamífer",
+        "44"
+       ],
+       [
+        "Tortuga mediterrània",
+        "Rèptil",
+        "menys d'1"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, aproximadament quantes vegades més ràpid va el falcó pelegrí en picat que el guepard?",
+     "respostes": [
+      "3"
+     ],
+     "explicacio": "300 : 100 = 3 vegades més ràpid."
+    },
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Velocitat màxima aproximada (km/h)"
+      ],
+      "files": [
+       [
+        "Falcó pelegrí (en picat)",
+        "Ocell",
+        "300"
+       ],
+       [
+        "Guepard",
+        "Mamífer",
+        "100"
+       ],
+       [
+        "Estruç",
+        "Ocell",
+        "70"
+       ],
+       [
+        "Persona (rècord mundial)",
+        "Mamífer",
+        "44"
+       ],
+       [
+        "Tortuga mediterrània",
+        "Rèptil",
+        "menys d'1"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quants km/h més ràpid corre el guepard que la persona més ràpida del món, segons la taula?",
+     "respostes": [
+      "56"
+     ],
+     "explicacio": "100 − 44 = 56 km/h de diferència."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Velocitat màxima aproximada (km/h)"
+      ],
+      "files": [
+       [
+        "Falcó pelegrí (en picat)",
+        "Ocell",
+        "300"
+       ],
+       [
+        "Guepard",
+        "Mamífer",
+        "100"
+       ],
+       [
+        "Estruç",
+        "Ocell",
+        "70"
+       ],
+       [
+        "Persona (rècord mundial)",
+        "Mamífer",
+        "44"
+       ],
+       [
+        "Tortuga mediterrània",
+        "Rèptil",
+        "menys d'1"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin és l'animal més ràpid de la taula corrent per terra?",
+     "opcions": [
+      "El guepard",
+      "El falcó pelegrí",
+      "L'estruç",
+      "La persona"
+     ],
+     "correcta": "El guepard",
+     "explicacio": "El falcó és més ràpid, però volant en picat; corrent, guanya el guepard."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Longevitat aproximada (anys)"
+      ],
+      "files": [
+       [
+        "Ratolí",
+        "Mamífer",
+        "2"
+       ],
+       [
+        "Gat",
+        "Mamífer",
+        "15"
+       ],
+       [
+        "Cavall",
+        "Mamífer",
+        "30"
+       ],
+       [
+        "Elefant",
+        "Mamífer",
+        "65"
+       ],
+       [
+        "Tortuga gegant de les Galápagos",
+        "Rèptil",
+        "més de 100"
+       ],
+       [
+        "Balena de Grenlàndia",
+        "Mamífer",
+        "més de 200"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quants anys més viu aproximadament un elefant que un gat?",
+     "respostes": [
+      "50"
+     ],
+     "explicacio": "65 − 15 = 50 anys més."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Longevitat aproximada (anys)"
+      ],
+      "files": [
+       [
+        "Ratolí",
+        "Mamífer",
+        "2"
+       ],
+       [
+        "Gat",
+        "Mamífer",
+        "15"
+       ],
+       [
+        "Cavall",
+        "Mamífer",
+        "30"
+       ],
+       [
+        "Elefant",
+        "Mamífer",
+        "65"
+       ],
+       [
+        "Tortuga gegant de les Galápagos",
+        "Rèptil",
+        "més de 100"
+       ],
+       [
+        "Balena de Grenlàndia",
+        "Mamífer",
+        "més de 200"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quantes vegades més viu un cavall que un ratolí?",
+     "respostes": [
+      "15"
+     ],
+     "explicacio": "30 : 2 = 15 vegades més."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Grup",
+       "Longevitat aproximada (anys)"
+      ],
+      "files": [
+       [
+        "Ratolí",
+        "Mamífer",
+        "2"
+       ],
+       [
+        "Gat",
+        "Mamífer",
+        "15"
+       ],
+       [
+        "Cavall",
+        "Mamífer",
+        "30"
+       ],
+       [
+        "Elefant",
+        "Mamífer",
+        "65"
+       ],
+       [
+        "Tortuga gegant de les Galápagos",
+        "Rèptil",
+        "més de 100"
+       ],
+       [
+        "Balena de Grenlàndia",
+        "Mamífer",
+        "més de 200"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Amb aquestes dades i el que saps de la mida dels animals: com més gran és un animal, sempre viu més anys.",
+     "correcta": false,
+     "explicacio": "La tortuga gegant és més petita que l'elefant i, en canvi, viu més de 100 anys."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies conegudes (xifres arrodonides)"
+      ],
+      "files": [
+       [
+        "Peixos",
+        "36.000"
+       ],
+       [
+        "Rèptils",
+        "12.000"
+       ],
+       [
+        "Ocells",
+        "11.000"
+       ],
+       [
+        "Amfibis",
+        "9.000"
+       ],
+       [
+        "Mamífers",
+        "6.500"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quantes espècies de vertebrats coneixem en total, aproximadament?",
+     "respostes": [
+      "74500"
+     ],
+     "explicacio": "36.000 + 12.000 + 11.000 + 9.000 + 6.500 = 74.500 espècies, aproximadament."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies conegudes (xifres arrodonides)"
+      ],
+      "files": [
+       [
+        "Peixos",
+        "36.000"
+       ],
+       [
+        "Rèptils",
+        "12.000"
+       ],
+       [
+        "Ocells",
+        "11.000"
+       ],
+       [
+        "Amfibis",
+        "9.000"
+       ],
+       [
+        "Mamífers",
+        "6.500"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Aproximadament, quina part de les espècies de vertebrats són peixos?",
+     "opcions": [
+      "Gairebé la meitat (prop del 48 %)",
+      "Un 10 %",
+      "Un 75 %",
+      "Un 25 %"
+     ],
+     "correcta": "Gairebé la meitat (prop del 48 %)",
+     "explicacio": "36.000 : 74.500 ≈ 0,48, és a dir, gairebé el 50 %."
+    }
+   ]
+  },
+  {
+   "nom": "Mites sobre animals",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 93,
+     "tipus": "vf",
+     "enunciat": "Les gallines no poden aprendre res: només actuen per instint.",
+     "correcta": false,
+     "explicacio": "Experiments mostren que aprenen observant altres gallines i distingeixen quantitats petites."
+    },
+    {
+     "n": 94,
+     "tipus": "passos",
+     "text": "Missatge que circula per un grup de xat: «INCREÏBLE!!! Científics demostren que les gallines són més intel·ligents que els gossos i que els nens de 3 anys. Ho diu un vídeo que ha vist la meva cosina. Comparteix-ho abans que l'esborrin!!!» El Pau busca informació i troba un article d'una universitat que recull diversos estudis: les gallines poden distingir quantitats petites, recordar on s'ha amagat menjar i esperar una estona per obtenir una recompensa més gran. L'article adverteix que cada prova mesura una habilitat concreta i que no té sentit fer una classificació única d'«intel·ligència» entre espècies.",
+     "items": [
+      {
+       "enunciat": "Quina és la font del missatge viral?",
+       "opcions": [
+        "Un vídeo que ha vist una cosina, sense cap estudi citat",
+        "Un article científic publicat",
+        "Una universitat",
+        "Un llibre de text"
+       ],
+       "correcta": "Un vídeo que ha vist una cosina, sense cap estudi citat",
+       "explicacio": "El missatge no cita cap estudi: només diu que ho ha vist una cosina.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin és l'error principal del missatge?",
+       "opcions": [
+        "Converteix proves d'habilitats concretes en una classificació general exagerada",
+        "Diu que les gallines tenen cervell",
+        "Diu que les gallines són ocells",
+        "Parla de gossos"
+       ],
+       "correcta": "Converteix proves d'habilitats concretes en una classificació general exagerada",
+       "explicacio": "Cada prova mesura una habilitat; no permet dir quina espècie és «més intel·ligent».",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin detall hauria de fer sospitar el Pau?",
+       "opcions": [
+        "Les majúscules, les exclamacions i la pressa per compartir-ho",
+        "Que parla de científics",
+        "Que és un missatge curt",
+        "Que parla d'animals"
+       ],
+       "correcta": "Les majúscules, les exclamacions i la pressa per compartir-ho",
+       "explicacio": "Els missatges enganyosos busquen emoció i urgència en lloc d'aportar proves.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina afirmació és prudent, segons l'article?",
+       "opcions": [
+        "Les gallines tenen habilitats més complexes del que molta gent creu",
+        "Les gallines són més llestes que qualsevol mamífer",
+        "Les gallines no poden aprendre res",
+        "Les gallines pensen igual que els nens"
+       ],
+       "correcta": "Les gallines tenen habilitats més complexes del que molta gent creu",
+       "explicacio": "L'article descriu habilitats concretes sense exagerar-les ni comparar-les en una classificació.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 95,
+     "tipus": "vf",
+     "enunciat": "Les balenes i els dofins són peixos.",
+     "correcta": false,
+     "explicacio": "Respiren aire amb pulmons, són homeoterms i alleten les cries: són mamífers cetacis."
+    },
+    {
+     "n": 96,
+     "tipus": "vf",
+     "enunciat": "Els ratpenats són ocells.",
+     "correcta": false,
+     "explicacio": "Tenen pèl, són vivípars i alleten les cries: són mamífers que volen."
+    },
+    {
+     "n": 97,
+     "tipus": "vf",
+     "enunciat": "Els peixos tenen una memòria de només tres segons.",
+     "correcta": false,
+     "explicacio": "Hi ha experiments en què peixos recorden senyals de menjar durant setmanes o mesos."
+    },
+    {
+     "n": 98,
+     "tipus": "vf",
+     "enunciat": "Els toros s'enfaden pel color vermell de la capa.",
+     "correcta": false,
+     "explicacio": "Els toros perceben malament el vermell: el que els fa envestir és el moviment de la capa."
+    },
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "Tocar un gripau fa sortir berrugues.",
+     "correcta": false,
+     "explicacio": "Les berrugues humanes les causa un virus que el gripau no transmet."
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "Els estruços amaguen el cap sota terra quan tenen por.",
+     "correcta": false,
+     "explicacio": "És un mite: quan s'ajupen o giren els ous del niu, de lluny sembla que l'amaguen."
+    },
+    {
+     "n": 101,
+     "tipus": "test",
+     "enunciat": "Quina és la millor manera de comprovar si una afirmació sobre animals és certa?",
+     "opcions": [
+      "Buscar estudis científics o fonts fiables que la contrastin",
+      "Mirar quants «m'agrada» té la publicació",
+      "Preguntar-ho en un grup de xat",
+      "Creure-la si la diu una persona famosa"
+     ],
+     "correcta": "Buscar estudis científics o fonts fiables que la contrastin",
+     "explicacio": "La ciència es basa en proves i experiments que altres poden revisar."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Per què no s'ha d'alliberar mai al medi una tortuga de Florida que teníem com a mascota?",
+     "opcions": [
+      "Perquè és una espècie invasora que competeix amb les tortugues autòctones",
+      "Perquè no sap nedar",
+      "Perquè als rius es moriria de seguida de fred",
+      "Perquè és un amfibi i necessita aigua salada"
+     ],
+     "correcta": "Perquè és una espècie invasora que competeix amb les tortugues autòctones",
+     "explicacio": "És exòtica i invasora: desplaça les tortugues autòctones, com la tortuga d'estany i la de rierol."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per raonar",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 103,
+     "tipus": "passos",
+     "text": "Una femella de tortuga babaua (Caretta caretta) pon els ous en nius a la sorra de la platja, d'uns 100 ous cadascun. Imaginem que, en dues temporades, en fa 10. Segons una estimació aproximada que fan servir els biòlegs, de cada 1.000 cries que neixen només una arriba a adulta.",
+     "items": [
+      {
+       "enunciat": "Si de cada ou dels 10 nius neix una cria, quantes cries hi haurà?",
+       "respostes": [
+        "1000",
+        "1.000",
+        "1,000"
+       ],
+       "explicacio": "10 · 100 = 1.000 cries.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Segons aquesta estimació, quantes d'aquestes cries arribaran a adultes?",
+       "respostes": [
+        "1"
+       ],
+       "explicacio": "L'estimació diu que, de cada 1.000 cries, només una arriba a adulta.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Per què és tan important protegir els nius de les platges?",
+       "opcions": [
+        "Perquè sobreviuen molt poques cries i cada niu compta",
+        "Perquè les tortugues adultes no saben nedar",
+        "Perquè els ous són molt grans"
+       ],
+       "correcta": "Perquè sobreviuen molt poques cries i cada niu compta",
+       "explicacio": "Si se'n perden nius, encara arriben menys tortugues a adultes.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 104,
+     "tipus": "test",
+     "enunciat": "La Júlia troba al bosc un animal de quatre potes, pell llisa i humida, negra amb taques grogues, i una cua llarga. Què és?",
+     "opcions": [
+      "Una salamandra (amfibi urodel)",
+      "Una sargantana (rèptil)",
+      "Una granota (amfibi anur)",
+      "Un escurçó (rèptil)"
+     ],
+     "correcta": "Una salamandra (amfibi urodel)",
+     "explicacio": "Pell nua i humida amb cua d'adult: amfibi urodel; les granotes no tenen cua."
+    },
+    {
+     "n": 105,
+     "tipus": "passos",
+     "text": "Un matí d'hivern, l'aire és a 5 °C. Mesurem la temperatura del cos d'un gos, 38 °C, i d'una tortuga, 6 °C. Al migdia, l'aire arriba a 20 °C.",
+     "items": [
+      {
+       "enunciat": "Quina diferència hi ha entre la temperatura del gos i la de l'aire al matí?",
+       "respostes": [
+        "33"
+       ],
+       "explicacio": "38 − 5 = 33 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Al migdia, quina temperatura és més probable que tingui el gos?",
+       "opcions": [
+        "Uns 38 °C",
+        "Uns 20 °C",
+        "Uns 53 °C"
+       ],
+       "correcta": "Uns 38 °C",
+       "explicacio": "És homeoterm: la seva temperatura es manté constant.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "I la tortuga?",
+       "opcions": [
+        "S'acostarà als 20 °C",
+        "Es quedarà a 6 °C",
+        "Pujarà fins a 38 °C"
+       ],
+       "correcta": "S'acostarà als 20 °C",
+       "explicacio": "És poiquiloterm: la seva temperatura segueix la de l'ambient.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 106,
+     "tipus": "test",
+     "enunciat": "Un pescador puja de cop un peix des de gran profunditat i veu que té el ventre inflat i li surt l'estómac per la boca. Per què?",
+     "opcions": [
+      "Perquè el gas de la bufeta natatòria s'expandeix en baixar la pressió",
+      "Perquè el peix s'ha empassat aire en sortir",
+      "Perquè la bufeta s'omple d'aigua",
+      "Perquè el peix tenia massa menjar"
+     ],
+     "correcta": "Perquè el gas de la bufeta natatòria s'expandeix en baixar la pressió",
+     "explicacio": "A poca profunditat hi ha menys pressió i el gas ocupa més volum."
+    },
+    {
+     "n": 107,
+     "tipus": "passos",
+     "text": "Un museu rep tres animals per classificar. A té plomes i no pot volar. B té pèl i pon ous. C té escates, aletes, brànquies i un esquelet de cartílag.",
+     "items": [
+      {
+       "enunciat": "On classifiques l'animal A?",
+       "opcions": [
+        "Ocells",
+        "Mamífers",
+        "Rèptils"
+       ],
+       "correcta": "Ocells",
+       "explicacio": "Les plomes són exclusives dels ocells, encara que alguns, com l'estruç, no volin.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "On classifiques l'animal B?",
+       "opcions": [
+        "Mamífers monotremes",
+        "Ocells",
+        "Rèptils"
+       ],
+       "correcta": "Mamífers monotremes",
+       "explicacio": "El pèl és exclusiu dels mamífers; els que ponen ous són monotremes.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "On classifiques l'animal C?",
+       "opcions": [
+        "Peixos cartilaginosos",
+        "Peixos ossis",
+        "Amfibis"
+       ],
+       "correcta": "Peixos cartilaginosos",
+       "explicacio": "Aletes i brànquies amb esquelet de cartílag: peix cartilaginós, com el tauró.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 108,
+     "tipus": "test",
+     "enunciat": "Per què hi ha moltes més espècies de rèptils a les zones càlides que a les polars?",
+     "opcions": [
+      "Perquè depenen de la calor de l'ambient per mantenir el cos actiu",
+      "Perquè als pols no hi ha aliment per a cap animal",
+      "Perquè els rèptils no suporten la llum",
+      "Perquè als pols no hi ha aigua"
+     ],
+     "correcta": "Perquè depenen de la calor de l'ambient per mantenir el cos actiu",
+     "explicacio": "Són poiquiloterms: amb fred intens no poden estar actius ni sobreviure."
+    }
+   ]
+  },
+  {
+   "nom": "Repte final de curs",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 109,
+     "tipus": "test",
+     "enunciat": "Com són les cèl·lules dels vertebrats?",
+     "opcions": [
+      "Eucariotes animals, sense paret cel·lular ni cloroplasts",
+      "Procariotes, sense nucli",
+      "Eucariotes amb cloroplasts",
+      "Eucariotes amb paret de cel·lulosa"
+     ],
+     "correcta": "Eucariotes animals, sense paret cel·lular ni cloroplasts",
+     "explicacio": "Tenen nucli, com totes les eucariotes, però no paret ni cloroplasts, propis de les plantes."
+    },
+    {
+     "n": 110,
+     "tipus": "vf",
+     "enunciat": "Els artròpodes tenen un esquelet extern i els vertebrats, un esquelet intern.",
+     "correcta": true,
+     "explicacio": "L'exoesquelet de quitina recobreix els artròpodes; els vertebrats tenen ossos o cartílag a dins."
+    },
+    {
+     "n": 111,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada organisme.",
+     "grups": [
+      {
+       "nom": "Vertebrat",
+       "items": [
+        "Senglar",
+        "Guineu",
+        "Mussol"
+       ]
+      },
+      {
+       "nom": "Invertebrat",
+       "items": [
+        "Musclo",
+        "Abella",
+        "Pop"
+       ]
+      },
+      {
+       "nom": "Planta",
+       "items": [
+        "Garrofer",
+        "Alzina"
+       ]
+      }
+     ],
+     "explicacio": "Columna vertebral: vertebrat; animal sense columna: invertebrat; fa la fotosíntesi: planta."
+    },
+    {
+     "n": 112,
+     "tipus": "passos",
+     "text": "Un animal desconegut viu als rius, té el cos cobert de pèl i un bec ample com el d'un ànec, pon ous i alleta les cries.",
+     "items": [
+      {
+       "enunciat": "En quin grup el classifiques?",
+       "opcions": [
+        "Mamífers",
+        "Ocells",
+        "Rèptils",
+        "Amfibis"
+       ],
+       "correcta": "Mamífers",
+       "explicacio": "El pèl i les glàndules mamàries són exclusius dels mamífers.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "En quin subgrup?",
+       "opcions": [
+        "Monotremes",
+        "Marsupials",
+        "Placentaris"
+       ],
+       "correcta": "Monotremes",
+       "explicacio": "Els monotremes són els mamífers que ponen ous.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin animal és?",
+       "respostes": [
+        "ornitorinc",
+        "ornitorincs"
+       ],
+       "explicacio": "L'ornitorinc d'Austràlia és un mamífer ovípar amb bec.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 113,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Els ocells són poiquiloterms, tenen el cos cobert de plomes i ponen ous amb closca",
+     "mal": "poiquiloterms",
+     "bona": "homeoterms",
+     "explicacio": "Els ocells mantenen la temperatura del cos constant: són homeoterms."
+    },
+    {
+     "n": 114,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes afirmacions és FALSA?",
+     "opcions": [
+      "Tots els mamífers són vivípars",
+      "Tots els ocells són ovípars",
+      "Tots els vertebrats tenen esquelet intern",
+      "Tots els rèptils respiren amb pulmons"
+     ],
+     "correcta": "Tots els mamífers són vivípars",
+     "explicacio": "Els monotremes, com l'ornitorinc, són mamífers ovípars."
+    },
+    {
+     "n": 115,
+     "tipus": "completa",
+     "enunciat": "A l'alzinar, l'alzina fa la ___ i és el productor. L'eruga, un invertebrat ___, se'n menja les fulles, i la mallerenga, un ocell ___, es menja l'eruga.",
+     "respostes": [
+      "fotosíntesi",
+      "artròpode",
+      "insectívor"
+     ],
+     "distractors": [
+      "descomposició",
+      "mol·lusc",
+      "piscívor"
+     ],
+     "explicacio": "L'alzina produeix matèria orgànica; l'eruga és un insecte i la mallerenga menja insectes."
+    },
+    {
+     "n": 116,
+     "tipus": "vf",
+     "enunciat": "Els ratpenats i els ocells tenen ales perquè són parents molt propers.",
+     "correcta": false,
+     "explicacio": "Són de grups diferents: les ales van aparèixer per separat com a adaptació al vol."
+    },
+    {
+     "n": 117,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Cobertura",
+       "Respiració",
+       "Reproducció",
+       "Temperatura"
+      ],
+      "files": [
+       [
+        "X",
+        "Escates còrnies",
+        "Pulmons",
+        "Ovípar, ous amb closca",
+        "Variable"
+       ],
+       [
+        "Y",
+        "Pell nua i humida",
+        "Pulmons i pell",
+        "Ovípar, larva aquàtica",
+        "Variable"
+       ],
+       [
+        "Z",
+        "Pèl",
+        "Pulmons",
+        "Vivípar",
+        "Constant"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quina opció classifica bé els animals X, Y i Z?",
+     "opcions": [
+      "X rèptil, Y amfibi, Z mamífer",
+      "X amfibi, Y rèptil, Z mamífer",
+      "X peix, Y amfibi, Z ocell",
+      "X rèptil, Y peix, Z ocell"
+     ],
+     "correcta": "X rèptil, Y amfibi, Z mamífer",
+     "explicacio": "Escates còrnies: rèptil; pell nua i larva aquàtica: amfibi; pèl: mamífer."
+    },
+    {
+     "n": 118,
+     "tipus": "test",
+     "enunciat": "Quin orgànul abunda a les cèl·lules musculars d'un guepard i li proporciona l'energia per córrer?",
+     "opcions": [
+      "Els mitocondris",
+      "Els cloroplasts",
+      "La paret cel·lular",
+      "Els vacúols grans"
+     ],
+     "correcta": "Els mitocondris",
+     "explicacio": "Als mitocondris es fa la respiració cel·lular, que allibera l'energia de l'aliment."
+    }
+   ]
+  }
+ ]
+}

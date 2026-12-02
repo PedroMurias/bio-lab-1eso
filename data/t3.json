@@ -1,0 +1,2287 @@
+{
+ "unitat": 3,
+ "titol": "L'atmosfera i la hidrosfera",
+ "estacions": [
+  {
+   "nom": "L'aire i l'aigua del planeta",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Quin és el gas més abundant de l'aire?",
+     "opcions": [
+      "El nitrogen",
+      "L'oxigen",
+      "El diòxid de carboni",
+      "El vapor d'aigua"
+     ],
+     "correcta": "El nitrogen",
+     "explicacio": "El nitrogen (N₂) forma aproximadament el 78 % de l'aire sec."
+    },
+    {
+     "n": 2,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la capa de gasos que envolta la Terra?",
+     "respostes": [
+      "atmosfera",
+      "l'atmosfera"
+     ],
+     "explicacio": "L'atmosfera és la capa gasosa que la gravetat manté al voltant del planeta."
+    },
+    {
+     "n": 3,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el conjunt de tota l'aigua de la Terra: oceans, rius, llacs, gel i aigua subterrània?",
+     "respostes": [
+      "hidrosfera",
+      "la hidrosfera"
+     ],
+     "explicacio": "Hidrosfera ve de «hidro» (aigua) i «esfera»: tota l'aigua del planeta."
+    },
+    {
+     "n": 4,
+     "tipus": "vf",
+     "enunciat": "La major part de l'aigua de la Terra és dolça.",
+     "correcta": false,
+     "explicacio": "Prop del 97 % de l'aigua del planeta és salada i és als oceans i mars."
+    },
+    {
+     "n": 5,
+     "tipus": "test",
+     "enunciat": "A quina capa de l'atmosfera vivim i es formen els núvols i la pluja?",
+     "opcions": [
+      "La troposfera",
+      "L'estratosfera",
+      "La mesosfera",
+      "La termosfera"
+     ],
+     "correcta": "La troposfera",
+     "explicacio": "La troposfera és la capa més baixa i hi ha gairebé tot el vapor d'aigua."
+    },
+    {
+     "n": 6,
+     "tipus": "completa",
+     "enunciat": "L'aire és una barreja de ___. Els dos més abundants són el nitrogen i l'___.",
+     "respostes": [
+      "gasos",
+      "oxigen"
+     ],
+     "distractors": [
+      "líquids",
+      "argó"
+     ],
+     "explicacio": "L'aire és una mescla de gasos: ~78 % nitrogen i ~21 % oxigen."
+    },
+    {
+     "n": 7,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Troposfera",
+       "Núvols, vent i pluja"
+      ],
+      [
+       "Estratosfera",
+       "Capa d'ozó"
+      ],
+      [
+       "Mesosfera",
+       "Estels fugaços"
+      ],
+      [
+       "Termosfera",
+       "Aurores polars"
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "tipus": "test",
+     "enunciat": "Quin gas de l'aire necessitem per respirar?",
+     "opcions": [
+      "L'oxigen",
+      "El nitrogen",
+      "L'argó",
+      "L'heli"
+     ],
+     "correcta": "L'oxigen",
+     "explicacio": "Les nostres cèl·lules fan servir l'oxigen per obtenir energia dels aliments."
+    },
+    {
+     "n": 9,
+     "tipus": "vf",
+     "enunciat": "L'atmosfera ens protegeix de bona part de la radiació ultraviolada del Sol.",
+     "correcta": true,
+     "explicacio": "La capa d'ozó de l'estratosfera absorbeix la major part dels raigs ultraviolats."
+    },
+    {
+     "n": 10,
+     "tipus": "test",
+     "enunciat": "On es troba la major part de l'aigua dolça del planeta?",
+     "opcions": [
+      "A les glaceres i els casquets polars",
+      "Als rius",
+      "Als llacs",
+      "Als núvols"
+     ],
+     "correcta": "A les glaceres i els casquets polars",
+     "explicacio": "Uns dos terços de l'aigua dolça són gel; la resta és sobretot subterrània."
+    },
+    {
+     "n": 11,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el pas de l'aigua líquida a vapor, que es produeix als mars per l'escalfor del Sol?",
+     "respostes": [
+      "evaporació",
+      "l'evaporació"
+     ],
+     "explicacio": "Amb la calor, l'aigua líquida passa a vapor sense arribar a bullir: és l'evaporació."
+    },
+    {
+     "n": 12,
+     "tipus": "test",
+     "enunciat": "A quina temperatura bull l'aigua pura al nivell del mar?",
+     "opcions": [
+      "100 °C",
+      "0 °C",
+      "50 °C",
+      "37 °C"
+     ],
+     "correcta": "100 °C",
+     "explicacio": "A pressió normal l'aigua pura bull a 100 °C i es congela a 0 °C."
+    }
+   ]
+  },
+  {
+   "nom": "Capes i funcions de l'atmosfera",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 13,
+     "tipus": "passos",
+     "text": "Imagina que puges en un globus sonda des d'una platja de Tarragona. Durant els primers quilòmetres travesses la troposfera: aquí hi ha gairebé tot el vapor d'aigua, els núvols i el vent, i la temperatura baixa uns 6,5 °C per cada quilòmetre que puges. Cap als 12 km comença l'estratosfera. L'aire és molt més prim i sec, i entre uns 15 i 35 km hi ha la capa d'ozó, que absorbeix la major part dels raigs ultraviolats del Sol; per això, en aquesta capa la temperatura torna a pujar. El globus sol rebentar abans dels 40 km, però si poguessis continuar arribaries a la mesosfera, la capa més freda, on es cremen la majoria de meteoroides i es veuen els estels fugaços. Més amunt hi ha la termosfera, amb les aurores polars i l'Estació Espacial Internacional, i finalment l'exosfera, on l'aire es va esvaint cap a l'espai.",
+     "items": [
+      {
+       "enunciat": "Per què la temperatura torna a pujar a l'estratosfera?",
+       "opcions": [
+        "Perquè l'ozó absorbeix raigs ultraviolats",
+        "Perquè és més a prop del Sol",
+        "Perquè hi ha més núvols",
+        "Perquè hi ha més vapor d'aigua"
+       ],
+       "correcta": "Perquè l'ozó absorbeix raigs ultraviolats",
+       "explicacio": "El text diu que l'ozó absorbeix els raigs ultraviolats i «per això» la temperatura puja.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Si a la platja fan 25 °C, quina temperatura aproximada hi haurà a 2 km d'altura?",
+       "opcions": [
+        "Uns 12 °C",
+        "Uns 38 °C",
+        "Uns 23 °C",
+        "Uns −40 °C"
+       ],
+       "correcta": "Uns 12 °C",
+       "explicacio": "Baixa uns 6,5 °C per km: 2 · 6,5 = 13; 25 − 13 = 12 °C.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "En quina capa és l'Estació Espacial Internacional, segons el text?",
+       "opcions": [
+        "La termosfera",
+        "L'estratosfera",
+        "La mesosfera",
+        "L'exosfera"
+       ],
+       "correcta": "La termosfera",
+       "explicacio": "El text situa l'Estació Espacial Internacional a la termosfera.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina és la capa més freda?",
+       "opcions": [
+        "La mesosfera",
+        "La troposfera",
+        "L'estratosfera",
+        "La termosfera"
+       ],
+       "correcta": "La mesosfera",
+       "explicacio": "El text diu: «la mesosfera, la capa més freda».",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 14,
+     "tipus": "vf",
+     "enunciat": "Sense l'efecte hivernacle natural, la Terra seria molt més freda.",
+     "correcta": true,
+     "explicacio": "Sense ell la temperatura mitjana seria d'uns −18 °C, en lloc d'uns 15 °C."
+    },
+    {
+     "n": 15,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests gasos NO és un gas d'efecte hivernacle?",
+     "opcions": [
+      "El nitrogen (N₂)",
+      "El diòxid de carboni (CO₂)",
+      "El metà (CH₄)",
+      "El vapor d'aigua"
+     ],
+     "correcta": "El nitrogen (N₂)",
+     "explicacio": "El nitrogen no reté la calor; CO₂, metà i vapor d'aigua sí que en retenen."
+    },
+    {
+     "n": 16,
+     "tipus": "completa",
+     "enunciat": "L'atmosfera fa de manta: de dia evita que la superfície s'___ massa i de nit evita que es ___ massa.",
+     "respostes": [
+      "escalfi",
+      "refredi"
+     ],
+     "distractors": [
+      "mogui",
+      "humitegi"
+     ],
+     "explicacio": "L'atmosfera esmorteeix la calor del dia i reté calor de nit."
+    },
+    {
+     "n": 17,
+     "tipus": "oberta",
+     "enunciat": "Quin gas de l'aire fan servir les plantes per fer la fotosíntesi? Escriu el nom o la fórmula.",
+     "respostes": [
+      "diòxid de carboni",
+      "CO2",
+      "CO₂"
+     ],
+     "explicacio": "A la fotosíntesi, les plantes capten CO₂ de l'aire i alliberen oxigen."
+    },
+    {
+     "n": 18,
+     "tipus": "test",
+     "enunciat": "Per què a dalt d'una muntanya molt alta costa més respirar?",
+     "opcions": [
+      "Perquè l'aire és menys dens i cada inspiració porta menys oxigen",
+      "Perquè a dalt l'aire té un percentatge d'oxigen molt més baix",
+      "Perquè hi ha molt més diòxid de carboni",
+      "Perquè la capa d'ozó és més a prop"
+     ],
+     "correcta": "Perquè l'aire és menys dens i cada inspiració porta menys oxigen",
+     "explicacio": "El percentatge d'oxigen és el mateix, però hi ha menys pressió i menys aire per litre."
+    },
+    {
+     "n": 19,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Protecció",
+       "Filtra els raigs ultraviolats"
+      ],
+      [
+       "Regulació de la temperatura",
+       "Efecte hivernacle natural"
+      ],
+      [
+       "Vida",
+       "Aporta oxigen i diòxid de carboni"
+      ],
+      [
+       "Temps meteorològic",
+       "Núvols, vent i pluja a la troposfera"
+      ]
+     ]
+    },
+    {
+     "n": 20,
+     "tipus": "vf",
+     "enunciat": "La pressió atmosfèrica és més alta al cim de l'Everest que a la platja.",
+     "correcta": false,
+     "explicacio": "Com més amunt, menys aire tenim a sobre i, per tant, menys pressió."
+    },
+    {
+     "n": 21,
+     "tipus": "test",
+     "enunciat": "Quin percentatge aproximat d'oxigen té l'aire?",
+     "opcions": [
+      "Un 21 %",
+      "Un 78 %",
+      "Un 1 %",
+      "Un 50 %"
+     ],
+     "correcta": "Un 21 %",
+     "explicacio": "L'oxigen és aproximadament el 21 % de l'aire; el nitrogen, el 78 %."
+    }
+   ]
+  },
+  {
+   "nom": "Contaminació i problemes de l'aigua",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 22,
+     "tipus": "test",
+     "enunciat": "Com es forma la pluja àcida?",
+     "opcions": [
+      "El diòxid de sofre i els òxids de nitrogen reaccionen amb el vapor d'aigua i formen àcids",
+      "El CO₂ destrueix l'ozó i fa ploure més",
+      "Els CFC es dissolen dins dels núvols",
+      "La sal del mar s'evapora amb l'aigua"
+     ],
+     "correcta": "El diòxid de sofre i els òxids de nitrogen reaccionen amb el vapor d'aigua i formen àcids",
+     "explicacio": "SO₂ i òxids de nitrogen es transformen en àcid sulfúric i nítric a l'atmosfera."
+    },
+    {
+     "n": 23,
+     "tipus": "completa",
+     "enunciat": "Els ___ (CFC), que abans es feien servir en aerosols i neveres, destrueixen l'ozó. El Protocol de ___ (1987) en va acordar l'eliminació progressiva i la capa s'està recuperant.",
+     "respostes": [
+      "clorofluorocarbonis",
+      "Montreal"
+     ],
+     "distractors": [
+      "òxids de sofre",
+      "Kyoto"
+     ],
+     "explicacio": "Els CFC alliberen clor a l'estratosfera; el Protocol de Montreal en va eliminar l'ús."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "Si la concentració de CO₂ a l'aire augmenta, l'atmosfera reté més calor i la temperatura mitjana puja.",
+     "correcta": true,
+     "explicacio": "El CO₂ absorbeix part de la calor que emet la superfície i en retorna una part cap avall."
+    },
+    {
+     "n": 25,
+     "tipus": "oberta",
+     "enunciat": "Quin gas d'efecte hivernacle es produeix al tub digestiu del bestiar remugant, als arrossars i als abocadors?",
+     "respostes": [
+      "metà",
+      "el metà",
+      "CH4",
+      "CH₄"
+     ],
+     "explicacio": "El metà (CH₄) prové de la descomposició de matèria orgànica sense oxigen."
+    },
+    {
+     "n": 26,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Diòxid de sofre",
+       "Pluja àcida"
+      ],
+      [
+       "CFC",
+       "Destrucció de l'ozó"
+      ],
+      [
+       "Diòxid de carboni",
+       "Augment de l'efecte hivernacle"
+      ],
+      [
+       "Partícules del fum",
+       "Malalties respiratòries"
+      ]
+     ]
+    },
+    {
+     "n": 27,
+     "tipus": "test",
+     "enunciat": "Per què sura el gel i per què és clau per a la vida dels llacs a l'hivern?",
+     "opcions": [
+      "El gel és menys dens que l'aigua líquida i forma una capa a sobre que aïlla l'aigua de sota",
+      "El gel és més dens i protegeix el fons del llac",
+      "El gel conté aire de l'atmosfera que el fa pujar",
+      "L'aigua líquida sempre és més calenta que l'aire"
+     ],
+     "correcta": "El gel és menys dens que l'aigua líquida i forma una capa a sobre que aïlla l'aigua de sota",
+     "explicacio": "En congelar-se l'aigua augmenta de volum; el gel sura i l'aigua de sota no es glaça."
+    },
+    {
+     "n": 28,
+     "tipus": "test",
+     "enunciat": "Per què el clima de la costa és més suau que el de l'interior?",
+     "opcions": [
+      "L'aigua del mar tarda molt a escalfar-se i a refredar-se i modera la temperatura",
+      "A la costa no hi arriba el sol",
+      "El mar produeix calor pròpia a l'hivern",
+      "La sal del mar refreda l'aire a l'estiu"
+     ],
+     "correcta": "L'aigua del mar tarda molt a escalfar-se i a refredar-se i modera la temperatura",
+     "explicacio": "L'aigua té una capacitat calorífica molt alta: emmagatzema calor i l'allibera a poc a poc."
+    },
+    {
+     "n": 29,
+     "tipus": "vf",
+     "enunciat": "L'aigua és un bon dissolvent; per això pot arrossegar substàncies contaminants fins als rius i aqüífers.",
+     "correcta": true,
+     "explicacio": "L'aigua dissol moltes substàncies, també adobs, sals i contaminants."
+    },
+    {
+     "n": 30,
+     "tipus": "test",
+     "enunciat": "Què passa si en un aqüífer de la costa es treu més aigua de la que s'hi recarrega?",
+     "opcions": [
+      "Hi entra aigua de mar i l'aqüífer es salinitza",
+      "L'aigua s'hi torna més dolça",
+      "L'aqüífer produeix aigua nova més de pressa",
+      "No passa res, perquè l'aigua subterrània és infinita"
+     ],
+     "correcta": "Hi entra aigua de mar i l'aqüífer es salinitza",
+     "explicacio": "La sobreexplotació deixa espai que ocupa l'aigua salada del mar."
+    },
+    {
+     "n": 31,
+     "tipus": "test",
+     "enunciat": "Què és l'eutrofització d'un llac?",
+     "opcions": [
+      "Un excés de nutrients fa créixer massa algues i, quan es descomponen, l'aigua es queda sense oxigen",
+      "La congelació del llac a l'hivern",
+      "L'evaporació total del llac a l'estiu",
+      "L'entrada d'aigua de mar al llac"
+     ],
+     "correcta": "Un excés de nutrients fa créixer massa algues i, quan es descomponen, l'aigua es queda sense oxigen",
+     "explicacio": "Adobs i fosfats alimenten algues; la seva descomposició gasta l'oxigen i moren els peixos."
+    },
+    {
+     "n": 32,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la instal·lació que obté aigua dolça a partir d'aigua de mar?",
+     "respostes": [
+      "dessalinitzadora",
+      "dessaladora",
+      "dessalinitzadores",
+      "dessaladores",
+      "planta dessalinitzadora",
+      "planta dessaladora"
+     ],
+     "explicacio": "Una dessalinitzadora treu la sal de l'aigua de mar, per exemple amb filtres de membrana."
+    },
+    {
+     "n": 33,
+     "tipus": "test",
+     "enunciat": "Quina mesura redueix alhora la contaminació atmosfèrica i les emissions de CO₂?",
+     "opcions": [
+      "Substituir centrals de carbó per energia solar i eòlica",
+      "Fer xemeneies més altes perquè el fum vagi més lluny",
+      "Instal·lar purificadors d'aire dins de casa",
+      "Regar els carrers cada dia"
+     ],
+     "correcta": "Substituir centrals de carbó per energia solar i eòlica",
+     "explicacio": "Les renovables no cremen combustibles: no emeten ni fum ni CO₂ en funcionar."
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de l'aire i l'aigua",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 34,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "hidro-",
+       "aigua"
+      ],
+      [
+       "atmo-",
+       "vapor"
+      ],
+      [
+       "termo-",
+       "calor"
+      ],
+      [
+       "exo-",
+       "fora"
+      ]
+     ]
+    },
+    {
+     "n": 35,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "tropo-",
+       "canvi, gir"
+      ],
+      [
+       "estrato-",
+       "capa estesa"
+      ],
+      [
+       "meso-",
+       "mig"
+      ],
+      [
+       "-sfera",
+       "esfera, bola"
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "tipus": "test",
+     "enunciat": "Què vol dir «hidrosfera» segons les parts de la paraula?",
+     "opcions": [
+      "Esfera d'aigua",
+      "Esfera de calor",
+      "Esfera de vapor",
+      "Esfera de roca"
+     ],
+     "correcta": "Esfera d'aigua",
+     "explicacio": "«Hidro-» significa aigua; «-sfera», esfera o capa que envolta."
+    },
+    {
+     "n": 37,
+     "tipus": "oberta",
+     "enunciat": "Com es diu una capa de roca porosa o esquerdada que emmagatzema aigua subterrània?",
+     "respostes": [
+      "aqüífer",
+      "aqüífers"
+     ],
+     "explicacio": "Un aqüífer guarda aigua entre porus i esquerdes de les roques del subsòl."
+    },
+    {
+     "n": 38,
+     "tipus": "completa",
+     "enunciat": "Una planta ___ tracta l'aigua del riu perquè sigui bona per beure; una ___ neteja l'aigua bruta abans de retornar-la al medi.",
+     "respostes": [
+      "potabilitzadora",
+      "depuradora"
+     ],
+     "distractors": [
+      "dessalinitzadora",
+      "incineradora"
+     ],
+     "explicacio": "La potabilitzadora fa aigua de beure; la depuradora neteja aigües residuals."
+    },
+    {
+     "n": 39,
+     "tipus": "test",
+     "enunciat": "Què és la «precipitació»?",
+     "opcions": [
+      "L'aigua que cau dels núvols en forma de pluja, neu o calamarsa",
+      "L'aigua que s'escola per la superfície fins al mar",
+      "L'aigua que penetra dins del sòl",
+      "El pas de vapor a gotetes als núvols"
+     ],
+     "correcta": "L'aigua que cau dels núvols en forma de pluja, neu o calamarsa",
+     "explicacio": "Precipitar vol dir caure: és l'aigua que cau dels núvols."
+    },
+    {
+     "n": 40,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el pas del vapor d'aigua a gotetes líquides, que forma els núvols?",
+     "respostes": [
+      "condensació",
+      "la condensació"
+     ],
+     "explicacio": "En refredar-se, el vapor es condensa en gotetes minúscules que formen núvols."
+    },
+    {
+     "n": 41,
+     "tipus": "test",
+     "enunciat": "Què és la «infiltració»?",
+     "opcions": [
+      "L'entrada de l'aigua de pluja dins del sòl",
+      "La sortida de vapor de les fulles",
+      "La caiguda de neu a les muntanyes",
+      "La formació de núvols"
+     ],
+     "correcta": "L'entrada de l'aigua de pluja dins del sòl",
+     "explicacio": "L'aigua que s'infiltra pot arribar als aqüífers i formar aigua subterrània."
+    },
+    {
+     "n": 42,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Aigua potable",
+       "Es pot beure sense perill"
+      ],
+      [
+       "Aigua residual",
+       "Aigua bruta després d'usar-la"
+      ],
+      [
+       "Aigua subterrània",
+       "Aigua dins del subsòl"
+      ],
+      [
+       "Glacera",
+       "Massa de gel que llisca lentament"
+      ]
+     ]
+    },
+    {
+     "n": 43,
+     "tipus": "oberta",
+     "enunciat": "Quin gas, format per tres àtoms d'oxigen (O₃), filtra els raigs ultraviolats?",
+     "respostes": [
+      "ozó",
+      "l'ozó"
+     ],
+     "explicacio": "L'ozó (O₃) de l'estratosfera absorbeix la major part de la radiació ultraviolada."
+    },
+    {
+     "n": 44,
+     "tipus": "test",
+     "enunciat": "Com s'anomena l'estat de l'atmosfera en un lloc i un moment concrets (avui plou i fa 12 °C)?",
+     "opcions": [
+      "Temps meteorològic",
+      "Clima",
+      "Latitud",
+      "Relleu"
+     ],
+     "correcta": "Temps meteorològic",
+     "explicacio": "El temps és d'un moment; el clima és la mitjana de molts anys."
+    },
+    {
+     "n": 45,
+     "tipus": "error",
+     "enunciat": "Toca la paraula que fa falsa la frase.",
+     "frase": "La capa d'ozó es troba a la troposfera i absorbeix raigs ultraviolats.",
+     "mal": "troposfera",
+     "bona": "estratosfera",
+     "explicacio": "La capa d'ozó és a l'estratosfera, aproximadament entre 15 i 35 km d'altura."
+    }
+   ]
+  },
+  {
+   "nom": "Classifica gasos, aigües i usos",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica els gasos de l'aire sec segons la quantitat.",
+     "grups": [
+      {
+       "nom": "Més de l'1 %",
+       "items": [
+        "Nitrogen",
+        "Oxigen"
+       ]
+      },
+      {
+       "nom": "Menys de l'1 %",
+       "items": [
+        "Argó",
+        "Diòxid de carboni",
+        "Neó",
+        "Ozó"
+       ]
+      }
+     ],
+     "explicacio": "Només el nitrogen (~78 %) i l'oxigen (~21 %) superen l'1 %; l'argó és un 0,93 %."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Aigua salada o aigua dolça?",
+     "grups": [
+      {
+       "nom": "Salada",
+       "items": [
+        "Oceà Atlàntic",
+        "Mar Mediterrània",
+        "Mar Mort"
+       ]
+      },
+      {
+       "nom": "Dolça",
+       "items": [
+        "Riu Ebre",
+        "Estany de Banyoles",
+        "Casquet glacial de l'Antàrtida",
+        "Aigua de pluja"
+       ]
+      }
+     ],
+     "explicacio": "Mars i oceans són salats; rius, estanys, gel continental i pluja són d'aigua dolça."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "Font natural o font humana de contaminació atmosfèrica?",
+     "grups": [
+      {
+       "nom": "Natural",
+       "items": [
+        "Erupció volcànica",
+        "Pols del Sàhara arrossegada pel vent",
+        "Incendi causat per un llamp"
+       ]
+      },
+      {
+       "nom": "Humana",
+       "items": [
+        "Tubs d'escapament dels cotxes",
+        "Xemeneies de fàbriques",
+        "Central tèrmica de carbó"
+       ]
+      }
+     ],
+     "explicacio": "Volcans, pols i llamps són naturals; vehicles, indústria i centrals són activitat humana."
+    },
+    {
+     "n": 49,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada ús de l'aigua.",
+     "grups": [
+      {
+       "nom": "Domèstic",
+       "items": [
+        "Dutxar-se",
+        "Rentar els plats"
+       ]
+      },
+      {
+       "nom": "Agrícola",
+       "items": [
+        "Regar un camp de blat de moro",
+        "Abeurar el bestiar"
+       ]
+      },
+      {
+       "nom": "Industrial",
+       "items": [
+        "Refrigerar una central elèctrica",
+        "Fabricar paper"
+       ]
+      }
+     ],
+     "explicacio": "L'ús domèstic és a casa; l'agrícola, conreus i bestiar; l'industrial, fàbriques i centrals."
+    },
+    {
+     "n": 50,
+     "tipus": "test",
+     "enunciat": "Clau: 1. És un gas majoritari de l'aire? Sí → 2. No → 3. 2. El fan servir els éssers vius per respirar? Sí → oxigen. No → nitrogen. 3. És un gas noble que gairebé no reacciona? Sí → argó. No → diòxid de carboni. Un gas majoritari que no fem servir per respirar és…",
+     "opcions": [
+      "El nitrogen",
+      "L'oxigen",
+      "L'argó",
+      "El diòxid de carboni"
+     ],
+     "correcta": "El nitrogen",
+     "explicacio": "Camí 1 → 2 → No: el nitrogen és majoritari i no el fem servir per respirar."
+    },
+    {
+     "n": 51,
+     "tipus": "passos",
+     "text": "Clau de les capes de l'atmosfera: 1. La temperatura baixa en pujar? Sí → 2. No → 3. 2. Hi ha núvols i pluja? Sí → troposfera. No → mesosfera. 3. Hi ha la capa d'ozó? Sí → estratosfera. No → termosfera.",
+     "items": [
+      {
+       "enunciat": "A una capa la temperatura puja amb l'altura i hi ha la capa d'ozó. Quina és?",
+       "opcions": [
+        "Estratosfera",
+        "Termosfera",
+        "Mesosfera"
+       ],
+       "correcta": "Estratosfera",
+       "explicacio": "Camí 1 → 3 → Sí: estratosfera.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "A una capa la temperatura baixa en pujar i no hi ha núvols de pluja. Quina és?",
+       "opcions": [
+        "Mesosfera",
+        "Troposfera",
+        "Exosfera"
+       ],
+       "correcta": "Mesosfera",
+       "explicacio": "Camí 1 → 2 → No: mesosfera.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "A una capa la temperatura puja, hi ha aurores polars i no hi ha capa d'ozó. Quina és?",
+       "opcions": [
+        "Termosfera",
+        "Estratosfera",
+        "Troposfera"
+       ],
+       "correcta": "Termosfera",
+       "explicacio": "Camí 1 → 3 → No: termosfera.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 52,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Oceans i mars",
+       "Prop del 97 % de tota l'aigua"
+      ],
+      [
+       "Glaceres",
+       "La major part de l'aigua dolça"
+      ],
+      [
+       "Aigua subterrània",
+       "Segona reserva d'aigua dolça"
+      ],
+      [
+       "Rius i llacs",
+       "Una part petitíssima de l'aigua dolça"
+      ]
+     ]
+    },
+    {
+     "n": 53,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes accions serveix per estalviar aigua (no per evitar contaminar-la)?",
+     "opcions": [
+      "Instal·lar reductors de cabal a les aixetes",
+      "No llençar oli pel desguàs",
+      "Fer servir detergents sense fosfats",
+      "Depurar les aigües residuals"
+     ],
+     "correcta": "Instal·lar reductors de cabal a les aixetes",
+     "explicacio": "Un reductor de cabal fa sortir menys litres per minut: gastem menys aigua."
+    },
+    {
+     "n": 54,
+     "tipus": "classificar",
+     "enunciat": "On passa cada fenomen?",
+     "grups": [
+      {
+       "nom": "Troposfera",
+       "items": [
+        "Pluja",
+        "Vent",
+        "Núvols de tempesta"
+       ]
+      },
+      {
+       "nom": "Capes més altes",
+       "items": [
+        "Aurora polar",
+        "Estels fugaços",
+        "Capa d'ozó"
+       ]
+      }
+     ],
+     "explicacio": "El temps meteorològic és a la troposfera; ozó, estels fugaços i aurores són més amunt."
+    },
+    {
+     "n": 55,
+     "tipus": "test",
+     "enunciat": "Clau de l'aigua: 1. És salada? Sí → mar o oceà. No → 2. 2. És sòlida? Sí → glacera. No → 3. 3. És sota terra? Sí → aqüífer. No → riu o llac. Aigua dolça i líquida que circula entre les roques del subsòl va a…",
+     "opcions": [
+      "Aqüífer",
+      "Glacera",
+      "Riu o llac",
+      "Mar o oceà"
+     ],
+     "correcta": "Aqüífer",
+     "explicacio": "Camí 1 No → 2 No → 3 Sí: aqüífer."
+    }
+   ]
+  },
+  {
+   "nom": "El cicle de l'aigua",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 56,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el cicle de l'aigua començant pel mar.",
+     "ordre": [
+      "L'aigua del mar s'evapora per l'escalfor del Sol",
+      "El vapor puja i es refreda",
+      "El vapor es condensa i forma núvols",
+      "Cau precipitació en forma de pluja o neu",
+      "L'aigua torna al mar pels rius i les aigües subterrànies"
+     ],
+     "explicacio": "Evaporació, condensació, precipitació i escolament: el cicle torna a començar."
+    },
+    {
+     "n": 57,
+     "tipus": "test",
+     "enunciat": "Quina és la font d'energia que mou el cicle de l'aigua?",
+     "opcions": [
+      "El Sol",
+      "El vent",
+      "La calor del nucli terrestre",
+      "La Lluna"
+     ],
+     "correcta": "El Sol",
+     "explicacio": "L'energia solar evapora l'aigua; després la gravetat la fa caure i escolar."
+    },
+    {
+     "n": 58,
+     "tipus": "completa",
+     "enunciat": "Quan plou, part de l'aigua s'___ per la superfície cap als rius i part s'___ al sòl i forma aigües subterrànies.",
+     "respostes": [
+      "escola",
+      "infiltra"
+     ],
+     "distractors": [
+      "evapora",
+      "condensa"
+     ],
+     "explicacio": "L'aigua que corre per sobre s'escola; la que entra al sòl s'infiltra."
+    },
+    {
+     "n": 59,
+     "tipus": "test",
+     "enunciat": "Les plantes també aporten vapor d'aigua a l'atmosfera per les fulles. Com es diu aquest procés?",
+     "opcions": [
+      "Transpiració",
+      "Respiració",
+      "Fotosíntesi",
+      "Infiltració"
+     ],
+     "correcta": "Transpiració",
+     "explicacio": "Les plantes perden vapor d'aigua pels estomes de les fulles: és la transpiració."
+    },
+    {
+     "n": 60,
+     "tipus": "test",
+     "enunciat": "Què passa amb el vapor d'aigua quan puja i troba aire més fred?",
+     "opcions": [
+      "Es condensa en gotetes i forma núvols",
+      "S'evapora encara més de pressa",
+      "Es transforma en ozó",
+      "Desapareix de l'atmosfera"
+     ],
+     "correcta": "Es condensa en gotetes i forma núvols",
+     "explicacio": "El fred fa que el vapor es condensi en gotetes: així neixen els núvols."
+    },
+    {
+     "n": 61,
+     "tipus": "oberta",
+     "enunciat": "Com es diu el pas de l'aigua de sòlid a líquid, com quan es desglaça la neu a la primavera?",
+     "respostes": [
+      "fusió",
+      "la fusió"
+     ],
+     "explicacio": "Quan el gel arriba a 0 °C i continua rebent calor, es fon: és la fusió."
+    },
+    {
+     "n": 62,
+     "tipus": "ordenar",
+     "enunciat": "Escalfem un tros de gel. Ordena què passa.",
+     "ordre": [
+      "Gel a −10 °C",
+      "Gel a 0 °C que comença a fondre's",
+      "Aigua líquida a 50 °C",
+      "Aigua bullint a 100 °C",
+      "Vapor d'aigua"
+     ],
+     "explicacio": "En escalfar, l'aigua passa de sòlid a líquid (0 °C) i de líquid a gas (100 °C)."
+    },
+    {
+     "n": 63,
+     "tipus": "vf",
+     "enunciat": "Quan l'aigua del mar s'evapora, s'emporta la sal.",
+     "correcta": false,
+     "explicacio": "Només s'evapora l'aigua; la sal queda al mar i per això la pluja és dolça."
+    },
+    {
+     "n": 64,
+     "tipus": "passos",
+     "text": "En Pau veu un bassal sobre l'asfalt després d'una tempesta. Al matí és ple; a la tarda, després d'hores de sol, ha desaparegut.",
+     "items": [
+      {
+       "enunciat": "On ha anat principalment l'aigua del bassal?",
+       "opcions": [
+        "S'ha evaporat a l'aire",
+        "S'ha convertit en gel",
+        "S'ha transformat en oxigen"
+       ],
+       "correcta": "S'ha evaporat a l'aire",
+       "explicacio": "L'asfalt no deixa infiltrar l'aigua; el sol l'ha escalfada i s'ha evaporat.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com es diu el canvi d'estat que ha fet l'aigua?",
+       "respostes": [
+        "evaporació",
+        "vaporització",
+        "l'evaporació"
+       ],
+       "explicacio": "Pas de líquid a gas a temperatura ambient: evaporació.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quan aquest vapor pugi i es refredi, què formarà?",
+       "opcions": [
+        "Núvols",
+        "Glaceres",
+        "Aqüífers"
+       ],
+       "correcta": "Núvols",
+       "explicacio": "En refredar-se a l'altura, el vapor es condensa i forma núvols.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 65,
+     "tipus": "test",
+     "enunciat": "Què fa que l'aigua dels rius baixi cap al mar?",
+     "opcions": [
+      "La gravetat",
+      "El vent",
+      "La calor del Sol",
+      "La rotació de la Lluna"
+     ],
+     "correcta": "La gravetat",
+     "explicacio": "La gravetat fa baixar l'aigua des de les zones altes fins al mar."
+    }
+   ]
+  },
+  {
+   "nom": "Potabilitzar, depurar i contaminar",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 66,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les etapes d'una potabilitzadora (ETAP).",
+     "ordre": [
+      "Captació de l'aigua del riu o de l'embassament",
+      "Coagulació i floculació: les partícules s'ajunten en flocs",
+      "Decantació: els flocs es dipositen al fons",
+      "Filtració amb sorra i carbó actiu",
+      "Desinfecció amb clor i distribució"
+     ],
+     "explicacio": "Primer es capta, després es treuen partícules i, al final, es desinfecta."
+    },
+    {
+     "n": 67,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el recorregut de l'aigua en una depuradora (EDAR).",
+     "ordre": [
+      "Arribada de l'aigua residual pel clavegueram",
+      "Pretractament: reixes que retenen sòlids grans, sorres i greixos",
+      "Tractament primari: decantació de partícules",
+      "Tractament secundari: bacteris que descomponen la matèria orgànica",
+      "Retorn de l'aigua depurada al riu o al mar, o reutilització"
+     ],
+     "explicacio": "La depuració va dels sòlids grans a la matèria orgànica dissolta."
+    },
+    {
+     "n": 68,
+     "tipus": "test",
+     "enunciat": "En el tractament secundari d'una depuradora, quin paper fan els bacteris?",
+     "opcions": [
+      "Descomponen la matèria orgànica de l'aigua bruta",
+      "Hi afegeixen clor",
+      "Retenen les pedres i els plàstics",
+      "Treuen la sal de l'aigua"
+     ],
+     "correcta": "Descomponen la matèria orgànica de l'aigua bruta",
+     "explicacio": "Els microorganismes s'alimenten de la matèria orgànica i la transformen."
+    },
+    {
+     "n": 69,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com es forma la pluja àcida i quins efectes té.",
+     "ordre": [
+      "Una central tèrmica crema carbó que conté sofre",
+      "S'allibera diòxid de sofre a l'atmosfera",
+      "El gas reacciona amb el vapor d'aigua i forma àcid sulfúric",
+      "Cau pluja àcida, sovint lluny de la central",
+      "S'acidifiquen sòls i llacs i es danyen boscos i monuments"
+     ],
+     "explicacio": "Emissió, reacció a l'atmosfera, precipitació i efectes sobre el medi."
+    },
+    {
+     "n": 70,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com funciona l'efecte hivernacle.",
+     "ordre": [
+      "La llum del Sol travessa l'atmosfera",
+      "La superfície terrestre s'escalfa",
+      "La superfície emet calor (radiació infraroja)",
+      "Els gasos d'efecte hivernacle retenen part d'aquesta calor i la tornen cap avall"
+     ],
+     "explicacio": "La llum entra, la superfície s'escalfa i emet calor que els gasos retenen."
+    },
+    {
+     "n": 71,
+     "tipus": "completa",
+     "enunciat": "Els CFC pugen fins a l'___. Allà, la radiació ultraviolada allibera àtoms de ___ que destrueixen les molècules d'ozó.",
+     "respostes": [
+      "estratosfera",
+      "clor"
+     ],
+     "distractors": [
+      "troposfera",
+      "nitrogen"
+     ],
+     "explicacio": "A l'estratosfera la llum UV trenca els CFC i el clor alliberat destrueix l'ozó."
+    },
+    {
+     "n": 72,
+     "tipus": "test",
+     "enunciat": "Un pagès aboca massa adobs nitrogenats al camp. Quina conseqüència és més probable a l'aqüífer de sota?",
+     "opcions": [
+      "Contaminació de l'aigua subterrània per nitrats",
+      "L'aqüífer s'omplirà més de pressa",
+      "L'aigua es tornarà salada",
+      "L'aigua es congelarà"
+     ],
+     "correcta": "Contaminació de l'aigua subterrània per nitrats",
+     "explicacio": "L'excés d'adob es dissol, s'infiltra amb l'aigua i acumula nitrats a l'aqüífer."
+    },
+    {
+     "n": 73,
+     "tipus": "passos",
+     "text": "La Martina es dutxa a casa seva, a Girona. Seguim l'aigua que se'n va pel desguàs.",
+     "items": [
+      {
+       "enunciat": "On va a parar l'aigua bruta de la dutxa?",
+       "opcions": [
+        "Pel clavegueram fins a la depuradora",
+        "Directament a la potabilitzadora",
+        "Directament a l'aqüífer"
+       ],
+       "correcta": "Pel clavegueram fins a la depuradora",
+       "explicacio": "Les aigües residuals van pel clavegueram fins a l'EDAR.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina etapa de la depuradora retindria els cabells i els trossos grossos?",
+       "opcions": [
+        "El pretractament amb reixes",
+        "El tractament secundari amb bacteris",
+        "La desinfecció amb clor"
+       ],
+       "correcta": "El pretractament amb reixes",
+       "explicacio": "Les reixes del pretractament aturen els sòlids grans.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "L'aigua que surt de la depuradora es pot beure directament?",
+       "opcions": [
+        "No, per beure-la caldria potabilitzar-la",
+        "Sí, ja és potable",
+        "Sí, si hi afegim sal"
+       ],
+       "correcta": "No, per beure-la caldria potabilitzar-la",
+       "explicacio": "L'aigua depurada pot tornar al medi o regar, però no és potable sense més tractament.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Per què un aqüífer contaminat triga molt a recuperar-se?",
+     "opcions": [
+      "L'aigua subterrània circula molt lentament i es renova en anys o segles",
+      "L'aigua subterrània no es mou mai",
+      "Els contaminants s'evaporen dins del subsòl",
+      "La pluja no arriba mai als aqüífers"
+     ],
+     "correcta": "L'aigua subterrània circula molt lentament i es renova en anys o segles",
+     "explicacio": "L'aigua avança lentament entre les roques; els contaminants hi poden quedar molt de temps."
+    },
+    {
+     "n": 75,
+     "tipus": "completa",
+     "enunciat": "A la potabilitzadora s'afegeix ___ al final per eliminar els microorganismes; a la depuradora, els ___ descomponen la matèria orgànica.",
+     "respostes": [
+      "clor",
+      "bacteris"
+     ],
+     "distractors": [
+      "sal",
+      "peixos"
+     ],
+     "explicacio": "El clor desinfecta l'aigua de beure; els bacteris fan el tractament biològic."
+    }
+   ]
+  },
+  {
+   "nom": "Experimentem amb aire i aigua",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 76,
+     "tipus": "passos",
+     "text": "La Laia penja dos globus desinflats als extrems d'un regle equilibrat, com una balança. Després n'infla un i el torna a penjar al mateix lloc.",
+     "items": [
+      {
+       "enunciat": "Què passa amb el regle?",
+       "opcions": [
+        "S'inclina cap al globus inflat",
+        "Es manté equilibrat",
+        "S'inclina cap al globus desinflat"
+       ],
+       "correcta": "S'inclina cap al globus inflat",
+       "explicacio": "El globus inflat conté més aire i l'aire té massa.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina propietat de l'aire demostra?",
+       "opcions": [
+        "Que l'aire té massa",
+        "Que l'aire es dilata amb la calor",
+        "Que l'aire no ocupa espai"
+       ],
+       "correcta": "Que l'aire té massa",
+       "explicacio": "Més aire dins del globus fa més massa en aquell costat.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina variable ha canviat la Laia expressament?",
+       "opcions": [
+        "La quantitat d'aire d'un globus",
+        "La llargada del regle",
+        "El color dels globus"
+       ],
+       "correcta": "La quantitat d'aire d'un globus",
+       "explicacio": "És la variable independent: només canvia la quantitat d'aire.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "Enganxes un paper arrugat al fons d'un got, el gires cap per avall i l'enfonses recte dins d'un bol d'aigua. En treure'l, el paper és sec. Per què?",
+     "opcions": [
+      "L'aire de dins del got ocupa espai i no deixa entrar l'aigua",
+      "El vidre repel·leix l'aigua",
+      "L'aigua freda no mulla el paper",
+      "El paper absorbeix l'aire i es protegeix"
+     ],
+     "correcta": "L'aire de dins del got ocupa espai i no deixa entrar l'aigua",
+     "explicacio": "L'aire és matèria: ocupa un volum i l'aigua no pot ocupar el mateix lloc."
+    },
+    {
+     "n": 78,
+     "tipus": "vf",
+     "enunciat": "Si omples un got d'aigua fins dalt, el tapes amb una cartolina i el gires amb compte, la cartolina no cau.",
+     "correcta": true,
+     "explicacio": "L'aire exerceix pressió en totes direccions, també cap amunt, i aguanta la cartolina."
+    },
+    {
+     "n": 79,
+     "taula": {
+      "cap": [
+       "Situació",
+       "Què li passa al globus"
+      ],
+      "files": [
+       [
+        "Temperatura ambient",
+        "Queda desinflat"
+       ],
+       [
+        "Aigua calenta (uns 60 °C)",
+        "S'infla una mica"
+       ],
+       [
+        "Aigua amb gel",
+        "Es desinfla del tot i s'enfonsa una mica cap a dins"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "L'Omar posa un globus desinflat a la boca d'una ampolla buida. Hipòtesi: «L'aire es dilata quan s'escalfa». Posa l'ampolla en un bol amb aigua calenta i, després, en un bol amb aigua i gel. Anota els resultats a la taula.",
+     "items": [
+      {
+       "enunciat": "Quina variable canvia l'Omar?",
+       "opcions": [
+        "La temperatura de l'ampolla",
+        "La mida del globus",
+        "La quantitat d'aire de l'ampolla"
+       ],
+       "correcta": "La temperatura de l'ampolla",
+       "explicacio": "L'aire de dins és el mateix; només canvia la temperatura.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina variable observa (mesura)?",
+       "opcions": [
+        "Si el globus s'infla o es desinfla",
+        "El color de l'aigua",
+        "El pes del bol"
+       ],
+       "correcta": "Si el globus s'infla o es desinfla",
+       "explicacio": "La resposta de l'experiment és el volum que ocupa l'aire, que es veu al globus.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Es confirma la hipòtesi?",
+       "opcions": [
+        "Sí: l'aire calent ocupa més volum i infla el globus",
+        "No: el globus s'infla perquè hi entra aigua",
+        "No: l'aire fred ocupa més volum"
+       ],
+       "correcta": "Sí: l'aire calent ocupa més volum i infla el globus",
+       "explicacio": "Amb calor el globus s'infla i amb fred es desinfla: l'aire es dilata i es contrau.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 80,
+     "tipus": "test",
+     "enunciat": "Com pot comprovar l'Omar que el globus s'infla per la calor i no per una altra causa?",
+     "opcions": [
+      "Deixant una ampolla igual a temperatura ambient i comparant-les (control)",
+      "Fent servir un globus d'un altre color",
+      "Fent l'experiment només una vegada",
+      "Canviant alhora l'ampolla i la temperatura"
+     ],
+     "correcta": "Deixant una ampolla igual a temperatura ambient i comparant-les (control)",
+     "explicacio": "Un control idèntic, sense escalfar, permet comparar i descartar altres causes."
+    },
+    {
+     "n": 81,
+     "tipus": "ordenar",
+     "enunciat": "Model del cicle de l'aigua: ordena els passos.",
+     "ordre": [
+      "Posar un got buit al centre d'un bol gran i abocar-hi al voltant aigua calenta amb sal",
+      "Tapar el bol amb film transparent i posar-hi un glaçó a sobre, just damunt del got",
+      "Deixar-ho al sol una estona",
+      "Observar les gotes del film i l'aigua recollida al got"
+     ],
+     "explicacio": "Primer es munta el model, després s'espera i al final s'observa el resultat."
+    },
+    {
+     "n": 82,
+     "tipus": "test",
+     "enunciat": "Si s'analitza l'aigua que s'ha recollit dins del got del model, com serà?",
+     "opcions": [
+      "Dolça, perquè la sal no s'evapora",
+      "Salada, perquè ve del bol amb sal",
+      "Més salada que la del bol",
+      "Plena de sorra"
+     ],
+     "correcta": "Dolça, perquè la sal no s'evapora",
+     "explicacio": "Només s'evapora l'aigua; la sal queda al bol, com passa al mar."
+    },
+    {
+     "n": 83,
+     "tipus": "vf",
+     "enunciat": "Al laboratori, si anem de pressa, podem agafar amb la mà un vas que conté aigua calenta.",
+     "correcta": false,
+     "explicacio": "Cal fer servir pinces o guants tèrmics per evitar cremades."
+    }
+   ]
+  },
+  {
+   "nom": "Taules d'aire i aigua",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 84,
+     "taula": {
+      "cap": [
+       "Gas",
+       "% en volum (aire sec)"
+      ],
+      "files": [
+       [
+        "Nitrogen (N₂)",
+        "78,08"
+       ],
+       [
+        "Oxigen (O₂)",
+        "20,95"
+       ],
+       [
+        "Argó (Ar)",
+        "0,93"
+       ],
+       [
+        "Diòxid de carboni (CO₂)",
+        "0,04"
+       ],
+       [
+        "Altres (neó, heli, metà…)",
+        "menys de 0,01"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin percentatge de l'aire sumen el nitrogen i l'oxigen? Arrodoneix a la unitat.",
+     "respostes": [
+      "99"
+     ],
+     "explicacio": "78,08 + 20,95 = 99,03, que arrodonit és 99 %."
+    },
+    {
+     "n": 85,
+     "taula": {
+      "cap": [
+       "Gas",
+       "% en volum (aire sec)"
+      ],
+      "files": [
+       [
+        "Nitrogen (N₂)",
+        "78,08"
+       ],
+       [
+        "Oxigen (O₂)",
+        "20,95"
+       ],
+       [
+        "Argó (Ar)",
+        "0,93"
+       ],
+       [
+        "Diòxid de carboni (CO₂)",
+        "0,04"
+       ],
+       [
+        "Altres (neó, heli, metà…)",
+        "menys de 0,01"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin és el tercer gas més abundant de l'aire sec?",
+     "respostes": [
+      "argó",
+      "l'argó",
+      "Ar"
+     ],
+     "explicacio": "Després del nitrogen i l'oxigen ve l'argó, amb un 0,93 %."
+    },
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Gas",
+       "% en volum (aire sec)"
+      ],
+      "files": [
+       [
+        "Nitrogen (N₂)",
+        "78,08"
+       ],
+       [
+        "Oxigen (O₂)",
+        "20,95"
+       ],
+       [
+        "Argó (Ar)",
+        "0,93"
+       ],
+       [
+        "Diòxid de carboni (CO₂)",
+        "0,04"
+       ],
+       [
+        "Altres (neó, heli, metà…)",
+        "menys de 0,01"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, el CO₂ és menys de l'1 % de l'aire, però té un paper important en el clima.",
+     "correcta": true,
+     "explicacio": "Encara que sigui escàs, el CO₂ reté calor: és un gas d'efecte hivernacle."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "On és l'aigua",
+       "% de tota l'aigua de la Terra (aprox.)"
+      ],
+      "files": [
+       [
+        "Aigua salada (sobretot oceans i mars)",
+        "97,5"
+       ],
+       [
+        "Glaceres i casquets polars",
+        "1,7"
+       ],
+       [
+        "Aigua subterrània dolça",
+        "0,77"
+       ],
+       [
+        "Rius, llacs, atmosfera i éssers vius",
+        "0,03"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quin percentatge de tota l'aigua de la Terra és dolça? Calcula-ho amb la taula.",
+     "respostes": [
+      "2,5",
+      "2.5",
+      "2.5 %"
+     ],
+     "explicacio": "100 − 97,5 = 2,5 %, o bé 1,7 + 0,77 + 0,03 = 2,5 %."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "On és l'aigua",
+       "% de tota l'aigua de la Terra (aprox.)"
+      ],
+      "files": [
+       [
+        "Aigua salada (sobretot oceans i mars)",
+        "97,5"
+       ],
+       [
+        "Glaceres i casquets polars",
+        "1,7"
+       ],
+       [
+        "Aigua subterrània dolça",
+        "0,77"
+       ],
+       [
+        "Rius, llacs, atmosfera i éssers vius",
+        "0,03"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Si tota l'aigua de la Terra fossin 100 litres, quanta seria de rius, llacs, atmosfera i éssers vius?",
+     "opcions": [
+      "0,03 L (30 mL)",
+      "3 L",
+      "0,3 L",
+      "30 L"
+     ],
+     "correcta": "0,03 L (30 mL)",
+     "explicacio": "El 0,03 % de 100 L són 0,03 L, és a dir, 30 mL."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Activitat (família de 4 persones)",
+       "Litres per dia"
+      ],
+      "files": [
+       [
+        "Dutxes (4 dutxes de 5 min a 8 L/min)",
+        "160"
+       ],
+       [
+        "Cisterna del vàter (20 descàrregues de 6 L)",
+        "120"
+       ],
+       [
+        "Rentadora",
+        "50"
+       ],
+       [
+        "Rentar plats a mà",
+        "40"
+       ],
+       [
+        "Cuina i beure",
+        "30"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Dades inventades d'una enquesta de classe. Quants litres gasta aquesta família en un dia?",
+     "respostes": [
+      "400"
+     ],
+     "explicacio": "160 + 120 + 50 + 40 + 30 = 400 L."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Activitat (família de 4 persones)",
+       "Litres per dia"
+      ],
+      "files": [
+       [
+        "Dutxes (4 dutxes de 5 min a 8 L/min)",
+        "160"
+       ],
+       [
+        "Cisterna del vàter (20 descàrregues de 6 L)",
+        "120"
+       ],
+       [
+        "Rentadora",
+        "50"
+       ],
+       [
+        "Rentar plats a mà",
+        "40"
+       ],
+       [
+        "Cuina i beure",
+        "30"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Dades inventades d'una enquesta de classe. Quants litres gasta cada persona per dia de mitjana?",
+     "respostes": [
+      "100"
+     ],
+     "explicacio": "400 L entre 4 persones = 100 L per persona i dia."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Activitat (família de 4 persones)",
+       "Litres per dia"
+      ],
+      "files": [
+       [
+        "Dutxes (4 dutxes de 5 min a 8 L/min)",
+        "160"
+       ],
+       [
+        "Cisterna del vàter (20 descàrregues de 6 L)",
+        "120"
+       ],
+       [
+        "Rentadora",
+        "50"
+       ],
+       [
+        "Rentar plats a mà",
+        "40"
+       ],
+       [
+        "Cuina i beure",
+        "30"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Dades inventades d'una enquesta de classe. Quina activitat gasta més aigua?",
+     "opcions": [
+      "Les dutxes",
+      "La cisterna del vàter",
+      "La rentadora",
+      "Cuina i beure"
+     ],
+     "correcta": "Les dutxes",
+     "explicacio": "Les dutxes sumen 160 L, la xifra més alta de la taula."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Activitat (família de 4 persones)",
+       "Litres per dia"
+      ],
+      "files": [
+       [
+        "Dutxes (4 dutxes de 5 min a 8 L/min)",
+        "160"
+       ],
+       [
+        "Cisterna del vàter (20 descàrregues de 6 L)",
+        "120"
+       ],
+       [
+        "Rentadora",
+        "50"
+       ],
+       [
+        "Rentar plats a mà",
+        "40"
+       ],
+       [
+        "Cuina i beure",
+        "30"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Amb les dades inventades de l'enquesta, la família decideix reduir cada dutxa de 5 a 3 minuts (amb el mateix capçal de 8 L/min).",
+     "items": [
+      {
+       "enunciat": "Quants litres gastaran ara en dutxes cada dia?",
+       "respostes": [
+        "96"
+       ],
+       "explicacio": "4 dutxes · 3 min · 8 L/min = 96 L.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants litres estalviaran cada dia?",
+       "respostes": [
+        "64"
+       ],
+       "explicacio": "160 − 96 = 64 L d'estalvi.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quin percentatge del consum total (400 L) representa aquest estalvi?",
+       "respostes": [
+        "16",
+        "16 %",
+        "16%"
+       ],
+       "explicacio": "64 / 400 = 0,16, és a dir, un 16 %.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Sector",
+       "% aproximat de l'aigua dolça extreta al món"
+      ],
+      "files": [
+       [
+        "Agricultura",
+        "70"
+       ],
+       [
+        "Indústria",
+        "20"
+       ],
+       [
+        "Ús domèstic",
+        "10"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula (valors aproximats mundials), quin sector fa servir més aigua dolça?",
+     "opcions": [
+      "L'agricultura",
+      "La indústria",
+      "L'ús domèstic",
+      "Tots igual"
+     ],
+     "correcta": "L'agricultura",
+     "explicacio": "El reg dels conreus és, de lluny, el principal ús de l'aigua dolça al món."
+    }
+   ]
+  },
+  {
+   "nom": "Mites del clima i de l'aigua",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 94,
+     "tipus": "vf",
+     "enunciat": "El canvi climàtic és una cosa passatgera: un hivern molt fred demostra que no existeix.",
+     "correcta": false,
+     "explicacio": "El clima és la mitjana de molts anys; un hivern fred és temps, no clima."
+    },
+    {
+     "n": 95,
+     "tipus": "passos",
+     "text": "Missatge que circula per les xarxes: «Aquest gener ha nevat al meu poble com feia anys que no passava. I encara diuen que hi ha escalfament global! El clima sempre ha canviat: ara fa calor i d'aquí a uns anys tornarà el fred, tranquils. No feu cas dels científics, que només volen subvencions. Comparteix-ho!»",
+     "items": [
+      {
+       "enunciat": "Quin error fa el missatge quan fa servir la nevada d'un gener?",
+       "opcions": [
+        "Confon el temps d'uns dies amb el clima, que és la mitjana de molts anys",
+        "Cap: una nevada demostra que el planeta es refreda",
+        "Diu que neva, però al gener mai no neva",
+        "Confon la neu amb la pluja àcida"
+       ],
+       "correcta": "Confon el temps d'uns dies amb el clima, que és la mitjana de molts anys",
+       "explicacio": "Una nevada és temps meteorològic; el clima es calcula amb uns 30 anys de dades.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina prova contradiu que l'escalfament sigui passatger?",
+       "opcions": [
+        "La temperatura mitjana mundial ha pujat més d'1 °C des del segle XIX",
+        "Alguns hiverns encara són freds",
+        "Els científics no es posen mai d'acord",
+        "Al meu poble aquest estiu no ha fet calor"
+       ],
+       "correcta": "La temperatura mitjana mundial ha pujat més d'1 °C des del segle XIX",
+       "explicacio": "Les mesures de milers d'estacions mostren una pujada sostinguda de la mitjana mundial.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què fa el missatge quan diu que els científics «només volen subvencions»?",
+       "opcions": [
+        "Ataca les persones en lloc d'aportar proves",
+        "Cita un estudi científic",
+        "Presenta dades mesurades",
+        "Explica un experiment"
+       ],
+       "correcta": "Ataca les persones en lloc d'aportar proves",
+       "explicacio": "Desacreditar qui parla no és cap prova: és una estratègia típica de desinformació.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què hauries de fer abans de compartir-lo?",
+       "opcions": [
+        "Contrastar-lo amb fonts fiables, com serveis meteorològics o informes científics",
+        "Compartir-lo de seguida si té molts «m'agrada»",
+        "Creure'l perquè l'ha escrit algú del poble",
+        "Afegir-hi més majúscules"
+       ],
+       "correcta": "Contrastar-lo amb fonts fiables, com serveis meteorològics o informes científics",
+       "explicacio": "Una afirmació científica s'ha de comprovar amb dades i fonts fiables.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 96,
+     "tipus": "vf",
+     "enunciat": "L'aigua embotellada sempre és més sana que la de l'aixeta.",
+     "correcta": false,
+     "explicacio": "L'aigua de l'aixeta passa controls sanitaris i és segura; l'embotellada no sempre és millor."
+    },
+    {
+     "n": 97,
+     "tipus": "vf",
+     "enunciat": "El forat de la capa d'ozó és la causa del canvi climàtic.",
+     "correcta": false,
+     "explicacio": "Són problemes diferents: el forat deixa passar raigs UV; l'escalfament el causen gasos d'efecte hivernacle."
+    },
+    {
+     "n": 98,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes és la millor prova que el clima s'està escalfant?",
+     "opcions": [
+      "Les mesures de milers d'estacions durant més de 100 anys, que mostren una pujada de la mitjana",
+      "Un dia de juliol molt calorós",
+      "L'opinió d'un famós a les xarxes",
+      "Que la teva àvia recordi hiverns més freds"
+     ],
+     "correcta": "Les mesures de milers d'estacions durant més de 100 anys, que mostren una pujada de la mitjana",
+     "explicacio": "Una prova científica es basa en moltes dades mesurades durant molt de temps."
+    },
+    {
+     "n": 99,
+     "tipus": "test",
+     "enunciat": "Quina és la causa principal del canvi climàtic actual?",
+     "opcions": [
+      "L'augment de gasos d'efecte hivernacle per la crema de combustibles fòssils",
+      "El forat de la capa d'ozó",
+      "Les erupcions volcàniques",
+      "El vapor que surt de les cuines"
+     ],
+     "correcta": "L'augment de gasos d'efecte hivernacle per la crema de combustibles fòssils",
+     "explicacio": "Cremar carbó, petroli i gas natural allibera CO₂, que intensifica l'efecte hivernacle."
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "El retrocés de les glaceres i la pujada del nivell del mar són proves del canvi climàtic.",
+     "correcta": true,
+     "explicacio": "Són efectes mesurats de l'escalfament: el gel es fon i l'aigua del mar es dilata."
+    },
+    {
+     "n": 101,
+     "tipus": "test",
+     "enunciat": "Una web ven un «filtre màgic» que fa l'aigua «energitzada» i diu que cura malalties. Què indica que és pseudociència?",
+     "opcions": [
+      "Promet efectes miraculosos sense experiments controlats ni proves publicades",
+      "Que ven un producte per a l'aigua",
+      "Que té una pàgina web",
+      "Que el filtre és de color blau"
+     ],
+     "correcta": "Promet efectes miraculosos sense experiments controlats ni proves publicades",
+     "explicacio": "La ciència es basa en proves comprovables; les promeses sense proves són pseudociència."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests hàbits estalvia més aigua a casa?",
+     "opcions": [
+      "Dutxar-se en lloc de banyar-se",
+      "Rentar la fruita abans de menjar-la",
+      "Beure aigua de l'aixeta",
+      "Tancar la porta del bany"
+     ],
+     "correcta": "Dutxar-se en lloc de banyar-se",
+     "explicacio": "Un bany pot gastar uns 150 L; una dutxa curta en gasta molts menys."
+    }
+   ]
+  },
+  {
+   "nom": "Casos d'aire i aigua",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 103,
+     "tipus": "passos",
+     "text": "Un dia d'estiu, a la platja fan 28 °C. A la troposfera la temperatura baixa uns 6,5 °C per cada quilòmetre que pugem.",
+     "items": [
+      {
+       "enunciat": "Quants graus baixa la temperatura en pujar 2 km?",
+       "respostes": [
+        "13"
+       ],
+       "explicacio": "2 · 6,5 = 13 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quina temperatura farà al cim d'una muntanya de 2.000 m?",
+       "respostes": [
+        "15"
+       ],
+       "explicacio": "28 − 13 = 15 °C.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "A quina altura, aproximadament, hi haurà 0 °C?",
+       "opcions": [
+        "A uns 4,3 km",
+        "A uns 2 km",
+        "A uns 10 km"
+       ],
+       "correcta": "A uns 4,3 km",
+       "explicacio": "28 / 6,5 ≈ 4,3 km.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 104,
+     "tipus": "passos",
+     "text": "Una aixeta degota 30 gotes per minut i cada gota fa 0,05 mL.",
+     "items": [
+      {
+       "enunciat": "Quants mil·lilitres perd en una hora?",
+       "respostes": [
+        "90"
+       ],
+       "explicacio": "30 · 60 = 1.800 gotes; 1.800 · 0,05 = 90 mL.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants litres perd en un dia?",
+       "respostes": [
+        "2,16",
+        "2.16",
+        "2.16",
+        "2,16"
+       ],
+       "explicacio": "90 mL · 24 h = 2.160 mL = 2,16 L.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quants litres perd en un any de 365 dies? Arrodoneix a la unitat.",
+       "respostes": [
+        "788"
+       ],
+       "explicacio": "2,16 · 365 = 788,4 ≈ 788 L.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 105,
+     "taula": {
+      "cap": [
+       "Any",
+       "CO₂ (ppm)"
+      ],
+      "files": [
+       [
+        "1960",
+        "317"
+       ],
+       [
+        "1980",
+        "339"
+       ],
+       [
+        "2000",
+        "370"
+       ],
+       [
+        "2020",
+        "414"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Concentració de CO₂ a l'aire mesurada a l'observatori de Mauna Loa (Hawaii), en ppm (parts per milió), valors arrodonits.",
+     "items": [
+      {
+       "enunciat": "Quantes ppm ha augmentat el CO₂ entre 1960 i 2020?",
+       "respostes": [
+        "97"
+       ],
+       "explicacio": "414 − 317 = 97 ppm.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "En quin període ha augmentat més?",
+       "opcions": [
+        "2000–2020 (44 ppm)",
+        "1960–1980 (22 ppm)",
+        "Han augmentat igual"
+       ],
+       "correcta": "2000–2020 (44 ppm)",
+       "explicacio": "1960–1980: 339 − 317 = 22; 2000–2020: 414 − 370 = 44.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què indica aquesta tendència?",
+       "opcions": [
+        "Que el CO₂ creix cada vegada més de pressa, sobretot per la crema de combustibles fòssils",
+        "Que el CO₂ baixarà sol en pocs anys",
+        "Que el CO₂ no canvia amb el temps"
+       ],
+       "correcta": "Que el CO₂ creix cada vegada més de pressa, sobretot per la crema de combustibles fòssils",
+       "explicacio": "L'augment és cada cop més ràpid i coincideix amb el consum de combustibles fòssils.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 106,
+     "tipus": "test",
+     "enunciat": "Les estàtues de marbre d'una ciutat industrial s'han desgastat molt més que les d'un poble de muntanya. Quina hipòtesi ho explica millor?",
+     "opcions": [
+      "La pluja àcida, causada pels gasos de les fàbriques, dissol el marbre",
+      "El forat de la capa d'ozó escalfa les estàtues",
+      "A la ciutat plou aigua més salada",
+      "El marbre de ciutat és més tou per naturalesa"
+     ],
+     "correcta": "La pluja àcida, causada pels gasos de les fàbriques, dissol el marbre",
+     "explicacio": "El marbre és carbonat de calci i els àcids de la pluja àcida el dissolen."
+    },
+    {
+     "n": 107,
+     "tipus": "vf",
+     "enunciat": "Un got amb glaçons es mulla per fora perquè l'aigua de dins travessa el vidre.",
+     "correcta": false,
+     "explicacio": "El vapor d'aigua de l'aire es condensa en tocar el vidre fred."
+    },
+    {
+     "n": 108,
+     "tipus": "test",
+     "enunciat": "Una ampolla de plàstic tancada a dalt d'una muntanya es baixa a la platja i queda aixafada. Per què?",
+     "opcions": [
+      "A baix la pressió atmosfèrica és més gran i comprimeix l'ampolla",
+      "A baix fa més calor i l'aire de dins es dilata",
+      "El plàstic es contrau amb la humitat del mar",
+      "L'aire de dins s'escapa a través del plàstic"
+     ],
+     "correcta": "A baix la pressió atmosfèrica és més gran i comprimeix l'ampolla",
+     "explicacio": "L'aire de dins té la pressió de dalt, més baixa; a baix la pressió exterior l'aixafa."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: atmosfera i hidrosfera",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 109,
+     "tipus": "test",
+     "enunciat": "Una ampolla de vidre plena d'aigua i tancada es trenca dins del congelador. Per què?",
+     "opcions": [
+      "L'aigua augmenta de volum en congelar-se",
+      "L'aigua perd volum i el vidre s'enfonsa",
+      "El fred fa que el vidre es dilati",
+      "El gel pesa més que l'aigua"
+     ],
+     "correcta": "L'aigua augmenta de volum en congelar-se",
+     "explicacio": "En passar a gel, l'aigua ocupa un 9 % més de volum i fa pressió sobre el vidre."
+    },
+    {
+     "n": 110,
+     "tipus": "test",
+     "enunciat": "Quina afirmació sobre les capes de l'atmosfera és correcta?",
+     "opcions": [
+      "A l'estratosfera la temperatura augmenta amb l'altura perquè l'ozó absorbeix radiació UV",
+      "A la troposfera la temperatura augmenta amb l'altura",
+      "La mesosfera és la capa més calenta",
+      "L'exosfera conté la major part de la massa de l'aire"
+     ],
+     "correcta": "A l'estratosfera la temperatura augmenta amb l'altura perquè l'ozó absorbeix radiació UV",
+     "explicacio": "L'ozó absorbeix radiació ultraviolada i escalfa l'estratosfera."
+    },
+    {
+     "n": 111,
+     "tipus": "vf",
+     "enunciat": "Si es fon el gel que flota al mar (com el de l'oceà Àrtic), el nivell del mar puja molt més que si es fon el gel de Groenlàndia.",
+     "correcta": false,
+     "explicacio": "El gel flotant ja desplaça la seva aigua; el que fa pujar el mar és el gel continental."
+    },
+    {
+     "n": 112,
+     "tipus": "error",
+     "enunciat": "Toca la dada errònia.",
+     "frase": "L'oxigen, que forma aproximadament el 78 % de l'aire, és imprescindible per a la respiració.",
+     "mal": "78",
+     "bona": "21",
+     "explicacio": "L'oxigen és el ~21 % de l'aire; el 78 % correspon al nitrogen."
+    },
+    {
+     "n": 113,
+     "tipus": "completa",
+     "enunciat": "Del total d'aigua de la Terra, prop del ___ % és salada. De l'aigua dolça, la major part és a les ___ i, en segon lloc, sota terra com a aigua ___.",
+     "respostes": [
+      "97",
+      "glaceres",
+      "subterrània"
+     ],
+     "distractors": [
+      "70",
+      "rius"
+     ],
+     "explicacio": "97 % salada; de la dolça, uns dos terços són gel i gairebé tota la resta, subterrània."
+    },
+    {
+     "n": 114,
+     "taula": {
+      "cap": [
+       "Model",
+       "Aigua recollida en 1 hora"
+      ],
+      "files": [
+       [
+        "Al sol",
+        "12 mL"
+       ],
+       [
+        "A l'ombra",
+        "3 mL"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "L'Èric munta dos models del cicle de l'aigua iguals (mateix bol, mateixa aigua, mateix glaçó). Un el posa al sol i l'altre a l'ombra. Al cap d'una hora mesura l'aigua recollida al got de cada model.",
+     "items": [
+      {
+       "enunciat": "Quina variable ha canviat l'Èric?",
+       "opcions": [
+        "L'energia solar que rep cada model",
+        "La quantitat d'aigua del bol",
+        "La mida del glaçó"
+       ],
+       "correcta": "L'energia solar que rep cada model",
+       "explicacio": "Tot és igual excepte si el model és al sol o a l'ombra.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quantes vegades més aigua ha recollit el model del sol?",
+       "respostes": [
+        "4"
+       ],
+       "explicacio": "12 mL / 3 mL = 4 vegades.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quina conclusió és correcta?",
+       "opcions": [
+        "Com més energia solar, més evaporació i més aigua circula pel cicle",
+        "A l'ombra s'evapora més aigua",
+        "La llum del Sol no influeix en el cicle de l'aigua"
+       ],
+       "correcta": "Com més energia solar, més evaporació i més aigua circula pel cicle",
+       "explicacio": "El model del sol evapora més aigua i en recull quatre vegades més.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 115,
+     "tipus": "test",
+     "enunciat": "Quina relació hi ha entre l'escalfament global i el cicle de l'aigua?",
+     "opcions": [
+      "Més temperatura augmenta l'evaporació i fa més freqüents sequeres i pluges torrencials",
+      "L'escalfament atura el cicle de l'aigua",
+      "Amb més calor plou sempre menys a tot arreu",
+      "La temperatura no afecta el cicle de l'aigua"
+     ],
+     "correcta": "Més temperatura augmenta l'evaporació i fa més freqüents sequeres i pluges torrencials",
+     "explicacio": "Un aire més calent evapora i pot contenir més vapor: els extrems s'intensifiquen."
+    },
+    {
+     "n": 116,
+     "tipus": "vf",
+     "enunciat": "Un globus aerostàtic s'eleva quan s'escalfa l'aire de dins perquè l'aire calent és menys dens que el fred.",
+     "correcta": true,
+     "explicacio": "En escalfar-se, l'aire es dilata: la mateixa massa ocupa més volum i pesa menys per litre."
+    },
+    {
+     "n": 117,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la capa més externa de l'atmosfera, on l'aire es va esvaint cap a l'espai?",
+     "respostes": [
+      "exosfera",
+      "l'exosfera"
+     ],
+     "explicacio": "«Exo-» vol dir fora: l'exosfera és la capa exterior de l'atmosfera."
+    },
+    {
+     "n": 118,
+     "tipus": "test",
+     "enunciat": "Un municipi vol reduir el consum d'aigua a l'estiu. Quina mesura és més eficaç i sostenible?",
+     "opcions": [
+      "Regar els parcs amb aigua depurada reutilitzada i reparar les fuites de la xarxa",
+      "Omplir les fonts ornamentals cada dia",
+      "Regar els parcs al migdia",
+      "Construir més piscines municipals"
+     ],
+     "correcta": "Regar els parcs amb aigua depurada reutilitzada i reparar les fuites de la xarxa",
+     "explicacio": "Reutilitzar aigua i evitar pèrdues estalvia aigua potable sense deixar de cobrir necessitats."
+    },
+    {
+     "n": 119,
+     "tipus": "test",
+     "enunciat": "Quina parella contaminant → conseqüència és correcta?",
+     "opcions": [
+      "Diòxid de sofre → pluja àcida",
+      "CFC → pluja àcida",
+      "Metà → forat de la capa d'ozó",
+      "Argó → efecte hivernacle"
+     ],
+     "correcta": "Diòxid de sofre → pluja àcida",
+     "explicacio": "El SO₂ forma àcid sulfúric amb el vapor d'aigua i causa pluja àcida."
+    }
+   ]
+  }
+ ]
+}

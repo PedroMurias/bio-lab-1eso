@@ -1,0 +1,2561 @@
+{
+ "unitat": 2,
+ "titol": "La geosfera",
+ "estacions": [
+  {
+   "nom": "La Terra per dins",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Què anomenem geosfera?",
+     "opcions": [
+      "La part sòlida i rocosa de la Terra, des de l'escorça fins al nucli",
+      "La capa de gasos que envolta la Terra",
+      "El conjunt de les aigües del planeta",
+      "El conjunt de tots els éssers vius"
+     ],
+     "correcta": "La part sòlida i rocosa de la Terra, des de l'escorça fins al nucli",
+     "explicacio": "Geo- vol dir 'terra': la geosfera és la part rocosa i metàl·lica del planeta."
+    },
+    {
+     "n": 2,
+     "tipus": "test",
+     "enunciat": "Quina és la capa més externa de la geosfera?",
+     "opcions": [
+      "L'escorça",
+      "El mantell",
+      "El nucli extern",
+      "El nucli intern"
+     ],
+     "correcta": "L'escorça",
+     "explicacio": "L'escorça és la capa sòlida i prima on hi ha els continents i el fons dels oceans."
+    },
+    {
+     "n": 3,
+     "tipus": "test",
+     "enunciat": "De les quatre capes (escorça, mantell, nucli extern i nucli intern), quina és la més gruixuda?",
+     "opcions": [
+      "El mantell",
+      "L'escorça",
+      "El nucli intern",
+      "El nucli extern"
+     ],
+     "correcta": "El mantell",
+     "explicacio": "El mantell va de la base de l'escorça fins a uns 2.900 km de profunditat."
+    },
+    {
+     "n": 4,
+     "tipus": "vf",
+     "enunciat": "El nucli extern de la Terra és líquid.",
+     "correcta": true,
+     "explicacio": "Està format per ferro i níquel fosos, a temperatures de milers de graus."
+    },
+    {
+     "n": 5,
+     "tipus": "vf",
+     "enunciat": "L'escorça oceànica és més gruixuda que l'escorça continental.",
+     "correcta": false,
+     "explicacio": "L'oceànica fa uns 5–10 km de gruix; la continental, uns 25–70 km."
+    },
+    {
+     "n": 6,
+     "tipus": "oberta",
+     "enunciat": "Com es diu la capa de la Terra situada entre l'escorça i el nucli?",
+     "respostes": [
+      "mantell"
+     ],
+     "explicacio": "El mantell és la capa intermèdia, formada per roques molt calentes riques en silicats."
+    },
+    {
+     "n": 7,
+     "tipus": "completa",
+     "enunciat": "La Terra té un radi d'uns ___ km. Al centre hi ha el nucli, format sobretot per ___ i níquel.",
+     "respostes": [
+      "6.370",
+      "ferro"
+     ],
+     "distractors": [
+      "640",
+      "alumini"
+     ],
+     "explicacio": "El radi terrestre és d'uns 6.370 km i el nucli és ric en ferro i níquel."
+    },
+    {
+     "n": 8,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Escorça",
+       "Capa prima i rígida de la superfície"
+      ],
+      [
+       "Mantell",
+       "Capa més gruixuda, de roques molt calentes"
+      ],
+      [
+       "Nucli extern",
+       "Capa líquida de ferro i níquel"
+      ],
+      [
+       "Nucli intern",
+       "Esfera sòlida central de ferro i níquel"
+      ]
+     ]
+    },
+    {
+     "n": 9,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Gràcies a l'enorme pressió que suporta, el nucli intern de la Terra és líquid.",
+     "mal": "líquid",
+     "bona": "sòlid",
+     "explicacio": "Tot i la calor, l'enorme pressió del centre manté el nucli intern en estat sòlid."
+    },
+    {
+     "n": 10,
+     "tipus": "passos",
+     "text": "Un viatge impossible al centre de la Terra Si poguéssim excavar un túnel fins al centre de la Terra, hauríem de travessar uns 6.370 km de roques i metalls. Però el forat més profund que s'ha fet mai, a la península de Kola (Rússia), només arriba a uns 12 km: ni tan sols travessa l'escorça continental! Aleshores, com sabem com és la Terra per dins? Els geòlegs fan servir mètodes indirectes. El més important és l'estudi de les ones sísmiques que generen els terratrèmols: viatgen per l'interior del planeta i canvien de velocitat i de direcció quan passen d'un material a un altre. Algunes d'aquestes ones no poden travessar els líquids, i així es va descobrir que el nucli extern és líquid. També s'estudien els meteorits, que es van formar alhora que la Terra, i les roques que pugen a la superfície amb els volcans. Amb totes aquestes pistes s'ha construït el model de capes: escorça, mantell, nucli extern i nucli intern.",
+     "items": [
+      {
+       "enunciat": "Fins a quina profunditat arriba, aproximadament, el forat més profund que s'ha excavat?",
+       "opcions": [
+        "Uns 12 km",
+        "Uns 120 km",
+        "Uns 1.200 km",
+        "Uns 6.370 km"
+       ],
+       "correcta": "Uns 12 km",
+       "explicacio": "El text diu que el forat de Kola només arriba a uns 12 km.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin és el mètode indirecte més important per conèixer l'interior de la Terra?",
+       "opcions": [
+        "L'estudi de les ones sísmiques",
+        "Excavar túnels fins al mantell",
+        "Prendre mostres del nucli amb sondes",
+        "Mesurar la temperatura de l'aire"
+       ],
+       "correcta": "L'estudi de les ones sísmiques",
+       "explicacio": "Les ones dels terratrèmols canvien de velocitat i direcció en passar d'un material a un altre.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Com es va descobrir que el nucli extern és líquid?",
+       "opcions": [
+        "Perquè algunes ones sísmiques no el poden travessar",
+        "Perquè en surt lava pels volcans",
+        "Perquè un pou hi va arribar",
+        "Perquè els meteorits són líquids"
+       ],
+       "correcta": "Perquè algunes ones sísmiques no el poden travessar",
+       "explicacio": "Algunes ones no travessen els líquids i no passen a través del nucli extern.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    }
+   ]
+  },
+  {
+   "nom": "Els minerals i les seves propietats",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 11,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests materials és un mineral?",
+     "opcions": [
+      "El quars",
+      "El vidre",
+      "El plàstic",
+      "L'acer"
+     ],
+     "correcta": "El quars",
+     "explicacio": "El vidre, el plàstic i l'acer són fabricats; el quars és natural i cristal·lí."
+    },
+    {
+     "n": 12,
+     "tipus": "vf",
+     "enunciat": "Les perles i l'ambre són minerals.",
+     "correcta": false,
+     "explicacio": "Les perles les fan els mol·luscos i l'ambre és resina fòssil: tenen origen orgànic."
+    },
+    {
+     "n": 13,
+     "tipus": "completa",
+     "enunciat": "Un mineral és un sòlid ___, d'origen inorgànic, amb una composició química definida i els àtoms ordenats formant una estructura ___.",
+     "respostes": [
+      "natural",
+      "cristal·lina"
+     ],
+     "distractors": [
+      "artificial",
+      "líquida"
+     ],
+     "explicacio": "Aquests són els requisits que ha de complir una substància per ser un mineral."
+    },
+    {
+     "n": 14,
+     "tipus": "test",
+     "enunciat": "Quin mineral té duresa 10 a l'escala de Mohs?",
+     "opcions": [
+      "El diamant",
+      "El quars",
+      "El topazi",
+      "El corindó"
+     ],
+     "correcta": "El diamant",
+     "explicacio": "El diamant és el mineral natural més dur: ocupa el lloc 10 de l'escala."
+    },
+    {
+     "n": 15,
+     "tipus": "test",
+     "enunciat": "Un mineral ratlla la calcita però no ratlla el quars. Què en podem dir?",
+     "opcions": [
+      "Té una duresa entre la de la calcita (3) i la del quars (7)",
+      "Té una duresa més petita que 3",
+      "Té una duresa més gran que 7",
+      "És més dur que el diamant"
+     ],
+     "correcta": "Té una duresa entre la de la calcita (3) i la del quars (7)",
+     "explicacio": "Si ratlla la calcita, és més dur que 3; si no ratlla el quars, més tou que 7."
+    },
+    {
+     "n": 16,
+     "tipus": "oberta",
+     "enunciat": "Quin mineral ocupa el número 1 de l'escala de Mohs, perquè és el més tou de tots?",
+     "respostes": [
+      "talc"
+     ],
+     "explicacio": "El talc és tan tou que es ratlla fàcilment amb l'ungla i es desfà en pols."
+    },
+    {
+     "n": 17,
+     "tipus": "classificar",
+     "enunciat": "Classifica els minerals segons la seva brillantor.",
+     "grups": [
+      {
+       "nom": "Metàl·lica",
+       "items": [
+        "pirita",
+        "galena",
+        "or"
+       ]
+      },
+      {
+       "nom": "No metàl·lica",
+       "items": [
+        "quars",
+        "guix",
+        "halita",
+        "calcita"
+       ]
+      }
+     ],
+     "explicacio": "La brillantor metàl·lica és la que s'assembla a la d'un metall polit."
+    },
+    {
+     "n": 18,
+     "tipus": "test",
+     "enunciat": "Per què la ratlla és més útil que el color per identificar un mineral?",
+     "opcions": [
+      "Perquè el color de la pols és constant, mentre que el color del mineral pot variar",
+      "Perquè la ratlla sempre és blanca",
+      "Perquè el color només es pot veure amb microscopi",
+      "Perquè tots els minerals tenen el mateix color"
+     ],
+     "correcta": "Perquè el color de la pols és constant, mentre que el color del mineral pot variar",
+     "explicacio": "La fluorita pot ser violeta, verda o groga, però la seva ratlla sempre és blanca."
+    },
+    {
+     "n": 19,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Mica",
+       "S'exfolia en làmines molt fines"
+      ],
+      [
+       "Halita",
+       "S'exfolia en cubs"
+      ],
+      [
+       "Calcita",
+       "S'exfolia en romboedres"
+      ],
+      [
+       "Quars",
+       "No té exfoliació: es trenca amb superfícies corbes"
+      ]
+     ]
+    },
+    {
+     "n": 20,
+     "tipus": "vf",
+     "enunciat": "Dos minerals del mateix color són sempre el mateix mineral.",
+     "correcta": false,
+     "explicacio": "Molts minerals diferents tenen el mateix color; cal mirar la duresa, la ratlla o la brillantor."
+    },
+    {
+     "n": 21,
+     "tipus": "test",
+     "enunciat": "Tens dues mostres de la mateixa mida, una de galena i una de quars. Quina pesa més i per què?",
+     "opcions": [
+      "La galena, perquè és més densa",
+      "El quars, perquè és més dur",
+      "Pesen igual, perquè tenen la mateixa mida",
+      "El quars, perquè és transparent"
+     ],
+     "correcta": "La galena, perquè és més densa",
+     "explicacio": "La galena té una densitat d'uns 7,5 g/cm³; el quars, d'uns 2,7 g/cm³."
+    },
+    {
+     "n": 22,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "La calcita és el mineral més abundant de l'escorça terrestre.",
+     "mal": "calcita",
+     "bona": "feldspat",
+     "explicacio": "Els feldspats són el grup de minerals més abundant de l'escorça, seguits del quars."
+    }
+   ]
+  },
+  {
+   "nom": "Roques, recursos i usos",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "El model estàtic de la Terra la divideix en escorça, mantell i nucli segons…",
+     "opcions": [
+      "la composició química dels materials",
+      "el comportament dels materials (rígids o plàstics)",
+      "la temperatura de l'aire",
+      "l'edat dels fòssils"
+     ],
+     "correcta": "la composició química dels materials",
+     "explicacio": "El model estàtic es basa en la composició; el dinàmic, en el comportament dels materials."
+    },
+    {
+     "n": 24,
+     "tipus": "vf",
+     "enunciat": "L'escorça continental és, de mitjana, més antiga i menys densa que l'escorça oceànica.",
+     "correcta": true,
+     "explicacio": "Hi ha roques continentals de fins a uns 4.000 milions d'anys; l'oceànica es renova i és més jove."
+    },
+    {
+     "n": 25,
+     "tipus": "test",
+     "enunciat": "Quina roca forma principalment l'escorça oceànica?",
+     "opcions": [
+      "El basalt",
+      "El granit",
+      "El marbre",
+      "La calcària"
+     ],
+     "correcta": "El basalt",
+     "explicacio": "L'escorça oceànica es forma amb lava que es refreda a les dorsals: és basàltica."
+    },
+    {
+     "n": 26,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Pissarra",
+       "Teulades"
+      ],
+      [
+       "Marbre",
+       "Escultures i revestiments"
+      ],
+      [
+       "Argila",
+       "Maons i ceràmica"
+      ],
+      [
+       "Granit",
+       "Llambordes i vorades dels carrers"
+      ]
+     ]
+    },
+    {
+     "n": 27,
+     "tipus": "test",
+     "enunciat": "Quina és la matèria primera principal per fabricar vidre?",
+     "opcions": [
+      "La sorra de quars",
+      "La calcita",
+      "La halita",
+      "La mica"
+     ],
+     "correcta": "La sorra de quars",
+     "explicacio": "El vidre s'obté fonent sorra rica en quars, barrejada amb altres substàncies."
+    },
+    {
+     "n": 28,
+     "tipus": "test",
+     "enunciat": "Què s'escalfa en forns per obtenir ciment?",
+     "opcions": [
+      "Calcària i argila",
+      "Granit i basalt",
+      "Guix i halita",
+      "Pirita i galena"
+     ],
+     "correcta": "Calcària i argila",
+     "explicacio": "La calcària i l'argila, cuites a molt alta temperatura, donen el clínquer del ciment."
+    },
+    {
+     "n": 29,
+     "tipus": "oberta",
+     "enunciat": "Quin mineral, el més dur de tots, s'utilitza en joieria i en eines per tallar i perforar?",
+     "respostes": [
+      "diamant",
+      "diamants"
+     ],
+     "explicacio": "La duresa 10 del diamant permet tallar qualsevol altre material."
+    },
+    {
+     "n": 30,
+     "tipus": "vf",
+     "enunciat": "Els minerals i les roques són recursos no renovables.",
+     "correcta": true,
+     "explicacio": "Es formen en milions d'anys, molt més lentament del que els consumim."
+    },
+    {
+     "n": 31,
+     "tipus": "test",
+     "enunciat": "Quin és un impacte ambiental d'una mina a cel obert?",
+     "opcions": [
+      "Destrueix el paisatge i genera residus que poden contaminar l'aigua",
+      "Fa augmentar la quantitat de minerals del subsòl",
+      "Redueix l'erosió del sòl",
+      "Augmenta la biodiversitat de la zona"
+     ],
+     "correcta": "Destrueix el paisatge i genera residus que poden contaminar l'aigua",
+     "explicacio": "Cal retirar molta roca i vegetació, i els residus poden alliberar substàncies tòxiques."
+    },
+    {
+     "n": 32,
+     "tipus": "completa",
+     "enunciat": "Reciclar llaunes d'alumini estalvia molta ___ i evita extreure més ___, la roca d'on s'obté aquest metall.",
+     "respostes": [
+      "energia",
+      "bauxita"
+     ],
+     "distractors": [
+      "galena",
+      "sorra"
+     ],
+     "explicacio": "Fondre alumini reciclat gasta molta menys energia que obtenir-lo de la bauxita."
+    },
+    {
+     "n": 33,
+     "tipus": "test",
+     "enunciat": "Per què es diu que els mòbils vells són «mines urbanes»?",
+     "opcions": [
+      "Perquè contenen metalls valuosos que es poden recuperar reciclant-los",
+      "Perquè es fabriquen dins de mines",
+      "Perquè contenen roques",
+      "Perquè només es poden llençar en una mina"
+     ],
+     "correcta": "Perquè contenen metalls valuosos que es poden recuperar reciclant-los",
+     "explicacio": "Un mòbil conté or, coure, cobalt i altres metalls que es poden reutilitzar."
+    },
+    {
+     "n": 34,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "A les mines de Súria (Bages) s'extreu sobretot carbó per fabricar adobs agrícoles.",
+     "mal": "carbó",
+     "bona": "potassa",
+     "explicacio": "A Súria s'extreu potassa (sals de potassi), que s'utilitza per fabricar adobs."
+    }
+   ]
+  },
+  {
+   "nom": "Paraules de la geosfera",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 35,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "geo-",
+       "terra"
+      ],
+      [
+       "lito-",
+       "pedra"
+      ],
+      [
+       "hidro-",
+       "aigua"
+      ],
+      [
+       "-logia",
+       "estudi o ciència"
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena la ciència que estudia la Terra, les roques i els minerals?",
+     "respostes": [
+      "geologia"
+     ],
+     "explicacio": "Geo- (terra) + -logia (estudi): la geologia és la ciència que estudia la Terra."
+    },
+    {
+     "n": 37,
+     "tipus": "test",
+     "enunciat": "Què és el magma?",
+     "opcions": [
+      "Roca fosa i molt calenta de l'interior de la Terra",
+      "Un mineral dur i brillant",
+      "Una capa de sediments del fons del mar",
+      "Un tipus de fòssil"
+     ],
+     "correcta": "Roca fosa i molt calenta de l'interior de la Terra",
+     "explicacio": "El magma es forma quan les roques es fonen a gran profunditat."
+    },
+    {
+     "n": 38,
+     "tipus": "test",
+     "enunciat": "Com s'anomena el magma quan surt a la superfície per un volcà?",
+     "opcions": [
+      "Lava",
+      "Sediment",
+      "Mantell",
+      "Cristall"
+     ],
+     "correcta": "Lava",
+     "explicacio": "Quan el magma arriba a la superfície i perd gasos, l'anomenem lava."
+    },
+    {
+     "n": 39,
+     "tipus": "completa",
+     "enunciat": "Els trossos de roca, la sorra i el fang que transporten l'aigua i el vent s'anomenen ___. Quan es dipositen i s'endureixen, formen roques ___.",
+     "respostes": [
+      "sediments",
+      "sedimentàries"
+     ],
+     "distractors": [
+      "magmes",
+      "metamòrfiques"
+     ],
+     "explicacio": "Les roques sedimentàries es formen per l'acumulació i l'enduriment de sediments."
+    },
+    {
+     "n": 40,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el color de la pols d'un mineral, que s'obté fregant-lo contra una porcellana sense esmaltar?",
+     "respostes": [
+      "ratlla"
+     ],
+     "explicacio": "La ratlla és el color del mineral en pols, i sol ser més constant que el color."
+    },
+    {
+     "n": 41,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Duresa",
+       "Resistència a ser ratllat"
+      ],
+      [
+       "Exfoliació",
+       "Tendència a trencar-se en cares planes"
+      ],
+      [
+       "Brillantor",
+       "Manera com reflecteix la llum"
+      ],
+      [
+       "Densitat",
+       "Massa per unitat de volum"
+      ]
+     ]
+    },
+    {
+     "n": 42,
+     "tipus": "test",
+     "enunciat": "Què vol dir que una roca és plutònica?",
+     "opcions": [
+      "Que el magma es va refredar lentament a l'interior de la Terra",
+      "Que es va formar al fons del mar amb restes d'éssers vius",
+      "Que va sortir per un volcà i es va refredar de pressa",
+      "Que es va transformar per la pressió sense fondre's"
+     ],
+     "correcta": "Que el magma es va refredar lentament a l'interior de la Terra",
+     "explicacio": "El nom ve de Plutó, déu romà del món subterrani: es formen en profunditat."
+    },
+    {
+     "n": 43,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "El granit és un mineral format per quars, feldspat i mica.",
+     "mal": "mineral",
+     "bona": "roca",
+     "explicacio": "Una roca és un agregat de minerals; el granit en conté tres de diferents."
+    },
+    {
+     "n": 44,
+     "tipus": "completa",
+     "enunciat": "Una roca ___ es forma quan una altra roca es transforma per l'efecte de la pressió i la temperatura, sense arribar a ___.",
+     "respostes": [
+      "metamòrfica",
+      "fondre's"
+     ],
+     "distractors": [
+      "magmàtica",
+      "refredar-se"
+     ],
+     "explicacio": "Meta- vol dir 'canvi': les roques metamòrfiques canvien en estat sòlid, sense fondre's."
+    },
+    {
+     "n": 45,
+     "tipus": "oberta",
+     "enunciat": "Quin mineral, de fórmula NaCl, és la sal comuna que fem servir a la cuina?",
+     "respostes": [
+      "halita"
+     ],
+     "explicacio": "La halita és clorur de sodi i forma cristalls cúbics."
+    }
+   ]
+  },
+  {
+   "nom": "Minerals i roques, cadascun al seu lloc",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica: és un mineral o una roca?",
+     "grups": [
+      {
+       "nom": "Mineral",
+       "items": [
+        "quars",
+        "calcita",
+        "halita",
+        "pirita"
+       ]
+      },
+      {
+       "nom": "Roca",
+       "items": [
+        "granit",
+        "basalt",
+        "marbre",
+        "conglomerat"
+       ]
+      }
+     ],
+     "explicacio": "Un mineral té una composició química definida; una roca és un agregat de minerals o fragments."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada roca segons el seu origen.",
+     "grups": [
+      {
+       "nom": "Magmàtica",
+       "items": [
+        "granit",
+        "basalt"
+       ]
+      },
+      {
+       "nom": "Sedimentària",
+       "items": [
+        "gres",
+        "conglomerat",
+        "carbó"
+       ]
+      },
+      {
+       "nom": "Metamòrfica",
+       "items": [
+        "marbre",
+        "pissarra"
+       ]
+      }
+     ],
+     "explicacio": "Magmàtiques: magma refredat; sedimentàries: sediments compactats; metamòrfiques: roques transformades."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "Classifica aquestes roques magmàtiques.",
+     "grups": [
+      {
+       "nom": "Plutònica",
+       "items": [
+        "granit",
+        "gabre",
+        "diorita"
+       ]
+      },
+      {
+       "nom": "Volcànica",
+       "items": [
+        "basalt",
+        "pedra tosca",
+        "obsidiana"
+       ]
+      }
+     ],
+     "explicacio": "Les plutòniques es refreden en profunditat; les volcàniques, a la superfície, molt de pressa."
+    },
+    {
+     "n": 49,
+     "tipus": "passos",
+     "text": "Clau dicotòmica de minerals:",
+     "items": [],
+     "lectura": false
+    },
+    {
+     "n": 50,
+     "tipus": "test",
+     "enunciat": "Fes servir aquesta clau: «Té cristalls visibles a simple vista? Sí → plutònica. No → volcànica.» Una roca magmàtica fosca, de gra tan fi que no se'n veuen els cristalls, és…",
+     "opcions": [
+      "volcànica, com el basalt",
+      "plutònica, com el granit",
+      "plutònica, com el gabre"
+     ],
+     "correcta": "volcànica, com el basalt",
+     "explicacio": "Sense cristalls visibles, la clau porta a volcànica: el refredament va ser ràpid."
+    },
+    {
+     "n": 51,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Granit",
+       "Magmàtica plutònica"
+      ],
+      [
+       "Basalt",
+       "Magmàtica volcànica"
+      ],
+      [
+       "Gres",
+       "Sedimentària detrítica"
+      ],
+      [
+       "Marbre",
+       "Metamòrfica"
+      ]
+     ]
+    },
+    {
+     "n": 52,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes roques NO és sedimentària?",
+     "opcions": [
+      "La pissarra",
+      "El conglomerat",
+      "El gres",
+      "El carbó"
+     ],
+     "correcta": "La pissarra",
+     "explicacio": "La pissarra és metamòrfica: prové de la transformació d'argiles per pressió."
+    },
+    {
+     "n": 53,
+     "tipus": "classificar",
+     "enunciat": "Classifica aquestes roques sedimentàries.",
+     "grups": [
+      {
+       "nom": "Detrítica",
+       "items": [
+        "gres",
+        "conglomerat",
+        "argila"
+       ]
+      },
+      {
+       "nom": "Química o orgànica",
+       "items": [
+        "sal gemma",
+        "carbó",
+        "calcària"
+       ]
+      }
+     ],
+     "explicacio": "Les detrítiques són fragments d'altres roques; les altres es formen per precipitació o restes d'éssers vius."
+    },
+    {
+     "n": 54,
+     "tipus": "test",
+     "enunciat": "Quin criteri fa servir la classificació «roques magmàtiques, sedimentàries i metamòrfiques»?",
+     "opcions": [
+      "Com s'ha format la roca (el seu origen)",
+      "El color de la roca",
+      "La duresa de la roca",
+      "La utilitat de la roca"
+     ],
+     "correcta": "Com s'ha format la roca (el seu origen)",
+     "explicacio": "Cada grup correspon a un procés de formació diferent."
+    },
+    {
+     "n": 55,
+     "tipus": "vf",
+     "enunciat": "El carbó és una roca sedimentària d'origen orgànic.",
+     "correcta": true,
+     "explicacio": "Es forma a partir de restes de plantes colgades i compactades durant milions d'anys."
+    }
+   ]
+  },
+  {
+   "nom": "Com es formen les roques",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 56,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les etapes de formació d'una roca sedimentària detrítica.",
+     "ordre": [
+      "Meteorització: la roca es trenca en fragments",
+      "Erosió i transport dels fragments per l'aigua o el vent",
+      "Sedimentació: els fragments es dipositen en capes",
+      "Compactació i cimentació: els sediments es transformen en roca"
+     ],
+     "explicacio": "Primer es trenca la roca, després es transporten els fragments, es dipositen i s'endureixen."
+    },
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les etapes de formació d'una roca plutònica com el granit.",
+     "ordre": [
+      "Les roques es fonen en profunditat i es forma un magma",
+      "El magma puja lentament a través de l'escorça",
+      "El magma queda atrapat dins l'escorça, sense arribar a la superfície",
+      "Es refreda a poc a poc i es formen cristalls grans"
+     ],
+     "explicacio": "Les plutòniques cristal·litzen lentament dins l'escorça: per això tenen cristalls grans."
+    },
+    {
+     "n": 58,
+     "tipus": "test",
+     "enunciat": "Per què el basalt té cristalls tan petits que no es veuen a simple vista?",
+     "opcions": [
+      "Perquè la lava es va refredar molt de pressa a la superfície",
+      "Perquè es va formar sota una gran pressió durant milions d'anys",
+      "Perquè l'erosió va desgastar els cristalls",
+      "Perquè es va formar a partir de sorra molt fina"
+     ],
+     "correcta": "Perquè la lava es va refredar molt de pressa a la superfície",
+     "explicacio": "Amb un refredament ràpid, els cristalls no tenen temps de créixer."
+    },
+    {
+     "n": 59,
+     "tipus": "completa",
+     "enunciat": "Quan una calcària suporta una gran pressió i temperatura sense fondre's, es transforma en ___. Si és una argila, es transforma en ___.",
+     "respostes": [
+      "marbre",
+      "pissarra"
+     ],
+     "distractors": [
+      "granit",
+      "basalt"
+     ],
+     "explicacio": "El metamorfisme transforma la calcària en marbre i l'argila en pissarra."
+    },
+    {
+     "n": 60,
+     "tipus": "test",
+     "enunciat": "Què passa amb els sediments que un riu porta fins al mar?",
+     "opcions": [
+      "S'acumulen al fons en capes que, amb el temps, es compacten",
+      "Es fonen i formen magma al fons del mar",
+      "Es dissolen tots i desapareixen",
+      "Tornen enrere amb les onades fins a la muntanya"
+     ],
+     "correcta": "S'acumulen al fons en capes que, amb el temps, es compacten",
+     "explicacio": "Els sediments es dipositen en capes horitzontals que es compacten amb el pes de les de sobre."
+    },
+    {
+     "n": 61,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com es va formar el carbó.",
+     "ordre": [
+      "Grans boscos creixen en zones pantanoses",
+      "Les plantes mortes queden colgades sota l'aigua i el fang",
+      "S'hi acumulen més sediments al damunt i les restes es compacten",
+      "Al llarg de milions d'anys, les restes es transformen en carbó"
+     ],
+     "explicacio": "Sense oxigen, la pressió i la calor transformen lentament les restes vegetals en carbó."
+    },
+    {
+     "n": 62,
+     "tipus": "vf",
+     "enunciat": "Una roca volcànica es forma quan el magma es refreda a l'interior de l'escorça.",
+     "correcta": false,
+     "explicacio": "Així es formen les plutòniques; les volcàniques es formen quan la lava es refreda a la superfície."
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Què és la meteorització?",
+     "opcions": [
+      "El trencament o la descomposició de les roques de la superfície per l'aire, l'aigua i els éssers vius",
+      "El transport de sediments pels rius",
+      "La fusió de les roques a l'interior de la Terra",
+      "La formació de cristalls a partir de la lava"
+     ],
+     "correcta": "El trencament o la descomposició de les roques de la superfície per l'aire, l'aigua i els éssers vius",
+     "explicacio": "La meteorització altera les roques allà on són, abans que l'erosió se les emporti."
+    },
+    {
+     "n": 64,
+     "tipus": "test",
+     "enunciat": "Per què a Cardona (Bages) hi ha capes molt gruixudes de sal?",
+     "opcions": [
+      "Perquè fa milions d'anys hi havia un mar que es va evaporar",
+      "Perquè un volcà hi va expulsar sal fosa",
+      "Perquè la pluja hi porta sal cada any",
+      "Perquè la sal es forma quan es refreda un granit"
+     ],
+     "correcta": "Perquè fa milions d'anys hi havia un mar que es va evaporar",
+     "explicacio": "En evaporar-se l'aigua de mar, les sals precipiten i formen roques com la sal gemma."
+    },
+    {
+     "n": 65,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el procés en què els sediments es dipositen quan l'aigua o el vent que els transportava perd força?",
+     "respostes": [
+      "sedimentació"
+     ],
+     "explicacio": "Quan l'agent perd energia, ja no pot arrossegar els fragments i aquests es dipositen."
+    },
+    {
+     "n": 66,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Les roques metamòrfiques es formen quan la lava surt per un volcà i es refreda.",
+     "mal": "metamòrfiques",
+     "bona": "volcàniques",
+     "explicacio": "La lava que es refreda a la superfície forma roques volcàniques, com el basalt."
+    },
+    {
+     "n": 67,
+     "tipus": "completa",
+     "enunciat": "Els grans de sorra s'enganxen gràcies a substàncies que precipiten entre ells, en un procés anomenat ___. El resultat és una roca anomenada ___.",
+     "respostes": [
+      "cimentació",
+      "gres"
+     ],
+     "distractors": [
+      "fusió",
+      "marbre"
+     ],
+     "explicacio": "La cimentació uneix els grans de sorra i els converteix en gres."
+    }
+   ]
+  },
+  {
+   "nom": "El cicle de les roques",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 68,
+     "tipus": "ordenar",
+     "enunciat": "Ordena aquest possible recorregut d'una roca pel cicle de les roques.",
+     "ordre": [
+      "Un granit queda al descobert a la superfície i es meteoritza",
+      "Els grans de sorra s'acumulen al fons del mar i formen un gres",
+      "El gres queda enterrat a gran profunditat i es transforma en quarsita",
+      "La quarsita es fon i forma un magma",
+      "El magma es refreda lentament i forma un granit nou"
+     ],
+     "explicacio": "En el cicle de les roques, els materials es reciclen: magmàtica → sedimentària → metamòrfica → magma."
+    },
+    {
+     "n": 69,
+     "tipus": "test",
+     "enunciat": "Què ha de passar perquè una roca metamòrfica es converteixi en una roca magmàtica?",
+     "opcions": [
+      "Ha de fondre's i després refredar-se",
+      "Ha de meteoritzar-se i compactar-se",
+      "Ha de patir més pressió sense fondre's",
+      "Ha de dissoldre's en aigua de mar"
+     ],
+     "correcta": "Ha de fondre's i després refredar-se",
+     "explicacio": "Les roques magmàtiques sempre provenen d'un magma que es refreda."
+    },
+    {
+     "n": 70,
+     "tipus": "test",
+     "enunciat": "Quins processos han de passar perquè un basalt es converteixi en una roca sedimentària?",
+     "opcions": [
+      "Meteorització, erosió, transport, sedimentació i compactació",
+      "Fusió i refredament",
+      "Augment de pressió i temperatura sense fondre's",
+      "Només refredament a la superfície"
+     ],
+     "correcta": "Meteorització, erosió, transport, sedimentació i compactació",
+     "explicacio": "Primer s'ha de trencar en sediments, que després es dipositen i s'endureixen."
+    },
+    {
+     "n": 71,
+     "tipus": "completa",
+     "enunciat": "En el cicle de les roques hi ha dos motors: l'energia ___, que mou l'aigua i el vent que erosionen el relleu, i la calor ___ de la Terra, que fon les roques i forma magmes.",
+     "respostes": [
+      "solar",
+      "interna"
+     ],
+     "distractors": [
+      "elèctrica",
+      "lunar"
+     ],
+     "explicacio": "El Sol mou els agents externs; la calor interna produeix magmes i metamorfisme."
+    },
+    {
+     "n": 72,
+     "tipus": "passos",
+     "text": "Una calcària es va formar al fons d'un mar fa 100 milions d'anys.",
+     "items": [
+      {
+       "enunciat": "Pels moviments de l'escorça, queda enterrada a gran profunditat, amb molta pressió i temperatura, però sense fondre's. En quina roca es transforma?",
+       "opcions": [
+        "marbre",
+        "granit",
+        "pissarra"
+       ],
+       "correcta": "marbre",
+       "explicacio": "Per metamorfisme, la calcària es transforma en marbre.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin tipus de roca és ara?",
+       "opcions": [
+        "metamòrfica",
+        "magmàtica",
+        "sedimentària"
+       ],
+       "correcta": "metamòrfica",
+       "explicacio": "S'ha transformat per pressió i temperatura en estat sòlid: és metamòrfica.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Milions d'anys després, el marbre queda al descobert en una muntanya i la pluja i el vent el desgasten. Com s'anomena aquest procés?",
+       "opcions": [
+        "meteorització i erosió",
+        "fusió",
+        "metamorfisme"
+       ],
+       "correcta": "meteorització i erosió",
+       "explicacio": "Els agents externs trenquen i s'emporten els materials de la superfície.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 73,
+     "tipus": "vf",
+     "enunciat": "En el cicle de les roques, una roca sedimentària sempre s'ha de transformar en metamòrfica abans de poder convertir-se en magma.",
+     "correcta": false,
+     "explicacio": "Una roca sedimentària pot fondre's directament; el cicle té moltes dreceres."
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Quin procés del cicle passa quan l'agent que transporta els materials perd energia?",
+     "opcions": [
+      "La sedimentació",
+      "La fusió",
+      "El metamorfisme",
+      "La meteorització"
+     ],
+     "correcta": "La sedimentació",
+     "explicacio": "Sense prou energia, l'aigua o el vent deixen anar els fragments que transportaven."
+    },
+    {
+     "n": 75,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Quan una pissarra es fon completament i el magma es refreda, es forma una roca metamòrfica.",
+     "mal": "metamòrfica",
+     "bona": "magmàtica",
+     "explicacio": "Tota roca que prové d'un magma refredat és magmàtica, sigui quin sigui el seu origen."
+    },
+    {
+     "n": 76,
+     "tipus": "ordenar",
+     "enunciat": "Ordena les transformacions d'aquest fang.",
+     "ordre": [
+      "Un riu diposita fang al fons d'un llac",
+      "El fang es compacta i forma una argila",
+      "La pressió i la temperatura transformen l'argila en pissarra",
+      "La temperatura augmenta tant que la roca es fon i forma un magma"
+     ],
+     "explicacio": "Sedimentació, compactació, metamorfisme i fusió són etapes del cicle de les roques."
+    },
+    {
+     "n": 77,
+     "tipus": "test",
+     "enunciat": "El granit es forma en profunditat. Per què el trobem a la superfície, per exemple al Montseny?",
+     "opcions": [
+      "Perquè l'erosió ha desgastat durant milions d'anys les roques que el cobrien",
+      "Perquè els volcans l'expulsen ja sòlid",
+      "Perquè es forma a la superfície quan fa molt de fred",
+      "Perquè la pluja el fabrica a partir de la sorra"
+     ],
+     "correcta": "Perquè l'erosió ha desgastat durant milions d'anys les roques que el cobrien",
+     "explicacio": "L'aixecament del terreny i l'erosió deixen al descobert roques formades en profunditat."
+    },
+    {
+     "n": 78,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomena el procés de transformació d'una roca per l'acció de la pressió i la temperatura, sense fondre's?",
+     "respostes": [
+      "metamorfisme"
+     ],
+     "explicacio": "El metamorfisme canvia la roca en estat sòlid i en forma una de metamòrfica."
+    }
+   ]
+  },
+  {
+   "nom": "Al laboratori: identifiquem minerals i roques",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 79,
+     "tipus": "ordenar",
+     "enunciat": "Material: ungla, moneda de coure, tros de vidre i escala de Mohs. Ordena els passos de la prova de duresa.",
+     "ordre": [
+      "Intentem ratllar el mineral amb l'ungla",
+      "Si l'ungla no el ratlla, ho provem amb la moneda de coure",
+      "Si la moneda tampoc no el ratlla, comprovem si el mineral ratlla el vidre",
+      "Comparem els resultats amb l'escala de Mohs per estimar la duresa"
+     ],
+     "explicacio": "Es prova de l'objecte més tou al més dur, i al final es compara amb l'escala."
+    },
+    {
+     "n": 80,
+     "taula": {
+      "cap": [
+       "Mostra",
+       "L'ungla la ratlla?",
+       "La moneda la ratlla?",
+       "Ratlla el vidre?"
+      ],
+      "files": [
+       [
+        "A",
+        "Sí",
+        "Sí",
+        "No"
+       ],
+       [
+        "B",
+        "No",
+        "Sí",
+        "No"
+       ],
+       [
+        "C",
+        "No",
+        "No",
+        "Sí"
+       ],
+       [
+        "D",
+        "No",
+        "No",
+        "No"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "La Laia i l'Omar han fet la prova de duresa a quatre mostres. Recorda: ungla ≈ 2,5; moneda de coure ≈ 3,5; vidre ≈ 5,5.",
+     "items": [
+      {
+       "enunciat": "Quina mostra pot ser guix (duresa 2)?",
+       "opcions": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "correcta": "A",
+       "explicacio": "Només la mostra A es ratlla amb l'ungla, que té duresa 2,5.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina mostra pot ser quars (duresa 7)?",
+       "opcions": [
+        "C",
+        "A",
+        "B",
+        "D"
+       ],
+       "correcta": "C",
+       "explicacio": "Només la C ratlla el vidre: és més dura que 5,5.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La moneda no ratlla la mostra D, però la D tampoc ratlla el vidre. Entre quins valors és la seva duresa?",
+       "opcions": [
+        "Entre 3,5 i 5,5",
+        "Menys de 2,5",
+        "Més de 5,5"
+       ],
+       "correcta": "Entre 3,5 i 5,5",
+       "explicacio": "És més dura que la moneda (3,5) i més tova que el vidre (5,5).",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 81,
+     "tipus": "passos",
+     "text": "La Jana vol saber quines roques reaccionen amb l'àcid. Posa tres gotes d'àcid clorhídric diluït sobre cinc roques diferents i observa si fan bombolles.",
+     "items": [
+      {
+       "enunciat": "Quina és la variable que la Jana canvia?",
+       "opcions": [
+        "El tipus de roca",
+        "Si apareixen bombolles",
+        "La quantitat d'àcid"
+       ],
+       "correcta": "El tipus de roca",
+       "explicacio": "La Jana prova roques diferents: el tipus de roca és la variable que canvia.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina variable ha de mantenir igual a totes les proves?",
+       "opcions": [
+        "La quantitat i la concentració de l'àcid",
+        "El tipus de roca",
+        "Si apareixen bombolles"
+       ],
+       "correcta": "La quantitat i la concentració de l'àcid",
+       "explicacio": "Només ha de canviar la roca perquè la comparació sigui justa.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 82,
+     "taula": {
+      "cap": [
+       "Roca",
+       "Fa bombolles amb l'àcid?"
+      ],
+      "files": [
+       [
+        "Calcària",
+        "Sí"
+       ],
+       [
+        "Marbre",
+        "Sí"
+       ],
+       [
+        "Granit",
+        "No"
+       ],
+       [
+        "Basalt",
+        "No"
+       ],
+       [
+        "Pissarra",
+        "No"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons els resultats de la taula, la calcària i el marbre contenen calcita, però el granit no.",
+     "correcta": true,
+     "explicacio": "Les bombolles són diòxid de carboni, que es desprèn quan l'àcid ataca la calcita (carbonat de calci)."
+    },
+    {
+     "n": 83,
+     "tipus": "test",
+     "enunciat": "Quina norma de seguretat cal seguir sempre que es fa servir àcid clorhídric, encara que sigui diluït?",
+     "opcions": [
+      "Portar ulleres de protecció i guants",
+      "Olorar l'àcid per comprovar que és el correcte",
+      "Tastar la mostra després de la prova",
+      "Treballar amb les mans nues per notar millor les bombolles"
+     ],
+     "correcta": "Portar ulleres de protecció i guants",
+     "explicacio": "L'àcid pot irritar o cremar la pell i els ulls; al laboratori no s'olora ni es tasta res."
+    },
+    {
+     "n": 84,
+     "tipus": "test",
+     "enunciat": "Freguem una mostra groga daurada, amb brillantor metàl·lica, contra una placa de porcellana i deixa una ratlla negra verdosa. Quin mineral és, probablement?",
+     "opcions": [
+      "Pirita",
+      "Or",
+      "Calcita",
+      "Quars"
+     ],
+     "correcta": "Pirita",
+     "explicacio": "L'or fa ratlla daurada; la pirita, encara que sembli or, fa ratlla negra verdosa."
+    },
+    {
+     "n": 85,
+     "tipus": "passos",
+     "text": "Clau dicotòmica de roques (simplificada):",
+     "items": [],
+     "lectura": false
+    }
+   ]
+  },
+  {
+   "nom": "Dades de minerals i de l'escorça",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Duresa",
+       "Mineral"
+      ],
+      "files": [
+       [
+        "1",
+        "Talc"
+       ],
+       [
+        "2",
+        "Guix"
+       ],
+       [
+        "3",
+        "Calcita"
+       ],
+       [
+        "4",
+        "Fluorita"
+       ],
+       [
+        "5",
+        "Apatita"
+       ],
+       [
+        "6",
+        "Ortosa (un feldspat)"
+       ],
+       [
+        "7",
+        "Quars"
+       ],
+       [
+        "8",
+        "Topazi"
+       ],
+       [
+        "9",
+        "Corindó"
+       ],
+       [
+        "10",
+        "Diamant"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons l'escala de Mohs, quin mineral ratlla el topazi però no ratlla el diamant?",
+     "opcions": [
+      "El corindó",
+      "El quars",
+      "L'ortosa",
+      "El talc"
+     ],
+     "correcta": "El corindó",
+     "explicacio": "El corindó (9) és més dur que el topazi (8) i més tou que el diamant (10)."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Duresa",
+       "Mineral"
+      ],
+      "files": [
+       [
+        "1",
+        "Talc"
+       ],
+       [
+        "2",
+        "Guix"
+       ],
+       [
+        "3",
+        "Calcita"
+       ],
+       [
+        "4",
+        "Fluorita"
+       ],
+       [
+        "5",
+        "Apatita"
+       ],
+       [
+        "6",
+        "Ortosa (un feldspat)"
+       ],
+       [
+        "7",
+        "Quars"
+       ],
+       [
+        "8",
+        "Topazi"
+       ],
+       [
+        "9",
+        "Corindó"
+       ],
+       [
+        "10",
+        "Diamant"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin mineral té duresa 6?",
+     "respostes": [
+      "ortosa",
+      "ortòclasi",
+      "feldspat"
+     ],
+     "explicacio": "A l'escala de Mohs, el 6 correspon a l'ortosa, que és un feldspat."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Duresa",
+       "Mineral"
+      ],
+      "files": [
+       [
+        "1",
+        "Talc"
+       ],
+       [
+        "2",
+        "Guix"
+       ],
+       [
+        "3",
+        "Calcita"
+       ],
+       [
+        "4",
+        "Fluorita"
+       ],
+       [
+        "5",
+        "Apatita"
+       ],
+       [
+        "6",
+        "Ortosa (un feldspat)"
+       ],
+       [
+        "7",
+        "Quars"
+       ],
+       [
+        "8",
+        "Topazi"
+       ],
+       [
+        "9",
+        "Corindó"
+       ],
+       [
+        "10",
+        "Diamant"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes posicions de l'escala de Mohs separen el guix del quars?",
+     "respostes": [
+      "5"
+     ],
+     "explicacio": "El quars té duresa 7 i el guix 2: 7 − 2 = 5 posicions."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Duresa",
+       "Mineral"
+      ],
+      "files": [
+       [
+        "1",
+        "Talc"
+       ],
+       [
+        "2",
+        "Guix"
+       ],
+       [
+        "3",
+        "Calcita"
+       ],
+       [
+        "4",
+        "Fluorita"
+       ],
+       [
+        "5",
+        "Apatita"
+       ],
+       [
+        "6",
+        "Ortosa (un feldspat)"
+       ],
+       [
+        "7",
+        "Quars"
+       ],
+       [
+        "8",
+        "Topazi"
+       ],
+       [
+        "9",
+        "Corindó"
+       ],
+       [
+        "10",
+        "Diamant"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Com que el talc té duresa 1 i el guix 2, el guix és exactament el doble de dur que el talc.",
+     "correcta": false,
+     "explicacio": "L'escala de Mohs només ordena els minerals; no mesura quantes vegades un és més dur."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Mineral",
+       "Duresa",
+       "Brillantor",
+       "Ratlla",
+       "Densitat (g/cm³)"
+      ],
+      "files": [
+       [
+        "Quars",
+        "7",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Calcita",
+        "3",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Guix",
+        "2",
+        "No metàl·lica",
+        "Blanca",
+        "2,3"
+       ],
+       [
+        "Halita",
+        "2,5",
+        "No metàl·lica",
+        "Blanca",
+        "2,2"
+       ],
+       [
+        "Pirita",
+        "6,5",
+        "Metàl·lica",
+        "Negra verdosa",
+        "5,0"
+       ],
+       [
+        "Galena",
+        "2,5",
+        "Metàl·lica",
+        "Gris fosca",
+        "7,5"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin mineral de la taula és el més dens?",
+     "opcions": [
+      "La galena",
+      "La pirita",
+      "El quars",
+      "La halita"
+     ],
+     "correcta": "La galena",
+     "explicacio": "La galena té la densitat més alta de la taula: 7,5 g/cm³."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Mineral",
+       "Duresa",
+       "Brillantor",
+       "Ratlla",
+       "Densitat (g/cm³)"
+      ],
+      "files": [
+       [
+        "Quars",
+        "7",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Calcita",
+        "3",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Guix",
+        "2",
+        "No metàl·lica",
+        "Blanca",
+        "2,3"
+       ],
+       [
+        "Halita",
+        "2,5",
+        "No metàl·lica",
+        "Blanca",
+        "2,2"
+       ],
+       [
+        "Pirita",
+        "6,5",
+        "Metàl·lica",
+        "Negra verdosa",
+        "5,0"
+       ],
+       [
+        "Galena",
+        "2,5",
+        "Metàl·lica",
+        "Gris fosca",
+        "7,5"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quina massa, en grams, té una mostra de 10 cm³ de pirita?",
+     "respostes": [
+      "50"
+     ],
+     "explicacio": "Massa = densitat × volum = 5,0 g/cm³ × 10 cm³ = 50 g."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Mineral",
+       "Duresa",
+       "Brillantor",
+       "Ratlla",
+       "Densitat (g/cm³)"
+      ],
+      "files": [
+       [
+        "Quars",
+        "7",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Calcita",
+        "3",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Guix",
+        "2",
+        "No metàl·lica",
+        "Blanca",
+        "2,3"
+       ],
+       [
+        "Halita",
+        "2,5",
+        "No metàl·lica",
+        "Blanca",
+        "2,2"
+       ],
+       [
+        "Pirita",
+        "6,5",
+        "Metàl·lica",
+        "Negra verdosa",
+        "5,0"
+       ],
+       [
+        "Galena",
+        "2,5",
+        "Metàl·lica",
+        "Gris fosca",
+        "7,5"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Un mineral té brillantor metàl·lica i ratlla gris fosca, i és tan tou que gairebé es ratlla amb l'ungla. Quin és?",
+     "opcions": [
+      "La galena",
+      "La pirita",
+      "La calcita",
+      "El quars"
+     ],
+     "correcta": "La galena",
+     "explicacio": "La galena és metàl·lica, fa ratlla gris fosca i té duresa 2,5."
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Mineral",
+       "Duresa",
+       "Brillantor",
+       "Ratlla",
+       "Densitat (g/cm³)"
+      ],
+      "files": [
+       [
+        "Quars",
+        "7",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Calcita",
+        "3",
+        "No metàl·lica",
+        "Blanca",
+        "2,7"
+       ],
+       [
+        "Guix",
+        "2",
+        "No metàl·lica",
+        "Blanca",
+        "2,3"
+       ],
+       [
+        "Halita",
+        "2,5",
+        "No metàl·lica",
+        "Blanca",
+        "2,2"
+       ],
+       [
+        "Pirita",
+        "6,5",
+        "Metàl·lica",
+        "Negra verdosa",
+        "5,0"
+       ],
+       [
+        "Galena",
+        "2,5",
+        "Metàl·lica",
+        "Gris fosca",
+        "7,5"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quants minerals de la taula tenen brillantor metàl·lica?",
+     "respostes": [
+      "2",
+      "dos"
+     ],
+     "explicacio": "Només la pirita i la galena tenen brillantor metàl·lica."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Element",
+       "% de la massa de l'escorça (aprox.)"
+      ],
+      "files": [
+       [
+        "Oxigen",
+        "46"
+       ],
+       [
+        "Silici",
+        "28"
+       ],
+       [
+        "Alumini",
+        "8"
+       ],
+       [
+        "Ferro",
+        "5"
+       ],
+       [
+        "Calci",
+        "4"
+       ],
+       [
+        "Sodi",
+        "3"
+       ],
+       [
+        "Potassi",
+        "3"
+       ],
+       [
+        "Magnesi",
+        "2"
+       ],
+       [
+        "Altres",
+        "1"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quin percentatge de la massa de l'escorça representen, junts, l'oxigen i el silici?",
+     "respostes": [
+      "74"
+     ],
+     "explicacio": "Sumem els dos percentatges: 46 + 28 = 74 %."
+    },
+    {
+     "n": 95,
+     "taula": {
+      "cap": [
+       "Element",
+       "% de la massa de l'escorça (aprox.)"
+      ],
+      "files": [
+       [
+        "Oxigen",
+        "46"
+       ],
+       [
+        "Silici",
+        "28"
+       ],
+       [
+        "Alumini",
+        "8"
+       ],
+       [
+        "Ferro",
+        "5"
+       ],
+       [
+        "Calci",
+        "4"
+       ],
+       [
+        "Sodi",
+        "3"
+       ],
+       [
+        "Potassi",
+        "3"
+       ],
+       [
+        "Magnesi",
+        "2"
+       ],
+       [
+        "Altres",
+        "1"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quin és el metall més abundant de l'escorça?",
+     "opcions": [
+      "L'alumini",
+      "El ferro",
+      "El silici",
+      "L'oxigen"
+     ],
+     "correcta": "L'alumini",
+     "explicacio": "L'oxigen i el silici no són metalls; el primer metall de la llista és l'alumini."
+    },
+    {
+     "n": 96,
+     "taula": {
+      "cap": [
+       "Element",
+       "% de la massa de l'escorça (aprox.)"
+      ],
+      "files": [
+       [
+        "Oxigen",
+        "46"
+       ],
+       [
+        "Silici",
+        "28"
+       ],
+       [
+        "Alumini",
+        "8"
+       ],
+       [
+        "Ferro",
+        "5"
+       ],
+       [
+        "Calci",
+        "4"
+       ],
+       [
+        "Sodi",
+        "3"
+       ],
+       [
+        "Potassi",
+        "3"
+       ],
+       [
+        "Magnesi",
+        "2"
+       ],
+       [
+        "Altres",
+        "1"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, el ferro és l'element més abundant de l'escorça.",
+     "correcta": false,
+     "explicacio": "L'element més abundant és l'oxigen (46 %); el ferro només n'és un 5 %."
+    }
+   ]
+  },
+  {
+   "nom": "Cristalls que curen? Pensament crític",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 97,
+     "tipus": "vf",
+     "enunciat": "La teràpia amb cristalls (curar amb pedres i cristalls) resol problemes de salut que la medicina no pot curar.",
+     "correcta": false,
+     "explicacio": "Cap estudi fiable ha demostrat que els cristalls curin; l'efecte que nota la gent és placebo."
+    },
+    {
+     "n": 98,
+     "tipus": "passos",
+     "text": "Missatge que circula per les xarxes: «OFERTA! Polsera de quars rosa “Harmonia”, només 29,99 €. Els cristalls naturals vibren a la mateixa freqüència que el teu cos. Porta-la cada dia i oblida't de l'estrès, del mal de cap i de l'insomni. Milers de clients satisfets! “Des que la porto, ja no em fa mal l'esquena” (Marta, 43 anys). Avís: aquest producte no substitueix cap tractament mèdic.»",
+     "items": [
+      {
+       "enunciat": "Quina prova presenta l'anunci per demostrar que la polsera funciona?",
+       "opcions": [
+        "Només l'opinió d'una clienta, sense cap estudi",
+        "Un experiment amb un grup de control",
+        "Un article d'una revista científica",
+        "Les dades d'un hospital"
+       ],
+       "correcta": "Només l'opinió d'una clienta, sense cap estudi",
+       "explicacio": "L'única prova és el testimoni de la Marta, que no demostra res.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què ens indica l'avís final «no substitueix cap tractament mèdic»?",
+       "opcions": [
+        "Que el venedor no pot garantir que la polsera curi res",
+        "Que la polsera funciona millor que els medicaments",
+        "Que els metges han aprovat la polsera"
+       ],
+       "correcta": "Que el venedor no pot garantir que la polsera curi res",
+       "explicacio": "Si estigués demostrat que cura, no caldria aquest avís legal.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin experiment permetria comprovar si la polsera té algun efecte?",
+       "opcions": [
+        "Comparar dos grups, un amb polsera de quars i un altre amb una polsera de vidre idèntica, sense que sàpiguen quina porten",
+        "Preguntar als clients si estan contents",
+        "Portar-la una setmana i veure si et trobes millor"
+       ],
+       "correcta": "Comparar dos grups, un amb polsera de quars i un altre amb una polsera de vidre idèntica, sense que sàpiguen quina porten",
+       "explicacio": "Amb un grup de control i sense saber qui porta què, es descarta l'efecte placebo.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La frase «els cristalls vibren a la mateixa freqüència que el teu cos» és…",
+       "opcions": [
+        "Una afirmació que sona científica però no té cap base",
+        "Una dada demostrada per la física",
+        "Una llei de la geologia"
+       ],
+       "correcta": "Una afirmació que sona científica però no té cap base",
+       "explicacio": "Fa servir paraules científiques per convèncer, però no es basa en cap experiment.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 99,
+     "tipus": "vf",
+     "enunciat": "Les làmpades de sal purifiquen l'aire de casa.",
+     "correcta": false,
+     "explicacio": "Un bloc de sal escalfat per una bombeta no elimina contaminants ni millora l'aire de manera mesurable."
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "Les polseres magnètiques alleugen el dolor de les articulacions.",
+     "correcta": false,
+     "explicacio": "Els estudis amb grup de control no troben diferències respecte a polseres sense imant."
+    },
+    {
+     "n": 101,
+     "tipus": "vf",
+     "enunciat": "Respirar pols de quars durant anys, treballant la pedra sense protecció, pot causar una malaltia greu als pulmons.",
+     "correcta": true,
+     "explicacio": "La pols de sílice provoca silicosi; per això cal mascareta i tallar la pedra en humit."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes fonts és més fiable per saber si un tractament funciona?",
+     "opcions": [
+      "Un estudi científic publicat i revisat per altres experts",
+      "Un vídeo d'un influenciador amb molts seguidors",
+      "Les opinions dels clients a la web del venedor",
+      "Un missatge reenviat moltes vegades"
+     ],
+     "correcta": "Un estudi científic publicat i revisat per altres experts",
+     "explicacio": "Els estudis revisats per experts comproven els resultats amb experiments controlats."
+    },
+    {
+     "n": 103,
+     "tipus": "test",
+     "enunciat": "Què és l'efecte placebo?",
+     "opcions": [
+      "Una millora que nota una persona perquè creu que rep un tractament, encara que no tingui cap efecte real",
+      "Un efecte secundari perillós dels medicaments",
+      "La capacitat dels cristalls de curar malalties",
+      "Una malaltia causada per la pols de les roques"
+     ],
+     "correcta": "Una millora que nota una persona perquè creu que rep un tractament, encara que no tingui cap efecte real",
+     "explicacio": "Creure que un tractament funciona pot fer que ens trobem millor, sense cap causa física."
+    },
+    {
+     "n": 104,
+     "tipus": "classificar",
+     "enunciat": "Classifica: ciència o pseudociència?",
+     "grups": [
+      {
+       "nom": "Ciència",
+       "items": [
+        "escala de Mohs per comparar la duresa",
+        "prova de l'àcid per identificar la calcita",
+        "estudi de les ones sísmiques"
+       ]
+      },
+      {
+       "nom": "Pseudociència",
+       "items": [
+        "teràpia amb cristalls que curen",
+        "polseres magnètiques que curen",
+        "làmpades de sal que purifiquen l'aire"
+       ]
+      }
+     ],
+     "explicacio": "La ciència es basa en proves que tothom pot repetir; la pseudociència, no."
+    },
+    {
+     "n": 105,
+     "tipus": "vf",
+     "enunciat": "Tot el que és natural és saludable.",
+     "correcta": false,
+     "explicacio": "Hi ha minerals naturals perillosos, com l'amiant, que provoca malalties pulmonars greus."
+    },
+    {
+     "n": 106,
+     "tipus": "test",
+     "enunciat": "Què t'hauries de preguntar davant d'un producte que promet curar-ho tot amb pedres?",
+     "opcions": [
+      "Hi ha experiments controlats que demostrin que funciona?",
+      "De quin color és la pedra?",
+      "Quant de temps fa que es ven?",
+      "Quants seguidors té qui l'anuncia?"
+     ],
+     "correcta": "Hi ha experiments controlats que demostrin que funciona?",
+     "explicacio": "Només els experiments controlats poden demostrar si un tractament té efecte real."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per resoldre",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 107,
+     "tipus": "passos",
+     "text": "L'Aina troba un mineral blanc. L'ungla no el ratlla, però la moneda de coure sí. Té brillantor no metàl·lica, es trenca en romboedres i fa bombolles amb àcid clorhídric diluït.",
+     "items": [
+      {
+       "enunciat": "Entre quins valors de l'escala de Mohs és la seva duresa?",
+       "opcions": [
+        "Entre 2,5 i 3,5",
+        "Menys de 2,5",
+        "Més de 5,5"
+       ],
+       "correcta": "Entre 2,5 i 3,5",
+       "explicacio": "És més dur que l'ungla (2,5) i més tou que la moneda de coure (3,5).",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin mineral és?",
+       "opcions": [
+        "calcita",
+        "guix",
+        "quars",
+        "halita"
+       ],
+       "correcta": "calcita",
+       "explicacio": "Duresa 3, exfoliació en romboedres i reacció amb l'àcid: és calcita.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina roca, formada sobretot per aquest mineral, s'utilitza per fabricar ciment?",
+       "opcions": [
+        "calcària",
+        "granit",
+        "pissarra"
+       ],
+       "correcta": "calcària",
+       "explicacio": "La calcària està formada principalment per calcita i és la base del ciment.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 108,
+     "tipus": "passos",
+     "text": "El radi de la Terra és d'uns 6.370 km. En Biel fa una maqueta a escala 1:10.000.000, és a dir, una esfera de 63,7 cm de radi.",
+     "items": [
+      {
+       "enunciat": "L'escorça continental fa uns 35 km de gruix. Quants mil·límetres de gruix tindria a la maqueta?",
+       "respostes": [
+        "3,5",
+        "3.5"
+       ],
+       "explicacio": "35 km = 35.000.000 mm; dividit per 10.000.000 dona 3,5 mm.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "El mantell arriba fins a uns 2.900 km de profunditat. A quants centímetres de la superfície de la maqueta acabaria?",
+       "respostes": [
+        "29"
+       ],
+       "explicacio": "2.900 km = 290.000.000 cm; dividit per 10.000.000 dona 29 cm.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 109,
+     "taula": {
+      "cap": [
+       "Mineral",
+       "Densitat (g/cm³)"
+      ],
+      "files": [
+       [
+        "Quars",
+        "2,7"
+       ],
+       [
+        "Calcita",
+        "2,7"
+       ],
+       [
+        "Pirita",
+        "5,0"
+       ],
+       [
+        "Galena",
+        "7,5"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Al laboratori, la Sara mesura una mostra metàl·lica: té un volum de 8 cm³ i una massa de 40 g.",
+     "items": [
+      {
+       "enunciat": "Quina és la seva densitat, en g/cm³?",
+       "respostes": [
+        "5"
+       ],
+       "explicacio": "Densitat = massa ÷ volum = 40 g ÷ 8 cm³ = 5 g/cm³.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Segons la taula, quin mineral pot ser?",
+       "opcions": [
+        "pirita",
+        "galena",
+        "quars",
+        "calcita"
+       ],
+       "correcta": "pirita",
+       "explicacio": "La pirita té una densitat d'uns 5,0 g/cm³ i brillantor metàl·lica.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 110,
+     "tipus": "test",
+     "enunciat": "La Maria vol un taulell de cuina que no es ratlli fàcilment i que no s'espatlli amb la llimona o el vinagre. Quina roca li recomanaries?",
+     "opcions": [
+      "El granit",
+      "El marbre",
+      "La calcària",
+      "El guix"
+     ],
+     "correcta": "El granit",
+     "explicacio": "El granit té quars i feldspat, durs, i no reacciona amb els àcids; el marbre sí."
+    },
+    {
+     "n": 111,
+     "tipus": "passos",
+     "text": "Un institut recull 500 mòbils vells per reciclar-los. Cada mòbil conté, aproximadament, 0,03 g d'or. En moltes mines d'or s'obtenen només uns pocs grams d'or per tona de roca: posem que 3 g per tona.",
+     "items": [
+      {
+       "enunciat": "Quants grams d'or contenen, en total, els 500 mòbils?",
+       "respostes": [
+        "15"
+       ],
+       "explicacio": "500 × 0,03 g = 15 g d'or.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quantes tones de roca caldria extreure d'aquesta mina per obtenir la mateixa quantitat d'or?",
+       "respostes": [
+        "5"
+       ],
+       "explicacio": "15 g ÷ 3 g per tona = 5 tones de roca.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 112,
+     "tipus": "test",
+     "enunciat": "En Pau troba una roca formada per còdols arrodonits enganxats entre ells. Què en pot deduir?",
+     "opcions": [
+      "Que els còdols els va arrodonir un riu o el mar, i després es van cimentar",
+      "Que es va formar per refredament d'un magma en profunditat",
+      "Que es va formar per transformació d'un marbre",
+      "Que és una roca volcànica plena de bombolles"
+     ],
+     "correcta": "Que els còdols els va arrodonir un riu o el mar, i després es van cimentar",
+     "explicacio": "És un conglomerat: l'arrodoniment indica un transport llarg per l'aigua."
+    },
+    {
+     "n": 113,
+     "tipus": "test",
+     "enunciat": "En una muntanya dels Pirineus, a 1.500 m d'altitud, trobes una calcària amb fòssils de petxines marines. Què indica?",
+     "opcions": [
+      "Que aquella roca es va formar al fons d'un mar i després es va aixecar",
+      "Que el nivell del mar va arribar a estar 1.500 m més alt que ara",
+      "Que els animals marins vivien a la muntanya",
+      "Que algú hi va portar les petxines fa poc"
+     ],
+     "correcta": "Que aquella roca es va formar al fons d'un mar i després es va aixecar",
+     "explicacio": "Els moviments de l'escorça poden aixecar sediments marins fins a formar muntanyes."
+    }
+   ]
+  },
+  {
+   "nom": "Repte: la geosfera",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 114,
+     "taula": {
+      "cap": [
+       "Capa",
+       "Estat",
+       "Composició principal",
+       "Profunditat (km)"
+      ],
+      "files": [
+       [
+        "Escorça",
+        "Sòlid",
+        "Silicats (O, Si, Al)",
+        "0–35 (continents)"
+       ],
+       [
+        "Mantell",
+        "Sòlid (pot fluir molt lentament)",
+        "Silicats de ferro i magnesi",
+        "35–2.900"
+       ],
+       [
+        "Nucli extern",
+        "Líquid",
+        "Ferro i níquel",
+        "2.900–5.100"
+       ],
+       [
+        "Nucli intern",
+        "Sòlid",
+        "Ferro i níquel",
+        "5.100–6.370"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Segons la taula, quin gruix té el nucli extern, en quilòmetres?",
+     "respostes": [
+      "2200"
+     ],
+     "explicacio": "El nucli extern va dels 2.900 als 5.100 km: 5.100 − 2.900 = 2.200 km."
+    },
+    {
+     "n": 115,
+     "taula": {
+      "cap": [
+       "Capa",
+       "Estat",
+       "Composició principal",
+       "Profunditat (km)"
+      ],
+      "files": [
+       [
+        "Escorça",
+        "Sòlid",
+        "Silicats (O, Si, Al)",
+        "0–35 (continents)"
+       ],
+       [
+        "Mantell",
+        "Sòlid (pot fluir molt lentament)",
+        "Silicats de ferro i magnesi",
+        "35–2.900"
+       ],
+       [
+        "Nucli extern",
+        "Líquid",
+        "Ferro i níquel",
+        "2.900–5.100"
+       ],
+       [
+        "Nucli intern",
+        "Sòlid",
+        "Ferro i níquel",
+        "5.100–6.370"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, el nucli intern i el nucli extern tenen la mateixa composició, però diferent estat.",
+     "correcta": true,
+     "explicacio": "Tots dos són de ferro i níquel; l'intern és sòlid per l'enorme pressió."
+    },
+    {
+     "n": 116,
+     "tipus": "oberta",
+     "enunciat": "Quina roca metamòrfica s'obté quan es transforma una calcària?",
+     "respostes": [
+      "marbre"
+     ],
+     "explicacio": "El metamorfisme recristal·litza la calcita de la calcària i forma el marbre."
+    },
+    {
+     "n": 117,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "El basalt és una roca plutònica fosca que forma l'escorça oceànica.",
+     "mal": "plutònica",
+     "bona": "volcànica",
+     "explicacio": "El basalt es forma per refredament ràpid de la lava: és volcànic."
+    },
+    {
+     "n": 118,
+     "tipus": "vf",
+     "enunciat": "Totes les roques estan formades per diversos minerals.",
+     "correcta": false,
+     "explicacio": "Algunes roques tenen gairebé un sol mineral, com el marbre (calcita) o la quarsita (quars)."
+    },
+    {
+     "n": 119,
+     "tipus": "test",
+     "enunciat": "Un mineral s'exfolia en cubs, es dissol en aigua i té brillantor no metàl·lica. Quin és?",
+     "opcions": [
+      "La halita",
+      "El quars",
+      "La pirita",
+      "La mica"
+     ],
+     "correcta": "La halita",
+     "explicacio": "La halita (sal comuna) s'exfolia en cubs i és soluble en aigua."
+    },
+    {
+     "n": 120,
+     "tipus": "completa",
+     "enunciat": "El granit es forma quan un magma es refreda ___ en profunditat; per això els seus cristalls són ___.",
+     "respostes": [
+      "lentament",
+      "grans"
+     ],
+     "distractors": [
+      "ràpidament",
+      "invisibles"
+     ],
+     "explicacio": "El refredament lent dona temps perquè els cristalls creixin i es vegin a simple vista."
+    },
+    {
+     "n": 121,
+     "tipus": "test",
+     "enunciat": "Quina propietat NO serveix per distingir la pirita de l'or?",
+     "opcions": [
+      "La brillantor, perquè tots dos la tenen metàl·lica",
+      "La ratlla",
+      "La duresa",
+      "La densitat"
+     ],
+     "correcta": "La brillantor, perquè tots dos la tenen metàl·lica",
+     "explicacio": "La pirita fa ratlla negra verdosa, és més dura i molt menys densa que l'or."
+    },
+    {
+     "n": 122,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes accions és un ús més responsable dels recursos minerals?",
+     "opcions": [
+      "Reparar i reciclar els aparells electrònics en lloc de llençar-los",
+      "Canviar de mòbil cada any encara que funcioni",
+      "Llençar les piles al contenidor de rebuig",
+      "Obrir noves mines en espais naturals protegits"
+     ],
+     "correcta": "Reparar i reciclar els aparells electrònics en lloc de llençar-los",
+     "explicacio": "Allargar la vida dels aparells i reciclar-los redueix la necessitat d'extreure minerals nous."
+    },
+    {
+     "n": 123,
+     "tipus": "passos",
+     "text": "Una geòloga recull tres roques: A: fosca, de gra molt fi, amb petits forats deixats pels gasos; no reacciona amb l'àcid. B: blanca, amb cristalls brillants com de sucre; fa bombolles amb l'àcid. C: grisa fosca, es trenca en làmines primes; no reacciona amb l'àcid.",
+     "items": [
+      {
+       "enunciat": "Quina de les tres és una roca volcànica?",
+       "opcions": [
+        "A",
+        "B",
+        "C"
+       ],
+       "correcta": "A",
+       "explicacio": "Gra molt fi i forats de gasos indiquen que la lava es va refredar de pressa.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La roca B és marbre. De quina roca prové?",
+       "opcions": [
+        "D'una calcària",
+        "D'un granit",
+        "D'una argila"
+       ],
+       "correcta": "D'una calcària",
+       "explicacio": "El marbre es forma per metamorfisme de la calcària, per això reacciona amb l'àcid.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La roca C prové d'una argila transformada. Quina és?",
+       "opcions": [
+        "pissarra",
+        "marbre",
+        "basalt"
+       ],
+       "correcta": "pissarra",
+       "explicacio": "L'argila es transforma en pissarra, que es trenca en làmines primes.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 124,
+     "tipus": "test",
+     "enunciat": "Quina sèrie ordena les capes de la Terra de la més densa a la menys densa?",
+     "opcions": [
+      "Nucli, mantell, escorça",
+      "Escorça, mantell, nucli",
+      "Mantell, nucli, escorça",
+      "Mantell, escorça, nucli"
+     ],
+     "correcta": "Nucli, mantell, escorça",
+     "explicacio": "Els materials més densos, com el ferro, es van enfonsar cap al centre del planeta."
+    }
+   ]
+  }
+ ]
+}

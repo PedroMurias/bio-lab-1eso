@@ -1,0 +1,2618 @@
+{
+ "unitat": 7,
+ "titol": "Els animals invertebrats",
+ "estacions": [
+  {
+   "nom": "Què és un animal?",
+   "nivell": 1,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 1,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes característiques tenen TOTS els animals?",
+     "opcions": [
+      "Són heteròtrofs: s'alimenten d'altres éssers vius",
+      "Tenen columna vertebral",
+      "Fan la fotosíntesi",
+      "Tenen paret cel·lular"
+     ],
+     "correcta": "Són heteròtrofs: s'alimenten d'altres éssers vius",
+     "explicacio": "Els animals no fabriquen el seu aliment: l'obtenen menjant altres organismes."
+    },
+    {
+     "n": 2,
+     "tipus": "vf",
+     "enunciat": "Les cèl·lules dels animals tenen paret cel·lular, com les de les plantes.",
+     "correcta": false,
+     "explicacio": "Les cèl·lules animals només tenen membrana; la paret cel·lular és de plantes, fongs i bacteris."
+    },
+    {
+     "n": 3,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen els animals que no tenen columna vertebral?",
+     "respostes": [
+      "invertebrats",
+      "invertebrat"
+     ],
+     "explicacio": "El prefix in- vol dir «sense»: no tenen vèrtebres ni columna vertebral."
+    },
+    {
+     "n": 4,
+     "tipus": "test",
+     "enunciat": "Aproximadament, quin percentatge de les espècies animals conegudes són invertebrats?",
+     "opcions": [
+      "Un 95 %",
+      "Un 50 %",
+      "Un 25 %",
+      "Un 5 %"
+     ],
+     "correcta": "Un 95 %",
+     "explicacio": "La gran majoria d'espècies animals no tenen vèrtebres; els vertebrats en són aproximadament un 5 %."
+    },
+    {
+     "n": 5,
+     "tipus": "completa",
+     "enunciat": "Els animals són éssers ___ (formats per moltes cèl·lules), amb cèl·lules ___ (amb nucli) i ___ (s'alimenten d'altres éssers vius).",
+     "respostes": [
+      "pluricel·lulars",
+      "eucariotes",
+      "heteròtrofs"
+     ],
+     "distractors": [
+      "unicel·lulars",
+      "procariotes",
+      "autòtrofs"
+     ],
+     "explicacio": "Aquestes tres característiques les comparteixen tots els animals, vertebrats i invertebrats."
+    },
+    {
+     "n": 6,
+     "tipus": "test",
+     "enunciat": "Una papallona té la meitat dreta i la meitat esquerra iguals. Quin tipus de simetria té?",
+     "opcions": [
+      "Simetria bilateral",
+      "Simetria radial",
+      "No té simetria"
+     ],
+     "correcta": "Simetria bilateral",
+     "explicacio": "Un sol pla la divideix en dues meitats iguals, la dreta i l'esquerra."
+    },
+    {
+     "n": 7,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests animals té simetria radial?",
+     "opcions": [
+      "La medusa",
+      "El cargol",
+      "La formiga",
+      "El cuc de terra"
+     ],
+     "correcta": "La medusa",
+     "explicacio": "La medusa té les parts repartides al voltant d'un eix central, com els radis d'una roda."
+    },
+    {
+     "n": 8,
+     "tipus": "passos",
+     "text": "Si poguessis reunir totes les espècies d'animals del planeta en una gran sala, gairebé no hi veuries gossos, ocells ni peixos. De cada cent espècies, unes noranta-cinc serien invertebrats: animals sense columna vertebral. N'hi hauria de totes les mides, des d'àcars més petits que un gra de sal fins a calamars gegants de molts metres de llarg. Algunes espècies, com les esponges, viuen enganxades a les roques tota la vida. D'altres, com les libèl·lules, volen a gran velocitat. Molts invertebrats es protegeixen amb una closca o amb un esquelet extern, però d'altres, com el llimac o el pop, tenen el cos tou. Encara que siguin petits, són imprescindibles: pol·linitzen flors, descomponen fulles mortes, airegen el sòl i serveixen d'aliment a molts altres animals. Sense ells, els ecosistemes s'ensorrarien. Per això, la propera vegada que vegis un cuc o un escarabat, pensa que formen part de la gran majoria.",
+     "items": [
+      {
+       "enunciat": "Segons el text, quina proporció d'espècies animals són invertebrats?",
+       "opcions": [
+        "Unes 95 de cada 100",
+        "Unes 50 de cada 100",
+        "Unes 5 de cada 100"
+       ],
+       "correcta": "Unes 95 de cada 100",
+       "explicacio": "El text diu: «De cada cent espècies, unes noranta-cinc serien invertebrats».",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin exemple d'invertebrat que no es desplaça dona el text?",
+       "opcions": [
+        "Les esponges",
+        "Les libèl·lules",
+        "Els calamars"
+       ],
+       "correcta": "Les esponges",
+       "explicacio": "El text diu que les esponges viuen enganxades a les roques tota la vida.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin d'aquests animals del text té el cos tou?",
+       "opcions": [
+        "El pop",
+        "L'escarabat",
+        "La libèl·lula"
+       ],
+       "correcta": "El pop",
+       "explicacio": "El text esmenta el llimac i el pop com a invertebrats de cos tou.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina funció dels invertebrats NO esmenta el text?",
+       "opcions": [
+        "Fabricar oxigen amb la fotosíntesi",
+        "Pol·linitzar flors",
+        "Airejar el sòl"
+       ],
+       "correcta": "Fabricar oxigen amb la fotosíntesi",
+       "explicacio": "Els animals no fan la fotosíntesi; el text parla de pol·linitzar, descompondre i airejar.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 9,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Esponja",
+       "Porífers"
+      ],
+      [
+       "Medusa",
+       "Cnidaris"
+      ],
+      [
+       "Estrella de mar",
+       "Equinoderms"
+      ],
+      [
+       "Cargol",
+       "Mol·luscs"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Mol·luscs, artròpodes i equinoderms",
+   "nivell": 2,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 10,
+     "tipus": "test",
+     "enunciat": "Quines són les tres parts del cos d'un mol·lusc?",
+     "opcions": [
+      "Peu, massa visceral i mantell",
+      "Cap, tòrax i abdomen",
+      "Cefalotòrax, abdomen i antenes",
+      "Valves, potes i ales"
+     ],
+     "correcta": "Peu, massa visceral i mantell",
+     "explicacio": "El peu serveix per moure's, la massa visceral conté els òrgans i el mantell fa la closca."
+    },
+    {
+     "n": 11,
+     "tipus": "vf",
+     "enunciat": "El llimac és un mol·lusc encara que no tingui closca externa.",
+     "correcta": true,
+     "explicacio": "Té el cos tou, peu i mantell, com els altres mol·luscs; la closca no és imprescindible."
+    },
+    {
+     "n": 12,
+     "tipus": "oberta",
+     "enunciat": "Quina substància forma l'exosquelet dels artròpodes?",
+     "respostes": [
+      "quitina"
+     ],
+     "explicacio": "La quitina és una substància dura i lleugera que protegeix el cos dels artròpodes."
+    },
+    {
+     "n": 13,
+     "tipus": "test",
+     "enunciat": "Quantes parts té el cos d'un insecte?",
+     "opcions": [
+      "Tres: cap, tòrax i abdomen",
+      "Dues: cefalotòrax i abdomen",
+      "Quatre: cap, coll, tòrax i abdomen",
+      "Una de sola, sense divisions"
+     ],
+     "correcta": "Tres: cap, tòrax i abdomen",
+     "explicacio": "Al cap hi ha les antenes, al tòrax les potes i les ales, i a l'abdomen molts òrgans."
+    },
+    {
+     "n": 14,
+     "tipus": "test",
+     "enunciat": "D'on surten les potes i les ales d'un insecte?",
+     "opcions": [
+      "Del tòrax",
+      "De l'abdomen",
+      "Del cap",
+      "De tot el cos"
+     ],
+     "correcta": "Del tòrax",
+     "explicacio": "Els tres parells de potes i les ales s'insereixen al tòrax."
+    },
+    {
+     "n": 15,
+     "tipus": "vf",
+     "enunciat": "Les aranyes i els escorpins tenen antenes.",
+     "correcta": false,
+     "explicacio": "Els aràcnids no tenen antenes; davant tenen quelícers i pedipalps."
+    },
+    {
+     "n": 16,
+     "tipus": "completa",
+     "enunciat": "El pop té ___ braços amb ventoses, mentre que la sípia i el calamar en tenen 8 més 2 ___ llargs. La sípia té una closca ___, l'«os de sípia».",
+     "respostes": [
+      "8",
+      "tentacles",
+      "interna"
+     ],
+     "distractors": [
+      "10",
+      "externa",
+      "antenes"
+     ],
+     "explicacio": "Els cefalòpodes tenen braços al cap; la sípia té la closca dins del cos."
+    },
+    {
+     "n": 17,
+     "tipus": "test",
+     "enunciat": "Com s'escapen molts cefalòpodes dels depredadors?",
+     "opcions": [
+      "Llancen tinta i es propulsen expulsant aigua",
+      "Es tanquen dins dues valves",
+      "Claven espines verinoses",
+      "Es fixen a una roca i no es mouen"
+     ],
+     "correcta": "Llancen tinta i es propulsen expulsant aigua",
+     "explicacio": "La tinta confon el depredador i el raig d'aigua els impulsa a gran velocitat."
+    },
+    {
+     "n": 18,
+     "tipus": "test",
+     "enunciat": "Quina característica tenen els equinoderms com l'estrella i l'eriçó de mar?",
+     "opcions": [
+      "Simetria radial de cinc parts i peus ambulacrals",
+      "Exosquelet de quitina i antenes",
+      "Cos tou amb mantell i closca",
+      "Cèl·lules urticants als tentacles"
+     ],
+     "correcta": "Simetria radial de cinc parts i peus ambulacrals",
+     "explicacio": "Els equinoderms adults tenen el cos dividit en cinc parts i es mouen amb peus ambulacrals."
+    },
+    {
+     "n": 19,
+     "tipus": "vf",
+     "enunciat": "Hi ha equinoderms que viuen als rius.",
+     "correcta": false,
+     "explicacio": "Tots els equinoderms són marins: no n'hi ha ni d'aigua dolça ni terrestres."
+    },
+    {
+     "n": 20,
+     "tipus": "oberta",
+     "enunciat": "Quants parells de potes té un insecte adult?",
+     "respostes": [
+      "3",
+      "tres"
+     ],
+     "explicacio": "Els insectes tenen 6 potes, en 3 parells, totes al tòrax."
+    },
+    {
+     "n": 21,
+     "tipus": "test",
+     "enunciat": "Quin grup d'artròpodes té dos parells d'antenes i respira majoritàriament per brànquies?",
+     "opcions": [
+      "Crustacis",
+      "Insectes",
+      "Aràcnids",
+      "Miriàpodes"
+     ],
+     "correcta": "Crustacis",
+     "explicacio": "La majoria de crustacis són aquàtics i tenen dos parells d'antenes."
+    }
+   ]
+  },
+  {
+   "nom": "Grups i excepcions",
+   "nivell": 3,
+   "competencia": "Conceptes",
+   "preguntes": [
+    {
+     "n": 22,
+     "tipus": "vf",
+     "enunciat": "Els «cucs» formen un sol grup natural d'animals.",
+     "correcta": false,
+     "explicacio": "Platihelmints, nematodes i anèl·lids són grups diferents, amb cossos molt diferents."
+    },
+    {
+     "n": 23,
+     "tipus": "test",
+     "enunciat": "Quina diferència hi ha entre un anèl·lid i un nematode?",
+     "opcions": [
+      "L'anèl·lid té el cos dividit en anells i el nematode no",
+      "El nematode té potes i l'anèl·lid no",
+      "L'anèl·lid és pla i el nematode és cilíndric",
+      "Només el nematode és invertebrat"
+     ],
+     "correcta": "L'anèl·lid té el cos dividit en anells i el nematode no",
+     "explicacio": "Els anèl·lids són segmentats; els nematodes són cilíndrics i sense anells."
+    },
+    {
+     "n": 24,
+     "tipus": "test",
+     "enunciat": "Per què les esponges es consideren animals i no plantes?",
+     "opcions": [
+      "Són pluricel·lulars, heteròtrofes i sense paret cel·lular",
+      "Perquè es desplacen molt de pressa",
+      "Perquè tenen columna vertebral",
+      "Perquè fan la fotosíntesi"
+     ],
+     "correcta": "Són pluricel·lulars, heteròtrofes i sense paret cel·lular",
+     "explicacio": "No fan la fotosíntesi: s'alimenten filtrant partícules de l'aigua."
+    },
+    {
+     "n": 25,
+     "tipus": "oberta",
+     "enunciat": "La tènia viu dins l'intestí d'una persona i s'alimenta a costa seva. Quin tipus d'organisme és?",
+     "respostes": [
+      "paràsit",
+      "paràsita",
+      "un paràsit"
+     ],
+     "explicacio": "Un paràsit viu a costa d'un altre organisme, l'hoste, i el perjudica."
+    },
+    {
+     "n": 26,
+     "tipus": "vf",
+     "enunciat": "Les larves de les estrelles de mar ja tenen simetria radial de cinc braços.",
+     "correcta": false,
+     "explicacio": "Les larves dels equinoderms tenen simetria bilateral; la radial apareix en l'adult."
+    },
+    {
+     "n": 27,
+     "tipus": "test",
+     "enunciat": "Molts coralls semblen roques o plantes. Què són realment?",
+     "opcions": [
+      "Colònies de pòlips, sovint amb esquelet calcari",
+      "Minerals que creixen",
+      "Algues",
+      "Esponges"
+     ],
+     "correcta": "Colònies de pòlips, sovint amb esquelet calcari",
+     "explicacio": "Són cnidaris: cada pòlip té tentacles urticants, i molts coralls fabriquen un esquelet calcari."
+    },
+    {
+     "n": 28,
+     "tipus": "test",
+     "enunciat": "Per què un artròpode és especialment vulnerable just després de mudar?",
+     "opcions": [
+      "El nou exosquelet encara és tou",
+      "Ha perdut totes les potes",
+      "Ha perdut les antenes",
+      "S'ha quedat sense brànquies"
+     ],
+     "correcta": "El nou exosquelet encara és tou",
+     "explicacio": "Fins que no s'endureix, el nou exosquelet protegeix poc dels depredadors."
+    },
+    {
+     "n": 29,
+     "tipus": "test",
+     "enunciat": "Quin avantatge té la metamorfosi completa per a moltes espècies d'insectes?",
+     "opcions": [
+      "Larves i adults mengen coses diferents i no competeixen",
+      "Els adults no han de menjar mai",
+      "Les larves ja poden volar",
+      "No hi ha cap fase immòbil"
+     ],
+     "correcta": "Larves i adults mengen coses diferents i no competeixen",
+     "explicacio": "L'eruga menja fulles i la papallona, nèctar: no es disputen l'aliment."
+    },
+    {
+     "n": 30,
+     "tipus": "completa",
+     "enunciat": "Els pòlips viuen ___ al fons amb la boca cap amunt, i les meduses neden ___ amb la boca cap ___.",
+     "respostes": [
+      "fixats",
+      "lliures",
+      "avall"
+     ],
+     "distractors": [
+      "dins",
+      "porus"
+     ],
+     "explicacio": "Pòlip i medusa són les dues formes dels cnidaris, una fixa i l'altra nedadora."
+    },
+    {
+     "n": 31,
+     "tipus": "test",
+     "enunciat": "Per què els insectes són el grup animal amb més espècies?",
+     "opcions": [
+      "Són petits, molts volen i tenen exosquelet i metamorfosi",
+      "Tenen columna vertebral",
+      "Viuen només al mar",
+      "Són tots carnívors"
+     ],
+     "correcta": "Són petits, molts volen i tenen exosquelet i metamorfosi",
+     "explicacio": "Aquestes adaptacions els permeten ocupar gairebé tots els ambients terrestres."
+    },
+    {
+     "n": 32,
+     "tipus": "vf",
+     "enunciat": "Tots els crustacis viuen dins l'aigua.",
+     "correcta": false,
+     "explicacio": "La majoria són aquàtics, però el porquet de Sant Antoni és un crustaci terrestre."
+    },
+    {
+     "n": 33,
+     "tipus": "test",
+     "enunciat": "Què tenen en comú una abella, un pop i un cuc de terra?",
+     "opcions": [
+      "Són invertebrats amb simetria bilateral",
+      "Tenen exosquelet de quitina",
+      "Tenen el cos segmentat",
+      "Respiren per brànquies"
+     ],
+     "correcta": "Són invertebrats amb simetria bilateral",
+     "explicacio": "Cap dels tres té vèrtebres, i tots tenen la meitat dreta i l'esquerra iguals."
+    }
+   ]
+  },
+  {
+   "nom": "Paraules d'invertebrats",
+   "nivell": 1,
+   "competencia": "Vocabulari",
+   "preguntes": [
+    {
+     "n": 34,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Exosquelet",
+       "Esquelet extern"
+      ],
+      [
+       "Quitina",
+       "Substància dura de l'exosquelet"
+      ],
+      [
+       "Mantell",
+       "Capa que fabrica la closca"
+      ],
+      [
+       "Muda",
+       "Canvi de l'exosquelet per créixer"
+      ]
+     ]
+    },
+    {
+     "n": 35,
+     "tipus": "test",
+     "enunciat": "Què vol dir el nom «artròpode»?",
+     "opcions": [
+      "Potes articulades",
+      "Cos tou",
+      "Pell amb espines",
+      "Ple de porus"
+     ],
+     "correcta": "Potes articulades",
+     "explicacio": "Ve del grec arthron, «articulació», i podos, «peu»."
+    },
+    {
+     "n": 36,
+     "tipus": "test",
+     "enunciat": "El nom «equinoderm» ve del grec. Què significa?",
+     "opcions": [
+      "Pell amb espines",
+      "Potes articulades",
+      "Cos tou",
+      "Portador de porus"
+     ],
+     "correcta": "Pell amb espines",
+     "explicacio": "Ve del grec echinos, «eriçó», i derma, «pell»."
+    },
+    {
+     "n": 37,
+     "tipus": "oberta",
+     "enunciat": "Quin prefix científic significa «de fora», com a «exosquelet»?",
+     "respostes": [
+      "exo",
+      "exo-"
+     ],
+     "explicacio": "Exo- vol dir «fora»: l'exosquelet és un esquelet que cobreix el cos per fora."
+    },
+    {
+     "n": 38,
+     "tipus": "test",
+     "enunciat": "Què significa «cefalòpode», el nom del grup del pop?",
+     "opcions": [
+      "Peus al cap",
+      "Peu al ventre",
+      "Dues valves",
+      "Moltes potes"
+     ],
+     "correcta": "Peus al cap",
+     "explicacio": "Cefalo- vol dir «cap» i -pode «peu»: els braços del pop surten del cap."
+    },
+    {
+     "n": 39,
+     "tipus": "test",
+     "enunciat": "I què significa «gasteròpode», el nom del grup del cargol?",
+     "opcions": [
+      "Peu al ventre",
+      "Peus al cap",
+      "Dues valves",
+      "Cos segmentat"
+     ],
+     "correcta": "Peu al ventre",
+     "explicacio": "Gastero- vol dir «ventre»: el cargol es desplaça sobre un peu situat a la part ventral."
+    },
+    {
+     "n": 40,
+     "tipus": "completa",
+     "enunciat": "Els ___ tenen el cos format per anells, els ___ són cucs plans i els ___ són cucs cilíndrics sense anells.",
+     "respostes": [
+      "anèl·lids",
+      "platihelmints",
+      "nematodes"
+     ],
+     "distractors": [
+      "porífers",
+      "cnidaris"
+     ],
+     "explicacio": "Anèl·lid ve d'«anell», plati- vol dir «pla» i nemato- vol dir «fil»."
+    },
+    {
+     "n": 41,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen les cèl·lules urticants dels cnidaris, que injecten verí?",
+     "respostes": [
+      "cnidòcits",
+      "cnidòcit",
+      "cnidoblasts",
+      "cnidoblast"
+     ],
+     "explicacio": "Els cnidòcits disparen un filament verinós quan alguna cosa els toca."
+    },
+    {
+     "n": 42,
+     "tipus": "test",
+     "enunciat": "Què vol dir que un animal és «sèssil»?",
+     "opcions": [
+      "Que viu fixat i no es desplaça",
+      "Que viu dins d'un altre animal",
+      "Que no té simetria",
+      "Que només menja plantes"
+     ],
+     "correcta": "Que viu fixat i no es desplaça",
+     "explicacio": "Les esponges adultes i els coralls són sèssils: viuen enganxats al fons."
+    },
+    {
+     "n": 43,
+     "tipus": "test",
+     "enunciat": "Un animal hermafrodita, com el cuc de terra o el cargol, és un animal que…",
+     "opcions": [
+      "té òrgans reproductors masculins i femenins",
+      "es reprodueix sempre sense parella",
+      "canvia d'exosquelet per créixer",
+      "no té òrgans reproductors"
+     ],
+     "correcta": "té òrgans reproductors masculins i femenins",
+     "explicacio": "El mateix individu produeix gàmetes masculins i femenins, encara que necessiti parella."
+    },
+    {
+     "n": 44,
+     "tipus": "test",
+     "enunciat": "Quin sufix indica «que menja», com a «insectívor» o «herbívor»?",
+     "opcions": [
+      "-vor",
+      "-pode",
+      "-derm",
+      "-cit"
+     ],
+     "correcta": "-vor",
+     "explicacio": "-vor ve del llatí vorare, «devorar»: insectívor vol dir «que menja insectes»."
+    },
+    {
+     "n": 45,
+     "tipus": "oberta",
+     "enunciat": "Un insecte «fitòfag» menja… (escriu una paraula)",
+     "respostes": [
+      "plantes",
+      "vegetals",
+      "planta"
+     ],
+     "explicacio": "Fito- vol dir «planta» i -fag vol dir «que menja»."
+    }
+   ]
+  },
+  {
+   "nom": "Classifiquem invertebrats",
+   "nivell": 1,
+   "competencia": "Classificacio",
+   "preguntes": [
+    {
+     "n": 46,
+     "tipus": "classificar",
+     "enunciat": "Classifica cada animal: vertebrat o invertebrat?",
+     "grups": [
+      {
+       "nom": "Vertebrat",
+       "items": [
+        "Sargantana",
+        "Granota",
+        "Ratpenat"
+       ]
+      },
+      {
+       "nom": "Invertebrat",
+       "items": [
+        "Pop",
+        "Estrella de mar",
+        "Llagosta",
+        "Musclo"
+       ]
+      }
+     ],
+     "explicacio": "Només els vertebrats tenen columna vertebral; pop, estrella de mar, llagosta i musclo no en tenen."
+    },
+    {
+     "n": 47,
+     "tipus": "classificar",
+     "enunciat": "A quin grup d'artròpodes pertany cada animal?",
+     "grups": [
+      {
+       "nom": "Insectes",
+       "items": [
+        "Marieta",
+        "Formiga",
+        "Mosca"
+       ]
+      },
+      {
+       "nom": "Aràcnids",
+       "items": [
+        "Escorpí",
+        "Paparra"
+       ]
+      },
+      {
+       "nom": "Crustacis",
+       "items": [
+        "Gamba",
+        "Cranc"
+       ]
+      }
+     ],
+     "explicacio": "Insectes: 3 parells de potes; aràcnids: 4 parells sense antenes; crustacis: 2 parells d'antenes."
+    },
+    {
+     "n": 48,
+     "tipus": "classificar",
+     "enunciat": "A quina classe de mol·luscs pertany cada animal?",
+     "grups": [
+      {
+       "nom": "Gasteròpodes",
+       "items": [
+        "Cargol",
+        "Llimac"
+       ]
+      },
+      {
+       "nom": "Bivalves",
+       "items": [
+        "Musclo",
+        "Cloïssa",
+        "Ostra"
+       ]
+      },
+      {
+       "nom": "Cefalòpodes",
+       "items": [
+        "Pop",
+        "Sípia",
+        "Calamar"
+       ]
+      }
+     ],
+     "explicacio": "Gasteròpodes: un peu ventral; bivalves: dues valves; cefalòpodes: braços al cap."
+    },
+    {
+     "n": 49,
+     "tipus": "test",
+     "enunciat": "Clau: 1a. Té potes articulades → artròpode. 1b. No en té → vés a 2. 2a. Té el cos tou amb mantell → mol·lusc. 2b. Té el cos allargat format per anells → anèl·lid. Un animal sense potes i amb el cos allargat format per anells és un…",
+     "opcions": [
+      "anèl·lid",
+      "artròpode",
+      "mol·lusc",
+      "cnidari"
+     ],
+     "correcta": "anèl·lid",
+     "explicacio": "No té potes articulades (1b) i té el cos en anells (2b): és un anèl·lid."
+    },
+    {
+     "n": 50,
+     "tipus": "passos",
+     "text": "Clau dicotòmica d'artròpodes. 1a. Té 3 parells de potes → insecte. 1b. En té més → vés a 2. 2a. Té 4 parells de potes i no té antenes → aràcnid. 2b. Té més de 4 parells → vés a 3. 3a. Té 2 parells d'antenes i respira per brànquies → crustaci. 3b. Té 1 parell d'antenes i molts segments iguals amb potes → miriàpode.",
+     "items": [
+      {
+       "enunciat": "Un animal té 4 parells de potes i cap antena. Què és?",
+       "opcions": [
+        "Un aràcnid",
+        "Un insecte",
+        "Un crustaci",
+        "Un miriàpode"
+       ],
+       "correcta": "Un aràcnid",
+       "explicacio": "Té més de 3 parells (1b) i 4 parells sense antenes (2a): aràcnid.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una escolopendra té 1 parell d'antenes i més de vint segments amb potes. Què és?",
+       "opcions": [
+        "Un miriàpode",
+        "Un insecte",
+        "Un aràcnid",
+        "Un crustaci"
+       ],
+       "correcta": "Un miriàpode",
+       "explicacio": "Té més de 4 parells de potes (2b), 1 parell d'antenes i molts segments (3b).",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una gamba té 5 parells de potes, 2 parells d'antenes i brànquies. Què és?",
+       "opcions": [
+        "Un crustaci",
+        "Un insecte",
+        "Un aràcnid",
+        "Un miriàpode"
+       ],
+       "correcta": "Un crustaci",
+       "explicacio": "Té més de 4 parells (2b), 2 parells d'antenes i brànquies (3a): crustaci.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 51,
+     "tipus": "test",
+     "enunciat": "Quin d'aquests animals NO és un mol·lusc?",
+     "opcions": [
+      "La gamba",
+      "El llimac",
+      "La sípia",
+      "L'ostra"
+     ],
+     "correcta": "La gamba",
+     "explicacio": "La gamba té potes articulades i exosquelet: és un crustaci, un artròpode."
+    },
+    {
+     "n": 52,
+     "tipus": "test",
+     "enunciat": "En quin grup classificaries un corall?",
+     "opcions": [
+      "Cnidaris",
+      "Plantes",
+      "Porífers",
+      "Equinoderms"
+     ],
+     "correcta": "Cnidaris",
+     "explicacio": "Els coralls són pòlips, normalment en colònies, amb cèl·lules urticants: són cnidaris."
+    },
+    {
+     "n": 53,
+     "tipus": "parelles",
+     "enunciat": "Relaciona les parelles",
+     "parelles": [
+      [
+       "Planària",
+       "Platihelmints"
+      ],
+      [
+       "Sangonera",
+       "Anèl·lids"
+      ],
+      [
+       "Eriçó de mar",
+       "Equinoderms"
+      ],
+      [
+       "Anemone de mar",
+       "Cnidaris"
+      ]
+     ]
+    },
+    {
+     "n": 54,
+     "tipus": "classificar",
+     "enunciat": "Quin tipus de simetria té cada animal adult?",
+     "grups": [
+      {
+       "nom": "Radial",
+       "items": [
+        "Medusa",
+        "Estrella de mar",
+        "Anemone de mar"
+       ]
+      },
+      {
+       "nom": "Bilateral",
+       "items": [
+        "Abella",
+        "Pop",
+        "Cuc de terra"
+       ]
+      }
+     ],
+     "explicacio": "Cnidaris i equinoderms adults tenen simetria radial; la resta, bilateral."
+    },
+    {
+     "n": 55,
+     "tipus": "test",
+     "enunciat": "Quin parell d'animals pertany al mateix grup?",
+     "opcions": [
+      "L'escorpí i l'aranya",
+      "L'aranya i la formiga",
+      "El pop i l'estrella de mar",
+      "El cargol i el cuc de terra"
+     ],
+     "correcta": "L'escorpí i l'aranya",
+     "explicacio": "L'escorpí i l'aranya són aràcnids: 4 parells de potes i cap antena."
+    }
+   ]
+  },
+  {
+   "nom": "Metamorfosis i cicles",
+   "nivell": 1,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 56,
+     "tipus": "ordenar",
+     "enunciat": "Ordena la metamorfosi completa d'una papallona.",
+     "ordre": [
+      "Ou",
+      "Larva (eruga)",
+      "Pupa (crisàlide)",
+      "Adult (papallona)"
+     ],
+     "explicacio": "En la metamorfosi completa hi ha una fase de pupa entre la larva i l'adult."
+    },
+    {
+     "n": 57,
+     "tipus": "ordenar",
+     "enunciat": "Ordena la metamorfosi incompleta d'una llagosta (l'insecte saltador).",
+     "ordre": [
+      "Ou",
+      "Nimfa petita sense ales",
+      "Nimfa més gran, després de diverses mudes",
+      "Adult amb ales"
+     ],
+     "explicacio": "No hi ha pupa: la nimfa s'assembla a l'adult i creix fent mudes."
+    },
+    {
+     "n": 58,
+     "tipus": "test",
+     "enunciat": "Quina diferència hi ha entre la metamorfosi completa i la incompleta?",
+     "opcions": [
+      "La completa té una fase de pupa",
+      "La incompleta té una fase de pupa",
+      "Només la completa té fase d'ou",
+      "La incompleta no té mudes"
+     ],
+     "correcta": "La completa té una fase de pupa",
+     "explicacio": "Completa: ou, larva, pupa i adult; incompleta: ou, nimfa i adult."
+    },
+    {
+     "n": 59,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com creix un cranc gràcies a la muda.",
+     "ordre": [
+      "L'exosquelet vell li queda petit",
+      "L'exosquelet es trenca i l'animal en surt",
+      "El cos creix mentre la nova coberta encara és tova",
+      "El nou exosquelet s'endureix"
+     ],
+     "explicacio": "L'exosquelet rígid no creix: l'animal l'ha de canviar per fer-se gran."
+    },
+    {
+     "n": 60,
+     "tipus": "completa",
+     "enunciat": "A l'esponja, l'aigua entra pels ___ de la paret del cos, unes cèl·lules en retenen les partícules d'___ i l'aigua surt per un forat gran anomenat ___.",
+     "respostes": [
+      "porus",
+      "aliment",
+      "òscul"
+     ],
+     "distractors": [
+      "tentacles",
+      "brànquies"
+     ],
+     "explicacio": "Les esponges són filtradores: s'alimenten de les partícules que porta l'aigua."
+    },
+    {
+     "n": 61,
+     "tipus": "test",
+     "enunciat": "Un petit crustaci frega els tentacles d'una anemone de mar. Què passa?",
+     "opcions": [
+      "Els cnidòcits disparen verí i el paralitzen",
+      "L'anemone el filtra pels porus",
+      "L'anemone el persegueix nedant",
+      "L'anemone l'enganxa amb els peus ambulacrals"
+     ],
+     "correcta": "Els cnidòcits disparen verí i el paralitzen",
+     "explicacio": "Els cnidaris capturen les preses amb les cèl·lules urticants dels tentacles."
+    },
+    {
+     "n": 62,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com una abella pol·linitza.",
+     "ordre": [
+      "L'abella entra en una flor a buscar nèctar",
+      "El pol·len s'enganxa als pèls del seu cos",
+      "L'abella visita una altra flor de la mateixa espècie",
+      "El pol·len arriba a l'estigma i hi pot haver fecundació"
+     ],
+     "explicacio": "Les abelles transporten pol·len d'una flor a una altra mentre s'alimenten."
+    },
+    {
+     "n": 63,
+     "tipus": "test",
+     "enunciat": "Per què el cuc de terra és beneficiós per als horts?",
+     "opcions": [
+      "Excava galeries que airegen el sòl i l'adoba amb els excrements",
+      "Es menja les arrels de les plantes",
+      "Pol·linitza les flors",
+      "Asseca el sòl"
+     ],
+     "correcta": "Excava galeries que airegen el sòl i l'adoba amb els excrements",
+     "explicacio": "Les galeries deixen passar l'aire i l'aigua, i els excrements enriqueixen el sòl."
+    },
+    {
+     "n": 64,
+     "tipus": "passos",
+     "text": "La Laia troba larves de mosquit en un cubell d'aigua del jardí. Els mosquits fan metamorfosi completa: ou, larva aquàtica, pupa aquàtica i adult volador.",
+     "items": [
+      {
+       "enunciat": "Quina fase ve just després de la larva?",
+       "opcions": [
+        "Pupa",
+        "Adult",
+        "Ou",
+        "Nimfa"
+       ],
+       "correcta": "Pupa",
+       "explicacio": "En la metamorfosi completa, la larva es transforma en pupa.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Si buida el cubell abans que surtin els adults, què aconsegueix?",
+       "opcions": [
+        "Que no es formin nous mosquits adults",
+        "Que les larves es facin adultes més de pressa",
+        "Que els mosquits facin metamorfosi incompleta"
+       ],
+       "correcta": "Que no es formin nous mosquits adults",
+       "explicacio": "Larves i pupes viuen a l'aigua: sense aigua no poden acabar el desenvolupament.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 65,
+     "tipus": "completa",
+     "enunciat": "El cargol es desplaça sobre el seu ___ musculós, que deixa un rastre de ___ per lliscar. Quan fa sec, es tanca dins la ___.",
+     "respostes": [
+      "peu",
+      "mucositat",
+      "closca"
+     ],
+     "distractors": [
+      "brànquia",
+      "antena"
+     ],
+     "explicacio": "El peu dels mol·luscs és muscular i la mucositat redueix el fregament amb el terra."
+    },
+    {
+     "n": 66,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el cicle de vida de moltes meduses.",
+     "ordre": [
+      "La medusa adulta allibera gàmetes",
+      "La larva neda i es fixa al fons",
+      "Creix un pòlip fixat",
+      "El pòlip allibera petites meduses"
+     ],
+     "explicacio": "Molts cnidaris alternen una fase de pòlip fixat i una fase de medusa lliure."
+    }
+   ]
+  },
+  {
+   "nom": "Mudes, paràsits i depredadors",
+   "nivell": 3,
+   "competencia": "Processos",
+   "preguntes": [
+    {
+     "n": 67,
+     "tipus": "ordenar",
+     "enunciat": "Ordena el cicle de la tènia del porc.",
+     "ordre": [
+      "Una persona infectada expulsa ous de tènia amb la femta",
+      "Un porc s'empassa els ous amb aliment contaminat",
+      "Les larves s'instal·len als músculs del porc",
+      "Una persona menja carn de porc crua o poc cuita",
+      "La tènia adulta creix a l'intestí de la persona"
+     ],
+     "explicacio": "El paràsit necessita dos hostes: el porc, amb larves, i la persona, amb la tènia adulta."
+    },
+    {
+     "n": 68,
+     "tipus": "test",
+     "enunciat": "Quina mesura trenca el cicle de la tènia del porc?",
+     "opcions": [
+      "Coure bé la carn i fer-ne controls sanitaris",
+      "Menjar la carn crua",
+      "Beure més aigua",
+      "Eliminar els cucs de terra"
+     ],
+     "correcta": "Coure bé la carn i fer-ne controls sanitaris",
+     "explicacio": "La calor mata les larves que hi ha als músculs del porc."
+    },
+    {
+     "n": 69,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com un cnidari captura una presa.",
+     "ordre": [
+      "La presa frega un tentacle",
+      "Els cnidòcits disparen un filament amb verí",
+      "La presa queda paralitzada",
+      "Els tentacles la porten a la boca",
+      "Es digereix dins la cavitat del cos"
+     ],
+     "explicacio": "Els cnidaris són depredadors que fan servir verí per immobilitzar les preses."
+    },
+    {
+     "n": 70,
+     "tipus": "test",
+     "enunciat": "El cos dels cnidaris té un sol orifici. Quina conseqüència té?",
+     "opcions": [
+      "La boca serveix també per expulsar les restes",
+      "No poden menjar preses",
+      "Respiren només per la boca",
+      "Les restes surten pels tentacles"
+     ],
+     "correcta": "La boca serveix també per expulsar les restes",
+     "explicacio": "L'aliment entra i les restes surten pel mateix orifici de la cavitat."
+    },
+    {
+     "n": 71,
+     "tipus": "ordenar",
+     "enunciat": "Ordena com una estrella de mar es menja un musclo.",
+     "ordre": [
+      "Envolta el musclo i hi enganxa els peus ambulacrals",
+      "Estira les valves fins que s'obren una mica",
+      "Treu l'estómac per la boca i el fica entre les valves",
+      "Digereix el cos tou del musclo i torna a recollir l'estómac"
+     ],
+     "explicacio": "L'estrella de mar digereix la presa fora del seu cos, dins la closca del musclo."
+    },
+    {
+     "n": 72,
+     "tipus": "completa",
+     "enunciat": "Els insectes respiren per ___, uns tubs que porten l'aire per tot el cos; els crustacis aquàtics, per ___; i el cuc de terra, a través de la ___ humida.",
+     "respostes": [
+      "tràquees",
+      "brànquies",
+      "pell"
+     ],
+     "distractors": [
+      "pulmons",
+      "valves"
+     ],
+     "explicacio": "Cada grup té un sistema respiratori adaptat al medi on viu."
+    },
+    {
+     "n": 73,
+     "tipus": "passos",
+     "text": "Un cranc fa 8 cm d'amplada abans de mudar. Després de la muda, el nou exosquelet, encara tou, s'eixampla fins a 10 cm i després s'endureix.",
+     "items": [
+      {
+       "enunciat": "Quants centímetres ha crescut amb la muda?",
+       "respostes": [
+        "2"
+       ],
+       "explicacio": "10 − 8 = 2 cm.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "En quin percentatge ha augmentat l'amplada?",
+       "respostes": [
+        "25"
+       ],
+       "explicacio": "2 : 8 = 0,25 = 25 %.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Per què el cranc no creix entre una muda i la següent?",
+       "opcions": [
+        "L'exosquelet endurit no s'estira",
+        "Perquè deixa de menjar",
+        "Perquè perd les potes"
+       ],
+       "correcta": "L'exosquelet endurit no s'estira",
+       "explicacio": "L'exosquelet de quitina és rígid: el cranc només creix just després de mudar.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 74,
+     "tipus": "test",
+     "enunciat": "Si desapareguessin els pol·linitzadors d'una zona, què passaria?",
+     "opcions": [
+      "Moltes plantes farien menys fruits i llavors",
+      "Totes les plantes moririen l'endemà",
+      "Les plantes pol·linitzades pel vent desapareixerien",
+      "Augmentaria el nombre de fruits"
+     ],
+     "correcta": "Moltes plantes farien menys fruits i llavors",
+     "explicacio": "Sense transport de pol·len, les plantes que en depenen no es poden fecundar."
+    },
+    {
+     "n": 75,
+     "tipus": "test",
+     "enunciat": "Una eruga menja fulles de col durant setmanes i després es fa una crisàlide. Què passa a dins?",
+     "opcions": [
+      "El cos es transforma en el d'un adult amb ales",
+      "L'eruga dorm i en surt igual però més gran",
+      "L'eruga hi pon els ous",
+      "L'eruga es converteix en nimfa"
+     ],
+     "correcta": "El cos es transforma en el d'un adult amb ales",
+     "explicacio": "Durant la fase de pupa, el cos de la larva es reorganitza i forma l'adult."
+    },
+    {
+     "n": 76,
+     "tipus": "vf",
+     "enunciat": "La llagosta (l'insecte saltador) passa per una fase de crisàlide.",
+     "correcta": false,
+     "explicacio": "La llagosta fa metamorfosi incompleta: ou, nimfa i adult, sense pupa."
+    }
+   ]
+  },
+  {
+   "nom": "Musclos i insectes",
+   "nivell": 2,
+   "competencia": "Experiments",
+   "preguntes": [
+    {
+     "n": 77,
+     "tipus": "passos",
+     "text": "Al laboratori, l'Omar obre un musclo cuit i el descriu: «Té dues peces dures unides per una frontissa. A dins, una capa fina enganxada a la closca envolta el cos. Hi ha unes làmines plegades com pintes i una part musculosa d'on surten uns filaments marrons.»",
+     "items": [
+      {
+       "enunciat": "La capa fina que fabrica la closca és…",
+       "opcions": [
+        "el mantell",
+        "el peu",
+        "la brànquia",
+        "la frontissa"
+       ],
+       "correcta": "el mantell",
+       "explicacio": "El mantell segrega la closca dels mol·luscs.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Les làmines com pintes, que serveixen per respirar i filtrar l'aliment, són…",
+       "opcions": [
+        "les brànquies",
+        "les valves",
+        "el peu",
+        "el mantell"
+       ],
+       "correcta": "les brànquies",
+       "explicacio": "Les brànquies capten l'oxigen i retenen partícules d'aliment de l'aigua.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "La part musculosa amb filaments per enganxar-se a les roques és…",
+       "opcions": [
+        "el peu",
+        "el mantell",
+        "la brànquia",
+        "la valva"
+       ],
+       "correcta": "el peu",
+       "explicacio": "El peu del musclo produeix el biso, uns filaments que el fixen a les roques.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 78,
+     "tipus": "ordenar",
+     "enunciat": "Ordena els passos per observar un musclo al laboratori.",
+     "ordre": [
+      "Posar-se guants i preparar la safata i les pinces",
+      "Separar les valves amb compte",
+      "Identificar les parts amb la lupa",
+      "Anotar i dibuixar les parts al quadern",
+      "Llençar les restes i rentar-se les mans"
+     ],
+     "explicacio": "Primer, seguretat i material; després, observació i registre; al final, neteja."
+    },
+    {
+     "n": 79,
+     "tipus": "passos",
+     "text": "Clau d'insectes adults. 1a. Té un sol parell d'ales → dípter (mosques, mosquits). 1b. En té dos parells → vés a 2. 2a. Les ales del davant són dures i tapen les de darrere → coleòpter (escarabats, marietes). 2b. Les quatre ales són primes → vés a 3. 3a. Les ales són cobertes d'escates de colors → lepidòpter (papallones, arnes). 3b. Les ales són transparents i té la «cintura» estreta → himenòpter (abelles, vespes).",
+     "items": [
+      {
+       "enunciat": "Un insecte té dues ales dures que tapen dues ales membranoses. És un…",
+       "opcions": [
+        "coleòpter",
+        "dípter",
+        "lepidòpter",
+        "himenòpter"
+       ],
+       "correcta": "coleòpter",
+       "explicacio": "Té dos parells d'ales (1b) i les del davant són dures (2a).",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Un insecte té un sol parell d'ales transparents. És un…",
+       "opcions": [
+        "dípter",
+        "himenòpter",
+        "coleòpter",
+        "lepidòpter"
+       ],
+       "correcta": "dípter",
+       "explicacio": "Amb un sol parell d'ales, la clau porta directament als dípters (1a).",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Una vespa té quatre ales primes i transparents i la cintura estreta. És un…",
+       "opcions": [
+        "himenòpter",
+        "dípter",
+        "coleòpter",
+        "lepidòpter"
+       ],
+       "correcta": "himenòpter",
+       "explicacio": "Dos parells (1b), ales primes (2b), transparents i cintura estreta (3b).",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 80,
+     "tipus": "test",
+     "enunciat": "La Júlia vol saber si hi ha més insectes a la zona amb flors del pati que a la zona de ciment. Quina és la seva hipòtesi?",
+     "opcions": [
+      "A la zona amb flors hi haurà més insectes",
+      "Quants insectes hi ha al pati?",
+      "Comptaré insectes durant deu minuts",
+      "Les flors són de colors"
+     ],
+     "correcta": "A la zona amb flors hi haurà més insectes",
+     "explicacio": "Una hipòtesi és una resposta provisional que es pot comprovar amb un experiment."
+    },
+    {
+     "n": 81,
+     "tipus": "test",
+     "enunciat": "En l'estudi de la Júlia, quina és la variable que es canvia?",
+     "opcions": [
+      "El tipus de zona (amb flors o de ciment)",
+      "El nombre d'insectes comptats",
+      "La durada del recompte",
+      "L'hora del dia"
+     ],
+     "correcta": "El tipus de zona (amb flors o de ciment)",
+     "explicacio": "La variable que es canvia és la que tria la investigadora: el lloc on compta."
+    },
+    {
+     "n": 82,
+     "tipus": "test",
+     "enunciat": "I quina és la variable que es mesura?",
+     "opcions": [
+      "El nombre d'insectes observats",
+      "El tipus de zona",
+      "La mida de la zona",
+      "El dia de la setmana"
+     ],
+     "correcta": "El nombre d'insectes observats",
+     "explicacio": "Es mesura el resultat: quants insectes hi ha a cada zona."
+    },
+    {
+     "n": 83,
+     "tipus": "test",
+     "enunciat": "Perquè la comparació sigui justa, què ha de mantenir igual a les dues zones?",
+     "opcions": [
+      "La mida de la zona, la durada i l'hora del recompte",
+      "El nombre d'insectes",
+      "El tipus de terra",
+      "Res: no cal mantenir res igual"
+     ],
+     "correcta": "La mida de la zona, la durada i l'hora del recompte",
+     "explicacio": "Si només canvia la zona, les diferències es poden atribuir a la zona."
+    },
+    {
+     "n": 84,
+     "taula": {
+      "cap": [
+       "Grup d'insectes",
+       "Zona amb flors",
+       "Zona de ciment"
+      ],
+      "files": [
+       [
+        "Himenòpters (abelles, vespes)",
+        "14",
+        "1"
+       ],
+       [
+        "Dípters (mosques)",
+        "9",
+        "4"
+       ],
+       [
+        "Coleòpters (marietes, escarabats)",
+        "6",
+        "2"
+       ],
+       [
+        "Lepidòpters (papallones)",
+        "3",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Els resultats de la taula confirmen la hipòtesi de la Júlia.",
+     "correcta": true,
+     "explicacio": "A la zona amb flors compta 32 insectes i a la de ciment, només 7."
+    },
+    {
+     "n": 85,
+     "taula": {
+      "cap": [
+       "Grup d'insectes",
+       "Zona amb flors",
+       "Zona de ciment"
+      ],
+      "files": [
+       [
+        "Himenòpters (abelles, vespes)",
+        "14",
+        "1"
+       ],
+       [
+        "Dípters (mosques)",
+        "9",
+        "4"
+       ],
+       [
+        "Coleòpters (marietes, escarabats)",
+        "6",
+        "2"
+       ],
+       [
+        "Lepidòpters (papallones)",
+        "3",
+        "0"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Segons la taula, quin grup mostra més diferència entre les dues zones?",
+     "opcions": [
+      "Himenòpters",
+      "Dípters",
+      "Coleòpters",
+      "Lepidòpters"
+     ],
+     "correcta": "Himenòpters",
+     "explicacio": "14 − 1 = 13, més que els altres grups (5, 4 i 3)."
+    }
+   ]
+  },
+  {
+   "nom": "Quantes espècies?",
+   "nivell": 2,
+   "competencia": "Dades",
+   "preguntes": [
+    {
+     "n": 86,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin grup d'invertebrats té més espècies descrites?",
+     "opcions": [
+      "Insectes",
+      "Mol·luscs",
+      "Aràcnids",
+      "Crustacis"
+     ],
+     "correcta": "Insectes",
+     "explicacio": "Amb prop d'un milió d'espècies, els insectes superen de molt tots els altres grups."
+    },
+    {
+     "n": 87,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes vegades més espècies d'insectes que d'aràcnids hi ha, segons la taula?",
+     "respostes": [
+      "10"
+     ],
+     "explicacio": "1.000.000 : 100.000 = 10."
+    },
+    {
+     "n": 88,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes espècies d'artròpodes hi ha en total a la taula (insectes, aràcnids, crustacis i miriàpodes)?",
+     "respostes": [
+      "1186000"
+     ],
+     "explicacio": "1.000.000 + 100.000 + 70.000 + 16.000 = 1.186.000."
+    },
+    {
+     "n": 89,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Quin és el grup NO artròpode amb més espècies de la taula?",
+     "opcions": [
+      "Mol·luscs",
+      "Nematodes",
+      "Cnidaris",
+      "Platihelmints"
+     ],
+     "correcta": "Mol·luscs",
+     "explicacio": "Els mol·luscs, amb unes 85.000 espècies, superen la resta de grups no artròpodes."
+    },
+    {
+     "n": 90,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes espècies més de mol·luscs que de crustacis hi ha, segons la taula?",
+     "respostes": [
+      "15000"
+     ],
+     "explicacio": "85.000 − 70.000 = 15.000."
+    },
+    {
+     "n": 91,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, hi ha més espècies de cnidaris que de porífers i equinoderms junts.",
+     "correcta": false,
+     "explicacio": "Porífers i equinoderms sumen 9.000 + 7.000 = 16.000, més que els 11.000 cnidaris."
+    },
+    {
+     "n": 92,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Ordenant la taula de més a menys espècies, quin grup queda en últim lloc?",
+     "respostes": [
+      "equinoderms",
+      "equinoderm",
+      "els equinoderms"
+     ],
+     "explicacio": "Amb unes 7.000 espècies, els equinoderms són el grup amb menys espècies de la taula."
+    },
+    {
+     "n": 93,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Els invertebrats de la taula sumen 1.368.000 espècies i els vertebrats en són unes 70.000. Quin percentatge aproximat dels animals són invertebrats?",
+     "opcions": [
+      "Un 95 %",
+      "Un 50 %",
+      "Un 75 %",
+      "Un 5 %"
+     ],
+     "correcta": "Un 95 %",
+     "explicacio": "1.368.000 : 1.438.000 ≈ 0,95, és a dir, un 95 %."
+    },
+    {
+     "n": 94,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Espècies descrites (aprox.)"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "1.000.000"
+       ],
+       [
+        "Aràcnids",
+        "100.000"
+       ],
+       [
+        "Mol·luscs",
+        "85.000"
+       ],
+       [
+        "Crustacis",
+        "70.000"
+       ],
+       [
+        "Platihelmints",
+        "25.000"
+       ],
+       [
+        "Nematodes",
+        "25.000"
+       ],
+       [
+        "Anèl·lids",
+        "20.000"
+       ],
+       [
+        "Miriàpodes",
+        "16.000"
+       ],
+       [
+        "Cnidaris",
+        "11.000"
+       ],
+       [
+        "Porífers",
+        "9.000"
+       ],
+       [
+        "Equinoderms",
+        "7.000"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Les xifres de la taula indiquen que ja es coneixen totes les espècies d'insectes.",
+     "correcta": false,
+     "explicacio": "Són espècies descrites; els científics calculen que en queden moltes per descobrir."
+    },
+    {
+     "n": 95,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Parells de potes",
+       "Antenes",
+       "Parts del cos"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "3",
+        "1 parell",
+        "Cap, tòrax i abdomen"
+       ],
+       [
+        "Aràcnids",
+        "4",
+        "No en tenen",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Crustacis",
+        "Molts (5 a la gamba i al cranc)",
+        "2 parells",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Miriàpodes",
+        "Molts (1 o 2 per segment)",
+        "1 parell",
+        "Cap i tronc"
+       ]
+      ]
+     },
+     "tipus": "test",
+     "enunciat": "Un animal té 4 parells de potes, no té antenes i té el cos dividit en dues parts. Segons la taula, és…",
+     "opcions": [
+      "un aràcnid",
+      "un insecte",
+      "un crustaci",
+      "un miriàpode"
+     ],
+     "correcta": "un aràcnid",
+     "explicacio": "Segons la taula, només els aràcnids tenen 4 parells de potes i cap antena."
+    },
+    {
+     "n": 96,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Parells de potes",
+       "Antenes",
+       "Parts del cos"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "3",
+        "1 parell",
+        "Cap, tòrax i abdomen"
+       ],
+       [
+        "Aràcnids",
+        "4",
+        "No en tenen",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Crustacis",
+        "Molts (5 a la gamba i al cranc)",
+        "2 parells",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Miriàpodes",
+        "Molts (1 o 2 per segment)",
+        "1 parell",
+        "Cap i tronc"
+       ]
+      ]
+     },
+     "tipus": "oberta",
+     "enunciat": "Quantes potes té en total un insecte? Fes servir la taula.",
+     "respostes": [
+      "6",
+      "sis"
+     ],
+     "explicacio": "3 parells de potes × 2 = 6 potes."
+    },
+    {
+     "n": 97,
+     "taula": {
+      "cap": [
+       "Grup",
+       "Parells de potes",
+       "Antenes",
+       "Parts del cos"
+      ],
+      "files": [
+       [
+        "Insectes",
+        "3",
+        "1 parell",
+        "Cap, tòrax i abdomen"
+       ],
+       [
+        "Aràcnids",
+        "4",
+        "No en tenen",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Crustacis",
+        "Molts (5 a la gamba i al cranc)",
+        "2 parells",
+        "Cefalotòrax i abdomen"
+       ],
+       [
+        "Miriàpodes",
+        "Molts (1 o 2 per segment)",
+        "1 parell",
+        "Cap i tronc"
+       ]
+      ]
+     },
+     "tipus": "vf",
+     "enunciat": "Segons la taula, els crustacis i els aràcnids tenen el cos dividit de la mateixa manera.",
+     "correcta": true,
+     "explicacio": "Tots dos grups tenen el cos dividit en cefalotòrax i abdomen."
+    }
+   ]
+  },
+  {
+   "nom": "Mites amb antenes",
+   "nivell": 2,
+   "competencia": "Salut",
+   "preguntes": [
+    {
+     "n": 98,
+     "tipus": "vf",
+     "enunciat": "Les abelles pol·linitzen totes les plantes amb flor.",
+     "correcta": false,
+     "explicacio": "Moltes plantes es pol·linitzen pel vent o per altres animals: mosques, papallones, ocells o ratpenats."
+    },
+    {
+     "n": 99,
+     "tipus": "passos",
+     "text": "Missatge que corre per un xat: «URGENT!!! Si desapareixen les abelles, en quatre anys s'acabarà la humanitat, perquè les abelles pol·linitzen TOTES les plantes. Ho va dir Einstein. Comparteix-ho!» La professora de biologia respon: «Les abelles, tant les de rusc com les silvestres, són pol·linitzadores molt importants, i moltes poblacions de pol·linitzadors disminueixen per culpa dels pesticides, la pèrdua d'hàbitats i el canvi climàtic. Però el blat, l'arròs i el blat de moro no necessiten insectes: es pol·linitzen pel vent o amb el seu propi pol·len, i moltes flors les visiten mosques, papallones, escarabats, ocells o ratpenats. A més, no hi ha cap prova que Einstein digués aquesta frase.»",
+     "items": [
+      {
+       "enunciat": "Quin indici fa sospitar que el missatge és poc fiable?",
+       "opcions": [
+        "Fa servir majúscules, urgència i una cita sense font",
+        "Parla d'abelles",
+        "És un missatge curt"
+       ],
+       "correcta": "Fa servir majúscules, urgència i una cita sense font",
+       "explicacio": "Els missatges falsos sovint volen alarmar i citen famosos sense cap prova.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quins cultius no necessiten abelles per pol·linitzar-se, segons la professora?",
+       "opcions": [
+        "El blat, l'arròs i el blat de moro",
+        "Totes les fruites",
+        "Cap cultiu"
+       ],
+       "correcta": "El blat, l'arròs i el blat de moro",
+       "explicacio": "Aquests cereals no depenen dels insectes: es pol·linitzen pel vent o amb el seu propi pol·len.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quina idea relacionada amb el missatge és certa?",
+       "opcions": [
+        "Les abelles són pol·linitzadores molt importants",
+        "Sense abelles s'acabaria la humanitat en quatre anys",
+        "Einstein va estudiar les abelles"
+       ],
+       "correcta": "Les abelles són pol·linitzadores molt importants",
+       "explicacio": "Les abelles pol·linitzen molts cultius i plantes silvestres, però no totes les plantes.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quines causes del declivi dels pol·linitzadors esmenta la professora?",
+       "opcions": [
+        "Pesticides, pèrdua d'hàbitats i canvi climàtic",
+        "Els ratpenats i els ocells",
+        "El vent i la pluja"
+       ],
+       "correcta": "Pesticides, pèrdua d'hàbitats i canvi climàtic",
+       "explicacio": "La resposta de la professora enumera aquestes tres causes.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què diu la professora sobre la frase atribuïda a Einstein?",
+       "opcions": [
+        "Que no hi ha cap prova que la digués",
+        "Que la va escriure en un llibre de biologia",
+        "Que la va dir en una conferència sobre abelles"
+       ],
+       "correcta": "Que no hi ha cap prova que la digués",
+       "explicacio": "Atribuir frases a famosos sense font és un truc habitual dels missatges falsos.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": true
+    },
+    {
+     "n": 100,
+     "tipus": "vf",
+     "enunciat": "Les aranyes són insectes.",
+     "correcta": false,
+     "explicacio": "Són aràcnids: tenen 4 parells de potes, no tenen antenes i el cos té dues parts."
+    },
+    {
+     "n": 101,
+     "tipus": "vf",
+     "enunciat": "Tots els insectes són plagues perjudicials.",
+     "correcta": false,
+     "explicacio": "La majoria no són plagues; molts pol·linitzen, descomponen restes i alimenten altres animals."
+    },
+    {
+     "n": 102,
+     "tipus": "test",
+     "enunciat": "Una medusa t'ha picat a la platja. Què és el més recomanable?",
+     "opcions": [
+      "Rentar la zona amb aigua de mar, sense fregar, i avisar el socorrista",
+      "Rentar-la amb aigua dolça i fregar fort",
+      "Fregar-la amb sorra",
+      "Rascar-se fins que deixi de picar"
+     ],
+     "correcta": "Rentar la zona amb aigua de mar, sense fregar, i avisar el socorrista",
+     "explicacio": "L'aigua dolça i el fregament poden fer disparar més cnidòcits enganxats a la pell."
+    },
+    {
+     "n": 103,
+     "tipus": "vf",
+     "enunciat": "Una medusa morta a la sorra encara pot picar.",
+     "correcta": true,
+     "explicacio": "Els cnidòcits es poden disparar una estona encara que la medusa sigui morta."
+    },
+    {
+     "n": 104,
+     "tipus": "vf",
+     "enunciat": "Un anunci diu: «Polsera d'ultrasons que espanta tots els mosquits, provada científicament», però no cita cap estudi. Cal desconfiar-ne.",
+     "correcta": true,
+     "explicacio": "Una afirmació científica s'ha de poder comprovar amb estudis publicats i experiments repetibles."
+    },
+    {
+     "n": 105,
+     "tipus": "test",
+     "enunciat": "Quina és la font més fiable per saber si una aranya del nostre entorn és perillosa?",
+     "opcions": [
+      "Una guia d'un museu de ciències naturals",
+      "Un vídeo viral sense autor",
+      "El comentari d'un veí",
+      "Un missatge reenviat moltes vegades"
+     ],
+     "correcta": "Una guia d'un museu de ciències naturals",
+     "explicacio": "Les fonts fiables tenen autors experts i es basen en proves contrastades."
+    },
+    {
+     "n": 106,
+     "tipus": "test",
+     "enunciat": "Què podem fer per ajudar els pol·linitzadors?",
+     "opcions": [
+      "Plantar flors autòctones i reduir els pesticides",
+      "Arrencar les flors silvestres",
+      "Ruixar insecticida al jardí cada setmana",
+      "Cobrir els horts amb ciment"
+     ],
+     "correcta": "Plantar flors autòctones i reduir els pesticides",
+     "explicacio": "Les flors autòctones els donen aliment, i els pesticides els maten o els debiliten."
+    }
+   ]
+  },
+  {
+   "nom": "Casos per resoldre",
+   "nivell": 3,
+   "competencia": "Problemes",
+   "preguntes": [
+    {
+     "n": 107,
+     "tipus": "passos",
+     "text": "A la platja, en Pau troba un cargol de mar: té el cos tou dins d'una closca en espiral d'una sola peça i es desplaça sobre un peu musculós.",
+     "items": [
+      {
+       "enunciat": "A quin grup pertany?",
+       "opcions": [
+        "Mol·luscs",
+        "Crustacis",
+        "Equinoderms",
+        "Cnidaris"
+       ],
+       "correcta": "Mol·luscs",
+       "explicacio": "El cos tou, la closca i el peu musculós són propis dels mol·luscs.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "I a quina classe?",
+       "opcions": [
+        "Gasteròpodes",
+        "Bivalves",
+        "Cefalòpodes"
+       ],
+       "correcta": "Gasteròpodes",
+       "explicacio": "Té una sola closca en espiral i es desplaça sobre el peu ventral: és un gasteròpode.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 108,
+     "tipus": "passos",
+     "text": "La Sara troba un animaló enganxat a la pell del seu gos. Té 4 parells de potes, no té antenes i s'alimenta de sang.",
+     "items": [
+      {
+       "enunciat": "Quin animal és més probable?",
+       "opcions": [
+        "Una paparra",
+        "Una puça",
+        "Un mosquit",
+        "Un poll"
+       ],
+       "correcta": "Una paparra",
+       "explicacio": "Té 8 potes i no té antenes: és un aràcnid, com la paparra.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Què ha de fer la Sara?",
+       "opcions": [
+        "Treure-la sencera amb unes pinces o anar al veterinari",
+        "Esclafar-la amb els dits sobre la pell",
+        "Deixar-la, perquè marxarà sola sense perill",
+        "Posar-hi oli o cremar-la perquè se'n vagi"
+       ],
+       "correcta": "Treure-la sencera amb unes pinces o anar al veterinari",
+       "explicacio": "Cal treure-la sencera, sense esclafar-la, per reduir el risc d'infecció.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 109,
+     "tipus": "oberta",
+     "enunciat": "Una escolopendra té 21 parells de potes. Quantes potes té en total?",
+     "respostes": [
+      "42"
+     ],
+     "explicacio": "21 parells × 2 potes = 42 potes."
+    },
+    {
+     "n": 110,
+     "tipus": "oberta",
+     "enunciat": "Un milpeus té 2 parells de potes a cada segment. Si té 30 segments amb potes, quantes potes té?",
+     "respostes": [
+      "120"
+     ],
+     "explicacio": "30 segments × 2 parells × 2 potes = 120 potes."
+    },
+    {
+     "n": 111,
+     "tipus": "oberta",
+     "enunciat": "En un pot hi ha 4 aranyes i 5 escarabats. Quantes potes hi ha en total?",
+     "respostes": [
+      "62"
+     ],
+     "explicacio": "4 × 8 = 32 i 5 × 6 = 30; 32 + 30 = 62 potes."
+    },
+    {
+     "n": 112,
+     "tipus": "test",
+     "enunciat": "En una bassa hi ha un animal amb 3 parells de potes i el cos en cap, tòrax i abdomen. No té ales, viu dins l'aigua i, a la primavera, en surt una libèl·lula. Què és?",
+     "opcions": [
+      "Una nimfa de libèl·lula",
+      "Una aranya d'aigua",
+      "Un crustaci",
+      "Una pupa de papallona"
+     ],
+     "correcta": "Una nimfa de libèl·lula",
+     "explicacio": "Les libèl·lules fan metamorfosi incompleta: la nimfa aquàtica es converteix en adult alat."
+    },
+    {
+     "n": 113,
+     "tipus": "passos",
+     "text": "Una cooperativa del delta de l'Ebre cria musclos. D'una mostra de 200 musclos, 30 tenen la closca trencada.",
+     "items": [
+      {
+       "enunciat": "Quants musclos estan sencers?",
+       "respostes": [
+        "170"
+       ],
+       "explicacio": "200 − 30 = 170 musclos.",
+       "tipus": "oberta"
+      },
+      {
+       "enunciat": "Quin percentatge té la closca trencada?",
+       "respostes": [
+        "15"
+       ],
+       "explicacio": "30 : 200 = 0,15 = 15 %.",
+       "tipus": "oberta"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 114,
+     "tipus": "test",
+     "enunciat": "Un pescador troba un animal marí rodó, cobert d'espines, amb cinc franges de peus petits. A quin grup pertany?",
+     "opcions": [
+      "Equinoderms",
+      "Cnidaris",
+      "Porífers",
+      "Mol·luscs"
+     ],
+     "correcta": "Equinoderms",
+     "explicacio": "Espines, simetria de cinc parts i peus ambulacrals són propis dels equinoderms, com l'eriçó."
+    },
+    {
+     "n": 115,
+     "tipus": "test",
+     "enunciat": "En Marc veu molts pugons a les roses, però a les roses on hi ha marietes n'hi ha pocs. Quina explicació és més raonable?",
+     "opcions": [
+      "Les marietes es mengen els pugons",
+      "Els pugons es mengen les marietes",
+      "Les marietes fan créixer més roses",
+      "Els pugons fugen de les flors vermelles"
+     ],
+     "correcta": "Les marietes es mengen els pugons",
+     "explicacio": "Les marietes són depredadores de pugons i s'utilitzen per controlar plagues."
+    }
+   ]
+  },
+  {
+   "nom": "Repte invertebrat",
+   "nivell": 3,
+   "competencia": "Repte",
+   "preguntes": [
+    {
+     "n": 116,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "El pop és un crustaci de cos tou amb vuit braços plens de ventoses.",
+     "mal": "crustaci",
+     "bona": "mol·lusc",
+     "explicacio": "El pop no té exosquelet ni potes articulades: és un mol·lusc cefalòpode."
+    },
+    {
+     "n": 117,
+     "tipus": "error",
+     "enunciat": "Toca la paraula incorrecta.",
+     "frase": "Les aranyes tenen tres parells de potes i no tenen antenes.",
+     "mal": "tres",
+     "bona": "quatre",
+     "explicacio": "Els aràcnids tenen 4 parells de potes; 3 parells són propis dels insectes."
+    },
+    {
+     "n": 118,
+     "tipus": "vf",
+     "enunciat": "Un animal amb exosquelet de quitina, potes articulades i dos parells d'antenes pot ser un insecte.",
+     "correcta": false,
+     "explicacio": "Dos parells d'antenes són propis dels crustacis; els insectes en tenen un parell."
+    },
+    {
+     "n": 119,
+     "tipus": "test",
+     "enunciat": "Quina parella animal-característica és INCORRECTA?",
+     "opcions": [
+      "Esponja: cèl·lules urticants",
+      "Medusa: cèl·lules urticants",
+      "Estrella de mar: peus ambulacrals",
+      "Cargol: peu musculós"
+     ],
+     "correcta": "Esponja: cèl·lules urticants",
+     "explicacio": "Les cèl·lules urticants són dels cnidaris; les esponges tenen porus i filtren l'aigua."
+    },
+    {
+     "n": 120,
+     "tipus": "oberta",
+     "enunciat": "Com s'anomenen els peus petits que fan servir els equinoderms per moure's i enganxar-se?",
+     "respostes": [
+      "ambulacrals",
+      "peus ambulacrals",
+      "peu ambulacral",
+      "ambulacral"
+     ],
+     "explicacio": "Els peus ambulacrals funcionen amb aigua i acaben en petites ventoses."
+    },
+    {
+     "n": 121,
+     "tipus": "classificar",
+     "enunciat": "Té exosquelet de quitina o no en té?",
+     "grups": [
+      {
+       "nom": "Té exosquelet de quitina",
+       "items": [
+        "Escorpí",
+        "Escolopendra",
+        "Porquet de Sant Antoni"
+       ]
+      },
+      {
+       "nom": "No té exosquelet de quitina",
+       "items": [
+        "Musclo",
+        "Eriçó de mar",
+        "Sípia",
+        "Cuc de terra"
+       ]
+      }
+     ],
+     "explicacio": "Només els artròpodes tenen exosquelet de quitina; l'eriçó té un esquelet intern de plaques."
+    },
+    {
+     "n": 122,
+     "tipus": "test",
+     "enunciat": "Un animal marí té el cos tou, braços al cap i una closca interna fina en forma de ploma. Què és?",
+     "opcions": [
+      "Un calamar",
+      "Un llimac",
+      "Una sípia",
+      "Un pop"
+     ],
+     "correcta": "Un calamar",
+     "explicacio": "El calamar té una closca interna fina com una ploma; la de la sípia és ampla i calcària."
+    },
+    {
+     "n": 123,
+     "taula": {
+      "cap": [
+       "Animal",
+       "Simetria",
+       "Esquelet",
+       "Hàbitat"
+      ],
+      "files": [
+       [
+        "A",
+        "Radial",
+        "Plaques calcàries amb espines",
+        "Marí"
+       ],
+       [
+        "B",
+        "Bilateral",
+        "Exosquelet de quitina",
+        "Terrestre"
+       ],
+       [
+        "C",
+        "Sense simetria",
+        "Sense esquelet; cos ple de porus",
+        "Marí"
+       ]
+      ]
+     },
+     "tipus": "passos",
+     "text": "Tres invertebrats tenen les característiques de la taula.",
+     "items": [
+      {
+       "enunciat": "Quin és un equinoderm?",
+       "opcions": [
+        "A",
+        "B",
+        "C"
+       ],
+       "correcta": "A",
+       "explicacio": "Simetria radial, plaques calcàries amb espines i hàbitat marí: equinoderm.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "Quin és un porífer?",
+       "opcions": [
+        "C",
+        "A",
+        "B"
+       ],
+       "correcta": "C",
+       "explicacio": "No té simetria i té el cos ple de porus: és una esponja.",
+       "tipus": "test"
+      },
+      {
+       "enunciat": "L'animal B té 3 parells de potes i ales. Què és?",
+       "opcions": [
+        "Un insecte",
+        "Un aràcnid",
+        "Un miriàpode",
+        "Un crustaci"
+       ],
+       "correcta": "Un insecte",
+       "explicacio": "Exosquelet de quitina, 3 parells de potes i ales: insecte.",
+       "tipus": "test"
+      }
+     ],
+     "lectura": false
+    },
+    {
+     "n": 124,
+     "tipus": "test",
+     "enunciat": "Quina d'aquestes afirmacions sobre els insectes és certa?",
+     "opcions": [
+      "Alguns adults no tenen ales, com les formigues obreres",
+      "Tots tenen dos parells d'ales",
+      "Tots fan metamorfosi completa",
+      "Tots respiren per brànquies"
+     ],
+     "correcta": "Alguns adults no tenen ales, com les formigues obreres",
+     "explicacio": "Les ales són habituals però no universals; el que tenen tots els adults és 6 potes."
+    },
+    {
+     "n": 125,
+     "tipus": "completa",
+     "enunciat": "L'abella és un ___ (insecte amb quatre ales transparents i cintura estreta), fa metamorfosi ___ (amb pupa) i és una gran ___ de flors.",
+     "respostes": [
+      "himenòpter",
+      "completa",
+      "pol·linitzadora"
+     ],
+     "distractors": [
+      "dípter",
+      "incompleta",
+      "depredadora"
+     ],
+     "explicacio": "Les abelles són himenòpters amb metamorfosi completa i pol·linitzen moltes plantes."
+    }
+   ]
+  }
+ ]
+}
