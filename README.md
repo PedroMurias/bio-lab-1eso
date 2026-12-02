@@ -16,7 +16,12 @@ Fets amb three.js, sense servidor: cada laboratori és un únic fitxer HTML. Mot
 | `invertebrats.html` | 7 · Els animals invertebrats |
 | `vertebrats.html` | 8 · Els animals vertebrats |
 
-`index.html`: laboratori central amb una porta per tema.
+`index.html`: laboratori central 3D (ala «El planeta» i ala «La vida», arbre de la vida al centre) amb una porta per tema.
+
+## Estat del prototip
+- Laboratori central 3D: fet (entrada amb compte d'Explora simulada, carnet de segells).
+- T4 · Sala 2 «La cèl·lula per dins»: feta (cèl·lula vegetal, animal i bacteri; compara; repte que dona el segell Lab 3D).
+- three.js inclòs a `lib/three` (no depèn de cap CDN).
 
 ## Estructura de cada lab
 1. Esquemes i mapes conceptuals de repàs

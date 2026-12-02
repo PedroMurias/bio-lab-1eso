@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio·Lab 1r ESO · Laboratori central</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b14;--pa:rgba(9,20,34,.92);--bd:rgba(120,200,220,.22);--tx:#e3f2f5;--mu:#8fb0bd;--bl:#4aa8ff;--gr:#3ddc97;--te:#2fd3c0;--rd:#ff5a5a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pn{background:var(--pa);border:1px solid var(--bd);border-radius:14px;backdrop-filter:blur(6px)}
+#hdr{position:fixed;top:14px;left:14px;z-index:5;padding:10px 16px}
+#hdr b{font-size:18px;letter-spacing:.04em}#hdr b span{color:var(--te)}
+#hdr small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+#hb{position:fixed;top:14px;right:14px;z-index:5;display:flex;gap:8px}
+button{font-family:inherit}
+.btn{border:1px solid var(--bd);background:var(--pa);color:var(--tx);border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--te);color:var(--te)}
+#tip{position:fixed;z-index:6;pointer-events:none;padding:8px 12px;font-size:14px;display:none;white-space:nowrap}
+#tip b{color:var(--te)}#tip .lk{color:var(--rd)}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+#bar button{border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+#bar button.pl{border-color:rgba(74,168,255,.45)}#bar button.vi{border-color:rgba(61,220,151,.45)}
+#bar button.off{opacity:.45}
+#bar button:hover{background:rgba(47,211,192,.12)}
+#help{position:fixed;left:14px;bottom:80px;z-index:5;font-size:12px;color:var(--mu);padding:8px 12px}
+#ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(5,20,30,.35),rgba(3,8,14,.92)),url(assets/img/vestibul.jpg) center/cover}
+#ov .box{width:min(400px,92vw);padding:26px 28px;text-align:center}
+#ov h1{margin:0 0 4px;font-size:28px;letter-spacing:.03em}#ov h1 span{color:var(--te)}
+#ov p{color:var(--mu);margin:4px 0 16px;font-size:14px}
+#ov input{width:100%;margin:5px 0;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:rgba(4,12,22,.8);color:var(--tx);font-size:15px;font-family:inherit}
+#ov .go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:var(--te);color:#032a26;font-size:16px;font-weight:700;cursor:pointer}
+#ov .gu{margin-top:12px;background:none;border:0;color:var(--te);font-size:13px;cursor:pointer;text-decoration:underline}
+#ov .err{color:var(--rd);font-size:13px;min-height:18px;margin-top:4px}
+#ov .nt{font-size:11px;color:var(--mu);margin-top:10px}
+#cm{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;background:rgba(3,8,14,.8)}
+#cm.on{display:flex}
+#cm .box{width:min(560px,94vw);padding:22px 24px}
+#cm h2{margin:0 0 4px;font-size:20px}#cm .sub{color:var(--mu);font-size:13px;margin-bottom:14px}
+#cm .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
+#cm .sg{display:flex;gap:6px}#cm .sg i{width:22px;height:22px;border-radius:6px;border:1px solid var(--bd);display:inline-block}
+#cm .sg i.on{background:var(--gr);border-color:var(--gr)}
+#cm .lg{font-size:12px;color:var(--mu);margin-top:10px}
+#toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:30;padding:10px 18px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .6s}
+#fade.on{opacity:1}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hdr" class="pn"><b>Bio·Lab <span>1r ESO</span></b><small id="who">Laboratori central</small></div>
+<div id="hb"><button class="btn" id="bCarnet">Carnet de científic</button><button class="btn" id="bSortir">Sortir</button></div>
+<div id="tip" class="pn"></div>
+<div id="help" class="pn">Arrossega per mirar · WASD o fletxes per caminar · Clica una porta per entrar</div>
+<div id="bar" class="pn"></div>
+<div id="toast" class="pn"></div>
+<div id="fade"></div>
+
+<div id="ov">
+  <div class="box pn">
+    <h1>Bio·Lab <span>1r ESO</span></h1>
+    <p>Biologia i Geologia · Entra amb el teu compte d'Explora</p>
+    <input id="iNom" placeholder="Nom" autocomplete="given-name">
+    <input id="iCog" placeholder="Cognom" autocomplete="family-name">
+    <input id="iPw" type="password" placeholder="Contrasenya">
+    <div class="err" id="err"></div>
+    <button class="go" id="bEntrar">Entrar</button>
+    <button class="gu" id="bConv">Jugar com a convidat</button>
+    <div class="nt">Prototip: el compte d'Explora encara no està connectat; el progrés es guarda en aquest navegador.</div>
+  </div>
+</div>
+
+<div id="cm"><div class="box pn">
+  <h2 id="cmT">Carnet de científic</h2><div class="sub" id="cmS"></div>
+  <div id="cmL"></div>
+  <div class="lg">Cada tema té 3 segells: Esquemes · Jocs · Lab 3D</div>
+  <div style="text-align:right;margin-top:12px"><button class="btn" id="cmX">Tancar</button></div>
+</div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { UNITATS, PASSOS, usuari, setUsuari, teSegell, totalSegells } from './lib/bio.js';
+
+const $ = id => document.getElementById(id);
+const COL = { planeta: 0x4aa8ff, vida: 0x3ddc97 };
+
+// ---------- entrada ----------
+function entra(u) {
+  setUsuari(u); $('ov').style.display = 'none';
+  $('who').textContent = `${u.nom} · ${totalSegells()} de 24 segells`;
+}
+const u0 = usuari();
+if (u0) { $('iNom').value = u0.nom || ''; $('iCog').value = u0.cognom || ''; }
+$('bEntrar').onclick = () => {
+  const nom = $('iNom').value.trim(), cognom = $('iCog').value.trim(), pw = $('iPw').value;
+  if (!nom || !cognom || !pw) { $('err').textContent = 'Omple el nom, el cognom i la contrasenya.'; return; }
+  entra({ nom, cognom });
+};
+['iNom', 'iCog', 'iPw'].forEach(i => $(i).addEventListener('input', () => $('err').textContent = ''));
+$('iPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('bEntrar').click(); });
+$('bConv').onclick = () => entra({ nom: 'Convidat', convidat: true });
+$('bSortir').onclick = () => { $('ov').style.display = 'flex'; };
+
+// ---------- carnet ----------
+function carnet() {
+  const u = usuari() || { nom: 'Convidat' };
+  $('cmT').textContent = `Carnet de científic · ${u.nom}`;
+  $('cmS').textContent = `${totalSegells()} de 24 segells`;
+  $('cmL').innerHTML = UNITATS.map(t => `<div class="row"><span>T${t.n} · ${t.nom}${t.fet ? '' : ' <span style="color:var(--mu)">(pròximament)</span>'}</span><span class="sg">${PASSOS.map(p => `<i title="${p.nom}" class="${teSegell(t.id, p.id) ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
+  $('cm').classList.add('on');
+}
+$('bCarnet').onclick = carnet; $('cmX').onclick = () => $('cm').classList.remove('on');
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }
+
+// ---------- escena ----------
+const cv = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x060d16);
+scene.fog = new THREE.Fog(0x060d16, 18, 40);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(-2.2, 1.65, 8.6);
+
+scene.add(new THREE.HemisphereLight(0x9fd6ff, 0x0a1a14, 0.55));
+const R = 13, H = 6.2;
+
+// terra i sostre
+const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ color: 0x1a2630, roughness: 0.35, metalness: 0.4 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const rug = new THREE.Mesh(new THREE.RingGeometry(3.2, 3.3, 96), new THREE.MeshBasicMaterial({ color: 0x2fd3c0, transparent: true, opacity: 0.5 }));
+rug.rotation.x = -Math.PI / 2; rug.position.y = 0.01; scene.add(rug);
+const ceil = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ color: 0x0d1720, roughness: 0.9 }));
+ceil.rotation.x = Math.PI / 2; ceil.position.y = H; scene.add(ceil);
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 128, 1, true), new THREE.MeshStandardMaterial({ color: 0x1b2833, roughness: 0.7, metalness: 0.2, side: THREE.BackSide }));
+wall.position.y = H / 2; scene.add(wall);
+
+// angles: θ=0 davant (−z)
+const pos = (th, r, y) => new THREE.Vector3(r * Math.sin(th), y, -r * Math.cos(th));
+const D = Math.PI / 180;
+const ANG = { t1: -112, t2: -86, t3: -60, t4: -18, t5: 10, t6: 38, t7: 66, t8: 94 };
+const WING = { planeta: [-128, -44], vida: [-34, 110] };
+
+function arc(a0, a1, r, y, color, tube = 0.04) {
+  const pts = []; for (let a = a0; a <= a1; a += 2) pts.push(pos(a * D, r, y));
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, tube, 8, false), new THREE.MeshBasicMaterial({ color }));
+  scene.add(m); return m;
+}
+for (const w of ['planeta', 'vida']) {
+  const [a0, a1] = WING[w], c = new THREE.Color(COL[w]).multiplyScalar(2.2);
+  arc(a0, a1, R - 0.12, 5.35, c, 0.05); arc(a0, a1, R - 0.12, 0.06, c, 0.03);
+  for (let a = a0 + 8; a < a1; a += 22) {           // llums de sostre
+    const s = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.05, 0.25), new THREE.MeshBasicMaterial({ color: c }));
+    s.position.copy(pos(a * D, R - 3.5, H - 0.03)); s.lookAt(0, H - 0.03, 0); scene.add(s);
+  }
+  const pl = new THREE.PointLight(COL[w], 18, 18, 1.6); pl.position.copy(pos(((a0 + a1) / 2) * D, R - 4, 4)); scene.add(pl);
+}
+// separador entre ales
+const sep = new THREE.Mesh(new THREE.BoxGeometry(0.25, H, 0.6), new THREE.MeshStandardMaterial({ color: 0x24323e, metalness: .5, roughness: .4 }));
+sep.position.copy(pos(-39 * D, R - 0.3, H / 2)); sep.lookAt(0, H / 2, 0); scene.add(sep);
+
+// ---------- textures de text ----------
+function texText(lines, w, h, opt = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = opt.bg || 'rgba(0,0,0,0)'; g.fillRect(0, 0, w, h);
+  if (opt.border) { g.strokeStyle = opt.border; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { g.font = l.f; g.fillStyle = l.c; g.fillText(l.t, w / 2, l.y ?? h / 2); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function banner(text, w, color, th) {
+  const t = texText([{ t: text, f: '700 120px Space Grotesk, sans-serif', c: '#e9fbff' }], 1400, 220, { bg: color });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.2), new THREE.MeshBasicMaterial({ map: t }));
+  m.position.copy(pos(th * D, R - 0.2, 4.6)); m.lookAt(0, 4.6, 0); scene.add(m);
+}
+banner('EL PLANETA', 7, '#123a66', -86);
+banner('LA VIDA', 7, '#0f5038', 38);
+
+// ---------- vistes de cada sala (darrere el vidre) ----------
+function previewTex(id) {
+  const c = document.createElement('canvas'); c.width = 384; c.height = 640; const g = c.getContext('2d');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const bg = (c1, c2) => { const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, 384, 640); };
+  const circ = (x, y, r, f, s) => { g.beginPath(); g.arc(x, y, r, 0, 7); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = 3; g.stroke(); } };
+  if (id === 't1') { bg('#020414', '#0a1236'); for (let i = 0; i < 220; i++) circ(rnd(0, 384), rnd(0, 640), rnd(.5, 2), '#fff'); circ(190, 250, 70, '#d9a066'); g.strokeStyle = '#e8d1a0'; g.lineWidth = 6; g.beginPath(); g.ellipse(190, 250, 120, 26, -.3, 0, 7); g.stroke(); circ(100, 470, 34, '#3a7bd5'); circ(300, 420, 18, '#c1440e'); }
+  if (id === 't2') { bg('#2a1f18', '#120c08'); for (let i = 0; i < 14; i++) { g.fillStyle = ['#8e6cf0', '#c9b6ff', '#77d4e8', '#e8c26a'][i % 4]; const x = rnd(30, 350), y = rnd(330, 620), s = rnd(20, 55); g.beginPath(); g.moveTo(x, y - s * 1.8); g.lineTo(x + s * .5, y); g.lineTo(x - s * .5, y); g.fill(); } g.fillStyle = '#3b2c22'; g.fillRect(0, 0, 384, 120); }
+  if (id === 't3') { bg('#6fb3ef', '#cfe8fb'); for (let i = 0; i < 7; i++) { const x = rnd(20, 360), y = rnd(60, 360); for (let k = 0; k < 4; k++) circ(x + k * 26, y + (k % 2) * 10, 30, 'rgba(255,255,255,.95)'); } g.fillStyle = '#2b6ea8'; g.fillRect(0, 520, 384, 120); }
+  if (id === 't5') { bg('#0c2a24', '#04130f'); for (let i = 0; i < 26; i++) { g.save(); g.translate(rnd(20, 364), rnd(20, 620)); g.rotate(rnd(0, 3)); g.fillStyle = ['#6de0b0', '#e0c36d', '#7fb4ff'][i % 3]; g.beginPath(); g.ellipse(0, 0, rnd(14, 30), rnd(7, 12), 0, 0, 7); g.fill(); g.restore(); } }
+  if (id === 't6') { bg('#16351c', '#0b1d0f'); for (let i = 0; i < 18; i++) { g.save(); g.translate(rnd(20, 364), rnd(40, 620)); g.rotate(rnd(-1, 1)); g.fillStyle = ['#4caf50', '#7ed957', '#2e7d32'][i % 3]; g.beginPath(); g.ellipse(0, 0, 18, 44, 0, 0, 7); g.fill(); g.strokeStyle = '#c5f0b0'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -40); g.lineTo(0, 40); g.stroke(); g.restore(); } }
+  if (id === 't7') { bg('#063a5e', '#021626'); for (let i = 0; i < 12; i++) { g.strokeStyle = ['#ff7a59', '#ffb347', '#ff5fa2'][i % 3]; g.lineWidth = 7; const x = rnd(30, 354); g.beginPath(); g.moveTo(x, 640); g.quadraticCurveTo(x + rnd(-40, 40), 520, x + rnd(-30, 30), rnd(380, 470)); g.stroke(); } circ(190, 230, 46, '#ffd23f'); for (let a = 0; a < 5; a++) { g.save(); g.translate(190, 230); g.rotate(a * 1.256); g.fillStyle = '#ffd23f'; g.beginPath(); g.ellipse(0, -60, 16, 40, 0, 0, 7); g.fill(); g.restore(); } }
+  if (id === 't8') { bg('#2b2620', '#120f0c'); g.strokeStyle = '#efe6d2'; g.lineWidth = 8; g.beginPath(); g.moveTo(60, 330); g.quadraticCurveTo(190, 250, 330, 330); g.stroke(); for (let i = 0; i < 9; i++) { const x = 90 + i * 28; g.beginPath(); g.moveTo(x, 300 - Math.sin(i / 2.6) * 30); g.lineTo(x - 10, 380); g.stroke(); } circ(335, 320, 26, null, '#efe6d2'); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const loader = new THREE.TextureLoader();
+
+// ---------- portes ----------
+const doors = []; const doorHits = [];
+function makeDoor(t) {
+  const th = ANG[t.id] * D, g = new THREE.Group();
+  g.position.copy(pos(th, R - 0.8, 0)); g.lookAt(0, 0, 0); scene.add(g);
+  const facM = new THREE.MeshStandardMaterial({ color: 0x22303b, roughness: .55, metalness: .35 });
+  const fac = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.8), facM); m.position.set(x, y, -0.4); g.add(m); };
+  const col = COL[t.ala];
+  const fm = new THREE.MeshStandardMaterial({ color: 0x9fb2c0, metalness: .9, roughness: .25 });
+  const W = 2.0, Hd = 3.3;
+  const frame = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.25), fm); m.position.set(x, y, 0.1); g.add(m); };
+  frame(0.14, Hd, -W / 2, Hd / 2); frame(0.14, Hd, W / 2, Hd / 2); frame(W + 0.14, 0.16, 0, Hd);
+  fac(0.9, H, -W / 2 - 0.45, H / 2); fac(0.9, H, W / 2 + 0.45, H / 2); fac(W, H - Hd, 0, Hd + (H - Hd) / 2);
+  // sala del darrere
+  const pv = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.1, Hd - 0.1), new THREE.MeshBasicMaterial({ color: t.fet ? 0xffffff : 0x8a96a3 }));
+  pv.position.set(0, Hd / 2, -0.74);
+  if (t.id === 't4') loader.load('assets/img/t4_sala2.jpg', tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.repeat.set(0.36, 1); tx.offset.set(0.3, 0); pv.material.map = tx; pv.material.needsUpdate = true; });
+  else pv.material.map = previewTex(t.id);
+  g.add(pv);
+  const side = (x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, Hd), new THREE.MeshStandardMaterial({ color: 0x0e1820 })); m.position.set(x, Hd / 2, -0.38); m.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(m); };
+  side(-W / 2 + 0.02); side(W / 2 - 0.02);
+  // vidre
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.14, Hd - 0.16), new THREE.MeshPhysicalMaterial({ color: t.fet ? col : 0x8899aa, transparent: true, opacity: t.fet ? 0.12 : 0.3, roughness: 0.05, metalness: 0.1 }));
+  glass.position.set(t.fet ? 0.75 : 0, Hd / 2, 0.06); g.add(glass);
+  // marc lluminós
+  const glowCol = new THREE.Color(t.fet ? col : 0x334455).multiplyScalar(t.fet ? 2.4 : 1);
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 4), new THREE.MeshBasicMaterial({ color: glowCol }));
+  const pts = [[-W / 2 + .08, 0.05], [-W / 2 + .08, Hd - .08], [W / 2 - .08, Hd - .08], [W / 2 - .08, 0.05]].map(p => new THREE.Vector3(p[0], p[1], 0.24));
+  const gl = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0), 40, 0.025, 6), new THREE.MeshBasicMaterial({ color: glowCol }));
+  g.add(gl);
+  // rètol
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.5), new THREE.MeshBasicMaterial({ map: texText([{ t: `T${t.n} · ${t.curt}`, f: '600 64px Space Grotesk, sans-serif', c: '#eafcff' }], 1024, 200, { bg: 'rgba(8,18,28,.95)', border: '#' + new THREE.Color(col).getHexString() }) }));
+  sign.position.set(0, Hd + 0.45, 0.2); g.add(sign);
+  // panell de segells o llum de pany
+  if (t.fet) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 340; const gg = c.getContext('2d');
+    gg.fillStyle = '#08121c'; gg.fillRect(0, 0, 256, 340); gg.strokeStyle = '#2fd3c0'; gg.lineWidth = 4; gg.strokeRect(2, 2, 252, 336);
+    PASSOS.forEach((p, i) => { const on = teSegell(t.id, p.id); gg.fillStyle = on ? '#3ddc97' : '#1a2a36'; gg.fillRect(28, 26 + i * 104, 200, 84); gg.fillStyle = on ? '#032a1c' : '#9fb7c4'; gg.font = '600 30px Space Grotesk, sans-serif'; gg.textAlign = 'center'; gg.fillText(p.nom, 128, 78 + i * 104); });
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const pnl = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.82), new THREE.MeshBasicMaterial({ map: tx }));
+    pnl.position.set(W / 2 + 0.46, 1.55, 0.02); g.add(pnl);
+  } else {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff3b3b).multiplyScalar(3) }));
+    lamp.position.set(W / 2 + 0.4, 1.5, 0.05); g.add(lamp);
+    const pr = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.32), new THREE.MeshBasicMaterial({ transparent: true, map: texText([{ t: 'PRÒXIMAMENT', f: '700 62px Space Grotesk, sans-serif', c: '#ffd0d0' }], 640, 136, { bg: 'rgba(60,8,12,.85)', border: '#ff5a5a' }) }));
+    pr.position.set(0, 1.6, 0.08); g.add(pr);
+  }
+  // zona clicable
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(W + 0.4, Hd + 0.9, 0.6), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.set(0, (Hd + 0.9) / 2, 0.2); hit.userData.t = t; g.add(hit);
+  doors.push({ t, g, gl, glowCol }); doorHits.push(hit);
+}
+UNITATS.forEach(makeDoor);
+
+// ---------- arbre de la vida ----------
+const tree = new THREE.Group(); scene.add(tree);
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.7, 8), new THREE.MeshStandardMaterial({ color: 0x2a3844, metalness: .8, roughness: .3 }));
+ped.position.y = 0.35; scene.add(ped);
+const pedRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.03, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2fd3c0).multiplyScalar(3) }));
+pedRing.rotation.x = Math.PI / 2; pedRing.position.y = 0.7; scene.add(pedRing);
+const tMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x5ff5d9).multiplyScalar(1.6), transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+const tips = [];
+function branch(p0, dir, len, rad, depth) {
+  const p1 = p0.clone().add(dir.clone().multiplyScalar(len));
+  const mid = p0.clone().lerp(p1, 0.5).add(new THREE.Vector3((Math.random() - .5) * .3 * len, 0, (Math.random() - .5) * .3 * len));
+  tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0, mid, p1]), 8, rad, 6), tMat));
+  if (depth === 0) { tips.push(p1); return; }
+  const n = depth === 5 ? 3 : depth > 2 ? 2 : 3;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 1.2, sp = 0.75 + Math.random() * 0.45;
+    const nd = dir.clone().add(new THREE.Vector3(Math.cos(a) * sp, 0.15, Math.sin(a) * sp)).normalize();
+    branch(p1, nd, len * 0.72, rad * 0.62, depth - 1);
+  }
+}
+branch(new THREE.Vector3(0, 0.7, 0), new THREE.Vector3(0, 1, 0), 1.25, 0.16, 5);
+// arrels
+for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.0, 0), new THREE.Vector3(Math.cos(a) * .6, .78, Math.sin(a) * .6), new THREE.Vector3(Math.cos(a) * 1.1, .72, Math.sin(a) * 1.1)]), 8, 0.05, 6), tMat)); }
+const lp = []; tips.forEach(p => { for (let k = 0; k < 8; k++) lp.push(p.x + (Math.random() - .5) * .9, p.y + (Math.random() - .5) * .7, p.z + (Math.random() - .5) * .9); });
+const leaves = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)), new THREE.PointsMaterial({ color: new THREE.Color(0x8dffd8).multiplyScalar(1.1), size: 0.06, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false }));
+tree.add(leaves);
+// fils de llum del terra cap a cada porta
+const threads = [];
+UNITATS.forEach(t => {
+  const th = ANG[t.id] * D, end = pos(th, R - 1.0, 0.02), a = pos(th, 1.5, 0.02);
+  const midp = pos(th + (t.ala === 'vida' ? 6 : -6) * D, (R) / 2, 0.02);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, midp, end]), 40, 0.025, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(COL[t.ala]).multiplyScalar(t.fet ? 2.2 : 0.6), transparent: true, opacity: t.fet ? 1 : .5 }));
+  scene.add(m); threads.push(m);
+});
+
+// ---------- mobiliari ----------
+const benchM = new THREE.MeshStandardMaterial({ color: 0x9eabb5, roughness: .55, metalness: .1 });
+const darkM = new THREE.MeshStandardMaterial({ color: 0x33414c, roughness: .5, metalness: .4 });
+function microscope(x, z, ry) {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.28, .05, .36), darkM); g.add(b);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(.06, .42, .08), benchM); arm.position.set(0, .23, -.12); arm.rotation.x = .25; g.add(arm);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, .3, 12), darkM); tube.position.set(0, .38, .02); tube.rotation.x = -.4; g.add(tube);
+  const st = new THREE.Mesh(new THREE.BoxGeometry(.2, .02, .18), darkM); st.position.set(0, .2, .04); g.add(st);
+  g.position.set(x, 0.95, z); g.rotation.y = ry; scene.add(g);
+}
+function bench(x, z, ry) {
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, .08, 1.1), benchM); top.position.y = .92; g.add(top);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(3.1, .88, 1.0), new THREE.MeshStandardMaterial({ color: 0x7d8b96, roughness: .7 })); body.position.y = .44; g.add(body);
+  g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  const c = Math.cos(ry), s = Math.sin(ry);
+  microscope(x - c * .9, z + s * .9, ry); microscope(x + c * .6, z - s * .6, ry + .4);
+}
+bench(-6.2, 4.2, .5); bench(6.2, 4.2, -.5);
+
+// ---------- postprocessat ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.82);
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+// ---------- controls: mirar i caminar ----------
+let yaw = -0.15, pitch = -0.05, drag = null, moved = 0;
+const keys = {};
+addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; moved = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved += Math.abs(dx) + Math.abs(dy); yaw += dx * 0.004; pitch = Math.max(-0.7, Math.min(0.6, pitch - dy * 0.003)); drag = { x: e.clientX, y: e.clientY }; }
+  hover(e);
+});
+cv.addEventListener('pointerup', e => { if (drag && moved < 6) click(e); drag = null; });
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2();
+function pick(e) { mp.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mp, camera); const h = ray.intersectObjects(doorHits)[0]; return h ? h.object.userData.t : null; }
+let hovered = null;
+function hover(e) {
+  const t = pick(e); hovered = t; const tip = $('tip');
+  if (!t) { tip.style.display = 'none'; cv.style.cursor = drag ? 'grabbing' : 'grab'; return; }
+  cv.style.cursor = 'pointer'; tip.style.display = 'block'; tip.style.left = (e.clientX + 16) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+  tip.innerHTML = `<b>T${t.n}</b> · ${t.nom}<br>${t.fet ? PASSOS.map(p => (teSegell(t.id, p.id) ? '● ' : '○ ') + p.nom).join(' · ') : '<span class="lk">Pròximament</span>'}`;
+}
+let going = null;
+function obre(t) {
+  if (!t.fet) { toast(`T${t.n} · ${t.nom}: pròximament`); return; }
+  const th = ANG[t.id] * D; going = { t, from: camera.position.clone(), to: pos(th, R - 2.2, 1.65), y0: yaw, y1: th, k: 0 };
+}
+function click(e) { const t = pick(e); if (t) obre(t); }
+$('bar').innerHTML = UNITATS.map(t => `<button class="${t.ala === 'planeta' ? 'pl' : 'vi'} ${t.fet ? '' : 'off'}" data-id="${t.id}" title="${t.nom}">T${t.n}</button>`).join('');
+$('bar').onclick = e => { const b = e.target.closest('button'); if (b) obre(UNITATS.find(u => u.id === b.dataset.id)); };
+
+// ---------- bucle ----------
+const clock = new THREE.Clock();
+const fwd = new THREE.Vector3(), rgt = new THREE.Vector3();
+function loop() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (going) {
+    going.k = Math.min(1, going.k + dt / 1.4); const k = going.k * going.k * (3 - 2 * going.k);
+    camera.position.lerpVectors(going.from, going.to, k);
+    let dy = ((going.y1 - going.y0 + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; yaw = going.y0 + dy * k; pitch += (0 - pitch) * 0.1;
+    if (going.k > 0.75) $('fade').classList.add('on');
+    if (going.k >= 1) { const u = going.t.url; going = null; location.href = u; }
+  } else {
+    const sp = (keys.shift ? 6 : 3.2) * dt;
+    fwd.set(Math.sin(yaw), 0, -Math.cos(yaw)); rgt.set(Math.cos(yaw), 0, Math.sin(yaw));
+    if (keys.w || keys.arrowup) camera.position.addScaledVector(fwd, sp);
+    if (keys.s || keys.arrowdown) camera.position.addScaledVector(fwd, -sp);
+    if (keys.a) camera.position.addScaledVector(rgt, -sp);
+    if (keys.d) camera.position.addScaledVector(rgt, sp);
+    if (keys.arrowleft) yaw -= 1.6 * dt; if (keys.arrowright) yaw += 1.6 * dt;
+    const r = Math.hypot(camera.position.x, camera.position.z);
+    if (r > R - 1.6) camera.position.multiplyScalar((R - 1.6) / r);
+    if (r < 2.2 && r > 0.001) { camera.position.x *= 2.2 / r; camera.position.z *= 2.2 / r; }
+    camera.position.y = 1.65;
+  }
+  camera.rotation.order = 'YXZ'; camera.rotation.y = -yaw; camera.rotation.x = pitch;
+  tree.rotation.y = t * 0.08;
+  tMat.opacity = 0.65 + Math.sin(t * 1.5) * 0.1;
+  leaves.material.size = 0.055 + Math.sin(t * 2) * 0.01;
+  doors.forEach(d => { const on = hovered === d.t; d.gl.material.color.copy(d.glowCol).multiplyScalar(on ? 1.8 : 1); });
+  composer.render();
+  requestAnimationFrame(loop);
+}
+loop();
+window.hub = { camera, set: (y, p) => { yaw = y; pitch = p; } };
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+if (u0) $('who').textContent = `${u0.nom} · ${totalSegells()} de 24 segells`;
+</script>
+</body>
+</html>
