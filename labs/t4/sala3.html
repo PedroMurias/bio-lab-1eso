@@ -17,6 +17,11 @@
 #chips .ch{border:2px solid var(--bd);background:#0a1f22;color:var(--tx);border-radius:12px;padding:10px 16px;font-size:16px;font-weight:600;cursor:pointer}
 #chips .ch:hover{border-color:var(--te)}#chips .ch.ok{border-color:var(--gr);background:rgba(61,220,151,.15)}#chips .ch.no{border-color:var(--rd);background:rgba(255,107,107,.12)}
 #obs .ob{margin:0 12px 10px;display:none}
+#hud{position:fixed;top:64px;right:12px;z-index:8;padding:10px 14px;font-size:15px;display:none;line-height:1.7}
+#hud b{margin-left:6px}#hud small{display:block;color:var(--mu);font-size:12px;line-height:1.3}
+.led{display:inline-block;width:12px;height:12px;border-radius:50%;background:#3a4446;margin-right:8px;vertical-align:-1px}
+.led.on{background:var(--gr);box-shadow:0 0 10px var(--gr)}.led.on.o{background:#ff9a5c;box-shadow:0 0 10px #ff9a5c}
+@media (max-width:820px){#hud{top:58px;font-size:13px;padding:7px 10px}}
 </style>
 <script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script>
 </head>
@@ -69,10 +74,10 @@ import { $, shuffle } from '../../lib/ui.js';
 /* ───────── escenari ───────── */
 const ST = stage($('c'), { bg: 0x0b1517, bloom: 0.3, fov: 38 });
 const { renderer, scene, camera, controls, composer, fitDist } = ST;
-ST.S.shiftX = 0; ST.S.shiftY = 0.2; ST.layout();
+ST.S.shiftX = 0; ST.S.shiftY = 0.08; ST.layout();
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMappingExposure = 0.9; scene.environmentIntensity = .55;
-controls.enablePan = false; controls.minDistance = 1.5; controls.maxDistance = 14;
+controls.enablePan = false; controls.minDistance = 1.5; controls.maxDistance = 40;
 controls.minPolarAngle = 0.45; controls.maxPolarAngle = 1.5; controls.autoRotateSpeed = 0.6;
 const AZ = 1.1; controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
 const Q = new URLSearchParams(location.search);
@@ -149,8 +154,15 @@ function leafGeo(L = .7, Wd = .26, curl = .12) {
 const PL = new THREE.Group(); W.add(PL);
 {
   const prof = [[0, 0], [.3, 0], [.33, .05], [.42, .6], [.47, .62], [.47, .7], [.43, .7], [.38, .63], [0, .63]].map(([x, y]) => new THREE.Vector2(x, y));
-  mesh('test', new THREE.LatheGeometry(prof, 48), { color: 0xb5603a, roughness: .85, roughnessMap: grain, bumpMap: grain, bumpScale: .8 }, PL);
-  mesh('arrels', new THREE.CylinderGeometry(.4, .4, .02, 40), { color: 0x3b2a1e, roughness: 1, bumpMap: grain, bumpScale: 2 }, PL).position.y = .64;
+  const CUT = 1.15, PS = .3 + CUT / 2, PLN = Math.PI * 2 - CUT; // test tallat per veure les arrels
+  mesh('test', new THREE.LatheGeometry(prof, 48, PS, PLN), { color: 0xb5603a, roughness: .85, roughnessMap: grain, bumpMap: grain, bumpScale: .8, side: THREE.DoubleSide }, PL);
+  mesh('arrels', new THREE.CylinderGeometry(.395, .3, .58, 40, 1, false, PS, PLN), { color: 0x3b2a1e, roughness: 1, bumpMap: grain, bumpScale: 2, side: THREE.DoubleSide }, PL).position.y = .34;
+  for (const a of [PS, PS + PLN]) { const p = mesh('arrels', new THREE.PlaneGeometry(.39, .58), { color: 0x2e2018, roughness: 1, bumpMap: grain, bumpScale: 2, side: THREE.DoubleSide }, PL); p.position.set(Math.sin(a) * .19, .34, Math.cos(a) * .19); p.rotation.y = a + Math.PI / 2; }
+  const R = (() => { let s = 5; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), rt = [];
+  for (let k = 0; k < 9; k++) { const pts = [V(0, .62, 0)]; let p = V(0, .6, 0), d = V((R() - .5) * .8, -1, (R() - .5) * .8 + .25).normalize();
+    for (let i = 0; i < 9; i++) { d.add(V((R() - .5) * .6, -.2, (R() - .5) * .6)).normalize(); p = p.clone().addScaledVector(d, .065); const r = Math.hypot(p.x, p.z), lim = .3 - (.6 - p.y) * .12; if (r > lim) { p.x *= lim / r; p.z *= lim / r; } p.y = Math.max(.08, p.y); pts.push(p); }
+    rt.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, .012 - k * .0004, 5)); }
+  mesh('arrels', mergeGeometries(rt), { color: 0xe3cfa4, roughness: .6 }, PL);
   const stem = new THREE.CatmullRomCurve3([V(0, .64, 0), V(.03, 1.1, .02), V(-.02, 1.6, -.02), V(.02, 2.05, 0)]);
   mesh('tija', new THREE.TubeGeometry(stem, 40, .035, 10), { color: 0x4f8f2e, roughness: .55 }, PL);
   const lg = leafGeo(), lm = M('fulla', { map: leafTex, side: THREE.DoubleSide, roughness: .5, sheen: .6, sheenColor: 0xd8ffb0, clearcoat: .3 });
@@ -178,33 +190,63 @@ function setSun(a) {
   moon.material.opacity = 1 - dayF; moon.visible = dayF < .95;
 }
 setSun(.9);
-// gasos: partícules que entren i surten de les fulles
-const leafPts = () => LEAVES.map(l => { const v = V(.35, 0, 0); l.localToWorld(v); return v; });
-function stream(color, r, n) { const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 2), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .5, roughness: .3, transparent: true }), n); im.castShadow = false; im.userData.seeds = Array.from({ length: n }, () => [Math.random(), Math.random(), Math.random(), Math.random()]); W.add(im); return im; }
-const GAS = { co2: stream(0xb8c2c8, .045, 40), o2: stream(0x8fe8ff, .04, 40), h2o: stream(0x3d8dff, .03, 30) };
-const TAGS = {};
-for (const [k, html, col] of [['co2', 'CO<sub>2</sub>', '#c9d2d6'], ['o2', 'O<sub>2</sub>', '#8fe8ff'], ['h2o', 'Aigua', '#5aaeff'], ['llum', 'Llum', '#ffd36b']]) {
-  const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); TAGS[k] = { e, at: null };
+// molècules de boles i barres (C negre, O vermell, H blanc)
+const ATOM = { C: [0x2b2b2b, .085], O: [0xe0352b, .08], H: [0xf4f4f4, .05] };
+const atomMat = {}; for (const k in ATOM) atomMat[k] = new THREE.MeshPhysicalMaterial({ color: ATOM[k][0], roughness: .25, clearcoat: 1 });
+const bondMat = new THREE.MeshPhysicalMaterial({ color: 0xd9dde0, roughness: .3 });
+function molecule(kind, s = 1) {
+  const g = new THREE.Group(), at = (e, x, y, z = 0) => { const m = new THREE.Mesh(new THREE.SphereGeometry(ATOM[e][1], 20, 14), atomMat[e]); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m.position; };
+  const bond = (a, b) => { const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, d.length(), 8), bondMat); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); g.add(m); };
+  if (kind === 'co2') { const c = at('C', 0, 0), o1 = at('O', -.17, 0), o2 = at('O', .17, 0); bond(c, o1); bond(c, o2); }
+  if (kind === 'o2') { const o1 = at('O', -.075, 0), o2 = at('O', .075, 0); bond(o1, o2); }
+  if (kind === 'h2o') { const o = at('O', 0, 0), h1 = at('H', -.1, -.08), h2 = at('H', .1, -.08); bond(o, h1); bond(o, h2); }
+  if (kind === 'glu') { const ps = []; for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; ps.push(at(k ? 'C' : 'O', Math.cos(a) * .15, Math.sin(a) * .15)); } for (let k = 0; k < 6; k++) bond(ps[k], ps[(k + 1) % 6]); for (let k = 1; k < 6; k += 2) { const p = ps[k].clone().multiplyScalar(1.7); bond(ps[k], at('O', p.x, p.y)); } }
+  if (kind === 'llum') { const m = new THREE.Mesh(new THREE.SphereGeometry(.12, 20, 14), new THREE.MeshBasicMaterial({ color: 0xfff0a0 })); g.add(m); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.setScalar(.9); g.add(sp); }
+  g.scale.setScalar(s); g.userData.kind = kind; return g;
 }
 const dummy = new THREE.Object3D();
-function runGas(t) {
-  const on = gasOn && W.visible, lp = on ? leafPts() : null, day = dayF > .5;
-  for (const k in GAS) {
-    const im = GAS[k]; im.visible = on && (k !== 'h2o' || day); if (!im.visible) continue;
-    im.userData.seeds.forEach((s, i) => {
-      const u = (t * .16 + s[0]) % 1, L = lp[Math.floor(s[1] * lp.length)];
-      const out = JAR.visible ? V(Math.cos(s[2] * 6.28) * .62, .9 + s[3] * 1.5, Math.sin(s[2] * 6.28) * .62) : V(Math.cos(s[2] * 6.28) * 2.2, 1.0 + s[3] * 1.6, Math.sin(s[2] * 6.28) * 1.6 + .3);
-      let p;
-      if (k === 'h2o') { const k2 = Math.min(1, u * 1.4); p = k2 < .6 ? V(0, .64 + k2 / .6 * 1.0, 0) : V(0, 1.64, 0).lerp(L, (k2 - .6) / .4); }
-      else { const inward = (k === 'co2') === day; p = inward ? out.clone().lerp(L, u) : L.clone().lerp(out, u); }
-      dummy.position.copy(p); const sc = Math.sin(u * Math.PI); dummy.scale.setScalar(.3 + sc); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
-    });
-    im.instanceMatrix.needsUpdate = true;
-  }
-  const show = (k, v, p) => { TAGS[k].at = v ? p : null; };
-  show('co2', on, day ? V(-1.6, 2.2, .3) : V(1.7, 2.3, .3)); show('o2', on, day ? V(1.7, 2.3, .3) : V(-1.6, 2.2, .3)); show('h2o', on && day, V(.35, .95, .4)); show('llum', on && day && W.visible, sunM.position.clone().add(V(0, -.75, 0)));
+const MOLN = { co2: 'CO<sub>2</sub>', o2: 'O<sub>2</sub>', h2o: 'Aigua', glu: 'Glucosa', llum: 'Llum' };
+const MOLC = { co2: '#c9d2d6', o2: '#8fe8ff', h2o: '#5aaeff', glu: '#ffd23f', llum: '#ffd36b' };
+function mkTag(html, col) { const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); return { e, at: null }; }
+const TAGS = {};
+// fletxes 3D animades (xevrons que avancen)
+const chevTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 16; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, 64, 16); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(10, 0); g.lineTo(30, 8); g.lineTo(10, 16); g.lineTo(22, 16); g.lineTo(42, 8); g.lineTo(22, 0); g.fill(); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
+const ARROWS = [];
+function arrow(name, pts, kind, text) {
+  const curve = new THREE.CatmullRomCurve3(pts), len = curve.getLength(), tex = chevTex.clone(); tex.needsUpdate = true; tex.repeat.set(len * 3, 1);
+  const col = new THREE.Color(MOLC[kind]), g = new THREE.Group(); W.add(g);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, .028, 8), new THREE.MeshBasicMaterial({ color: col, map: tex, transparent: true, opacity: .95, depthWrite: false })); g.add(tube);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(.075, .2, 16), new THREE.MeshBasicMaterial({ color: col })); head.position.copy(curve.getPointAt(1)); head.quaternion.setFromUnitVectors(V(0, 1, 0), curve.getTangentAt(1)); g.add(head);
+  const mols = [0, .33, .66].map(o => { const m = molecule(kind, 1.1); W.add(m); m.userData.o = o; return m; });
+  const tag = mkTag(text, MOLC[kind]); TAGS['ar_' + name] = tag;
+  const A = { name, curve, g, tex, mols, tag, kind, on: false }; ARROWS.push(A); return A;
 }
+const LP = i => { W.updateMatrixWorld(true); const v = V(.38, 0, 0); LEAVES[i].localToWorld(v); return v; };
+const DAY_ARROWS = [
+  arrow('co2in', [V(-1.9, 2.4, .5), V(-1.2, 2.2, .45), LP(2).add(V(-.05, .05, .05))], 'co2', 'CO<sub>2</sub> entra'),
+  arrow('o2out', [LP(4).add(V(.05, .05, .05)), V(1.2, 2.25, .5), V(1.95, 2.5, .5)], 'o2', 'O<sub>2</sub> surt'),
+  arrow('h2oup', [V(.12, .2, .32), V(.06, .5, .2), V(.06, .9, .08), V(.07, 1.45, .06), LP(3).add(V(0, .04, .05))], 'h2o', 'Aigua puja de les arrels'),
+];
+const NIGHT_ARROWS = [
+  arrow('o2in', [V(-1.9, 2.4, .5), V(-1.2, 2.2, .45), LP(2).add(V(-.05, .05, .05))], 'o2', 'O<sub>2</sub> entra'),
+  arrow('co2out', [LP(4).add(V(.05, .05, .05)), V(1.2, 2.25, .5), V(1.95, 2.5, .5)], 'co2', 'CO<sub>2</sub> surt'),
+];
 let gasOn = false;
+const hud = document.createElement('div'); hud.id = 'hud'; hud.className = 'pn'; document.body.appendChild(hud);
+function runGas(t, dt) {
+  const on = gasOn && !JAR.visible, day = dayF > .5;
+  for (const A of ARROWS) {
+    const vis = on && (day ? DAY_ARROWS : NIGHT_ARROWS).includes(A);
+    A.g.visible = vis; A.mols.forEach(m => m.visible = vis); A.tag.at = vis ? A.curve.getPointAt(.5).add(V(0, .16, 0)) : null;
+    if (!vis) continue;
+    A.tex.offset.x -= dt * 1.4;
+    A.mols.forEach(m => { const u = (t * .22 + m.userData.o) % 1; m.position.copy(A.curve.getPointAt(u)); m.rotation.set(t * .7 + m.userData.o * 5, t * .9, 0); const s = Math.min(1, Math.sin(u * Math.PI) * 3); m.scale.setScalar(1.1 * s + .001); });
+  }
+  hud.style.display = gasOn && area === 'plant' ? 'block' : 'none';
+  if (gasOn) hud.innerHTML = `<div><span class="led ${dayF > .5 ? 'on' : ''}"></span>Fotosíntesi <b>${dayF > .5 ? 'SÍ' : 'NO'}</b></div><div><span class="led on o"></span>Respiració <b>SÍ</b></div><small>${dayF > .5 ? 'De dia fa totes dues coses' : 'De nit només respira'}</small>`;
+}
+// molècules d'oxigen que s'acumulen dins la campana
+const JARMOL = Array.from({ length: 14 }, (_, k) => { const m = molecule('o2', 1.2); m.visible = false; W.add(m); m.userData.p = V(Math.cos(k * 2.4) * (.3 + (k % 3) * .14), 1.0 + (k % 5) * .3, Math.sin(k * 2.4) * (.3 + (k % 3) * .14)); return m; });
 
 /* ───────── 2 · DINS LA FULLA: cloroplast i mitocondri ───────── */
 const MI = new THREE.Group(); MI.position.copy(AREA.micro); W.add(MI);
@@ -223,28 +265,66 @@ const MI = new THREE.Group(); MI.position.copy(AREA.micro); W.add(MI);
   // plataformes
   for (const x of [-1.25, 1.35]) { const p = mesh(null, new THREE.CylinderGeometry(.9, 1, .12, 48), { color: 0x1a2a2c, roughness: .4, clearcoat: .8 }, MI); p.position.set(x, .06, 0); const ring = new THREE.Mesh(new THREE.TorusGeometry(.92, .02, 8, 64), new THREE.MeshBasicMaterial({ color: x < 0 ? 0x5fe06a : 0xffa060 })); ring.rotation.x = Math.PI / 2; ring.position.set(x, .13, 0); MI.add(ring); }
 }
-const MGAS = { glu: stream(0xffd23f, .06, 14), mo2: stream(0x8fe8ff, .045, 14), mco2: stream(0xb8c2c8, .05, 14), sp: stream(0xfff2a0, .03, 26) };
-function runMicro(t) {
-  const on = MI.visible && microOn;
-  for (const k in MGAS) {
-    const im = MGAS[k]; im.visible = on; if (!on) continue;
-    im.userData.seeds.forEach((s, i) => {
-      const u = (t * .22 + s[0]) % 1; let p;
-      if (k === 'sp') { const a = s[1] * 6.28 + t * 2, r = .7 + .5 * ((t * 1.5 + s[2]) % 1); p = V(AREA.micro.x + 1.35 + Math.cos(a) * r, 1.45 + Math.sin(a * 1.3) * r * .6, Math.sin(a) * r * .5); }
-      else {
-        const a = V(AREA.micro.x - .35, 1.6, 0), b = V(AREA.micro.x + .7, 1.6, 0), up = k !== 'mco2';
-        p = up ? a.clone().lerp(b, u).add(V(0, .55 * Math.sin(u * Math.PI) + (k === 'glu' ? .15 : -.05), (s[1] - .5) * .4)) : b.clone().lerp(a, u).add(V(0, -.55 * Math.sin(u * Math.PI) - .1, (s[1] - .5) * .4));
-      }
-      dummy.position.copy(p); dummy.scale.setScalar(k === 'sp' ? (Math.sin(t * 9 + s[3] * 9) > .3 ? 1 : .2) : .6 + .6 * Math.sin(u * Math.PI)); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
-    });
-    im.instanceMatrix.needsUpdate = true;
-  }
-  TAGS.glu = TAGS.glu || mkTag('Glucosa + O<sub>2</sub> →', '#ffd23f'); TAGS.back = TAGS.back || mkTag('← CO<sub>2</sub> + aigua', '#c9d2d6'); TAGS.en = TAGS.en || mkTag('⚡ Energia', '#ffe58a');
-  TAGS.glu.at = on ? V(AREA.micro.x + .15, 2.45, 0) : null; TAGS.back.at = on ? V(AREA.micro.x + .15, .85, 0) : null; TAGS.en.at = on ? V(AREA.micro.x + 1.4, 2.4, 0) : null;
-  TAGS.llum.at = on ? V(AREA.micro.x - 1.25, 3.3, 0) : TAGS.llum.at;
+const CH_C = AREA.micro.clone().add(V(-1.25, 1.5, 0)), MI_C = AREA.micro.clone().add(V(1.35, 1.45, 0));
+const NEEDS = { chloro: ['co2', 'h2o', 'llum'], mito: ['glu', 'o2'] };
+const WHYNOT = {
+  chloro: { o2: "El cloroplast no necessita oxigen: el fabrica!", glu: "La glucosa no hi entra: és el que el cloroplast fabrica." },
+  mito: { co2: "El mitocondri no fa servir CO₂: el deixa anar.", h2o: "L'aigua no li cal: és un dels residus de la respiració.", llum: "El mitocondri no necessita llum: funciona de dia i de nit." },
+};
+const FAC = { items: [], stage: null, fed: new Set(), mode: null, cycle: false, cyc: [], onDone: null };
+const facPlane = new THREE.Plane(V(0, 0, 1), -.35);
+let fid = 0;
+function facItem(kind, pos) { const m = molecule(kind, kind === 'glu' ? 1.5 : 2.4); m.position.copy(pos); m.userData.home = pos.clone(); m.userData.item = true; W.add(m); FAC.items.push(m); const t = mkTag(MOLN[kind], MOLC[kind]); m.userData.tag = t; m.userData.key = 'fi' + (++fid); TAGS[m.userData.key] = t; return m; }
+function facClear() { FAC.items.forEach(m => { W.remove(m); m.userData.tag.e.remove(); delete TAGS[m.userData.key]; }); FAC.items = []; FAC.fed = new Set(); }
+function facStage(stage, mode) {
+  FAC.stage = stage; FAC.mode = mode; FAC.fed = new Set(); facClear(); FAC.cycle = false;
+  const L = AREA.micro.x - 3.3, list = stage === 'chloro' ? (mode === 'fes' ? ['co2', 'o2', 'h2o', 'glu'] : ['co2', 'h2o']) : (mode === 'fes' ? ['glu', 'co2', 'o2', 'h2o', 'llum'] : []);
+  const mob = innerWidth < innerHeight; // en vertical, les molècules van en fila a sota
+  list.forEach((k, i) => facItem(k, mob ? V(AREA.micro.x - 1.6 + i * (3.2 / Math.max(1, list.length - 1)), .55, .35) : V(L + (i % 2) * .55, 2.95 - i * (list.length > 3 ? .55 : .85), .35)));
+  if (stage === 'chloro') facItem('llum', CH_C.clone().add(V(0, 1.55, .35)));
+  if (stage === 'mito' && mode !== 'fes') { facItem('glu', CH_C.clone().add(V(.95, .85, .35))); facItem('o2', CH_C.clone().add(V(1.0, .1, .35))); }
 }
-function mkTag(html, col) { const e = document.createElement('div'); e.className = 'tag'; e.innerHTML = html; e.style.color = col; e.style.borderColor = col; document.body.appendChild(e); return { e, at: null }; }
-let microOn = true;
+async function facDrop(m) {
+  const k = m.userData.kind, st = FAC.stage, C = st === 'chloro' ? CH_C : MI_C;
+  const inside = m.position.distanceTo(V(C.x, C.y, .35)) < (st === 'chloro' ? 1.05 : .95);
+  if (!inside) { const p0 = m.position.clone(); await tween(400, e => m.position.lerpVectors(p0, m.userData.home, e)); return { msg: "Deixa-la anar a sobre del " + (st === 'chloro' ? 'cloroplast' : 'mitocondri') + "." }; }
+  if (!NEEDS[st].includes(k) || FAC.fed.has(k)) { const p0 = m.position.clone(); await tween(450, e => m.position.lerpVectors(p0, m.userData.home, e)); return { bad: true, msg: (WHYNOT[st][k] || 'Aquesta ja hi és.') }; }
+  FAC.fed.add(k); m.userData.item = false;
+  m.userData.s0 = m.scale.x; const p0 = m.position.clone(); await tween(500, e => { m.position.lerpVectors(p0, V(C.x, C.y, .2), e); m.scale.setScalar(m.userData.s0 * (1 - e) + .001); });
+  W.remove(m); m.userData.tag.e.remove(); delete TAGS[m.userData.key]; FAC.items.splice(FAC.items.indexOf(m), 1);
+  const all = NEEDS[st].every(x => FAC.fed.has(x));
+  if (all) await (st === 'chloro' ? chloroWork() : mitoWork());
+  return { ok: true, k, all };
+}
+async function chloroWork() { // el cloroplast treballa i en surten glucosa i oxigen
+  const ms = (mats.cloroplast || []).filter(m => m.emissive); await tween(900, e => ms.forEach(m => m.emissiveIntensity = .5 + 2 * Math.sin(e * Math.PI)));
+  for (const [k, d] of [['glu', V(.95, .85, .35)], ['o2', V(1.0, .1, .35)]]) { const m = facItem(k, CH_C.clone()); const to = CH_C.clone().add(d); m.userData.home = to; m.userData.item = false; const sc = m.scale.x; m.scale.setScalar(.01); await tween(600, e => { m.position.lerpVectors(CH_C, to, e); m.scale.setScalar(sc * e + .01); }); }
+}
+async function mitoWork() { // el mitocondri crema la glucosa: energia!
+  FAC.burst = 1.6; const ms = (mats.mitocondri || []).filter(m => m.emissive); await tween(1000, e => ms.forEach(m => m.emissiveIntensity = .4 + 2.5 * Math.sin(e * Math.PI)));
+  for (const [k, d] of [['co2', V(-.6, -.75, .35)], ['h2o', V(-1.1, -.55, .35)]]) { const m = facItem(k, MI_C.clone()); const to = MI_C.clone().add(d); m.userData.item = false; const sc = m.scale.x; m.scale.setScalar(.01); await tween(700, e => { m.position.lerpVectors(MI_C, to, e); m.scale.setScalar(sc * e + .01); }); }
+  await wait(900); for (const m of [...FAC.items]) { const p0 = m.position.clone(), s0 = m.scale.x; await tween(250, e => m.scale.setScalar(s0 * (1 - e) + .001)); }
+  facClear(); FAC.cycle = true;
+}
+// espurnes d'energia i cicle continu (quan la fàbrica ja funciona)
+const SPK = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.035, 1), new THREE.MeshBasicMaterial({ color: 0xfff2a0 }), 40); SPK.castShadow = false; W.add(SPK);
+const CYC = [['glu', 1], ['o2', 1], ['co2', -1], ['h2o', -1]].map(([k, dir], i) => { const m = molecule(k, 1.6); m.visible = false; W.add(m); m.userData.dir = dir; m.userData.o = i * .25; return m; });
+function runMicro(t, dt) {
+  FAC.burst = Math.max(0, (FAC.burst || 0) - dt);
+  const showSp = MI.visible && (FAC.cycle || FAC.burst > 0);
+  for (let i = 0; i < 40; i++) { const a = i * 2.4 + t * 2.2, r = .75 + .55 * ((t * 1.4 + i * .37) % 1); dummy.position.set(MI_C.x + Math.cos(a) * r, MI_C.y + Math.sin(a * 1.3) * r * .55, Math.sin(a) * r * .4 + .1); dummy.scale.setScalar(showSp && Math.sin(t * 9 + i) > .2 ? 1 : .001); dummy.updateMatrix(); SPK.setMatrixAt(i, dummy.matrix); }
+  SPK.instanceMatrix.needsUpdate = true;
+  const cyc = FAC.cycle && area === 'micro';
+  CYC.forEach(m => { m.visible = cyc; if (!cyc) return; const u = (t * .2 + m.userData.o) % 1, up = m.userData.dir > 0, a = V(CH_C.x + .9, 1.6, .3), b = V(MI_C.x - .9, 1.6, .3);
+    m.position.copy(up ? a.clone().lerp(b, u) : b.clone().lerp(a, u)).add(V(0, (up ? .7 : -.7) * Math.sin(u * Math.PI), 0)); m.rotation.set(t, t * .7, 0); });
+  TAGS.cyc1 = TAGS.cyc1 || mkTag('Glucosa + O<sub>2</sub> →', '#ffd23f'); TAGS.cyc2 = TAGS.cyc2 || mkTag('← CO<sub>2</sub> + aigua', '#c9d2d6'); TAGS.en = TAGS.en || mkTag('⚡ Energia', '#ffe58a');
+  TAGS.cyc1.at = cyc ? V(AREA.micro.x + .05, 2.55, .3) : null; TAGS.cyc2.at = cyc ? V(AREA.micro.x + .05, .7, .3) : null; TAGS.en.at = showSp ? V(MI_C.x, MI_C.y + 1.05, .2) : null;
+  for (const m of FAC.items) m.userData.tag.at = m.position.clone().add(V(0, .38, 0));
+}
+// arrossegar molècules
+let fdrag = null;
+const facActive = () => FAC.stage && area === 'micro' && FAC.items.some(m => m.userData.item);
+function hitItem(e) { ray.setFromCamera(ndc(e), camera); let best = null; for (const m of FAC.items) { if (!m.userData.item) continue; const d = ray.ray.distanceToPoint(m.position); if (d < .42 && (!best || d < best.d)) best = { m, d }; } return best && best.m; } // zona de toc generosa
 
 /* ───────── 3 · RELACIÓ: el despertador ───────── */
 const RL = new THREE.Group(); RL.position.copy(AREA.rel); W.add(RL);
@@ -382,7 +462,7 @@ const VIEWS = {
   rep: { t: V(24, .55, 0), r: 2.9, dir: V(0, .32, 1) },
 };
 let area = 'plant';
-function goArea(a, ms = 1100, zoom = 1) { area = a; const v = VIEWS[a]; return camTo(v.t, fitDist(v.r) * zoom * (innerWidth <= 820 && a !== 'plant' ? 1.15 : 1), ms, v.dir); }
+function goArea(a, ms = 1100, zoom = 1) { area = a; const v = VIEWS[a]; return camTo(v.t, fitDist(v.r) * zoom * (a !== 'plant' && innerWidth < innerHeight ? 1.1 : 1), ms, v.dir); }
 function focusRep(k) { return camTo(V(AREA.rep.x + REPX[k], .6, 0), fitDist(1.45), 900, V(0, .35, 1)); }
 const pin = $('pin'), lbl = $('lbl');
 let pinAt = null, pinPart = null, lblAt = null;
@@ -410,6 +490,18 @@ function setGlow(part) {
 const ray = new THREE.Raycaster(), ndc = e => new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
 let down = null, sunDrag = false;
 const sunPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -SUNC.z), hp = new THREE.Vector3();
+$('c').addEventListener('pointerdown', e => {
+  if (!facActive() || busy) return; const m = hitItem(e); if (!m) return;
+  e.stopImmediatePropagation(); e.preventDefault(); controls.enabled = false; $('c').setPointerCapture(e.pointerId); hidePin(); fdrag = m;
+}, true);
+$('c').addEventListener('pointermove', e => {
+  if (!fdrag) return; ray.setFromCamera(ndc(e), camera);
+  if (ray.ray.intersectPlane(facPlane, hp)) fdrag.position.set(hp.x, hp.y, .35);
+});
+$('c').addEventListener('pointerup', async e => {
+  if (!fdrag) return; e.stopImmediatePropagation(); controls.enabled = true; const m = fdrag; fdrag = null; busy = true;
+  const r = await facDrop(m); busy = false; onFac(r);
+}, true);
 const sunMode = () => (phase === 0 && STEPS[si].sun) || (phase === 3 && oMode === 'plant');
 $('c').addEventListener('pointerdown', e => {
   down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false;
@@ -438,8 +530,8 @@ const STEPS = [
   { area: 'plant', t: "Tots els éssers vius fan tres funcions vitals: nutrició, relació i reproducció.", d: "Comencem per la <b style='color:var(--gr)'>nutrició</b>: d'on treuen l'energia les plantes?", btn: 'Comencem', intro: true },
   { area: 'plant', sun: 'day', t: "Es fa de dia! Arrossega el sol cap amunt.", done: "De dia la planta fa la <b>fotosíntesi</b>: agafa <b>CO₂</b> de l'aire i <b>aigua</b> del sòl i, amb la llum, fabrica glucosa (el seu aliment). Allibera <b>oxigen</b>." },
   { area: 'plant', touch: 'fulla', t: "Toca una fulla per veure què passa a dins." },
-  { area: 'micro', touch: 'cloroplast', t: "Dins de cada cèl·lula de la fulla: toca el cloroplast, la fàbrica verda." },
-  { area: 'micro', touch: 'mitocondri', t: "Ara toca el mitocondri, el taronja." },
+  { area: 'micro', fac: 'chloro', t: "Dins la fulla hi ha cloroplasts. Fes-lo funcionar: arrossega-hi el CO₂, l'aigua i la llum.", done: "<b>Fotosíntesi!</b> CO₂ + aigua + llum → <b style='color:#ffd23f'>glucosa</b> + <b style='color:#8fe8ff'>oxigen</b>. La glucosa és l'aliment de la planta." },
+  { area: 'micro', fac: 'mito', t: "Ara porta la glucosa i l'oxigen al mitocondri.", done: "<b>Respiració cel·lular!</b> Glucosa + oxigen → <b style='color:#ffe58a'>energia</b> + CO₂ + aigua. Ho fan totes les cèl·lules, de dia i de nit." },
   { area: 'plant', sun: 'night', t: "Tornem a la planta. Arrossega el sol cap avall: fes que sigui de nit.", done: "De nit no hi ha fotosíntesi, però la planta continua <b>respirant</b> com tu: agafa oxigen i deixa anar CO₂." },
   { area: 'plant', t: "Les plantes són <b>autòtrofes</b>: fabriquen el seu propi aliment.", d: "Els animals i els fongs són <b>heteròtrofs</b>: han de menjar altres éssers vius. Ara, la funció de <b style='color:var(--am)'>relació</b>.", btn: 'Relació →' },
   { area: 'rel', touch: 'despertador', t: "Sona el despertador! Toca'l.", done: "El so és un <b>estímul</b>: un canvi a l'entorn. Què passa ara dins del teu cos?" },
@@ -460,11 +552,22 @@ function step(i) {
   if (s.area !== area || i === 0) goArea(s.area);
   gasOn = s.area === 'plant' && i > 0;
   if (s.sun) { if (s.sun === 'day') setSun(.18); showPin('sol', 'Arrossega'); }
+  else if (s.fac) { facStage(s.fac, 'mira'); chips.innerHTML = NEEDS[s.fac].map(k => `<span data-p="${k}">${MOLN[k]}</span>`).join(''); facHint(); }
   else if (s.touch) { showPin(s.touch); setGlow(s.touch); }
   else if (s.seq) { showPin(s.seq[0]); setGlow(s.seq[0]); }
   else if (s.all) { showPin(s.all[0]); }
   else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; }
   if (s.area === 'rep' && s.all) Object.values(REP).forEach(g => g.userData.reset());
+}
+function facHint() { const left = FAC.items.find(m => m.userData.item && NEEDS[FAC.stage].includes(m.userData.kind) && !FAC.fed.has(m.userData.kind)); if (left) { pinPart = null; pinAt = left.position; pin.dataset.t = 'Arrossega'; pin.style.pointerEvents = 'none'; pin.style.display = 'block'; } else hidePin(); }
+function onFac(r) {
+  if (phase === 1) return fesFac(r);
+  if (phase === 3) { if (r.ok && r.all) $('oinfo').innerHTML = FAC.stage === 'chloro' ? `<h3>Fotosíntesi</h3><p>${INFO.cloroplast.d}</p><p>Ara porta la glucosa i l'oxigen al mitocondri.</p>` : `<h3>Respiració cel·lular</h3><p>${INFO.mitocondri.d}</p>`; if (r.ok && r.all && FAC.stage === 'chloro') FAC.stage = 'mito', FAC.items.forEach(m => m.userData.item = true); else if (r.msg) $('oinfo').innerHTML = `<h3>Compte</h3><p>${r.msg}</p>`; return; }
+  const s = STEPS[si];
+  if (r.ok) { const c = chips.querySelector(`[data-p="${r.k}"]`); if (c) c.className = 'ok'; setCD(`<b>✓ ${MOLN[r.k]}</b> a dins.`); }
+  else if (r.msg) setCD(`${r.bad ? '<b style="color:var(--rd)">✗</b> ' : ''}${r.msg}`);
+  if (r.ok && r.all) { hidePin(); setCD(s.done); cb.hidden = false; cb.textContent = 'Següent'; if (s.fac === 'chloro') FAC.items.forEach(m => m.userData.item = false); }
+  else facHint();
 }
 function sunCheck(end) {
   const s = STEPS[si]; if (!s.sun || !cb.hidden) return;
@@ -509,30 +612,40 @@ cb.onclick = async () => {
 
 /* ───────── fase 2 · FES ───────── */
 const TASKS = [
+  { kind: 'fac', stage: 'chloro', t: "Experiment 1: alimenta el cloroplast. Arrossega-hi NOMÉS el que necessita per fer la fotosíntesi." },
+  { kind: 'fac', stage: 'mito', t: "Experiment 2: ara dona al mitocondri NOMÉS el que necessita per treure energia." },
   { kind: 'jar', light: true, t: "Experiment 1: posem la planta dins d'una campana tancada, amb llum. Què passarà amb l'oxigen?", end: 23.0, e: "Amb llum, la planta fa la fotosíntesi i allibera més oxigen del que gasta respirant: <b>l'oxigen puja</b>." },
   { kind: 'jar', light: false, t: "Experiment 2: ara la deixem a les fosques. Què passarà amb l'oxigen?", end: 20.0, e: "A les fosques no hi ha fotosíntesi, però la planta continua respirant i gasta oxigen: <b>l'oxigen baixa</b>." },
   { kind: 'order', t: "Experiment 3: torna a sonar el despertador. Ara sense ajuda: toca en ordre el camí del missatge." },
   { kind: 'rep', t: "Experiment 4: quin tipus de reproducció és cada exemple?" },
 ];
-let ti = 0, fesOrder = [], repQ = [];
+let ti = 0, fesOrder = [], repQ = [], fesErr = 0;
+function fesFac(r) {
+  if (r.bad) { fesErr++; setCD(`<b style="color:var(--rd)">✗</b> ${r.msg}`); return; }
+  if (r.msg) { setCD(r.msg); return; }
+  if (r.ok) { const sp = [...chips.querySelectorAll('span')].find(x => x.textContent === '?'); if (sp) { sp.className = 'ok'; sp.innerHTML = MOLN[r.k]; } setCD(`<b>✓ ${MOLN[r.k]}</b>: sí que el necessita.`); }
+  if (r.ok && r.all) { setCD(`<b>✓ Perfecte${fesErr ? '' : ', sense cap error'}!</b> ` + (TASKS[ti].stage === 'chloro' ? 'CO₂ + aigua + llum → glucosa + oxigen.' : 'Glucosa + oxigen → energia + CO₂ + aigua.')); FAC.items.forEach(m => m.userData.item = false); cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask; }
+}
 function startFes() { setPhase(1); card.style.display = ''; task(0); }
 function task(i) {
   ti = i; const T = TASKS[i]; hidePin(); hideLbl(); setGlow(null); cb.hidden = true;
-  ck.textContent = `Fes · experiment ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; setCD(''); chips.innerHTML = '';
+  ck.textContent = `Fes · experiment ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t.replace(/Experiment \d+/, 'Experiment ' + (i + 1)); setCD(''); chips.innerHTML = ''; FAC.stage = null; facClear(); FAC.cycle = false;
   JAR.visible = T.kind === 'jar'; $('meter').style.display = T.kind === 'jar' ? 'block' : 'none'; gasOn = false;
-  if (T.kind === 'jar') {
-    area = 'plant'; camTo(V(.35, .95, 0), fitDist(2.0), 900, V(.25, .25, 1)); setSun(T.light ? 1.2 : -.3); $('mv').textContent = '21,0 %';
+  if (T.kind === 'fac') { goArea('micro', 900); facStage(T.stage, 'fes'); fesErr = 0; chips.innerHTML = NEEDS[T.stage].map(() => `<span>?</span>`).join(''); }
+  else if (T.kind === 'jar') {
+    area = 'plant'; camTo(V(.35, .95, 0), fitDist(2.0), 900, V(.25, .25, 1)); setSun(T.light ? 1.2 : -.3); $('mv').textContent = '21,0 %'; jarMol(21);
     chips.innerHTML = ['Puja', 'Baixa', 'Es queda igual'].map((x, k) => `<button class="ch" data-k="${k}">${x}</button>`).join('');
     chips.querySelectorAll('.ch').forEach(b => b.onclick = () => runJar(+b.dataset.k, b));
   } else if (T.kind === 'order') {
     goArea('rel'); ring(true); fesOrder = []; chips.innerHTML = ['receptor', 'cervell', 'muscul'].map((p, k) => `<span data-p="${p}">${k + 1} · ?</span>`).join('');
   } else { goArea('rep'); repQ = shuffle(Object.keys(REP)); Object.values(REP).forEach(g => g.userData.reset()); askRep(); }
 }
+function jarMol(v) { const n = Math.round((v - 19) * 3.5); JARMOL.forEach((m, i) => { m.visible = JAR.visible && i < n; m.position.copy(m.userData.p); }); }
 async function runJar(k, b) {
   const T = TASKS[ti], good = T.light ? 0 : 1;
   chips.querySelectorAll('.ch').forEach(x => x.disabled = true); b.classList.add(k === good ? 'ok' : 'no');
   gasOn = true; setCD('Passen unes hores…');
-  await tween(3000, e => { const v = 21 + (T.end - 21) * e; $('mv').textContent = v.toFixed(1).replace('.', ',') + ' %'; }, k => k);
+  await tween(3000, e => { const v = 21 + (T.end - 21) * e; $('mv').textContent = v.toFixed(1).replace('.', ',') + ' %'; jarMol(v); }, k => k);
   setCD(`<b style="color:${k === good ? 'var(--gr)' : 'var(--rd)'}">${k === good ? '✓ Ho has encertat!' : '✗ No ho has encertat.'}</b> ${T.e}`);
   cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask;
 }
@@ -598,7 +711,7 @@ function end() {
 /* ───────── fase 4 · OBSERVA ───────── */
 const OSEG = [['plant', 'Planta'], ['micro', 'Cèl·lula'], ['rel', 'Relació'], ['rep', 'Reproducció']];
 const OLIST = { plant: ['sol', 'fulla', 'tija', 'arrels'], micro: ['cloroplast', 'mitocondri'], rel: ['despertador', 'receptor', 'nervi', 'cervell', 'muscul'], rep: ['bacteri', 'llevat', 'maduixera', 'sexual'] };
-const OINTRO = { plant: ["Nutrició de la planta", "Arrossega el sol o fes servir els botons de dia i nit, i mira com canvien els gasos."], micro: ["Dins de la cèl·lula", "El cloroplast fabrica glucosa i oxigen; el mitocondri els fa servir per treure'n energia."], rel: ["Funció de relació", "Toca el despertador i després cada part per seguir el missatge."], rep: ["Reproducció", "Toca cada exemple per tornar a veure'l."] };
+const OINTRO = { plant: ["Nutrició de la planta", "Arrossega el sol o fes servir els botons de dia i nit, i mira com canvien els gasos."], micro: ["La fàbrica de la cèl·lula", "Arrossega al cloroplast el que necessita per fer la fotosíntesi. Després, porta el que fabrica al mitocondri."], rel: ["Funció de relació", "Toca el despertador i després cada part per seguir el missatge."], rep: ["Reproducció", "Toca cada exemple per tornar a veure'l."] };
 let oMode = 'plant', obsSel = null;
 const obs = $('obs');
 function startObs() {
@@ -616,6 +729,7 @@ function obsArea(a) {
   $('olist').querySelectorAll('button').forEach(b => b.onclick = () => obsTap(b.dataset.k));
   $('oinfo').innerHTML = `<h3>${OINTRO[a][0]}</h3><p>${OINTRO[a][1]}</p>`;
   if (a === 'rep') Object.values(REP).forEach(g => g.userData.reset());
+  FAC.stage = null; facClear(); FAC.cycle = false; if (a === 'micro') facStage('chloro', 'fes');
 }
 document.querySelectorAll('#odn button').forEach(b => b.onclick = () => { const to = +b.dataset.d ? 1.2 : -.35, from = sunA; tween(1200, k => setSun(from + (to - from) * k)); });
 async function obsTap(k, at) {
@@ -637,7 +751,7 @@ const done = new Set();
 function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
 function reset() {
   card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); $('meter').style.display = 'none'; JAR.visible = false;
-  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; controls.enabled = true; busy = false; ring(false); cb.onclick = stepClick;
+  hidePin(); hideLbl(); setGlow(null); controls.autoRotate = false; controls.enabled = true; busy = false; ring(false); cb.onclick = stepClick; FAC.stage = null; facClear(); FAC.cycle = false; JARMOL.forEach(m => m.visible = false);
   controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
   if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
 }
@@ -654,23 +768,25 @@ $('go').onclick = () => goPhase(0);
 setPhase(0);
 controls.target.copy(VIEWS.plant.t); camera.position.copy(VIEWS.plant.t).addScaledVector(V(.6, .3, 1).normalize(), fitDist(VIEWS.plant.r) * 1.2);
 controls.autoRotate = true; gasOn = true;
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(); let tPrev = 0;
 renderer.setAnimationLoop(() => {
   const t = clock.getElapsedTime(), now = performance.now();
   for (const w of [...tw]) { const k = Math.min(1, (now - w.t0) / w.ms); w.fn(w.e(k)); if (k >= 1) { tw.splice(tw.indexOf(w), 1); w.res(); } } // l'últim moviment manana
   if (glow) for (const m of glow) m.emissiveIntensity = .15 + .3 * (.5 + .5 * Math.sin(t * 5));
-  runGas(t); runMicro(t);
+  const dt = Math.min(.1, t - tPrev); tPrev = t; runGas(t, dt); runMicro(t, dt);
+  JARMOL.forEach((m, i) => { if (m.visible) { m.position.copy(m.userData.p).add(V(Math.sin(t + i) * .05, Math.sin(t * 1.3 + i * 2) * .06, 0)); m.rotation.set(t + i, t * .8, 0); } });
   MI.userData.beam.material.opacity = .1 + .06 * Math.sin(t * 3);
   PL.rotation.z = Math.sin(t * .8) * .006;
   if (ringing) { CLK.rotation.z = Math.sin(t * 60) * .05; waves.forEach((w, k) => { const u = (t * 1.2 + k / 3) % 1; w.visible = true; w.position.set(-2.1 + .55 + u * .9, .9 + u * .35, .2); w.scale.setScalar(.6 + u * 1.4); w.material.opacity = 1 - u; }); }
   controls.update();
   if (pinPart === 'sol') pinAt = sunM.position.clone();
+  if (phase === 0 && STEPS[si].fac && pin.style.display === 'block' && !fdrag) facHint();
   if (pinAt) place(pin, pinAt); if (lblAt) place(lbl, lblAt);
   for (const k in TAGS) { const T = TAGS[k]; T.e.style.display = T.at ? 'block' : 'none'; if (T.at) place(T.e, T.at); }
   if (JAR.visible) { const v = V(1.25, .5, .4).project(camera); const m = $('meter'); m.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; m.style.top = ((1 - v.y) / 2 * innerHeight - 40) + 'px'; }
   composer.render();
 });
-window.lab = { goPhase, step: i => { goPhase(0); step(i); }, raw: i => step(i), tapped, task, setSun, obsArea, get dayF() { return dayF; } };
+window.lab = { scr: (k, tg) => { const f = v => { v = v.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; const m = FAC.items.find(m => m.userData.item && m.userData.kind === k); if (!m) return null; const C = tg === 'chloro' ? CH_C : MI_C; return [f(m.position), f(V(C.x, C.y, .35))]; }, goPhase, step: i => { goPhase(0); step(i); }, raw: i => step(i), tapped, task, setSun, obsArea, get dayF() { return dayF; } };
 </script>
 </body>
 </html>
