@@ -330,7 +330,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.
 composer.addPass(bloom); composer.addPass(new OutputPass());
 
 // ---------- controls: mirar i caminar ----------
-let yaw = innerWidth < innerHeight ? -0.42 : -0.15, pitch = -0.05, drag = null, moved = 0;
+let yaw = innerWidth < innerHeight ? -0.08 : -0.15, pitch = -0.05, drag = null, moved = 0;
 const keys = {};
 addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
