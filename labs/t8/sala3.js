@@ -2,6 +2,9 @@ import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { frog, tadpole, lizard, eggs, am } from '../../lib/animals.js';
 import { rock } from '../../lib/geo.js';
+import { insect } from '../../lib/animals.js';
+import { organic } from '../../lib/bio3d.js';
+import { hud, tapPick, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   granota: { n: 'Granota', g: 'Amfibi', d: "Pell <b>nua i humida</b>. Respira amb <b>pulmons i a través de la pell</b>: per això ha de viure a prop de l'aigua.", col: '#4a8a3a', r: 1.2 },
@@ -53,11 +56,57 @@ R.mira = [
   { tap: 'ousR', t: "Toca els ous blancs de terra.", ok: `<b>Ous de rèptil.</b> ${INFO.ousR.d}` },
   { t: "<b>Amfibis</b>: «doble vida», a l'aigua i a terra, amb metamorfosi. <b>Rèptils</b>: escates i ous amb closca, independents de l'aigua.", d: "Tots dos són <b>ectoterms</b>: la seva temperatura depèn de la de l'ambient.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: segueix un ou de granota durant 3 mesos.", cam: { t: V(-.6, .2, .3), r: 1.3, dir: V(0, .5, 1) }, enter: () => { MET.visible = true; morph(0); }, leave: () => { MET.visible = false; },
+/* ── SIMULACIÓ: UN DIA DE SARGANTANA ── */
+const LX = 17, LRr = 3.2;
+const lGround = mesh(null, organic(new THREE.CylinderGeometry(LRr, LRr + .1, .3, 72, 3), .02, 2), { map: grassT, color: 0xc8b890, roughness: 1, bumpMap: grassT, bumpScale: 2 }); lGround.position.set(LX, -.15, 0); lGround.receiveShadow = true;
+const lSun = new THREE.DirectionalLight(0xfff0d0, 2); lSun.castShadow = true; lSun.shadow.mapSize.set(1024, 1024); lSun.shadow.camera.left = lSun.shadow.camera.bottom = -4; lSun.shadow.camera.right = lSun.shadow.camera.top = 4; lSun.target.position.set(LX, 0, 0); W.add(lSun, lSun.target);
+const lSunG = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); lSunG.scale.setScalar(1.4); W.add(lSunG);
+const LROCKS = [[-1.4, -.9], [1.5, -.6], [.2, 1.3]].map(([x, z], i) => { const r = rock('granit', { s: .42, seed: 10 + i }); r.position.set(LX + x, -.05, z); r.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); W.add(r); return { o: r, p: V(LX + x, 0, z), top: .35 }; });
+const bushM = new THREE.MeshPhysicalMaterial({ color: 0x3a6a2a, roughness: .8, flatShading: true });
+const BUSH = [[-.3, -1.8, .55], [1.6, 1.4, .5], [-1.9, .9, .5]].map(([x, z, r], i) => { const g = new THREE.Group(); g.position.set(LX + x, 0, z); for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(organic(new THREE.IcosahedronGeometry(r * (.7 + k * .1), 1), .1, 40 + i * 4 + k), bushM); b.position.set(Math.cos(k * 2) * r * .4, r * .7 + (k % 2) * .15, Math.sin(k * 2) * r * .4); b.castShadow = true; g.add(b); } W.add(g); return { g, h: r * 1.6, r }; });
+const shadeM = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false });
+BUSH.forEach(b => { b.dec = new THREE.Mesh(new THREE.CircleGeometry(b.r * 1.1, 24).rotateX(-Math.PI / 2), shadeM); b.dec.position.y = .012; W.add(b.dec); });
+const HOLE = V(LX - .2, 0, -.1); { const h = new THREE.Mesh(new THREE.CircleGeometry(.22, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x140c06 })); h.position.set(HOLE.x, .013, HOLE.z); W.add(h); const rim = new THREE.Mesh(new THREE.TorusGeometry(.24, .05, 8, 24).rotateX(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x7a5a3a, roughness: 1 })); rim.position.set(HOLE.x, .01, HOLE.z); W.add(rim); }
+const LZ2 = lizard({ s: 1.3 }); W.add(LZ2); LZ2.visible = false;
+const BUGS = []; for (let i = 0; i < 4; i++) { const b = insect({ kind: 'marieta' }); b.scale.multiplyScalar(.45); b.visible = false; W.add(b); BUGS.push({ o: b, life: 0, p: V() }); }
+const LH = hud();
+const D = { on: false, h: 7, T: 14, hp: 1, eat: 0, tgt: null, place: 'sol', warn: 0, goal: 6 };
+let D_STEP = null;
+function sunAt(h) { const k = (h - 6) / 14; const az = Math.PI * k; const el = Math.sin(Math.PI * k) * 1.1; return { dir: V(Math.cos(az), Math.sin(el), -.35).normalize(), el, k }; }
+function dayLight(h) { const S = sunAt(h); lSun.position.set(LX + S.dir.x * 6, Math.max(.2, S.dir.y * 6), S.dir.z * 6); lSun.intensity = Math.max(0, S.dir.y) * 1.5; lSunG.position.set(LX + S.dir.x * 5, S.dir.y * 4 + .3, -2.5); lSunG.material.opacity = S.dir.y > 0 ? 1 : 0;
+  const cot = Math.min(3, 1 / Math.max(.15, Math.tan(Math.max(.05, S.el)))); BUSH.forEach(b => { b.sh = V(b.g.position.x - S.dir.x * b.h * cot * .45, 0, b.g.position.z - S.dir.z * b.h * cot * .45); b.dec.position.set(b.sh.x, .012, b.sh.z); b.dec.scale.set(1 + cot * .35, 1, 1); b.dec.rotation.y = 0; b.dec.material.opacity = S.dir.y > .05 ? .3 : 0; });
+  scene.environmentIntensity = .15 + Math.max(0, S.dir.y) * .5; return S; }
+function where(p) { if (p.distanceTo(HOLE) < .3) return 'cau'; if (BUSH.some(b => b.sh && Math.hypot(b.sh.x - p.x, b.sh.z - p.z) < b.r * 1.05)) return 'ombra'; if (LROCKS.some(r => Math.hypot(r.p.x - p.x, r.p.z - p.z) < .4)) return 'roca'; return 'sol'; }
+function dReset() { Object.assign(D, { on: false, h: 7, T: 14, hp: 1, eat: 0, tgt: null, warn: 0 }); LZ2.position.set(HOLE.x + .4, 0, HOLE.z + .3); LZ2.visible = true; BUGS.forEach(b => { b.o.visible = false; b.life = 0; }); dayLight(7); }
+function dHud() { const T = D.T, col = T < 25 ? '#7ab8ff' : T <= 38 ? '#5ad06a' : '#ff6a5a'; const hh = Math.floor(D.h), mm = Math.floor((D.h % 1) * 60 / 15) * 15;
+  LH.set(`<span>🕑 ${hh}:${String(mm).padStart(2, '0')}</span><span style="color:${col}">🌡 ${T.toFixed(0)} °C ${T < 25 ? '(lenta)' : T <= 38 ? '(perfecta)' : '(massa calor!)'}</span><span>Salut ${'▮'.repeat(Math.round(D.hp * 5))}${'▯'.repeat(5 - Math.round(D.hp * 5))}</span><span>🐞 ${D.eat}/${D.goal}</span>`); }
+R.on((dt, t) => { if (!D.on) return; dt = Math.min(dt, .05); D.h += dt * 14 / 70; const S = dayLight(D.h); const sunK = Math.max(0, S.dir.y);
+  const air = 12 + 16 * sunK, pl = where(LZ2.position); D.place = pl; const env = pl === 'cau' ? 18 : pl === 'ombra' ? air - 2 : air + 18 * sunK + (pl === 'roca' ? 8 * sunK : 0);
+  D.T += (env - D.T) * dt * .22;
+  const sp = Math.max(.12, Math.min(1, (D.T - 14) / 16)) * 1.5;
+  if (D.tgt) { const d = V(D.tgt.x - LZ2.position.x, 0, D.tgt.z - LZ2.position.z); const L = d.length(); if (L > .05) { d.multiplyScalar(Math.min(L, sp * dt) / L); LZ2.position.add(d); LZ2.rotation.y = -Math.atan2(d.z, d.x); LZ2.userData.parts.potes.position.y = Math.abs(Math.sin(t * 20 * sp)) * .01; } else D.tgt = null; }
+  const onR = LROCKS.find(r => Math.hypot(r.p.x - LZ2.position.x, r.p.z - LZ2.position.z) < .4); LZ2.position.y += ((onR ? onR.top : 0) - LZ2.position.y) * Math.min(1, dt * 8); LZ2.visible = pl !== 'cau' || !!D.tgt;
+  if (D.T > 40) { D.hp -= dt * .07; D.warn -= dt; if (D.warn <= 0) { R.say('<b style="color:var(--rd)">Massa calor!</b> Busca ombra o el cau.'); D.warn = 4; } }
+  if (D.h > 19 && pl !== 'cau' && D.T < 16) D.hp -= dt * .05;
+  BUGS.forEach((b, i) => { if (!b.o.visible) { if (D.h > 8 && D.h < 18.5 && Math.random() < dt * .25) { const a = Math.random() * 6.28, r = .5 + Math.random() * 2.2; b.p.set(LX + Math.cos(a) * r, 0, Math.sin(a) * r); b.o.visible = true; b.life = 7; } return; }
+    b.life -= dt; b.o.position.set(b.p.x + Math.sin(t * 3 + i) * .08, .05 + Math.abs(Math.sin(t * 4 + i)) * .06, b.p.z + Math.cos(t * 2.5 + i) * .08); if (b.life <= 0) b.o.visible = false;
+    if (b.o.visible && LZ2.position.distanceTo(b.o.position) < .32) { if (D.T >= 27) { b.o.visible = false; D.eat++; R.say(`🐞 <b>Atrapat!</b> (${D.eat}/${D.goal})`); } else if (D.warn <= 0) { R.say('<b>Massa freda per caçar:</b> la marieta s\'escapa. Primer escalfa\'t al sol!'); D.warn = 3; } } });
+  D.warn -= dt * .5;
+  if (D.hp <= 0) { D.hp = 0; return dEnd(); } if (D.h >= 20) return dEnd(); dHud(); });
+function dEnd() { D.on = false; LH.hide(); R.controls.enabled = true; retry(R, D_STEP); const home = D.place === 'cau'; const st = D.hp <= 0 ? 0 : (D.eat >= D.goal && D.hp > .6 && home ? 3 : D.eat >= 4 && D.hp > .3 ? 2 : 1);
+  D_STEP.st.finish(`${stars(st)} · ${D.eat} marietes · salut ${Math.round(D.hp * 100)} %${home ? ' · al cau a la nit' : ' · <b>s\'ha quedat fora de nit!</b>'}<br>La sargantana és <b>ectoterma</b>: no fabrica calor. Al matí <b>pren el sol</b> (sobre la roca s'escalfa més de pressa), al migdia <b>busca ombra</b> i a la nit s'amaga al <b>cau</b>.`, 'Següent →'); }
+tapPick(R, () => [lGround], (o, pt) => { D.tgt = V(pt.x, 0, pt.z); }, () => D.on);
+function dayStep() { const step = { t: "Repte 1 · <b>Un dia de sargantana.</b> Toca on vols anar. Ha d'estar <b>calenta</b> per caçar <b>6 marietes</b>, sense passar-se de calor, i tornar al <b>cau</b> abans de les 8 del vespre.", cam: { t: V(LX, -.2, .2), r: 4.6, dir: V(0, 1.35, 1) },
+  enter: () => dReset(), leave: () => { D.on = false; LH.hide(); R.controls.enabled = true; LZ2.visible = false; BUGS.forEach(b => b.o.visible = false); },
+  custom: (R, St) => { step.st = St; D_STEP = step; dReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="dgo" style="border-color:var(--am)">▶ Comença el dia</button>';
+    document.getElementById('dgo').onclick = () => { D.on = true; R.controls.enabled = false; LH.show(); dHud(); chips.innerHTML = ''; R.say("Són les 7 del matí i fa fred. La sargantana va molt lenta..."); }; } };
+  return step; }
+R.D = D; R.LZ2 = LZ2; R.BUGS = BUGS; R.HOLE = HOLE; R.LROCKS = LROCKS;
+R.onReset(() => { D.on = false; LH.hide(); LZ2.visible = false; BUGS.forEach(b => b.o.visible = false); });
+R.fes = [ dayStep(),
+  { t: "Repte 2: segueix un ou de granota durant 3 mesos.", cam: { t: V(-.6, .2, .3), r: 1.3, dir: V(0, .5, 1) }, enter: () => { MET.visible = true; morph(0); }, leave: () => { MET.visible = false; },
     slider: { min: 0, max: 80, step: .5, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => R.say(`<b>${morph(v)}</b>`), goal: v => v >= 78, ok: "<b>✓ Metamorfosi completa!</b> De capgròs amb brànquies a granota amb pulmons: la cua s'ha reabsorbit." } },
-  { t: "Repte 2: és un matí fred i la sargantana gairebé no es mou. Fes sortir el sol.", cam: { t: V(1.4, .6, -.2), r: 1.6, dir: V(-.2, .5, 1) }, enter: () => setTemp(8), slider: { min: 5, max: 35, step: 1, val: 8, fmt: v => `${v} °C`, on: (R, v) => setTemp(v), goal: v => v >= 30, ok: "<b>✓ Ara corre!</b> Els rèptils són <b>ectoterms</b>: s'escalfen amb el sol. Amb fred es tornen lents. Per això hi ha més rèptils als llocs càlids." } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què els amfibis han de viure en llocs humits?", o: ['Respiren en part per la pell, que ha d\'estar humida', 'Perquè no saben caminar', 'Perquè només mengen peixos'], a: 'Respiren en part per la pell, que ha d\'estar humida', e: "Si la pell s'asseca, no poden respirar bé." },
     { q: "Per què els ous dels rèptils es poden desenvolupar a terra i els de granota no?", o: ['Tenen closca i membranes que eviten que s\'assequin', 'Són més grans', 'Els rèptils els tapen amb sorra'], a: 'Tenen closca i membranes que eviten que s\'assequin', e: "Va ser un gran avenç: poder reproduir-se lluny de l'aigua." },
     { q: "Què és la muda en les serps i les sargantanes?", o: ['Desprendre\'s de la capa externa de la pell', 'Canviar de color', 'Perdre la cua'], a: 'Desprendre\'s de la capa externa de la pell', e: "Les escates velles es renoven." },
