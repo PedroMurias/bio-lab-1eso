@@ -2,6 +2,7 @@ import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
 import { fish, jellyfish } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const INFO = {
   aletes: { n: 'Aletes', d: "Per nedar i mantenir l'equilibri. La <b>cua</b> (aleta caudal) empeny el peix endavant.", col: '#9aa4ac', r: 1.6 },
@@ -38,6 +39,63 @@ R.on((dt, t) => { const target = .25 + gas * 1.35; swimY += (target - swimY) * M
 function opercle(k) { FP.opercle.rotation.y = -k * 1.2; FP.branquies.visible = k > .15; }
 function inside(on) { FP.cos.material.transparent = on; FP.cos.material.opacity = on ? .35 : 1; FP.bufeta.material.opacity = on ? .9 : 0; FP.bufeta.material.transparent = true; }
 R.onReset(() => { opercle(0); inside(false); setGas(.3); });
+/* ── PEIX REALISTA (CC0, Khronos BarramundiFish) + RAIGS X ── */
+const REAL = new THREE.Group(); W.add(REAL); let realMesh = null, xrMesh = null; const BONES = new THREE.Group(); W.add(BONES); BONES.visible = false;
+const boneM = new THREE.MeshBasicMaterial({ color: 0xb8d4f0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const airM = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0, depthWrite: false });
+const xrSkin = new THREE.ShaderMaterial({ uniforms: { k: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+  fragmentShader: 'uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.-abs(dot(normalize(vN), normalize(vV))); float a = (pow(f, 2.2)*.75 + .05)*k; gl_FragColor = vec4(vec3(.55,.75,1.)*a, a); }' });
+const hideProc = () => { const keep = new Set(); [FP.branquies, FP.bufeta].forEach(p => p && p.traverse(m => keep.add(m))); F.traverse(m => { if (m.isMesh && !keep.has(m)) { m.material = m.material.clone(); m.material.colorWrite = false; m.material.depthWrite = false; m.castShadow = false; } }); };
+function buildBones() { // esquelet ajustat al perfil real del peix
+  const pos = realMesh.geometry.attributes.position, mw = realMesh.matrixWorld, v = V(); const N = 40, bb = new THREE.Box3().setFromObject(realMesh); const x0 = bb.min.x, x1 = bb.max.x, L = x1 - x0;
+  const top = Array(N).fill(-1e9), bot = Array(N).fill(1e9), wid = Array(N).fill(0);
+  for (let i = 0; i < pos.count; i += 2) { v.fromBufferAttribute(pos, i).applyMatrix4(mw); const j = Math.min(N - 1, Math.max(0, Math.floor((v.x - x0) / L * N))); top[j] = Math.max(top[j], v.y); bot[j] = Math.min(bot[j], v.y); wid[j] = Math.max(wid[j], Math.abs(v.z - bb.getCenter(V()).z)); }
+  const zc = bb.getCenter(V()).z; const sm = a => a.map((_, i) => { let s = 0, n = 0; for (let k = -2; k <= 2; k++) if (a[i + k] !== undefined && isFinite(a[i + k])) { s += a[i + k]; n++; } return s / n; }); const T = sm(top), B = sm(bot), Wd = sm(wid);
+  const at = (arr, u) => { const f = Math.max(0, Math.min(N - 1.001, u * (N - 1))); const i = Math.floor(f); return arr[i] + (arr[i + 1] - arr[i]) * (f - i); };
+  const head = realMesh.userData.headPlus ? 1 : 0; const U = t => head ? t : 1 - t; // t: 0 cua → 1 cap
+  const X = t => x0 + U(t) * L, spY = t => { const u = U(t); return at(B, u) + (at(T, u) - at(B, u)) * .5; };
+  const tube = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, r, 6), boneM);
+  const r0 = L * .006;
+  const spine = []; for (let t = .06; t <= .78; t += .034) spine.push(V(X(t), spY(t), zc));
+  BONES.add(tube(spine, r0 * 1.2));
+  spine.forEach((p, i) => { const t = .06 + i * .034, u = U(t); const vb = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 2.1, r0 * 2.1, L * .018, 10).rotateZ(Math.PI / 2), boneM); vb.position.copy(p); BONES.add(vb);
+    const hT = at(T, u), hB = at(B, u), back = (head ? -1 : 1) * L * .03;
+    BONES.add(tube([p, V(p.x + back * .5, p.y + (hT - p.y) * .5, zc), V(p.x + back, hT - (hT - p.y) * .12, zc)], r0 * .5)); // apòfisi neural
+    if (t < .4) BONES.add(tube([p, V(p.x + back * .5, p.y - (p.y - hB) * .5, zc), V(p.x + back, hB + (p.y - hB) * .14, zc)], r0 * .5)); // apòfisi hemal
+    else if (t < .68) for (const sz of [-1, 1]) { const w = at(Wd, u); BONES.add(tube([p, V(p.x + back * .3, p.y - (p.y - hB) * .25, zc + sz * w * .8), V(p.x + back * .6, p.y - (p.y - hB) * .65, zc + sz * w * .75), V(p.x + back * .8, hB + (p.y - hB) * .2, zc + sz * w * .3)], r0 * .45)); } }); // costelles
+  // crani i mandíbules
+  const th = .86, hp = V(X(th), spY(th) + (at(T, U(th)) - spY(th)) * .15, zc), hl = L * .16; const hh = (at(T, U(th)) - at(B, U(th)));
+  const sk = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), boneM); sk.scale.set(hl * .55, hh * .26, at(Wd, U(th)) * .7); sk.position.copy(hp); BONES.add(sk);
+  const nose = X(.995), jawY = spY(.95) - hh * .12; BONES.add(tube([V(X(.8), jawY - hh * .05, zc), V(X(.9), jawY - hh * .08, zc), V(nose, jawY, zc)], r0 * .9)); BONES.add(tube([V(X(.82), spY(.82) + hh * .25, zc), V(X(.93), spY(.93) + hh * .2, zc), V(nose, jawY + hh * .1, zc)], r0 * .8));
+  for (const sz of [-1, 1]) { const op = new THREE.Mesh(new THREE.CircleGeometry(hh * .32, 20, -Math.PI / 2, Math.PI), new THREE.MeshBasicMaterial({ color: 0x8ab8e8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); op.position.set(X(.76), spY(.76), zc + sz * at(Wd, U(.76)) * .9); op.rotation.y = head ? Math.PI : 0; op.userData.plate = true; BONES.add(op); }
+  // radis de les aletes: cua, dorsal i anal
+  const tail = V(X(.05), spY(.05), zc); const hT0 = at(T, U(.0)) - at(B, U(.0)); for (let i = 0; i < 13; i++) { const a = (i / 12 - .5) * 1.5; const tip = V(X(0), tail.y + Math.sin(a) * hT0 * .55, zc); BONES.add(tube([tail, V((tail.x + tip.x) / 2, (tail.y + tip.y) / 2, zc), tip], r0 * .35)); }
+  for (let t = .3; t <= .7; t += .03) { const u = U(t); const y0 = at(T, u) - (at(T, u) - spY(t)) * .1; BONES.add(tube([V(X(t), y0, zc), V(X(t) + (head ? -1 : 1) * L * .02, y0 + hh * .18, zc)], r0 * .3)); }
+  // bufeta natatòria (aire: es veu fosca a la radiografia)
+  const bl = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), airM); bl.scale.set(L * .17, hh * .12, at(Wd, U(.5)) * .45); bl.position.set(X(.5), spY(.5) - hh * .1, zc); BONES.add(bl);
+}
+let XR = 0, xrTarget = 0;
+const bgN = scene.background.clone(), bgX = new THREE.Color(0x01040a); const L0 = { h: R.hemi.intensity, k: R.key.intensity, e: scene.environmentIntensity ?? 1 };
+R.on((dt) => { if (Math.abs(XR - xrTarget) < .001) return; XR += Math.sign(xrTarget - XR) * Math.min(Math.abs(xrTarget - XR), dt * 1.4);
+  xrSkin.uniforms.k.value = XR; boneM.opacity = XR * .95; airM.opacity = XR * .55; BONES.children.forEach(c => { if (c.userData.plate) c.material.opacity = XR * .35; }); BONES.visible = XR > .01; if (xrMesh) xrMesh.visible = XR > .01;
+  if (realMesh) { const mt = realMesh.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = 1 - XR * .97; mt.depthWrite = XR < .5; }
+  scene.background.copy(bgN).lerp(bgX, XR); R.hemi.intensity = L0.h * (1 - XR * .95); R.key.intensity = L0.k * (1 - XR * .95); scene.environmentIntensity = L0.e * (1 - XR * .92); });
+function xray(on) { xrTarget = on ? 1 : 0; xBtn.classList.toggle('on', on); xBtn.innerHTML = on ? '☢ Raigs X: ON' : '☢ Raigs X'; }
+const xBtn = document.createElement('button'); xBtn.className = 'ch'; xBtn.style.cssText = 'position:fixed;right:14px;top:64px;z-index:9;background:rgba(4,16,14,.88);border-color:#8ac8ff;color:#cfe6ff;display:none'; xBtn.innerHTML = '☢ Raigs X'; document.body.appendChild(xBtn); xBtn.onclick = () => xray(xrTarget < .5);
+new GLTFLoader().load('../../assets/models/barramundi.glb', g => { const m = g.scene.getObjectByProperty('isMesh', true); if (!m) return;
+  REAL.add(g.scene); g.scene.updateMatrixWorld(true); let bb = new THREE.Box3().setFromObject(g.scene); const sz = bb.getSize(V());
+  // el model és llarg en z: el girem perquè quedi en x, amb el cap a +x com el llobarro procedural
+  REAL.rotation.y = Math.PI / 2; REAL.updateMatrixWorld(true); const fb = new THREE.Box3().setFromObject(F); const fl = fb.getSize(V()).x;
+  const s = fl / sz.z * 1.05; REAL.scale.setScalar(s); REAL.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(REAL); const c = bb.getCenter(V()), fc = fb.getCenter(V());
+  REAL.position.add(V(fc.x - c.x, .06 - bb.min.y + .005, fc.z - c.z)); REAL.updateMatrixWorld(true);
+  realMesh = m; m.castShadow = true; m.material = m.material.clone(); m.userData.part = 'escates';
+  xrMesh = new THREE.Mesh(m.geometry, xrSkin); xrMesh.visible = false; m.parent.add(xrMesh); xrMesh.position.copy(m.position); xrMesh.quaternion.copy(m.quaternion); xrMesh.scale.copy(m.scale);
+  m.userData.headPlus = true;
+  buildBones(); hideProc(); xBtn.style.display = ''; R.REAL = REAL; });
+R.onReset(() => { xray(false); });
+R.xray = xray; R.xBtn = xBtn;
+
 
 const CAM_AQ = { t: V(3.0, 1, 0), r: 2.2, dir: V(0, .15, 1) };
 R.mira = [
@@ -46,6 +104,7 @@ R.mira = [
   { tap: 'linia', t: "Fixa't en la ratlla fosca del costat. Toca-la.", ok: `<b>Línia lateral.</b> ${INFO.linia.d}` },
   { tap: 'opercle', t: "Toca la tapa que hi ha darrere de l'ull.", ok: `<b>Opercle.</b> ${INFO.opercle.d}` },
   { tap: 'bufeta', t: "Mirem per dins. Toca la bossa blanca.", enter: () => inside(true), leave: () => inside(false), ok: `<b>Bufeta natatòria.</b> ${INFO.bufeta.d}` },
+  { cam: { t: V(0, .3, 0), r: 1.9, dir: V(0, .15, 1) }, t: "Fes-li una <b>radiografia</b>: toca el botó <b>☢ Raigs X</b> de dalt a la dreta.", d: "Els raigs X travessen la carn però no els ossos: així veiem l'<b>esquelet</b>. La <b>columna vertebral</b> el fa vertebrat. La taca fosca és la <b>bufeta natatòria</b>: és plena d'aire.", custom: (R, S) => { const chk = setInterval(() => { if (XR > .9) { clearInterval(chk); S.finish('<b>Això és un esquelet d\'os:</b> crani, columna amb vèrtebres, costelles i els radis de les aletes.', 'Següent'); } }, 200); }, leave: () => xray(false) },
   { t: "Peixos <b>ossis</b> (llobarro, sardina): esquelet d'os, opercle i bufeta. Peixos <b>cartilaginosos</b> (taurons, rajades): esquelet de cartílag, sense opercle ni bufeta.", btn: 'Anem als reptes →' },
 ];
 /* ── JOC: PILOTA EL PEIX (bufeta) i EL TAURÓ (sense bufeta) ── */
