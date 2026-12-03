@@ -1,6 +1,7 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { rock } from '../../lib/geo.js';
+import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
   cambra: { n: 'Cambra magmàtica', g: 'Roques magmàtiques plutòniques', d: "<b>Magma</b>: roca fosa i molt calenta. Si es refreda <b>a poc a poc, sota terra</b>, es formen roques com el <b>granit</b>.", col: '#ff7a3a', r: 3 },
@@ -93,14 +94,53 @@ R.mira = [
   { tap: 'fons', cam: CAM_F, zoom: false, t: "Toca la zona lila, la més profunda.", ok: `<b>Metamorfisme.</b> ${INFO.fons.d}` },
   { t: "<b>Magma</b> → roca magmàtica → <b>erosió</b> → sediments → roca sedimentària → <b>calor i pressió</b> → metamòrfica → es fon → magma...", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: porta cada roca al lloc on es forma.", cam: { t: V(0, -1, 1.6), r: 5.6, dir: V(0, .45, 1), pz: 1.7 }, enter: () => showRocks(true), leave: () => showRocks(false),
+/* ── SIMULACIÓ: TRANSFORMA LA ROCA ── */
+const RS = { granit: ['Granit', 'magmàtica plutònica', 'muntanya', true], basalt: ['Basalt', 'magmàtica volcànica', 'volca', true], sed: ['Sediments (sorra i fang)', 'trossets solts', 'mar', false], gres: ['Gres', 'sedimentària', 'mar', false], metam: ['Marbre / gneis', 'metamòrfica', 'fons', false], magma: ['Magma', 'roca fosa', 'cambra', false], granitD: ['Granit (sota terra)', 'magmàtica plutònica', 'cambra', false] };
+const TOK = new THREE.Group(); TOK.scale.setScalar(1.8); W.add(TOK); TOK.visible = false; let tokMesh = null;
+const magmaM = new THREE.MeshBasicMaterial({ color: 0xff7a20 });
+function tokShow(st) { if (tokMesh) TOK.remove(tokMesh); const kind = { granit: 'granit', granitD: 'granit', basalt: 'basalt', gres: 'gres', metam: 'marbre' }[st];
+  if (kind) tokMesh = rock(kind, { s: .22, seed: 5 }); else if (st === 'magma') { tokMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 3), magmaM); } else { tokMesh = new THREE.Group(); for (let i = 0; i < 14; i++) { const g = new THREE.Mesh(new THREE.IcosahedronGeometry(.05, 0), new THREE.MeshStandardMaterial({ color: 0xc8a878 })); g.position.set((Math.random() - .5) * .3, Math.random() * .1, (Math.random() - .5) * .3); tokMesh.add(g); } }
+  TOK.add(tokMesh); }
+const TS = { st: 'granit', mi: 0, steps: 0, err: 0, busy: false };
+const MIS = [
+  { t: "Missió 1 · El <b>granit</b> del cim de la muntanya s'ha de convertir en <b>gres</b> (una roca sedimentària).", goal: 'gres', min: 2, start: 'granit' },
+  { t: "Missió 2 · Ara transforma el <b>gres</b> en una roca <b>metamòrfica</b>.", goal: 'metam', min: 1, start: 'gres' },
+  { t: "Missió 3 · Fes que aquesta roca torni a sortir per un <b>volcà</b> convertida en <b>basalt</b>.", goal: 'basalt', min: 2, start: 'metam' },
+  { t: "Missió 4 · Del <b>basalt</b>, aconsegueix un <b>granit</b> al cim d'una <b>muntanya</b>.", goal: 'granit', min: 4, start: 'basalt' },
+];
+const ACT = {
+  meteo: ['⛏ Meteorització i erosió', s => RS[s][3] ? null : "Només es pot meteoritzar una roca que és a la <b>superfície</b>, a l'aire i a la pluja.", s => ['sed', "La pluja, el gel i el vent l'han trencat. El riu ha arrossegat els trossets fins al <b>mar</b>."]],
+  sedim: ['⬇ Sedimentació i compactació', s => s === 'sed' ? null : "Només es poden compactar <b>sediments</b> acumulats.", s => ['gres', "Capa sobre capa, durant milions d'anys, els sediments s'han premsat i enganxat: <b>roca sedimentària</b>."]],
+  enter: ['🔥 Enterrar: calor i pressió', s => s === 'magma' ? "El magma ja és fos!" : s === 'sed' ? "Primer s'han de compactar els sediments." : null, s => ['metam', "Enterrada molt endins, la calor i la pressió l'han transformat <b>sense fondre-la</b>: roca <b>metamòrfica</b>."]],
+  fondre: ['🌋 Fondre', s => s === 'metam' || s === 'granitD' ? null : "Per fondre's ha d'estar <b>molt endins</b>, on fa més de 700 °C.", s => ['magma', "Fa tanta calor que la roca s'ha <b>fos</b>: ara és <b>magma</b>."]],
+  lent: ['🧊 Refredar a poc a poc', s => s === 'magma' ? null : "Només es pot refredar el magma.", s => ['granitD', "El magma s'ha refredat <b>lentament sota terra</b>: cristalls grans → <b>granit</b>. Però encara és enterrat."]],
+  erup: ['🌋 Erupció', s => s === 'magma' ? null : "Només el magma pot sortir per un volcà.", s => ['basalt', "La lava ha sortit i s'ha refredat <b>de pressa</b>: cristalls petits → <b>basalt</b>."]],
+  aixeca: ['⬆ Aixecament (es forma una muntanya)', s => s === 'granitD' || s === 'metam' || s === 'gres' ? null : "Aquesta roca ja és a la superfície o no és una roca sòlida enterrada.", s => [s === 'granitD' ? 'granit' : s, "Les forces de la Terra han aixecat el terreny i l'erosió ha deixat la roca <b>al descobert</b>."]],
+};
+const SURF_POS = { granit: 'muntanya', basalt: 'volca', sed: 'mar', gres: 'mar', metam: 'fons', magma: 'cambra', granitD: 'cambra' };
+function tokPos(st, up) { if (up) return R.wpos(R.objs.muntanya).add(V(0, -.15, 0)); return R.wpos(R.objs[SURF_POS[st]]).add(V(0, st === 'basalt' ? -.2 : 0, st === 'sed' || st === 'gres' ? -.5 : 0)); }
+let TS_STEP = null; let upFlag = false;
+function tsDraw() { const chips = document.getElementById('chips'); chips.innerHTML = `<div style="width:100%;font-size:14px">Ara és: <b style="color:var(--am)">${RS[TS.st][0]}</b> <span style="color:var(--mu)">(${RS[TS.st][1]})</span></div>` + Object.entries(ACT).map(([k, [n]]) => `<button class="ch sm" data-ac="${k}">${n}</button>`).join(''); chips.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => doAct(b.dataset.ac)); }
+async function doAct(k) { if (TS.busy) return; const [n, chk, res] = ACT[k]; const bad = chk(TS.st); if (bad) { TS.err++; R.say(`<b style="color:var(--rd)">No pot ser.</b> ${bad}`); return; }
+  TS.busy = true; TS.steps++; const [ns, txt] = res(TS.st); const up = k === 'aixeca'; const from = TOK.position.clone(), to = tokPos(ns, up);
+  if (k === 'meteo') { await tween(500, q => TOK.scale.setScalar(1.8 * (1 - q * .5))); tokShow('sed'); TOK.scale.setScalar(1.8); const pts = [from]; for (let u = 0; u <= 1; u += .2) pts.push(riverPt(u)); pts.push(to); const c = new THREE.CatmullRomCurve3(pts); await tween(1800, q => TOK.position.copy(c.getPointAt(q))); }
+  else { await tween(1100, q => TOK.position.lerpVectors(from, to, q)); tokShow(ns); }
+  TS.st = ns; upFlag = up; R.say(txt); TS.busy = false; const M = MIS[TS.mi];
+  if (TS.st === M.goal && (M.goal !== 'granit' || up || true)) { const extra = TS.steps - M.min; const st = TS.err === 0 && extra <= 0 ? 3 : extra <= 2 ? 2 : 1; retry(R, TS_STEP); TS_STEP.st.finish(`${stars(st)} · ${TS.steps} processos (mínim ${M.min})<br>${txt}`, TS.mi < MIS.length - 1 ? 'Missió següent →' : 'Següent →'); return; }
+  tsDraw(); }
+function cycleStep(mi) { const M = MIS[mi]; const step = { t: M.t, cam: { t: V(0, -1.3, 1.4), r: 5.4, dir: V(0, .4, 1), pz: 1.6 },
+  enter: () => { TOK.visible = true; }, leave: () => { TOK.visible = false; R.untag(true); },
+  custom: (R, St) => { step.st = St; TS_STEP = step; Object.assign(TS, { st: M.start, mi, steps: 0, err: 0, busy: false }); TOK.visible = true; tokShow(M.start); TOK.position.copy(tokPos(M.start)); R.untag(true); R.tag('📍 la teva roca', '#ffc65c', TOK, .55, false); R.say('Tria quin procés geològic hi actua. Cada pas són <b>milers o milions d\'anys</b>.'); tsDraw(); } };
+  return step; }
+R.TS = TS; R.doAct = doAct;
+R.onReset(() => { TOK.visible = false; });
+R.fes = [ cycleStep(0), cycleStep(1), cycleStep(2), cycleStep(3),
+  { t: "Repte 5: porta cada roca al lloc on es forma.", cam: { t: V(0, -1, 1.6), r: 5.6, dir: V(0, .45, 1), pz: 1.7 }, enter: () => showRocks(true), leave: () => showRocks(false),
     drag: { items: ['rgranit', 'rbasalt', 'rgres', 'rmarbre'], y: -2.0, to: k => R.objs[RIN[k.slice(1)].to], r: 1.0,
       wrong: (R, k) => { const p = R.wpos(R.objs[k]); let best = null, bd = 9; for (const z of ['cambra', 'volca', 'mar', 'fons']) { const q = R.wpos(R.objs[z]); const dd = Math.hypot(p.x - q.x, p.z - q.z); if (dd < bd) { bd = dd; best = z; } } return bd < 1.2 ? `El ${RIN[k.slice(1)].n.toLowerCase()} no es forma aquí (${INFO[best].n.toLowerCase()}).` : null; },
       onDrop: async (R, k, ob) => { const z = RIN[k.slice(1)].to; await R.moveTo(ob, R.wpos(R.objs[z]).add(V(0, .15, .25)), 400); R.ok(`<b>${RIN[k.slice(1)].n}</b> → ${INFO[z].n.toLowerCase()}. ${INFO[z].d}`); },
       ok: "<b>✓ Totes al seu lloc!</b> Cada tipus de roca neix en un lloc diferent del cicle." } },
-  { t: "Repte 2: un basalt es converteix en roca sedimentària. Ordena els processos.", order: { items: ['Meteorització', 'Erosió', 'Transport', 'Sedimentació', 'Compactació'], onStep: (R, i) => { const z = ['muntanya', 'muntanya', 'riu', 'mar', 'mar'][i]; R.label(['Meteorització', 'Erosió', 'Transport', 'Sedimentació', 'Compactació'][i], R.objs[z]); } } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Què ha de passar perquè una roca metamòrfica es converteixi en magmàtica?", o: ["Ha de fondre's i després refredar-se", 'Ha de patir erosió', 'Ha de ser transportada pel riu'], a: "Ha de fondre's i després refredar-se", e: "Primer es torna magma." },
     { q: "Quin procés passa quan l'agent que transporta els materials perd energia?", o: ['La sedimentació', 'La meteorització', 'El metamorfisme'], a: 'La sedimentació', e: "Quan el riu arriba al mar va més lent i deixa caure la càrrega." },
     { q: "El granit es forma en profunditat. Per què el trobem a la superfície, com al Montseny?", o: ["L'erosió ha desgastat durant milions d'anys les roques de sobre", "Perquè un volcà l'ha llançat", 'Perquè hi ha caigut del cel'], a: "L'erosió ha desgastat durant milions d'anys les roques de sobre", e: "Com la muntanya d'aquesta escena." },
