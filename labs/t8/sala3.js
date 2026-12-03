@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { frog, tadpole, lizard, eggs, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
 import { rock } from '../../lib/geo.js';
 import { insect } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -30,7 +31,7 @@ const SPAWN = eggs({ n: 30, r: .035, col: 0x2a2a1a, spread: .2 }); SPAWN.positio
 const TADS = []; for (let i = 0; i < 4; i++) { const t = tadpole({ s: 1.4 }); t.position.set(-1.6 + i * .3, .0, .5 + (i % 2) * .3); W.add(t); TADS.push(t); } R.part('capgros', TADS[0]); TADS.forEach(t => t.traverse(m => { if (m.isMesh) m.userData.part = 'capgros'; }));
 // roca amb sargantana i ous
 const RK = rock('granit', { s: .55, seed: 3 }); RK.position.set(1.5, 0, -.3); W.add(RK);
-const LZ = lizard({ s: 1.5 }); LZ.position.set(1.4, .62, -.3); W.add(LZ); R.part('sargantana', LZ);
+const LZ = lizard({ s: 1.5 }); LZ.position.set(1.4, .62, -.3); W.add(LZ); R.part('sargantana', LZ); realify(LZ, 'sargantana');
 const REG = eggs({ n: 5, r: .06, col: 0xf0ece0, spread: .1 }); REG.position.set(1.8, 0, .6); REG.children.forEach(e => e.scale.set(1, 1.3, 1)); W.add(REG); R.part('ousR', REG);
 // sol
 const sunG = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sunG.position.set(2.8, 2.4, -1.6); sunG.scale.setScalar(1.6); W.add(sunG);
@@ -67,7 +68,7 @@ const BUSH = [[-.3, -1.8, .55], [1.6, 1.4, .5], [-1.9, .9, .5]].map(([x, z, r], 
 const shadeM = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false });
 BUSH.forEach(b => { b.dec = new THREE.Mesh(new THREE.CircleGeometry(b.r * 1.1, 24).rotateX(-Math.PI / 2), shadeM); b.dec.position.y = .012; W.add(b.dec); });
 const HOLE = V(LX - .2, 0, -.1); { const h = new THREE.Mesh(new THREE.CircleGeometry(.22, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x140c06 })); h.position.set(HOLE.x, .013, HOLE.z); W.add(h); const rim = new THREE.Mesh(new THREE.TorusGeometry(.24, .05, 8, 24).rotateX(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x7a5a3a, roughness: 1 })); rim.position.set(HOLE.x, .01, HOLE.z); W.add(rim); }
-const LZ2 = lizard({ s: 1.3 }); W.add(LZ2); LZ2.visible = false;
+const LZ2 = lizard({ s: 1.3 }); W.add(LZ2); realify(LZ2, 'sargantana'); LZ2.visible = false;
 const BUGS = []; for (let i = 0; i < 4; i++) { const b = insect({ kind: 'marieta' }); b.scale.multiplyScalar(.45); b.visible = false; W.add(b); BUGS.push({ o: b, life: 0, p: V() }); }
 const LH = hud();
 const D = { on: false, h: 7, T: 14, hp: 1, eat: 0, tgt: null, place: 'sol', warn: 0, goal: 6 };

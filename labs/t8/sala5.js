@@ -1,12 +1,14 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { fish, frog, lizard, bird, mammal, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
+const rl = (g, k) => { g.userData.realP = realify(g, k); return g; };
 import { hud, retry, stars } from '../../lib/games.js';
 
 const G = { pei: ['PEIXOS', '#6a9ab0', "Escates, aletes, brànquies. Ectoterms."], amf: ['AMFIBIS', '#4a8a3a', "Pell nua i humida, metamorfosi, ous sense closca."], rep: ['RÈPTILS', '#8a8a3a', "Escates, pulmons, ous amb closca. Ectoterms."], ocl: ['OCELLS', '#c89a5a', "Plomes, bec, ous amb closca. Homeoterms."], mam: ['MAMÍFERS', '#c86a4a', "Pèl, llet, gairebé tots vivípars. Homeoterms."] };
 function turtle() { const g = lizard({ s: .8, col: 0x5a6a3a }); const sh = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.4, .7, 1.1), new THREE.MeshPhysicalMaterial({ map: canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#6a5a2a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3a2a10'; c.lineWidth = 4; for (let x = 0; x < w; x += 40) for (let y = 0; y < h; y += 34) { c.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; c.lineTo(x + 20 + Math.cos(a) * 18, y + 17 + Math.sin(a) * 16); } c.closePath(); c.stroke(); } }), roughness: .5, clearcoat: .5 })); sh.position.set(-.05, .07, 0); g.add(sh); return g; }
 function bat() { const g = mammal({ s: .45, col: 0x4a3a30 }); const wm = am(0x3a2a22, { side: THREE.DoubleSide, roughness: .7 }); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(.35, 3, 0, Math.PI).scale(1, .5, 1), wm); w.rotation.x = -Math.PI / 2; w.position.set(0, .25, s * .1); w.scale.z = s; g.add(w); } return g; }
-const AN = { llobarro: ['Llobarro', 'pei', () => fish({ s: .5 })], granota: ['Granota', 'amf', () => frog({ s: .8 })], sargantana: ['Sargantana', 'rep', () => lizard({ s: .8 })], tortuga: ['Tortuga', 'rep', turtle], pardal: ['Pardal', 'ocl', () => bird({ s: .7 })], gat: ['Gat', 'mam', () => mammal({ s: .55 })], ratpenat: ['Ratpenat', 'mam', bat] };
+const AN = { llobarro: ['Llobarro', 'pei', () => fish({ s: .5 })], granota: ['Granota', 'amf', () => frog({ s: .8 })], sargantana: ['Sargantana', 'rep', () => rl(lizard({ s: .8 }), 'sargantana')], tortuga: ['Tortuga', 'rep', () => rl(turtle(), 'tortuga')], pardal: ['Pardal', 'ocl', () => rl(bird({ s: .7 }), 'pardal')], gat: ['Gat', 'mam', () => rl(mammal({ s: .55 }), 'gat')], ratpenat: ['Ratpenat', 'mam', bat] };
 const INFO = {}; for (const k in AN) INFO[k] = { n: AN[k][0], g: G[AN[k][1]][0].charAt(0) + G[AN[k][1]][0].slice(1).toLowerCase(), d: G[AN[k][1]][2], col: G[AN[k][1]][1], r: 1.1 };
 const R = room({
   unit: 't8', sala: 'sala5', unitName: 'Els animals vertebrats', title: 'Classifiquem vertebrats',
@@ -39,8 +41,8 @@ const MYS = [
   ['Ratpenat', 'mam', null, ['Vola.', 'Surt de nit.', 'Té el cos cobert de pèl.', 'Les cries neixen vives.', 'Les mares alleten les cries.']],
   ['Granota', 'amf', () => frog({ s: 1 }), ['Menja insectes.', 'És de sang freda.', 'Té la pell humida i sense escates.', 'Pon ous sense closca a l\'aigua.', 'De petita és un capgròs.']],
   ['Gavina', 'ocl', () => bird({ s: 1.1, col: 0xe8e8e8 }), ['Viu a la costa.', 'Menja peixos.', 'Pon ous amb closca.', 'Té la temperatura sempre igual.', 'Té el cos cobert de plomes.']],
-  ['Sargantana', 'rep', () => lizard({ s: 1.2 }), ['Té quatre potes i cua.', 'Pren el sol al matí.', 'Té la pell seca.', 'Té escates.', 'Pon ous amb closca a terra.']],
-  ['Gat', 'mam', () => mammal({ s: .9 }), ['Té quatre potes.', 'Caça ratolins.', 'Té la temperatura sempre igual.', 'Té pèl.', 'Alleta les cries.']],
+  ['Sargantana', 'rep', () => rl(lizard({ s: 1.2 }), 'sargantana'), ['Té quatre potes i cua.', 'Pren el sol al matí.', 'Té la pell seca.', 'Té escates.', 'Pon ous amb closca a terra.']],
+  ['Gat', 'mam', () => rl(mammal({ s: .9 }), 'gat'), ['Té quatre potes.', 'Caça ratolins.', 'Té la temperatura sempre igual.', 'Té pèl.', 'Alleta les cries.']],
 ];
 MYS[2][2] = () => { const o = AN.tortuga[2](); o.scale.multiplyScalar(1.4); return o; }; MYS[3][2] = () => { const o = AN.ratpenat[2](); o.scale.multiplyScalar(1.8); return o; };
 const MH = hud();
@@ -48,7 +50,7 @@ const MQ = { on: false, i: 0, clue: 0, ct: 0, pts: 0, err: 0, t: 0, o: null, mat
 let MQ_STEP = null;
 function silhouette(o) { const mats = []; o.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); mats.push({ m: m.material, c: m.material.color ? m.material.color.clone() : null, sh: m.material.sheen || 0, ei: m.material.envMapIntensity ?? 1, cc: m.material.clearcoat || 0 }); } }); mats.forEach(x => x.ok = true); MQ.mats = mats; reveal(0); return mats; }
 function reveal(k) { MQ.mats.forEach(x => { if (!x.c) return; x.m.color.setRGB(0, 0, 0).lerp(x.c, k); if ('sheen' in x.m) x.m.sheen = x.sh * k; x.m.envMapIntensity = x.ei * k; if ('clearcoat' in x.m) x.m.clearcoat = x.cc * k; if (x.m.emissive) x.m.emissive.setScalar(0); }); }
-function mqNext() { if (MQ.o) W.remove(MQ.o); MQ.lock = false; if (MQ.i >= MQ.order.length) return mqEnd(); const a = MQ.order[MQ.i]; MQ.o = a[2](); MQ.o.position.set(MX, .3, 0); W.add(MQ.o); MQ.mats = silhouette(MQ.o); MQ.clue = 1; MQ.ct = 0; mqSay(); }
+function mqNext() { if (MQ.o) W.remove(MQ.o); MQ.lock = false; if (MQ.i >= MQ.order.length) return mqEnd(); const a = MQ.order[MQ.i]; const o = MQ.o = a[2](); o.position.set(MX, .3, 0); W.add(o); MQ.clue = 1; MQ.ct = 0; MQ.mats = []; (o.userData.realP || Promise.resolve()).then(() => { if (MQ.o !== o) return; MQ.mats = silhouette(o); mqSay(); }); }
 function mqSay() { const a = MQ.order[MQ.i]; R.say(a[3].slice(0, MQ.clue).map((c, i) => `<div>${i + 1}. ${c}</div>`).join('') + `<div style="color:var(--mu);font-size:13px">Si encertes ara: <b style="color:var(--am)">+${6 - MQ.clue} punts</b></div>`); reveal((MQ.clue - 1) / 6); }
 function mqHud() { MH.set(`<span>Animal ${Math.min(MQ.i + 1, MQ.order.length)}/${MQ.order.length}</span><span>⭐ ${MQ.pts} punts</span><span>⏱ ${Math.max(0, Math.ceil(MQ.t))} s</span>`); }
 function mqAnswer(g) { if (!MQ.on || MQ.lock) return; const a = MQ.order[MQ.i];

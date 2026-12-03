@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { bird, mammal, eggs, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
 import { organic } from '../../lib/bio3d.js';
 import { retry, stars } from '../../lib/games.js';
 
@@ -22,7 +23,7 @@ const top = mesh(null, new THREE.BoxGeometry(7, .12, 3.6), { color: 0x2a3438, ro
 // branca amb l'ocell
 const branch = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, 2, 12), am(0x5a3a22, { roughness: .9, bumpScale: 3 })); branch.rotation.z = Math.PI / 2 - .15; branch.position.set(-1.6, 1.0, 0); W.add(branch);
 const post = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 1.1, 12), am(0x5a3a22, { roughness: .9 })); post.position.set(-2.4, .5, 0); W.add(post);
-const BI = bird({ s: 1.4 }); BI.position.set(-1.4, 1.0, 0); W.add(BI); R.part('ocell', BI);
+const BI = bird({ s: 1.4 }); BI.position.set(-1.4, 1.0, 0); W.add(BI); R.part('ocell', BI); realify(BI, 'pardal');
 const NEST = eggs({ n: 3, r: .06, col: 0xbfe0f0, spread: .06 }); NEST.position.set(-2.4, 1.05, 0); W.add(NEST);
 // os pneumàtic tallat
 const BONE = new THREE.Group(); BONE.position.set(-.2, .3, .6); W.add(BONE);
@@ -30,7 +31,7 @@ const BONE = new THREE.Group(); BONE.position.set(-.2, .3, .6); W.add(BONE);
 const stand = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, .14, 24), am(0x303438, { bumpMap: null })); stand.position.set(-.2, .07, .6); W.add(stand);
 R.part('os', BONE);
 // gat
-const CAT = mammal({ s: 1.3 }); CAT.position.set(1.6, 0, -.2); CAT.rotation.y = -.4; W.add(CAT); R.part('gat', CAT);
+const CAT = mammal({ s: 1.3 }); CAT.position.set(1.6, 0, -.2); CAT.rotation.y = -.4; W.add(CAT); R.part('gat', CAT); realify(CAT, 'gat');
 // crani amb dents
 const SK = new THREE.Group(); SK.position.set(1.0, .35, 1.0); SK.rotation.y = -.6; W.add(SK);
 { const bm = am(0xf0e8d8, { roughness: .5 }); const cr = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16).scale(1.3, .8, .9), bm); cr.position.set(-.1, .12, 0); SK.add(cr); const sn = new THREE.Mesh(new THREE.BoxGeometry(.3, .1, .22), bm); sn.position.set(.15, 0, 0); SK.add(sn);
