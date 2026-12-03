@@ -1,5 +1,6 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
+import { retry, stars } from '../../lib/games.js';
 
 const ST = [
   ['captacio', 'Captació', -4.2, "Es pren l'aigua d'un riu, un embassament o un pou. Encara porta fang, fulles i microbis."],
@@ -61,12 +62,46 @@ R.mira = [
   ...ST.map(([k, n], i) => ({ tap: k, r: 2.2, t: i === 0 ? `Toca el primer pas: ${n.toLowerCase()}.` : `Ara: ${n.toLowerCase()}.`, ok: `<b>${INFO[k].n}.</b> ${INFO[k].d}` })),
   { t: "L'aigua bruta de les cases va a una altra planta: la <b>depuradora</b>, on els bacteris mengen la brutícia abans de tornar-la al riu.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: ordena els passos de la potabilitzadora.", order: { items: ST.map(s => s[1]), onStep: (R, i) => R.label(ST[i][1], S[ST[i][0]]) } },
-  { t: "Repte 2: al dipòsit de desinfecció encara hi ha microbis (verds). Afegeix-hi el clor.", cam: { t: V(2.6, .4, .5), r: 2, dir: V(0, .7, 1) }, enter: () => { chlorine = false; bugLife = 1; },
+/* ── TALLER: MUNTA LA TEVA POTABILITZADORA ── */
+const SLX = [-2.6, -.9, .9, 2.6];
+const MODS = { reixa: ['Reixes', 'treu branques i plàstics'], decant: ['Bassa de decantació', 'el fang cau al fons'], filtre: ['Filtre de sorra', 'reté partícules petites'], clor: ['Clor', 'mata microbis'], sucre: ['Afegir sucre', ''], iman: ['Imant gegant', ''], colador: ['Colador de cuina', ''] };
+const PT = { slots: [null, null, null, null], tries: 0 };
+const ghost = []; SLX.forEach((x, i) => { const g = new THREE.Mesh(new THREE.BoxGeometry(1, .04, 1.2), new THREE.MeshBasicMaterial({ color: 0xffc65c, transparent: true, opacity: .25 })); g.position.set(x, .02, 0); g.visible = false; W.add(g); ghost.push(g); });
+const homeX = { reixa: -2.6, decant: -.9, filtre: .9, clor: 2.6 };
+const odd = {}; ['sucre', 'iman', 'colador'].forEach(k => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.8, .5, .8), new THREE.MeshPhysicalMaterial({ color: k === 'sucre' ? 0xf0f0e8 : k === 'iman' ? 0xd03a2a : 0xb0b8c0, roughness: .5, metalness: k === 'colador' ? .7 : 0 })); b.position.y = .25; g.add(b); g.visible = false; W.add(g); odd[k] = g; });
+const obj = k => S[k] || odd[k];
+function ptShow() { ['reixa', 'decant', 'filtre', 'clor'].forEach(k => S[k].visible = false); Object.values(odd).forEach(o => o.visible = false); PT.slots.forEach((k, i) => { ghost[i].visible = !k; if (k) { const o = obj(k); o.visible = true; o.position.x = SLX[i]; } }); }
+function ptReset() { PT.slots = [null, null, null, null]; ptShow(); }
+function ptRestore() { ['reixa', 'decant', 'filtre', 'clor'].forEach(k => { S[k].visible = true; S[k].position.x = homeX[k]; }); Object.values(odd).forEach(o => o.visible = false); ghost.forEach(g => g.visible = false); }
+function analyse() { let w = { branques: 1, fang: 1, fines: 1, microbis: 1 }; const log = [];
+  for (const k of PT.slots) { if (!k) continue;
+    if (k === 'reixa') { w.branques = 0; log.push('✓ Reixes: fora branques i plàstics.'); }
+    else if (k === 'decant') { if (w.branques) { log.push("✗ Les branques i plàstics han embussat la bassa de decantació."); continue; } w.fang = 0; log.push('✓ Decantació: el fang ha caigut al fons.'); }
+    else if (k === 'filtre') { if (w.branques || w.fang) { log.push(`✗ El filtre de sorra s'ha <b>embussat</b> de ${w.branques ? 'branques' : 'fang'}: abans s'han de treure les coses més grosses.`); continue; } w.fines = 0; log.push('✓ Filtre: l\'aigua ja és transparent.'); }
+    else if (k === 'clor') { if (w.fang || w.fines) { log.push("✗ El clor no arriba als microbis amagats entre les partícules: l'aigua encara és tèrbola."); continue; } w.microbis = 0; log.push('✓ Clor: microbis eliminats.'); }
+    else log.push(`✗ ${MODS[k][0]}: no serveix per netejar l'aigua.`); }
+  return { w, log }; }
+let PT_STEP = null;
+function ptDraw() { const chips = document.getElementById('chips'); const full = PT.slots.every(Boolean);
+  chips.innerHTML = `<div style="width:100%;font-size:13px;color:var(--mu)">Toca els mòduls en l'ordre que vulguis posar-los (riu → aixeta):</div>` + Object.keys(MODS).map(k => `<button class="ch sm" data-m="${k}" ${PT.slots.includes(k) ? 'disabled style="opacity:.4"' : ''}>${MODS[k][0]}</button>`).join('') + `<div style="width:100%;height:2px"></div><button class="ch sm" id="ptclr">↺ Buida</button><button class="ch" id="ptgo" style="border-color:var(--am)" ${full ? '' : 'disabled style="opacity:.5"'}>▶ Fes passar l'aigua</button>`;
+  chips.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i = PT.slots.indexOf(null); if (i < 0) return; PT.slots[i] = b.dataset.m; ptShow(); ptDraw(); R.say(PT.slots.map((k, j) => `${j + 1}. ${k ? MODS[k][0] : '—'}`).join(' → ')); });
+  document.getElementById('ptclr').onclick = () => { ptReset(); ptDraw(); R.say('Planta buida.'); };
+  const go = document.getElementById('ptgo'); if (!go.disabled) go.onclick = ptRun; }
+async function ptRun() { PT.tries++; const { w, log } = analyse(); const ok = !w.branques && !w.fang && !w.fines && !w.microbis; await R.wait(300);
+  if (ok) { const st = PT.tries === 1 ? 3 : PT.tries === 2 ? 2 : 1; retry(R, PT_STEP); PT_STEP.st.finish(`${stars(st)}<br>${log.join('<br>')}<br><b style="color:var(--gr)">🚰 Aigua potable!</b> L'ordre importa: primer el més gros, després el més petit i, al final, els microbis.`, 'Següent →'); return; }
+  const left = Object.entries(w).filter(([, v]) => v).map(([k]) => ({ branques: 'branques', fang: 'fang', fines: 'partícules', microbis: 'microbis' }[k]));
+  R.say(`${log.join('<br>')}<br><b style="color:var(--rd)">L'aigua encara té: ${left.join(', ')}.</b> Canvia la planta i torna-ho a provar.`); ptDraw(); }
+function plantStep() { const step = { t: "Repte 1 · <b>Munta la potabilitzadora.</b> Tens 4 llocs entre el riu i el dipòsit. Tria quins mòduls hi poses i en quin <b>ordre</b>.", cam: { t: V(0, -.7, .4), r: 5.2, dir: V(0, .7, 1) },
+  enter: () => { ptReset(); PT.tries = 0; bottle.visible = false; }, leave: () => { ptRestore(); bottle.visible = true; },
+  custom: (R, St) => { step.st = St; PT_STEP = step; ptReset(); PT.tries = 0; ptDraw(); } };
+  return step; }
+R.PT = PT;
+R.onReset(() => ptRestore());
+R.fes = [ plantStep(),
+  { t: "Repte 3: al dipòsit de desinfecció encara hi ha microbis (verds). Afegeix-hi el clor.", cam: { t: V(2.6, .4, .5), r: 2, dir: V(0, .7, 1) }, enter: () => { chlorine = false; bugLife = 1; },
     drag: { items: 'ampolla', to: 'clor', r: .6, y: 0, lift: 1.0, onDrop: async () => { await R.moveTo(bottle, V(2.6, 1.0, 0), 300); await tween(400, k => bottle.rotation.z = k * 1.8); await tween(1600, k => { bugLife = 1 - k; }); chlorine = true; bottle.rotation.z = 0; await R.moveTo(bottle, bottle.userData.home, 400); },
       ok: "<b>✓ Microbis eliminats.</b> L'aigua ja és <b>potable</b>: transparent, sense microbis i sense substàncies perilloses." } },
-  { t: "Repte 3: casos de contaminació.", choice: [
+  { t: "Últim repte: casos de contaminació.", choice: [
     { q: "En el tractament d'una depuradora, quin paper fan els bacteris?", o: ["Descomponen la matèria orgànica de l'aigua bruta", 'Fan que l\'aigua sigui salada', 'Ho contaminen tot'], a: "Descomponen la matèria orgànica de l'aigua bruta", e: "Els microbis són els treballadors de la depuradora." },
     { q: "Un pagès aboca massa adobs nitrogenats. Què és més probable que passi a l'aqüífer de sota?", o: ['Contaminació de l\'aigua subterrània per nitrats', 'L\'aqüífer s\'asseca', 'L\'aigua es torna salada'], a: 'Contaminació de l\'aigua subterrània per nitrats', e: "Els nitrats s'infiltren amb l'aigua de reg." },
     { q: "Què és l'eutrofització d'un llac?", o: ["Un excés de nutrients fa créixer massa algues i, quan moren, s'acaba l'oxigen", 'Que el llac es congela', 'Que el llac es queda sense peixos per la pesca'], a: "Un excés de nutrients fa créixer massa algues i, quan moren, s'acaba l'oxigen", e: "L'aigua es torna verda i els peixos s'ofeguen." },
