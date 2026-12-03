@@ -1,100 +1,150 @@
-import { room, V, THREE } from '../../lib/room.js';
-import { planet, sun, moon, starfield, orbit } from '../../lib/space.js';
-import { stars } from '../../lib/games.js';
+// T1 · Sala 3 · El diari de la Lluna (format únic: observació nocturna + model a l'espai)
+import * as THREE from 'three';
+import { salaSuperada } from '../../lib/bio.js';
 
-const INFO = {
-  lluna: { n: 'La Lluna', g: 'Satèl·lit de la Terra', d: "No té llum pròpia: <b>reflecteix la llum del Sol</b>. Fa una volta a la Terra cada 29,5 dies.", col: '#cccccc', r: 1.4 },
-  terra: { n: 'La Terra', d: "Des d'aquí veiem la Lluna. Sempre en tenim la meitat il·luminada pel Sol, però no sempre la veiem tota.", col: '#4a8ad0', r: 2.4 },
-  sol: { n: 'El Sol', d: "Il·lumina sempre la meitat de la Lluna que el mira.", col: '#ffc040', r: 3 },
-};
-const R = room({
-  unit: 't1', sala: 'sala3', unitName: "La Terra a l'Univers", title: 'La Lluna',
-  how: ['Fases de la Lluna i eclipsis, vistos des de fora i des de la Terra.', 'Busca la lluna plena, el quart creixent i un eclipsi.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: mou la Lluna al llarg del mes.'],
-  bg: 0x01040a, info: INFO, scene: { ao: false, bloom: .35 }, maxPolar: 1.5,
-  view: { t: V(0, 0, 0), r: 3.4, dir: V(-.25, 1.1, 1), pz: 1.5 },
-});
-const { W, scene, renderer, tween } = R;
-scene.environment = null; R.hemi.intensity = .02; R.key.intensity = 0; R.rim.intensity = 0; scene.add(new THREE.AmbientLight(0x30384a, .2));
-scene.add(starfield());
-const S = sun(1.2); S.position.set(16, 0, 0); S.userData.light.visible = false; W.add(S); R.part('sol', S); S.userData.follow = false;
-const dl = new THREE.DirectionalLight(0xfff4e0, 3.4); dl.position.set(16, 0, 0); dl.castShadow = true; dl.shadow.mapSize.set(2048, 2048); Object.assign(dl.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 40 }); dl.shadow.camera.updateProjectionMatrix(); W.add(dl);
-const E = planet('terra', { r: .55, seg: 96 }); E.userData.body.castShadow = true; W.add(E); R.part('terra', E);
-const ORB = 2.6, oline = orbit(ORB, 0x8aa8c0, .35); W.add(oline);
-const L = moon(.16); L.userData.body.receiveShadow = false; L.userData.body.castShadow = true; W.add(L); R.part('lluna', L); L.userData.follow = true;
-// marques de fases a l'òrbita
-const PH = [[0, 'Nova'], [7.4, 'Quart creixent'], [14.8, 'Plena'], [22.1, 'Quart minvant']];
-let incl = 0, day = 0;
-function eclShadow(on) { L.userData.body.receiveShadow = on; L.userData.body.material.emissive = new THREE.Color(on ? 0x3a1206 : 0); L.userData.body.material.needsUpdate = true; }
-function setDay(d) { day = ((d % 29.5) + 29.5) % 29.5; const a = Math.PI * 2 * day / 29.5; // dia 0: Lluna entre la Terra i el Sol (+x)
-  L.position.set(Math.cos(a) * ORB, Math.sin(a + Math.PI / 2) * incl * ORB, -Math.sin(a) * ORB); L.rotation.y = a + Math.PI; }
-setDay(3);
-const phaseName = d => { const k = ((d % 29.5) + 29.5) % 29.5; if (k < 1.2 || k > 28.3) return 'Lluna nova'; if (k < 6.5) return 'Lluna creixent'; if (k < 8.4) return 'Quart creixent'; if (k < 13.8) return 'Gibosa creixent'; if (k < 15.8) return 'Lluna plena'; if (k < 21.1) return 'Gibosa minvant'; if (k < 23.1) return 'Quart minvant'; return 'Lluna minvant'; };
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const $ = id => document.getElementById(id);
+const css = document.createElement('style'); css.textContent = `
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.pn{background:var(--pa);border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(8px)}
+#back{position:fixed;left:12px;top:12px;z-index:10}
+#diary{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;padding:6px 8px}
+#diary .pg{width:44px;display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--mu);gap:2px}
+#diary .pg canvas,#diary .pg .em{width:36px;height:36px;border-radius:8px;background:#0b1424;border:1px dashed rgba(255,255,255,.18)}
+#diary .pg.cur .em,#diary .pg.cur canvas{border:2px solid var(--am)}
+#diary .pg.ok canvas{border:1px solid var(--gr)}
+#card{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;width:min(700px,calc(100vw - 20px));padding:14px 16px}
+#card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--te);font-weight:600}
+#card h2{margin:4px 0 6px;font-size:19px;line-height:1.3}
+#card p{margin:4px 0;color:var(--tx);font-size:15px;line-height:1.45}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch{font:inherit;font-weight:600;font-size:15px;color:var(--tx);background:rgba(255,255,255,.04);border:1.5px solid var(--bd);border-radius:12px;padding:9px 13px;cursor:pointer}
+.ch:hover{border-color:var(--te)} .ch.pri{background:var(--te);color:#032a26;border-color:var(--te)} .ch.pic{padding:5px}
+.ch.pic canvas{display:block;width:54px;height:54px;border-radius:9px}
+#hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;color:#fff;font-weight:700;font-size:15px;opacity:.75;text-shadow:0 2px 8px #000;display:none}
+#inset{position:fixed;right:12px;top:72px;z-index:8;border:2px solid var(--te);border-radius:14px;display:none;pointer-events:none}
+#inset b{position:absolute;left:0;right:0;bottom:-24px;text-align:center;color:var(--te);font-size:14px}
+#tool{position:fixed;right:12px;top:12px;z-index:10;display:flex;gap:6px}
+@media (max-width:640px){#inset{top:112px}#card{padding:12px}#card h2{font-size:17px}#card p{font-size:14px}.ch{font-size:14px;padding:8px 11px}#diary{top:58px}#diary .pg{width:38px}}
+`; document.head.appendChild(css);
+document.body.insertAdjacentHTML('beforeend', `<canvas id="c"></canvas><a class="btn pn" id="back" href="index.html">← T1</a>
+<div id="diary" class="pn" style="display:none"></div><div id="tool"></div><div id="hint"></div><div id="inset"><b id="insetL"></b></div>
+<div id="card" class="pn"><div class="k" id="ck"></div><h2 id="ct"></h2><p id="cd"></p><div id="opts"></div></div>`);
 
-/* finestra: «des de la Terra» */
-const cam2 = new THREE.PerspectiveCamera(8, 1, .1, 100);
-const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:14px;top:64px;z-index:8;border:2px solid var(--te);border-radius:14px;pointer-events:none;display:none';
-box.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-weight:700;font-size:15px;color:var(--te)" id="phn"></div><div style="position:absolute;left:8px;top:6px;font-size:12px;color:var(--mu);letter-spacing:.08em">DES DE LA TERRA</div>';
-document.body.appendChild(box);
-let showBox = false, lookSun = false;
-R.posts.push(() => {
-  if (!showBox) { box.style.display = 'none'; return; }
-  const s = Math.min(220, innerWidth * .32); box.style.display = 'block'; box.style.width = box.style.height = s + 'px';
-  document.getElementById('phn').textContent = lookSun ? (Math.abs(L.position.z) < .3 && L.position.x > 0 && Math.abs(L.position.y) < .25 ? 'Eclipsi de Sol!' : 'El Sol') : phaseName(day);
-  const x = 14, y = innerHeight - 64 - s;
-  cam2.position.set(0, 0, 0).add(E.position).addScaledVector((lookSun ? S.position : L.position).clone().normalize(), .56); cam2.lookAt(lookSun ? S.position : L.position); cam2.fov = lookSun ? 9 : 8; cam2.aspect = 1; cam2.updateProjectionMatrix();
-  const hidden = [oline]; hidden.forEach(o => o.visible = false); const bg = scene.background;
-  renderer.setScissorTest(true); renderer.setScissor(x, y, s, s); renderer.setViewport(x, y, s, s); renderer.autoClear = true; renderer.render(scene, cam2); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
-  hidden.forEach(o => o.visible = true); scene.background = bg;
-});
+/* ── renderer i dues escenes: el camp de nit i l'espai ── */
+const cv = $('c'); const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const TL = new THREE.TextureLoader(); const tex = (f, srgb = true) => { const t = TL.load('../../assets/tex/' + f); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const sky = new THREE.Scene(); const space = new THREE.Scene(); let active = sky;
+const cam = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .05, 4000); const cam2 = new THREE.PerspectiveCamera(10, 1, .01, 500);
+function resize() { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); } addEventListener('resize', () => { resize(); if (active === space) spaceView(); }); resize();
 
-let auto = false;
-R.on((dt, t) => { if (auto) setDay(day + dt * 4); E.userData.body.rotation.y += dt * .2; });
-R.onReset(() => { auto = false; showBox = false; lookSun = false; incl = 0; eclShadow(false); setDay(3); });
+// cel nocturn real (panorama CC0 de Poly Haven)
+{ const t = tex('sky_night.jpg'); t.mapping = THREE.EquirectangularReflectionMapping; sky.background = t; sky.backgroundIntensity = 1.35; sky.backgroundRotation.set(0, Math.PI * .55, 0); }
+sky.add(new THREE.AmbientLight(0x9ab0d0, .06));
+const moonTex = tex('moon.jpg');
+const MOON = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), new THREE.MeshStandardMaterial({ map: moonTex, bumpMap: moonTex, bumpScale: .02, roughness: 1, metalness: 0 })); sky.add(MOON);
+const sunL = new THREE.DirectionalLight(0xfff4e8, 3.2); sky.add(sunL, sunL.target); sunL.target = MOON;
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,240,.35)'); gr.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sky.add(glow);
 
-const CAM_TOP = { t: V(0, 0, 0), r: 3.6, dir: V(-.15, 1.3, .6), pz: 1.6 };
-R.mira = [
-  { t: "La Terra i la Lluna, il·luminades pel Sol (a la dreta, molt lluny).", d: "Fixa't: la meitat que mira al Sol sempre està il·luminada.", btn: 'Comencem' },
-  { tap: 'lluna', t: "Toca la Lluna.", ok: `<b>La Lluna.</b> ${INFO.lluna.d}` },
-  { cam: CAM_TOP, t: "Ara mira-la també des de la Terra (finestra de dalt) i fes passar un mes.", enter: () => { showBox = true; }, custom: (R, S) => R.btn('▶ Passa un mes', async () => { setDay(0); auto = true; await R.wait(7400); auto = false; S.finish("Des de la Terra veiem cada dia una part diferent de la meitat il·luminada: són les <b>fases</b>. Nova → quart creixent → plena → quart minvant.", 'Següent'); }) },
-  { cam: CAM_TOP, enter: () => { showBox = true; }, t: "Has vist que sempre és la mateixa cara (la de les taques fosques)?", d: "La Lluna tarda el mateix a girar sobre si mateixa que a fer la volta a la Terra: per això <b>sempre ens mostra la mateixa cara</b>.", btn: 'Següent' },
-  { cam: CAM_TOP, enter: () => { showBox = true; setDay(14.8); eclShadow(true); }, leave: () => eclShadow(false), t: "Lluna plena: la Terra és entre el Sol i la Lluna. Si queden ben alineats, l'ombra de la Terra la tapa: <b>eclipsi de Lluna</b>.", d: "I amb lluna nova, si la Lluna tapa el Sol: <b>eclipsi de Sol</b>.", btn: 'Següent' },
-  { t: "La Lluna també estira l'aigua dels oceans: provoca les <b>marees</b>.", d: "Dues vegades al dia el mar puja (plenamar) i baixa (baixamar).", btn: 'Anem als reptes →' },
-];
-/* ── EL DIARI DE LA LLUNA DE LA LAIA ── */
-function moonPic(d, sz = 84) { const c = document.createElement('canvas'); c.width = c.height = sz; const g = c.getContext('2d'); const r = sz * .4, cx = sz / 2, cy = sz / 2;
-  g.fillStyle = '#0b1424'; g.fillRect(0, 0, sz, sz); for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect((i * 37) % sz, (i * 53) % sz, 1, 1); }
-  g.fillStyle = '#2a2e38'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
-  const k = ((d % 29.5) + 29.5) % 29.5 / 29.5, a = k * Math.PI * 2, wax = k < .5, cs = Math.cos(a);
-  g.fillStyle = '#f2ecd8'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, !wax); g.closePath(); g.fill();
-  g.fillStyle = cs > 0 ? '#2a2e38' : '#f2ecd8'; g.beginPath(); g.ellipse(cx, cy, Math.abs(cs) * r + .01, r, 0, 0, 7); g.fill();
-  return c.toDataURL(); }
-const DIARY = [[1, 'dl. 3 de març'], [4, 'dj. 6 de març', 14.8], [8, 'dl. 10 de març'], [15, 'dl. 17 de març'], [19, 'dv. 21 de març'], [23, 'dt. 25 de març']];
-function diaryStep() { const step = { t: "Repte 1 · <b>El diari de la Laia.</b> La Laia va dibuixar la Lluna cada pocs dies. Però <b>una pàgina és impossible</b>! Toca les pàgines per comprovar-les al model i troba-la.", cam: CAM_TOP,
-  enter: () => { showBox = true; setDay(1); }, custom: (R, St) => { showBox = true; let err = 0; const chips = document.getElementById('chips');
-    chips.innerHTML = DIARY.map(([d, lbl, fake], i) => `<button class="ch" data-pg="${i}" style="display:flex;flex-direction:column;align-items:center;padding:4px 6px"><img src="${moonPic(fake ?? d, 64)}" style="width:38px;height:38px;border-radius:6px"><small style="font-size:11px">${lbl.replace(/^\S+ /, "").replace(" de març", " març")}</small></button>`).join('') + `<div style="width:100%;font-size:13px;color:var(--mu)">La lluna nova va ser el 2 de març. Toca una pàgina per veure-la al model; quan trobis l'error, marca-la.</div><button class="ch sm" id="dfake" style="border-color:var(--am)" disabled>❌ Aquesta pàgina és impossible</button>`;
-    let sel = null; chips.querySelectorAll('[data-pg]').forEach(b => b.onclick = async () => { sel = +b.dataset.pg; chips.querySelectorAll('[data-pg]').forEach(x => x.style.borderColor = ''); b.style.borderColor = 'var(--am)'; const d = DIARY[sel][0]; const d0 = day; await tween(900, k => setDay(d0 + ((d - d0 + 29.5) % 29.5) * k)); R.say(`${DIARY[sel][1]}: han passat <b>${d} dies</b> des de la lluna nova. Al model es veu: <b>${phaseName(d).toLowerCase()}</b>. Compara-ho amb el dibuix.`); document.getElementById('dfake').disabled = false; });
-    document.getElementById('dfake').onclick = () => { if (sel === null) return; if (DIARY[sel][2] !== undefined) { St.finish(`${stars(err === 0 ? 3 : err === 1 ? 2 : 1)}<br><b style="color:var(--gr)">Trobada!</b> El 6 de març només feia <b>4 dies</b> de la lluna nova: s'havia de veure una <b>lluna creixent</b> prima, no una lluna plena. La lluna plena arriba uns <b>15 dies</b> després de la nova.`, 'Següent →'); }
-      else { err++; R.say(`<b style="color:var(--rd)">Aquesta és correcta:</b> el dibuix coincideix amb el model. Busca'n una altra.`); } }; } };
-  return step; }
-const PICKS = [[7.4, 'D'], [22.1, 'C'], [14.8, 'O'], [3, ')']];
-function predictDiary() { const step = { t: "Repte 2 · Al diari hi falta el <b>dl. 24 de març</b> (22 dies després de la lluna nova). Quin dibuix hi va?", cam: CAM_TOP,
-  enter: () => { showBox = true; setDay(19); }, custom: (R, St) => { showBox = true; const chips = document.getElementById('chips'); const opts = [...PICKS].sort(() => Math.random() - .5);
-    chips.innerHTML = opts.map(([d]) => `<button class="ch" data-dd="${d}" style="padding:6px"><img src="${moonPic(d, 72)}" style="width:60px;height:60px;border-radius:8px"></button>`).join('');
-    chips.querySelectorAll('[data-dd]').forEach(b => b.onclick = async () => { const ok = +b.dataset.dd === 22.1; chips.innerHTML = ''; R.say('Comprovem-ho al model...'); const d0 = day; await tween(1400, k => setDay(d0 + (22 - d0) * k));
-      St.finish(`${stars(ok ? 3 : 1)}<br>${ok ? '<b style="color:var(--gr)">Correcte!</b>' : '<b style="color:var(--am)">No era aquest.</b>'} 22 dies després de la nova és <b>quart minvant</b>: mitja lluna il·luminada per l'<b>esquerra</b>, amb forma de <b>C</b>. Truc: la Lluna és mentidera: quan fa C, decreix; quan fa D, creix.`, 'Següent →'); }); } };
-  return step; }
-R.fes = [ diaryStep(), predictDiary(),
-  { t: "Repte 3: mou la Lluna fins que des de la Terra es vegi <b>lluna plena</b>.", cam: CAM_TOP, enter: () => { showBox = true; setDay(3); }, slider: { min: 0, max: 29.5, step: .1, val: 3, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => Math.abs(v - 14.8) < .9, ok: "<b>✓ Lluna plena!</b> La Lluna és a l'altra banda de la Terra, i en veiem tota la cara il·luminada." } },
-  { t: "Repte 4: fes un <b>eclipsi de Sol</b>. Mou la Lluna perquè tapi el Sol vist des de la Terra.", cam: CAM_TOP, enter: () => { showBox = true; lookSun = true; setDay(8); }, leave: () => { lookSun = false; }, slider: { min: 0, max: 29.5, step: .1, val: 8, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => v < .5 || v > 29, ok: "<b>✓ Eclipsi de Sol!</b> Passa amb <b>lluna nova</b>: la Lluna es posa just entre el Sol i la Terra." } },
-  { t: "Últim repte: pensa-hi.", cam: CAM_TOP, enter: () => { showBox = true; }, choice: [
-    { q: "La Laia diu: «Ahir hi va haver lluna plena; d'aquí a una setmana hi haurà lluna nova.» Té raó?", o: ['No: d\'aquí a una setmana hi haurà quart minvant', 'Sí, sempre és així', 'No: hi haurà quart creixent'], a: 'No: d\'aquí a una setmana hi haurà quart minvant', e: "Entre plena i nova passen unes dues setmanes; a mig camí hi ha el quart minvant." },
-    { q: "Cada mes hi ha lluna plena. Per què no hi ha un eclipsi de Lluna cada mes?", o: ["L'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra", 'Perquè la Lluna s\'amaga', 'Perquè el Sol no sempre il·lumina'], a: "L'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra", e: "Mira com, inclinant l'òrbita, la Lluna esquiva l'ombra.", after: async () => { eclShadow(true); incl = .3; setDay(14.8); } },
-  ] },
-];
-R.quiz = [
-  { q: "Per què des de la Terra veiem sempre la mateixa cara de la Lluna?", o: ['Perquè tarda el mateix a girar sobre si mateixa que a fer la volta a la Terra', 'Perquè la Lluna no gira', 'Perquè l\'altra cara és fosca'], a: 0, e: "Rotació i translació de la Lluna duren el mateix: 27-29 dies." },
-  { q: "En quina fase de la Lluna es pot produir un eclipsi de Sol?", o: ['Lluna nova', 'Lluna plena', 'Quart creixent'], a: 0, e: "La Lluna ha d'estar entre el Sol i la Terra." },
-  { q: "Què causa principalment les marees?", o: ["L'atracció gravitatòria de la Lluna", 'El vent', 'La rotació del Sol'], a: 0, e: "La Lluna (i una mica el Sol) estira l'aigua dels oceans." },
-];
-R.obs = { title: 'La Lluna', intro: 'Mira-la des de fora i des de la Terra.', list: ['lluna', 'terra', 'sol'], enter: () => { showBox = true; auto = true; } };
-R.start();
+// direccions: -z = sud, -x = est, +x = oest
+const dirAz = (az, alt) => { const a = THREE.MathUtils.degToRad(az), h = THREE.MathUtils.degToRad(alt); return V(-Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)); };
+const SUN21 = dirAz(292, -16); // el Sol a les 21 h, una mica sota l'horitzó de l'oest
+const DIST = 60, MR = 1.55; // la Lluna, uns 3° (l'hem fet ~6 vegades més gran per veure-la bé)
+const moonHA = d => 9 - .8 * d; // hores des del pas pel sud: surt ~50 min més tard cada dia
+function moonAt(d) { const H = moonHA(d); if (Math.abs(H) > 5.9) return null; return { az: 180 + H * 15, alt: 54 * Math.cos(H * 15 * Math.PI / 180) - 1 }; }
+function setSkyMoon(d) { const p = moonAt(d); MOON.visible = glow.visible = !!p; if (!p) return; const dir = dirAz(p.az, p.alt); MOON.position.copy(dir).multiplyScalar(DIST); MOON.scale.setScalar(MR); MOON.lookAt(0, 0, 0); glow.position.copy(MOON.position); glow.scale.setScalar(MR * 9);
+  sunL.position.copy(MOON.position).addScaledVector(SUN21, 80); const lit = .5 + .5 * -dir.dot(SUN21); glow.userData.base = .15 + lit * .85; }
+const PHASE = d => { const k = ((d % 29.5) + 29.5) % 29.5; return k < 1.5 || k > 28 ? 'nova' : k < 6 ? 'creixent' : k < 9.2 ? 'qcreixent' : k < 13.4 ? 'gcreixent' : k < 16.4 ? 'plena' : k < 20.8 ? 'gminvant' : k < 24 ? 'qminvant' : 'minvant'; };
+const PN = { nova: 'Lluna nova', creixent: 'Lluna creixent', qcreixent: 'Quart creixent', gcreixent: 'Gibosa creixent', plena: 'Lluna plena', gminvant: 'Gibosa minvant', qminvant: 'Quart minvant', minvant: 'Lluna minvant' };
+const PD = { nova: 0, creixent: 4, qcreixent: 7.4, gcreixent: 11, plena: 14.8, gminvant: 18.5, qminvant: 22.1, minvant: 26 };
+function moonPic(d, sz = 108) { const c = document.createElement('canvas'); c.width = c.height = sz; const g = c.getContext('2d'); const r = sz * .4, cx = sz / 2, cy = sz / 2; g.fillStyle = '#0b1424'; g.fillRect(0, 0, sz, sz);
+  g.fillStyle = '#262a33'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); const k = ((d % 29.5) + 29.5) % 29.5 / 29.5, a = k * Math.PI * 2, wax = k < .5, cs = Math.cos(a);
+  g.fillStyle = '#efe8d4'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, !wax); g.closePath(); g.fill(); g.fillStyle = cs > 0 ? '#262a33' : '#efe8d4'; g.beginPath(); g.ellipse(cx, cy, Math.abs(cs) * r + .01, r, 0, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(240,232,212,.25)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); return c; }
+
+/* ── mirar al voltant (arrossegar) i prismàtics ── */
+let yaw = THREE.MathUtils.degToRad(205), pitch = THREE.MathUtils.degToRad(14), fovT = 58, look = null;
+function applyLook() { cam.position.set(0, 0, 0); const d = V(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(d); }
+let drag = null; cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag || active !== sky) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; const s = cam.fov / 58 * .005; yaw -= dx * s; pitch = Math.max(-.15, Math.min(1.35, pitch + dy * s)); look = null; });
+cv.addEventListener('pointerup', e => { if (drag && drag.moved < 8) onTap(e); drag = null; });
+function aimAt(p, fov) { const d = p.clone().normalize(); look = { yaw: Math.atan2(-d.x, d.z), pitch: Math.asin(d.y) }; fovT = fov; }
+
+/* ── l'espai: Terra (textures de la NASA), Lluna i Sol ── */
+space.background = new THREE.Color(0x01030a);
+{ const n = 3000, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = V().randomDirection().multiplyScalar(300 + Math.random() * 100); p.set([v.x, v.y, v.z], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); space.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, sizeAttenuation: false }))); }
+const sunS = new THREE.DirectionalLight(0xffffff, 3.4); sunS.position.set(100, 0, 0); space.add(sunS); space.add(new THREE.AmbientLight(0x6080a0, .05));
+const EARTH = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), new THREE.MeshStandardMaterial({ map: tex('earth_day.jpg'), normalMap: tex('earth_normal.jpg', false), normalScale: new THREE.Vector2(.8, .8), roughness: .75, emissiveMap: tex('earth_night.jpg'), emissive: new THREE.Color(0xffd9a0), emissiveIntensity: .9 })); EARTH.rotation.z = -.41; space.add(EARTH);
+EARTH.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float dayL = clamp(dot(normal, normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz))*3.+.2, 0., 1.); totalEmissiveRadiance *= (1.-dayL);'); };
+const CLOUDS = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 48), new THREE.MeshStandardMaterial({ map: tex('earth_clouds.png'), transparent: true, opacity: .8, depthWrite: false })); space.add(CLOUDS);
+const ATM = new THREE.Mesh(new THREE.SphereGeometry(1.06, 64, 32), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false, vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 vN; void main(){ float i = pow(.75 - dot(vN, vec3(0,0,1.)), 3.); gl_FragColor = vec4(.3,.6,1.,1.)*i; }' })); space.add(ATM);
+const ORB = 7; const SM = new THREE.Mesh(new THREE.SphereGeometry(.27, 64, 32), new THREE.MeshStandardMaterial({ map: moonTex, roughness: 1 })); space.add(SM);
+{ const pts = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(V(Math.cos(a) * ORB, 0, -Math.sin(a) * ORB)); } space.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x8ab0d0, dashSize: .3, gapSize: .2, transparent: true, opacity: .5 })).computeLineDistances()); }
+const sunArrow = new THREE.Group(); for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 3.5, 6), new THREE.MeshBasicMaterial({ color: 0xffd060, transparent: true, opacity: .6 })); r.rotation.z = Math.PI / 2; r.position.set(11, 0, (i - 2) * 1.4); sunArrow.add(r); const h = new THREE.Mesh(new THREE.ConeGeometry(.12, .3, 10), r.material); h.rotation.z = Math.PI / 2; h.position.set(9.1, 0, (i - 2) * 1.4); sunArrow.add(h); } space.add(sunArrow);
+let mA = 0; function setOrbit(a) { mA = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); SM.position.set(Math.cos(mA) * ORB, 0, -Math.sin(mA) * ORB); SM.lookAt(EARTH.position); }
+const dayOfA = a => a / (Math.PI * 2) * 29.5; setOrbit(.6);
+const spaceView = () => { const a = Math.min(1, innerWidth / innerHeight); const d = (ORB + 1.5) / Math.tan(THREE.MathUtils.degToRad(25)) / a; cam.position.set(0, d * .82, d * .57); cam.lookAt(0, -d * .12, 0); };
+
+/* ── interfície ── */
+const card = (k, t, d) => { $('ck').innerHTML = k; $('ct').innerHTML = t; $('cd').innerHTML = d || ''; $('opts').innerHTML = ''; };
+const btn = (html, cls = '', fn) => { const b = document.createElement('button'); b.className = 'ch ' + cls; b.innerHTML = html; b.onclick = fn; $('opts').appendChild(b); return b; };
+const DAYS = [[1, 'dl. 3'], [5, 'dv. 7'], [8, 'dl. 10'], [11, 'dj. 13'], [15, 'dl. 17'], [18, 'dj. 20'], [22, 'dl. 24']];
+const LOG = []; let di = -1, errs = 0, zoomed = false, phaseNow = 'sky';
+function drawDiary() { $('diary').style.display = 'flex'; $('diary').innerHTML = DAYS.map(([d, l], i) => `<div class="pg ${i === di ? 'cur' : ''} ${LOG[i] ? 'ok' : ''}" data-i="${i}">${LOG[i] ? '' : '<div class="em"></div>'}<span>${l}</span></div>`).join('');
+  DAYS.forEach((_, i) => { if (LOG[i]) $('diary').children[i].prepend(LOG[i] === 'no' ? Object.assign(document.createElement('div'), { className: 'em', innerHTML: '<div style="font-size:18px;text-align:center;line-height:34px">∅</div>' }) : moonPic(PD[LOG[i]], 72)); }); }
+const tool = (on) => { $('tool').innerHTML = on ? '<button class="ch" id="bino">🔭 Prismàtics</button>' : ''; if (on) $('bino').onclick = () => { if (zoomed) { fovT = 58; zoomed = false; } else if (MOON.visible) { aimAt(MOON.position, 8); zoomed = true; } else { R_hint('Primer busca la Lluna al cel.'); } }; };
+const R_hint = t => { $('hint').textContent = t; $('hint').style.display = 'block'; clearTimeout(R_hint.t); R_hint.t = setTimeout(() => $('hint').style.display = 'none', 1800); };
+
+function intro() { card("T1 · La Terra a l'Univers", "El diari de la Lluna", "Ets la <b>Laia</b>. La profe t'ha encarregat un diari: durant un mes sortiràs cada pocs dies a les <b>21 h</b> a mirar el cel i dibuixaràs la Lluna tal com la vegis. Arrossega per mirar al voltant.");
+  btn('Surt a mirar el cel →', 'pri', () => night(0)); }
+function night(i) { di = i; zoomed = false; fovT = 58; const [d, l] = DAYS[i]; setSkyMoon(d); drawDiary(); tool(true);
+  card(`Diari · ${l} de març · 21:00`, i === 0 ? 'Busca la Lluna al cel' : 'Torna a buscar la Lluna', `Fa ${d} ${d === 1 ? 'dia' : 'dies'} de la lluna nova. Gira la vista arrossegant. Quan la trobis, <b>toca-la</b> per mirar-la amb els prismàtics.`);
+  btn("No la trobo enlloc", '', () => noMoon()); }
+function onTap(e) { if (active !== sky || di < 0 || !MOON.visible) return; const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), cam); if (ray.ray.distanceToPoint(MOON.position) < MR * 2.5) found(); }
+function found() { if (zoomed && $('opts').querySelector('.pic')) return; aimAt(MOON.position, 9); zoomed = true; const d = DAYS[di][0]; const p = moonAt(d);
+  const where = p.az > 200 ? "cap a l'<b>oest</b>" : p.az < 160 ? "cap a l'<b>est</b>" : 'al <b>sud</b>';
+  card(`Diari · ${DAYS[di][1]} de març · 21:00`, 'Dibuixa-la al diari', `L'has trobada ${where}, ${p.alt < 20 ? 'molt baixa' : p.alt > 40 ? 'ben alta' : 'a mitja altura'}. Quin dibuix s'hi assembla més?`);
+  ['creixent', 'qcreixent', 'gcreixent', 'plena', 'gminvant', 'qminvant'].forEach(k => { const b = btn('', 'pic', () => answer(k)); b.appendChild(moonPic(PD[k])); b.title = PN[k]; }); }
+function noMoon() { const d = DAYS[di][0]; if (moonAt(d)) { errs++; R_hint('És al cel! Mira cap a una altra banda.'); return; }
+  LOG[di] = 'no'; const why = d < 3 ? "És <b>lluna nova</b>: la Lluna és al costat del Sol, i ja s'ha post amb ell. A més, la cara il·luminada mira cap al Sol, no cap a nosaltres." : "<b>Encara no ha sortit!</b> Cada dia la Lluna surt uns <b>50 minuts més tard</b>. Si esperessis fins a la matinada, la veuries sortir per l'est.";
+  card(`Diari · ${DAYS[di][1]} de març`, 'Avui no hi és', why); btn('Apunta-ho i continua →', 'pri', next); drawDiary(); }
+function answer(k) { const d = DAYS[di][0], real = PHASE(d); if (k !== real && !(real === 'creixent' && k === 'creixent')) { errs++; R_hint('Mira-la bé: on és la part il·luminada?'); return; }
+  LOG[di] = k; drawDiary(); const extra = { creixent: "Il·luminada per la <b>dreta</b> i prima: està <b>creixent</b>.", qcreixent: "Mitja lluna amb forma de <b>D</b>: <b>quart creixent</b>.", gcreixent: "Gairebé plena però encara creix.", plena: "Rodona del tot: <b>lluna plena</b>. Surt quan es pon el Sol.", gminvant: "Ja comença a minvar per la dreta.", qminvant: "Forma de <b>C</b>: quart minvant." }[k];
+  card(`Diari · ${DAYS[di][1]} de març`, `✓ ${PN[k]}`, extra + (di > 0 && LOG[di - 1] && LOG[di - 1] !== 'no' ? ' Fixa\'t que cada dia és <b>més cap a l\'est</b> a la mateixa hora.' : '')); btn('Apunta-ho i continua →', 'pri', next); }
+function next() { if (di < DAYS.length - 1) night(di + 1); else toSpace(); }
+
+/* ── part 2: per què canvia? (a l'espai) ── */
+const GOALS = [['qcreixent', 2], ['plena', 4], ['nova', 0], ['qminvant', 6]]; let gi = 0, gErr = 0, dragMoon = false;
+function toSpace() { tool(false); $('hint').style.display = 'none'; card("Per què canvia de forma?", "Viatja a l'espai", "Has omplert el diari. Ara mirem-ho des de fora: la Terra, la Lluna i la llum del Sol (que ve de la dreta). Arrossega la Lluna per la seva òrbita.");
+  btn("🚀 Puja a l'espai", 'pri', () => { active = space; phaseNow = 'space'; spaceView(); $('inset').style.display = 'block'; goal(); }); }
+function goal() { const [k, i] = GOALS[gi]; const dot = LOG[i]; card(`Repte ${gi + 1} de ${GOALS.length}`, `Posa la Lluna perquè des de la Terra es vegi com el dibuix del ${DAYS[i][1]}`, `Mira la finestra petita (és el que veuria la Laia). Quan coincideixi, prem <b>Comprova</b>.`);
+  const b = btn('', 'pic', () => {}); b.style.pointerEvents = 'none'; if (dot === 'no' || k === 'nova') b.appendChild(moonPic(0)); else b.appendChild(moonPic(PD[k])); btn('Comprova', 'pri', check); }
+function check() { const [k] = GOALS[gi]; const ph = PHASE(dayOfA(mA)); const ok = ph === k || (k === 'nova' && (dayOfA(mA) < 2 || dayOfA(mA) > 27.5));
+  if (!ok) { gErr++; R_hint(`Ara es veu: ${PN[ph].toLowerCase()}`); return; }
+  const why = { qcreixent: "La Lluna forma un <b>angle recte</b> amb el Sol: en veiem mitja cara il·luminada.", plena: "La Terra és <b>entre el Sol i la Lluna</b>: en veiem tota la cara il·luminada.", nova: "La Lluna és <b>entre la Terra i el Sol</b>: la cara il·luminada mira cap al Sol i no la veiem.", qminvant: "A l'altre costat: tornem a veure mitja lluna, ara il·luminada per l'esquerra." }[k];
+  card(`✓ ${PN[k]}`, 'Exacte!', why + ' <b>El Sol sempre il·lumina la meitat de la Lluna</b>; el que canvia és quina part en veiem des de la Terra.'); btn(gi < GOALS.length - 1 ? 'Següent repte →' : 'Al final →', 'pri', () => { gi++; if (gi < GOALS.length) goal(); else finale(); }); }
+cv.addEventListener('pointerdown', e => { if (active !== space) return; const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), cam); if (ray.ray.distanceToPoint(SM.position) < 1.2) dragMoon = true; });
+cv.addEventListener('pointermove', e => { if (!dragMoon) return; const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), cam); const q = V(); if (ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), 0), q)) setOrbit(Math.atan2(-q.z, q.x)); });
+addEventListener('pointerup', () => dragMoon = false);
+
+/* ── final: la nota de la profe ── */
+const FQ = [{ q: "La profe et pregunta: <b>per què el dia 24 no vas veure la Lluna a les 21 h?</b>", o: ['Encara no havia sortit: cada dia surt uns 50 minuts més tard', 'Perquè era lluna nova', 'Perquè els núvols la tapaven'], a: 0 },
+  { q: "I l'última: <b>quanta part de la Lluna il·lumina el Sol?</b>", o: ['Sempre la meitat; nosaltres en veiem més o menys segons on és', 'Només la part que veiem', "Depèn de l'ombra de la Terra"], a: 0 }];
+let fi = 0, fErr = 0;
+function finale() { $('inset').style.display = 'none'; active = sky; phaseNow = 'end'; setSkyMoon(15); aimAt(MOON.position, 30); drawDiary(); ask(); }
+function ask() { const Q = FQ[fi]; card('La nota de la profe', Q.q, ''); [...Q.o.map((o, i) => [o, i])].sort(() => Math.random() - .5).forEach(([o, i]) => btn(o, '', () => { if (i !== Q.a) { fErr++; R_hint('Torna-hi: pensa en el que has vist al diari.'); return; } fi++; if (fi < FQ.length) ask(); else end(); })); }
+function end() { const tot = errs + gErr + fErr; const st = tot <= 1 ? 3 : tot <= 4 ? 2 : 1; const r = salaSuperada('t1', 'sala3');
+  card('Diari complet', `<span style="color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span> Excel·lent feina, Laia!`, `Has descobert les <b>fases de la Lluna</b> observant el cel de debò i les has explicat amb el model.${r.nou ? ' <b style="color:var(--am)">Has guanyat el segell Lab 3D del T1!</b>' : ''}`);
+  btn('🔭 Mira el cel lliurement', '', () => { card('Mode lliure', 'El cel de nit', 'Arrossega per mirar i fes servir els prismàtics.'); tool(true); di = -1; }); btn('← Torna al T1', 'pri', () => location.href = 'index.html'); }
+
+/* ── bucle ── */
+let last = performance.now();
+renderer.setAnimationLoop(t => { const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (active === sky) { if (look) { yaw += (look.yaw - yaw) * Math.min(1, dt * 3); pitch += (look.pitch - pitch) * Math.min(1, dt * 3); } cam.fov += (fovT - cam.fov) * Math.min(1, dt * 3); cam.updateProjectionMatrix(); sky.backgroundIntensity = .25 + 1.1 * Math.min(1, (cam.fov - 8) / 30); glow.material.opacity = (glow.userData.base ?? .5) * Math.max(0, Math.min(1, (cam.fov - 12) / 30)); applyLook(); renderer.setViewport(0, 0, innerWidth, innerHeight); renderer.render(sky, cam); return; }
+  EARTH.rotation.y += dt * .05; CLOUDS.rotation.y += dt * .06; renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight); if (cam.fov !== 50) { cam.fov = 50; cam.updateProjectionMatrix(); } renderer.render(space, cam);
+  const s = Math.min(190, innerWidth * .3), x = innerWidth - 14 - s, y = innerHeight - (innerWidth <= 640 ? 114 : 74) - s; $('inset').style.width = $('inset').style.height = s + 'px';
+  cam2.position.copy(SM.position).normalize().multiplyScalar(1.02); cam2.lookAt(SM.position); cam2.up.set(0, 1, 0); cam2.fov = 6; cam2.aspect = 1; cam2.updateProjectionMatrix();
+  renderer.setScissorTest(true); renderer.setScissor(x, y, s, s); renderer.setViewport(x, y, s, s); const vis = [EARTH.visible, CLOUDS.visible, ATM.visible]; EARTH.visible = CLOUDS.visible = ATM.visible = false; renderer.render(space, cam2); EARTH.visible = vis[0]; CLOUDS.visible = vis[1]; ATM.visible = vis[2]; renderer.setScissorTest(false);
+  $('insetL').textContent = 'Des de la Terra: ' + PN[PHASE(dayOfA(mA))].toLowerCase(); });
+window.lab = { DAYS, LOG, night, found, answer, noMoon, toSpace, setOrbit, check, finale, get gi() { return gi; }, MOON, cam, get di() { return di; } };
+intro();
