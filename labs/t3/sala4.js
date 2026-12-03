@@ -1,5 +1,6 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
+import { stars } from '../../lib/games.js';
 
 const INFO = {
   salada: { n: 'Aigua salada', g: '97 ampolles de 100', d: "Mars i oceans. No es pot beure ni regar sense treure-li la sal (dessalinitzar).", col: '#2a6ab0', r: 3.4 },
@@ -60,13 +61,51 @@ R.mira = [
   { tap: 'rius', r: 1.2, t: "I els rius i els llacs? Toca la cullereta.", ok: `<b>Rius i llacs: 0,03 L.</b> ${INFO.rius.d}` },
   { t: "De 100 litres, només una cullerada és aigua dolça fàcil d'aconseguir.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: arrossega cada mostra d'aigua a la safata que toca.", cam: { t: V(0, .2, 2.8), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
+/* ── PREDIU I COMPROVA ── */
+const QX = 12;
+const qTop = mesh(null, new THREE.BoxGeometry(4.4, .12, 2.6), { color: 0x2a3a3e, roughness: .55, clearcoat: .3 }); qTop.position.set(QX, -.06, 0);
+{ const L = new THREE.DirectionalLight(0xffffff, 1.1); L.position.set(QX + 1, 5, 3); L.target.position.set(QX, 0, 0); W.add(L, L.target); }
+const gProf = [[0, 0], [.32, 0], [.36, .8], [.37, .81]].map(([x, y]) => new THREE.Vector2(x, y));
+function glass(x, col) { const g = new THREE.Group(); g.position.set(QX + x, 0, 0); W.add(g); g.add(new THREE.Mesh(new THREE.LatheGeometry(gProf, 48), glassM)); const w = new THREE.Mesh(new THREE.CylinderGeometry(.33, .3, .55, 40), new THREE.MeshPhysicalMaterial({ color: col, transmission: .6, roughness: .05, transparent: true, opacity: .7 })); w.position.y = .28; g.add(w); g.userData.w = w; g.visible = false; return g; }
+const GA = glass(-.6, 0x6ac0ff), GB_ = glass(.6, 0x4a90c0);
+const iceQ = new THREE.Mesh(new THREE.BoxGeometry(.2, .18, .2, 4, 4, 4), ice.material); W.add(iceQ); iceQ.visible = false;
+const egg = new THREE.Mesh(new THREE.SphereGeometry(.09, 24, 16).scale(1, 1.3, 1), new THREE.MeshPhysicalMaterial({ color: 0xe8d8c0, roughness: .5 })); W.add(egg); egg.visible = false; const egg2 = egg.clone(); W.add(egg2);
+const salt = new THREE.Mesh(new THREE.BoxGeometry(.2, .3, .2), new THREE.MeshPhysicalMaterial({ color: 0xf8f8f8, roughness: .8 })); salt.position.set(QX + 1.3, .15, .5); W.add(salt); salt.visible = false;
+const fridgeQ = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.3, .8), new THREE.MeshPhysicalMaterial({ color: 0xe8f0f4, roughness: .3, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false })); b.position.y = .65; fridgeQ.add(b); } fridgeQ.position.set(QX, 0, 0); fridgeQ.visible = false; W.add(fridgeQ);
+const bottle = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), new THREE.MeshPhysicalMaterial({ color: 0x6ac0ff, roughness: .1, transmission: .4, transparent: true, clearcoat: 1 })); bottle.scale.setScalar(1.6); bottle.position.set(QX, .05, 0); bottle.visible = false; W.add(bottle);
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .05, 16), new THREE.MeshPhysicalMaterial({ color: 0x2a6ae0 })); W.add(cap); cap.visible = false;
+const frost = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .6, transparent: true, opacity: 0 })); frost.scale.setScalar(1.62); frost.position.copy(bottle.position); W.add(frost); frost.visible = false;
+function qClear() { [GA, GB_, iceQ, egg, egg2, salt, fridgeQ, bottle, cap, frost].forEach(o => o.visible = false); GA.userData.w.scale.y = 1; GA.userData.w.position.y = .28; GB_.userData.w.material.color.set(0x4a90c0); bottle.scale.setScalar(1.6); }
+const PRED = [
+  { q: "Poso un <b>glaçó</b> dins d'un got d'aigua. Què farà?", o: ['Surarà', "S'enfonsarà", 'Quedarà al mig'], a: 'Surarà',
+    set: () => { GA.visible = true; iceQ.visible = true; iceQ.position.set(QX - .6, 1.2, 0); },
+    run: async () => { await tween(900, k => iceQ.position.y = 1.2 - k * .65); await tween(500, k => iceQ.position.y = .55 + Math.sin(k * Math.PI) * -.08); },
+    e: "El gel <b>sura</b>: és menys dens que l'aigua líquida perquè, en congelar-se, l'aigua <b>s'expandeix</b>. Per això els icebergs suren (i el 90 % queda sota l'aigua!)." },
+  { q: "Un <b>ou</b> s'enfonsa en aigua de l'aixeta. I si dissolem molta <b>sal</b> a l'aigua?", o: ["L'ou surarà", "L'ou s'enfonsarà igual", "L'ou es desfarà"], a: "L'ou surarà",
+    set: () => { GA.visible = GB_.visible = true; egg.visible = egg2.visible = salt.visible = true; egg.position.set(QX - .6, 1.1, 0); egg2.position.set(QX + .6, 1.1, 0); },
+    run: async () => { await tween(800, k => { egg.position.y = 1.1 - k * 1.0; egg2.position.y = 1.1 - k * .55; }); GB_.userData.w.material.color.set(0x8ab8d8); R.tag('Aigua dolça', '#6ac0ff', GA, 1.05); R.tag('Aigua amb molta sal', '#8ab8d8', GB_, 1.05); },
+    e: "L'aigua <b>salada és més densa</b> que la dolça i empeny més cap amunt. Per això al mar (i encara més al mar Mort) es sura més fàcilment." },
+  { q: "Omplo un got <b>fins a dalt de tot</b> amb aigua i glaçons. Quan els glaçons es fonguin, l'aigua...", o: ['Vessarà', 'Quedarà igual de plena', 'Baixarà molt'], a: 'Quedarà igual de plena',
+    set: () => { GA.visible = true; GA.userData.w.scale.y = 1.4; GA.userData.w.position.y = .39; iceQ.visible = true; iceQ.position.set(QX - .6, .74, 0); },
+    run: async () => { await tween(2200, k => { iceQ.scale.setScalar(Math.max(.01, 1 - k)); }); },
+    e: "<b>No vessa!</b> El glaçó que sura ja desplaça just l'aigua que farà quan es fongui. (Per això el gel que <b>sura</b> al mar no fa pujar el nivell; el que fa pujar el mar és el gel que es fon <b>sobre terra</b>, com a Groenlàndia.)" },
+  { q: "Poso una <b>ampolla plena d'aigua i tapada</b> al congelador. L'endemà...", o: ["L'ampolla s'ha inflat o rebentat", "L'ampolla està igual", "L'ampolla s'ha encongit"], a: "L'ampolla s'ha inflat o rebentat",
+    set: () => { fridgeQ.visible = bottle.visible = cap.visible = true; cap.position.set(QX, .05 + .49 * 1.6, 0); },
+    run: async () => { frost.visible = true; await tween(1800, k => { frost.material.opacity = k * .6; bottle.scale.set(1.6 + k * .25, 1.6 + k * .08, 1.6 + k * .25); frost.scale.set(1.62 + k * .25, 1.62 + k * .08, 1.62 + k * .25); }); await tween(500, k => { cap.position.y = .05 + .49 * 1.68 + k * .5; cap.rotation.z = k * 3; }); },
+    e: "En congelar-se, l'aigua <b>augmenta de volum</b> (un 9 %). Per això rebenten les ampolles, les canonades a l'hivern i fins i tot les <b>roques</b> (gelifracció)." },
+];
+function predStep(i) { const P = PRED[i]; const step = { t: `Repte ${i + 1} · <b>Prediu i comprova.</b> ${P.q}`, cam: { t: V(QX, -.35, .1), r: 2.4, dir: V(0, .5, 1) },
+  enter: () => { qClear(); R.untag(true); P.set(); }, leave: () => { qClear(); R.untag(true); },
+  custom: (R, St) => { qClear(); R.untag(true); P.set(); const chips = document.getElementById('chips'); R.say('Primer, <b>prediu</b>: què creus que passarà?');
+    chips.innerHTML = P.o.map(o => `<button class="ch" data-o="${o}">${o}</button>`).join('');
+    chips.querySelectorAll('[data-o]').forEach(b => b.onclick = async () => { const ok = b.dataset.o === P.a; chips.innerHTML = ''; R.say(`La teva predicció: <b>${b.dataset.o}</b>. Comprovem-ho...`); await P.run();
+      St.finish(`${stars(ok ? 3 : 1)}<br>${ok ? '<b style="color:var(--gr)">Predicció encertada!</b>' : '<b style="color:var(--am)">Sorpresa!</b> La realitat ha estat diferent.'} ${P.e}`, 'Següent →'); }); } };
+  return step; }
+R.onReset(() => { qClear(); });
+R.fes = [ predStep(0), predStep(1), predStep(2), predStep(3),
+  { t: "Repte 5: arrossega cada mostra d'aigua a la safata que toca.", cam: { t: V(0, .2, 2.8), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
     sort: { y: 0, items: [{ k: 'mMar', ans: 'sal', why: "L'aigua de mar és salada." }, { k: 'mGlac', ans: 'sol', why: 'El gel de glacera és aigua dolça sòlida.' }, { k: 'mNeu', ans: 'sol', why: 'La neu és aigua dolça sòlida.' }, { k: 'mPou', ans: 'liq', why: "L'aigua de pou és dolça i líquida (subterrània)." }, { k: 'mRiu', ans: 'liq', why: "L'aigua de riu és dolça." }, { k: 'mLlac', ans: 'liq', why: "L'aigua dels llacs (com l'Estany de Banyoles) és dolça." }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - 1) * .5, .02, 0)) } },
-  { t: "Repte 2: posa el glaçó dins del got d'aigua.", cam: CAM_EX, drag: { items: 'glacó', to: 'got', r: .45, y: .09, lift: .9,
-    onDrop: async () => { await R.moveTo(ice, V(3.0, .95, -.8), 250); await tween(900, k => { ice.position.y = .95 - k * (.95 - .68); }, k => 1 - Math.pow(1 - k, 2)); bob = true; },
-    ok: "<b>Sura!</b> El gel és <b>menys dens</b> que l'aigua líquida: en congelar-se, l'aigua s'expandeix. Per això els llacs es glacen per dalt i els peixos sobreviuen a sota." } },
-  { t: "Repte 3: pensa-hi.", cam: CAM_EX, choice: [
+  { t: "Últim repte: pensa-hi.", cam: CAM_EX, choice: [
     { q: "Una ampolla de vidre plena d'aigua i tancada es trenca dins del congelador. Per què?", o: ["L'aigua augmenta de volum en congelar-se", 'El vidre es contrau amb el fred', 'El fred trenca el vidre'], a: "L'aigua augmenta de volum en congelar-se", e: "El gel ocupa més espai: empeny i trenca l'ampolla." },
     { q: "Quin sector fa servir més aigua dolça al món?", o: ["L'agricultura", 'Les cases', 'Les fàbriques'], a: "L'agricultura", e: "Al voltant del 70 %: el reg." },
     { q: "Quin hàbit estalvia més aigua a casa?", o: ['Dutxar-se en lloc de banyar-se', 'Rentar els plats amb l\'aixeta oberta', 'Regar al migdia'], a: 'Dutxar-se en lloc de banyar-se', e: "Un bany gasta 150-200 L; una dutxa curta, uns 50." },
