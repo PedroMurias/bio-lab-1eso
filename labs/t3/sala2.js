@@ -1,6 +1,7 @@
 import { room, V, THREE, tray } from '../../lib/room.js';
 import { molecule, ATOM, glowTex } from '../../lib/bio3d.js';
 import { planet, sun, starfield } from '../../lib/space.js';
+import { retry, stars } from '../../lib/games.js';
 
 const atomM = {}; const am = e => atomM[e] || (atomM[e] = new THREE.MeshPhysicalMaterial({ color: ATOM[e][0], roughness: .3, clearcoat: .8 }));
 function diatomic(e, s = 1) { const g = new THREE.Group(); const r = ATOM[e][1] * 1.4 * s; for (const x of [-1, 1]) { const a = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), am(e)); a.position.x = x * r * .8; a.castShadow = true; g.add(a); } return g; }
@@ -52,7 +53,7 @@ const thermo = document.createElement('div'); thermo.style.cssText = 'position:f
 function setCO2(v) { co2 = v; Tglob = 14 + (v - 280) / 280 * 3.1; shell.material.opacity = .03 + (v - 280) / 520 * .2; thermo.innerHTML = `CO₂: ${v} ppm · ${Tglob.toFixed(1)} °C`; }
 setCO2(420);
 let showT = false;
-R.posts.push(() => { if (!showT) { thermo.style.display = 'none'; return; } thermo.style.display = 'block'; const v = E.position.clone().add(V(0, -1.35, 0)).project(R.camera); thermo.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; thermo.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; });
+R.posts.push(() => { if (!showT) { thermo.style.display = 'none'; return; } thermo.style.display = 'block'; const v = E.position.clone().add(V(0, 1.35, 0)).project(R.camera); thermo.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; thermo.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; });
 // classificar gasos
 const SM = {}; const SORTG = new THREE.Group(); W.add(SORTG); SORTG.visible = false;
 [['sN2', () => diatomic('N', 1.4)], ['sO2', () => diatomic('O', 1.4)], ['sCO2', () => molecule('co2', 1.3)], ['sH2O', () => molecule('h2o', 1.3)], ['sAr', () => argon(1.2)], ['sCH4', () => methane(1.3)]].forEach(([k, f], i) => { const m = f(); m.position.set(-1.9 + i * .8, .3, 2.0); m.userData.home = m.position.clone(); m.userData.grab = .4; m.userData.dy = .35; SORTG.add(m); R.part(k, m); SM[k] = m; });
@@ -68,12 +69,43 @@ R.mira = [
   { tap: 'atm', cam: CAM_P, zoom: false, t: "La llum del Sol (groga) escalfa la Terra, que desprèn calor (vermell). Toca l'atmosfera.", enter: () => { showT = true; }, ok: `<b>Efecte hivernacle.</b> ${INFO.atm.d}` },
   { enter: () => { showT = false; }, t: "<b>78 % nitrogen, 21 % oxigen</b>, 1 % altres (argó, CO₂, vapor d'aigua...).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: arrossega cada gas on toca.", cam: { t: V(0, .2, 2.6), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SORTG.visible = true; showT = false; }, leave: () => { SORTG.visible = false; },
+/* ── SIMULACIÓ: GOVERNA EL PLANETA (objectiu +1,5 °C) ── */
+const NEED = [3, 3, 4, 4, 5];
+const SRC = { carbo: ['🏭 Carbó', [2, 2, 2, 2, 2], 3], gas: ['🔥 Gas', [3, 3, 3, 3, 3], 2], solar: ['☀ Solar', [5, 4, 3, 2, 2], 0], eolica: ['🌬 Eòlica', [4, 3, 3, 2, 2], 0] };
+const POL = { bosc: ['🌳 Planta boscos', 3], aill: ['🏠 Aïlla edificis', 3] };
+const GV = { dec: 0, ppm: 420, pick: {}, aill: 0, bosc: 0, hist: [] };
+const warm = ppm => 1.2 + (ppm - 420) * .01;
+function gvReset() { Object.assign(GV, { dec: 0, ppm: 420, pick: {}, aill: 0, bosc: 0, hist: [] }); setCO2(420); gvThermo(); }
+function gvThermo() { thermo.innerHTML = `${2025 + GV.dec * 10} · CO₂ ${Math.round(GV.ppm)} ppm · <span style="color:${warm(GV.ppm) > 1.5 ? '#ff7a6a' : '#9ad8a0'}">+${warm(GV.ppm).toFixed(1)} °C</span>`; }
+const need = () => Math.max(1, NEED[GV.dec] - GV.aill - (GV.pick.aill || 0));
+const energy = () => ['carbo', 'gas', 'solar', 'eolica'].reduce((a, k) => a + (GV.pick[k] || 0), 0);
+const cost = () => Object.entries(GV.pick).reduce((a, [k, n]) => a + n * (SRC[k] ? SRC[k][1][GV.dec] : POL[k][1]), 0);
+let GV_STEP = null;
+function gvDraw() { const chips = document.getElementById('chips'); const left = 10 - cost(), en = energy(), nd = need();
+  chips.innerHTML = `<div style="width:100%;font-size:14px">Energia <b style="color:${en >= nd ? 'var(--gr)' : 'var(--am)'}">${en}/${nd}</b> · Pressupost <b style="color:${left < 0 ? 'var(--rd)' : 'var(--am)'}">${left} 💰</b></div>`
+    + Object.entries(SRC).map(([k, [n, c]]) => `<button class="ch sm" data-s="${k}">${n} ${c[GV.dec]}💰${GV.pick[k] ? ` ×${GV.pick[k]}` : ''}</button>`).join('')
+    + Object.entries(POL).map(([k, [n, c]]) => `<button class="ch sm" data-s="${k}">${n} ${c}💰${GV.pick[k] ? ' ✓' : ''}</button>`).join('')
+    + `<div style="width:100%;height:2px"></div><button class="ch sm" id="gvclr">↺ Esborra</button><button class="ch" id="gvgo" style="border-color:var(--am)" ${en >= nd && left >= 0 ? '' : 'disabled style="opacity:.5"'}>▶ Passen 10 anys</button>`;
+  chips.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; if (POL[k]) GV.pick[k] = GV.pick[k] ? 0 : 1; else { if (energy() >= need()) { R.say("Ja tens prou energia per a aquesta dècada."); return; } GV.pick[k] = (GV.pick[k] || 0) + 1; } gvDraw(); });
+  document.getElementById('gvclr').onclick = () => { GV.pick = {}; gvDraw(); };
+  const go = document.getElementById('gvgo'); if (!go.disabled) go.onclick = gvNext; }
+async function gvNext() { const em = ['carbo', 'gas'].reduce((a, k) => a + (GV.pick[k] || 0) * SRC[k][2], 0); GV.bosc += GV.pick.bosc || 0; GV.aill += GV.pick.aill || 0;
+  const d = em * 3 - GV.bosc * 3; const p0 = GV.ppm; const p1 = Math.max(400, p0 + d); GV.hist.push(em);
+  await tween(1500, k => { GV.ppm = p0 + (p1 - p0) * k; setCO2(Math.round(GV.ppm)); gvThermo(); }); GV.dec++; GV.pick = {}; gvThermo();
+  const msg = d > 15 ? "📈 El CO₂ ha pujat molt: més calor atrapada." : d > 0 ? "El CO₂ continua pujant, però més a poc a poc." : "📉 El CO₂ s'ha aturat o ha baixat!";
+  if (GV.dec >= 5) return gvEnd(); R.say(`${msg} Ara la ${['', 'solar i l\'eòlica són més barates', 'demanda d\'energia creix', 'tecnologia renovable és encara més barata', 'població necessita encara més energia'][GV.dec]}. Dècada ${2025 + GV.dec * 10}–${2035 + GV.dec * 10}.`); gvDraw(); }
+function gvEnd() { const w = warm(GV.ppm); const st = w <= 1.5 ? 3 : w <= 2 ? 2 : 1; retry(R, GV_STEP);
+  GV_STEP.st.finish(`${stars(st)} · el 2075: <b>+${w.toFixed(1)} °C</b> (${Math.round(GV.ppm)} ppm)<br>${w <= 1.5 ? "<b style=\"color:var(--gr)\">Objectiu complert!</b> " : w <= 2 ? "Per poc! " : "<b style=\"color:var(--rd)\">Massa escalfament.</b> "}Cremar carbó i gas allibera <b>CO₂</b>, que reforça l'<b>efecte hivernacle</b>. Les renovables, estalviar energia i els boscos (que absorbeixen CO₂) frenen l'escalfament.`, 'Següent →'); }
+function govStep() { const step = { t: "Repte 1 · <b>Governa el planeta.</b> Cada dècada has de donar <b>prou energia</b> a la població amb <b>10 💰</b>. Objectiu: arribar al 2075 sense passar de <b>+1,5 °C</b>.", cam: { t: V(PX + .3, .1, 0), r: 3.3, dir: V(0, .25, 1) },
+  enter: () => { showT = true; gvReset(); }, leave: () => { showT = false; setCO2(420); },
+  custom: (R, St) => { step.st = St; GV_STEP = step; gvReset(); R.say("Dècada 2025–2035. Tria fonts d'energia i, si vols, alguna mesura."); gvDraw(); } };
+  return step; }
+R.GV = GV;
+R.fes = [ govStep(),
+  { t: "Repte 2: arrossega cada gas on toca.", cam: { t: V(0, .2, 2.6), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SORTG.visible = true; showT = false; }, leave: () => { SORTG.visible = false; },
     sort: { y: .3, items: [{ k: 'sO2', ans: 'resp', why: "L'oxigen és el que respirem." }, { k: 'sCO2', ans: 'hiv', why: 'El CO₂ reté calor: és un gas hivernacle.' }, { k: 'sH2O', ans: 'hiv', why: "El vapor d'aigua també reté calor." }, { k: 'sCH4', ans: 'hiv', why: 'El metà (vaques, abocadors) és un gas hivernacle molt potent.' }, { k: 'sN2', ans: 'cap', why: "El nitrogen ni el respirem ni reté calor." }, { k: 'sAr', ans: 'cap', why: "L'argó no reacciona amb res." }], bins: BINS,
       place: (b, n) => R.wpos(b.obj).add(V((n - 1) * .5, .3, 0)) } },
-  { t: "Repte 2: crema combustibles i mira què passa. Puja el CO₂ fins a 800 ppm.", cam: CAM_P, enter: () => { showT = true; setCO2(280); }, slider: { min: 280, max: 800, step: 5, val: 280, fmt: v => `${v} ppm`, on: (R, v) => { setCO2(v); R.say(v < 300 ? "Fa 200 anys: 280 ppm." : v < 440 ? "Avui: uns 420 ppm, i pujant." : ''); }, goal: v => v >= 790, ok: "<b>Més CO₂ → més calor atrapada → la Terra s'escalfa.</b> És el <b>canvi climàtic</b>: es fonen glaceres, puja el mar i hi ha més fenòmens extrems." } },
-  { t: "Repte 3: pensa-hi.", cam: CAM_P, choice: [
+  { t: "Últim repte: pensa-hi.", cam: CAM_P, choice: [
     { q: "Quina és la causa principal del canvi climàtic actual?", o: ['L\'augment de gasos hivernacle per la crema de combustibles fòssils', 'Que el Sol fa més llum', 'Els volcans'], a: 'L\'augment de gasos hivernacle per la crema de combustibles fòssils', e: "Carbó, petroli i gas alliberen CO₂." },
     { q: "Quina mesura redueix alhora la contaminació i les emissions de CO₂?", o: ['Canviar centrals de carbó per energia solar i eòlica', 'Fer xemeneies més altes', 'Tallar boscos'], a: 'Canviar centrals de carbó per energia solar i eòlica', e: "Les renovables no cremen res." },
     { q: "Quina parella contaminant → conseqüència és correcta?", o: ['Diòxid de sofre → pluja àcida', 'Oxigen → pluja àcida', 'Nitrogen → forat de l\'ozó'], a: 'Diòxid de sofre → pluja àcida', e: "El SO₂ de fàbriques i cotxes es dissol a la pluja i la torna àcida." },
