@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=8';
+import { room, V, THREE } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { planet, starfield } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -11,7 +11,7 @@ const LAY = [
   ['nintern', 'Nucli intern', 0, .19, '#fff0a0', "Una bola de ferro i níquel <b>sòlida</b>, a més de 5.000 °C (tan calenta com la superfície del Sol), però comprimida per la pressió."],
 ];
 const INFO = {}; LAY.forEach(([k, n, , , col, d]) => INFO[k] = { n, d, col, r: 3.4 });
-INFO.superficie = { n: 'Superfície', d: "Oceans i continents: només en veiem la pell.", col: '#4a8ad0', r: 4 };
+INFO.superficie = { n: 'Superfície', d: "<b>Oceans i continents</b>: només en veiem <b>la pell</b>.", col: '#4a8ad0', r: 4 };
 const R = room({
   unit: 't2', sala: 'sala1', unitName: 'La geosfera', title: 'La Terra per dins',
   how: ['La Terra tallada com una poma: les seves capes.', 'Viatja fins al centre i ordena les capes.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: gira la Terra tallada.'],

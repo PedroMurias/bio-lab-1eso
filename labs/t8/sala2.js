@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { fish, jellyfish } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const INFO = {
   aletes: { n: 'Aletes', d: "Per nedar i mantenir l'equilibri. La <b>cua</b> (aleta caudal) empeny el peix endavant.", col: '#9aa4ac', r: 1.6 },
-  escates: { n: 'Escates', d: "Plaquetes d'os primes que cobreixen la pell com teules, amb una capa de mucositat que ajuda a lliscar.", col: '#b8c4cc', r: 1.4 },
+  escates: { n: 'Escates', d: "<b>Plaquetes d'os</b> primes que cobreixen la pell com teules, amb una capa de <b>mucositat</b> que ajuda a lliscar.", col: '#b8c4cc', r: 1.4 },
   opercle: { n: 'Opercle', d: "Una tapa d'os que protegeix les <b>brànquies</b>. Els peixos ossis en tenen; els taurons (cartilaginosos), no.", col: '#a8b4bc', r: 1.1 },
   branquies: { n: 'Brànquies', d: "Làmines plenes de <b>vasos sanguinis</b> (per això són vermelles). L'aigua hi passa i la sang en capta l'<b>oxigen</b> dissolt.", col: '#d02030', r: 1 },
   linia: { n: 'Línia lateral', d: "Un sentit propi dels peixos: detecta els <b>moviments i vibracions</b> de l'aigua.", col: '#3a4a5a', r: 1.4 },

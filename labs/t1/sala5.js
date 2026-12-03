@@ -1,17 +1,17 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
   telescopi: { n: 'Telescopi', d: "Fa que els astres llunyans es vegin més grans i brillants. <b>Tele</b> = lluny, <b>scopi</b> = mirar. Galileu el va apuntar al cel el 1609 i va descobrir les llunes de Júpiter.", col: '#8ab0d0' },
-  vas: { n: 'Vas de precipitats', d: "Per escalfar, barrejar i mesurar volums de manera aproximada.", col: '#bfe8ff' },
-  erlen: { n: 'Matràs Erlenmeyer', d: "Forma de con amb el coll estret: es pot remenar sense que el líquid vessi.", col: '#bfe8ff' },
+  vas: { n: 'Vas de precipitats', d: "Per <b>escalfar, barrejar i mesurar volums</b> de manera aproximada.", col: '#bfe8ff' },
+  erlen: { n: 'Matràs Erlenmeyer', d: "Forma de con amb el <b>coll estret</b>: es pot remenar sense que el líquid vessi.", col: '#bfe8ff' },
   proveta: { n: 'Proveta', d: "Tub alt i graduat per <b>mesurar volums</b> amb precisió.", col: '#bfe8ff' },
-  pipeta: { n: 'Pipeta', d: "Tub prim que s'omple xuclant (amb una pera, mai amb la boca) per mesurar volums petits amb precisió.", col: '#bfe8ff' },
+  pipeta: { n: 'Pipeta', d: "Tub prim que s'omple xuclant (amb una pera, mai amb la boca) per mesurar <b>volums petits amb precisió</b>.", col: '#bfe8ff' },
   lupa: { n: 'Lupa', d: "Una lent que augmenta uns 5-10 vegades.", col: '#d8c8a0' },
   termometre: { n: 'Termòmetre', d: "Mesura la <b>temperatura</b>.", col: '#ff6b6b' },
   llanterna: { n: 'Llanterna', d: "La Lucía i el Pau volen saber si <b>l'angle</b> amb què arriba la llum fa que una superfície s'escalfi més o menys.", col: '#ffc65c' },
-  cartolina: { n: 'Cartolina negra', d: "A sota hi ha el termòmetre: mesura com s'escalfa.", col: '#444' },
+  cartolina: { n: 'Cartolina negra', d: "A sota hi ha el <b>termòmetre</b>: mesura com s'escalfa.", col: '#444' },
 };
 const R = room({
   unit: 't1', sala: 'sala5', unitName: "La Terra a l'Univers", title: 'Investiga com un científic',

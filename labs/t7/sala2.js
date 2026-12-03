@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { snail, mussel, octopus, fish, crab } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -6,7 +6,7 @@ import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   cargol: { n: 'Cargol', g: 'Gasteròpode («peu al ventre»)', d: "Es desplaça arrossegant un gran <b>peu</b> musculós per sota. Té una closca en espiral i dos parells de tentacles (els ulls a la punta dels llargs).", col: '#b8a080', r: 1.3 },
-  peu: { n: 'Peu', d: "Múscul que serveix per desplaçar-se. Al cargol fa tota la part de baix.", col: '#b8a080', r: 1 },
+  peu: { n: 'Peu', d: "Múscul que serveix per <b>desplaçar-se</b>. Al cargol fa tota la part de baix.", col: '#b8a080', r: 1 },
   closca: { n: 'Closca i mantell', d: "El <b>mantell</b> és una pell que cobreix la <b>massa visceral</b> (els òrgans) i fabrica la <b>closca</b>.", col: '#a8703a', r: 1 },
   musclo: { n: 'Musclo', g: 'Bivalve', d: "Dues closques (valves) unides per una frontissa. Viu enganxat a les roques i <b>filtra</b> l'aigua per menjar.", col: '#1a1a2a', r: 1.3 },
   pop: { n: 'Pop', g: 'Cefalòpode («peus al cap»)', d: "El peu s'ha convertit en <b>vuit braços</b> amb ventoses que surten del cap. No té closca. Quan s'espanta llança <b>tinta</b> i s'escapa propulsant-se amb aigua.", col: '#c0504a', r: 1.8 },

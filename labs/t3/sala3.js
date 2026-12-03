@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=8';
+import { room, V, THREE } from '../../lib/room.js?v=9';
 import { grain, glowTex, leafTex } from '../../lib/bio3d.js';
 import { sun } from '../../lib/space.js';
 import { retry, stars } from '../../lib/games.js';
@@ -6,7 +6,7 @@ import { retry, stars } from '../../lib/games.js';
 const INFO = {
   sol: { n: 'El Sol', d: "L'<b>energia</b> que mou tot el cicle de l'aigua: escalfa l'aigua i la fa evaporar.", col: '#ffc040', r: 3 },
   mar: { n: 'Evaporació', g: 'Mar', d: "La calor del Sol converteix l'aigua líquida en <b>vapor</b>, que puja. La sal es queda al mar: el vapor és d'aigua <b>dolça</b>.", col: '#3a8ad0', r: 3 },
-  arbres: { n: 'Transpiració', g: 'Plantes', d: "Les plantes absorbeixen aigua per les arrels i en deixen anar vapor per les fulles.", col: '#4aa83a', r: 2.6 },
+  arbres: { n: 'Transpiració', g: 'Plantes', d: "Les plantes absorbeixen aigua per les <b>arrels</b> i en deixen anar vapor per les <b>fulles</b>.", col: '#4aa83a', r: 2.6 },
   nuvol: { n: 'Condensació', g: 'Núvol', d: "Quan el vapor puja i troba aire més fred, es <b>condensa</b> en gotetes minúscules: es forma un núvol.", col: '#ffffff', r: 3 },
   pluja: { n: 'Precipitació', g: 'Pluja i neu', d: "Quan les gotetes s'ajunten i pesen massa, cauen: <b>pluja</b>, neu o calamarsa.", col: '#8ad0ff', r: 3 },
   riu: { n: 'Escolament', g: 'Rius', d: "L'aigua que cau corre per la superfície i, per la <b>gravetat</b>, baixa pels rius fins al mar.", col: '#5ab8ff', r: 3 },

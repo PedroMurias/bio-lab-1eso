@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain, organic, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { seedCut, pm, tube } from '../../lib/plants.js';
 import { retry, stars } from '../../lib/games.js';
@@ -6,7 +6,7 @@ import { retry, stars } from '../../lib/games.js';
 const INFO = {
   tegument: { n: 'Tegument (pell)', d: "La coberta dura que protegeix la llavor.", col: '#a05a3a', r: 1.4 },
   cotiledons: { n: 'Cotilèdons', d: "Les dues meitats grosses: són la <b>reserva d'aliment</b> que farà servir la plàntula fins que pugui fer la fotosíntesi.", col: '#f0e2b8', r: 1.4 },
-  embrio: { n: 'Embrió', d: "La futura planta en miniatura: una arrel (radícula) i una tija amb les primeres fulletes.", col: '#c8e080', r: 1 },
+  embrio: { n: 'Embrió', d: "La futura planta en miniatura: una arrel (<b>radícula</b>) i una <b>tija</b> amb les primeres fulletes.", col: '#c8e080', r: 1 },
   platA: { n: 'Plat A', col: '#8ad0ff' }, platB: { n: 'Plat B', col: '#8ad0ff' }, platC: { n: 'Plat C', col: '#8ad0ff' },
   gotaA: { n: 'Aigua', col: '#5ab8ff' }, gotaB: { n: 'Aigua', col: '#5ab8ff' }, caixa: { n: 'Caixa fosca', col: '#444' },
 };
@@ -54,7 +54,7 @@ R.onReset(() => { setDay(0); wet.clear(); boxed = false; box.position.copy(box.u
 const CAM_G = { t: V(GX, .7, 0), r: 1.7, dir: V(0, .2, 1) };
 const CAM_X = { t: V(2.8, .2, .9), r: 2.3, dir: V(0, .9, 1) };
 R.mira = [
-  { t: "Una llavor de mongeta oberta per la meitat.", d: "A dins hi ha una planta adormida, esperant les condicions bones.", btn: 'Comencem' },
+  { t: "Una llavor de mongeta oberta per la meitat.", d: "A dins hi ha una <b>planta adormida</b>, esperant les condicions bones.", btn: 'Comencem' },
   { tap: ['tegument', 'cotiledons', 'embrio'], t: "Toca les tres parts: la pell, les dues meitats i la planteta.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
   { cam: CAM_G, t: "Al germinador hi ha una mongeta amb cotó humit. Fes passar 12 dies.", custom: (R, S) => R.btn('▶ Germina', async () => { await tween(5000, k => setDay(k * 12), k => k); S.finish("Primer surt l'<b>arrel</b>, després la <b>tija</b> amb els cotilèdons, i finalment les primeres <b>fulles</b>. Ja és una <b>plàntula</b>.", 'Següent'); }) },
   { cam: CAM_G, t: "Mentre no té fulles, d'on treu l'aliment?", d: "Dels <b>cotilèdons</b>: fixa't que s'han anat arrugant fins a desaparèixer.", btn: 'Anem als reptes →' },

@@ -1,4 +1,4 @@
-import { room, V, THREE, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, tray } from '../../lib/room.js?v=9';
 import { molecule, ATOM, glowTex } from '../../lib/bio3d.js';
 import { planet, sun, starfield } from '../../lib/space.js';
 import { retry, stars } from '../../lib/games.js';
@@ -10,9 +10,9 @@ function methane(s = 1) { const g = new THREE.Group(); g.add(new THREE.Mesh(new 
 const INFO = {
   n2: { n: 'Nitrogen (N₂)', g: '78 % de l\'aire', d: "El gas més <b>abundant</b>. Dues boles blaves unides. No el respirem, però les plantes el necessiten (a través dels bacteris del sòl).", col: '#3a62d8', r: 1 },
   o2: { n: 'Oxigen (O₂)', g: '21 % de l\'aire', d: "El gas que necessitem per <b>respirar</b> i perquè el foc cremi. El fabriquen les plantes i les algues.", col: '#e0352b', r: 1 },
-  ar: { n: 'Argó (Ar)', g: '0,9 %', d: "Un gas que no reacciona amb res. S'usa dins de les bombetes.", col: '#9aa0b0', r: 1 },
+  ar: { n: 'Argó (Ar)', g: '0,9 %', d: "Un gas que <b>no reacciona amb res</b>. S'usa dins de les bombetes.", col: '#9aa0b0', r: 1 },
   co2: { n: 'Diòxid de carboni (CO₂)', g: '0,04 %', d: "Molt poc, però importantíssim: les plantes el fan servir per a la fotosíntesi i <b>reté calor</b> (efecte hivernacle).", col: '#555', r: 1 },
-  h2o: { n: "Vapor d'aigua (H₂O)", g: 'Variable', d: "Fa els núvols i la pluja. També reté calor.", col: '#f4f4f4', r: 1 },
+  h2o: { n: "Vapor d'aigua (H₂O)", g: 'Variable', d: "Fa els <b>núvols i la pluja</b>. També reté calor.", col: '#f4f4f4', r: 1 },
   atm: { n: 'Efecte hivernacle', d: "Alguns gasos (CO₂, vapor d'aigua, metà) <b>retenen part de la calor</b> que la Terra desprèn. Sense ells, la Terra estaria a −18 °C. Si n'hi ha massa, s'escalfa massa.", col: '#ff8a5a', r: 2.6 },
   // classificar
   sN2: { n: 'Nitrogen (N₂)', col: '#3a62d8' }, sO2: { n: 'Oxigen (O₂)', col: '#e0352b' }, sCO2: { n: 'Diòxid de carboni (CO₂)', col: '#555' }, sH2O: { n: "Vapor d'aigua (H₂O)", col: '#ddd' }, sAr: { n: 'Argó (Ar)', col: '#9aa0b0' }, sCH4: { n: 'Metà (CH₄)', col: '#555' },

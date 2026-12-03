@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { retry, stars } from '../../lib/games.js';
 
@@ -11,7 +11,7 @@ const ST = [
   ['diposit', 'Dipòsit', 4.2, "Aigua <b>potable</b> guardada fins que arriba a les aixetes de casa."],
 ];
 const INFO = {}; ST.forEach(([k, n, x, d]) => INFO[k] = { n, d, col: '#5ab8ff', r: 1.8 });
-INFO.ampolla = { n: 'Clor', d: "Desinfectant. En dosis petites i controlades fa l'aigua segura.", col: '#ffe070', r: 1.2 };
+INFO.ampolla = { n: 'Clor', d: "<b>Desinfectant</b>. En dosis petites i controlades fa l'aigua segura.", col: '#ffe070', r: 1.2 };
 const R = room({
   unit: 't3', sala: 'sala5', unitName: "L'atmosfera i la hidrosfera", title: "Potabilitzar i depurar",
   how: ["Una planta potabilitzadora: del riu a l'aixeta.", "Fes funcionar la planta i resol casos de contaminació.", 'Tres preguntes per guanyar el segell.', 'Mode lliure: segueix l\'aigua.'],
@@ -58,7 +58,7 @@ R.on((dt, t) => { const d = new THREE.Object3D(); bugP.forEach((p, i) => { d.pos
 R.onReset(() => { chlorine = false; bugLife = 1; bottle.position.copy(bottle.userData.home); bottle.visible = true; mud.scale.y = 1; });
 
 R.mira = [
-  { t: "Una planta <b>potabilitzadora</b>: transforma l'aigua d'un riu en aigua que es pot beure.", d: "Segueix les boletes: entren marrons i surten blaves.", btn: 'Comencem' },
+  { t: "Una planta <b>potabilitzadora</b>: transforma l'aigua d'un riu en aigua que es pot beure.", d: "Segueix les boletes: <b>entren marrons i surten blaves</b>.", btn: 'Comencem' },
   ...ST.map(([k, n], i) => ({ tap: k, r: 2.2, t: i === 0 ? `Toca el primer pas: ${n.toLowerCase()}.` : `Ara: ${n.toLowerCase()}.`, ok: `<b>${INFO[k].n}.</b> ${INFO[k].d}` })),
   { t: "L'aigua bruta de les cases va a una altra planta: la <b>depuradora</b>, on els bacteris mengen la brutícia abans de tornar-la al riu.", btn: 'Anem als reptes →' },
 ];

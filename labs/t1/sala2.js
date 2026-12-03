@@ -1,10 +1,10 @@
-import { room, V, THREE } from '../../lib/room.js?v=8';
+import { room, V, THREE } from '../../lib/room.js?v=9';
 import { planet, sun, starfield, orbit } from '../../lib/space.js';
 import { stars } from '../../lib/games.js';
 
 const INFO = {
   terra: { n: 'La Terra', d: "Gira sobre si mateixa una volta cada 24 hores: és el moviment de <b>rotació</b>. La meitat que mira al Sol té <b>dia</b>; l'altra, <b>nit</b>.", col: '#4a8ad0', r: 3.2 },
-  bcn: { n: 'Barcelona', d: "Aquí som nosaltres. Segons cap on miri, hi és de dia o de nit.", col: '#ffc65c', r: 3 },
+  bcn: { n: 'Barcelona', d: "Aquí som nosaltres. Segons cap on miri, hi és de <b>dia o de nit</b>.", col: '#ffc65c', r: 3 },
   eix: { n: 'Eix de rotació', d: "Una línia imaginària de pol a pol. Està <b>inclinat 23,4°</b> i sempre apunta cap a la mateixa estrella (la Polar).", col: '#ff6b6b', r: 3.4 },
   sol: { n: 'El Sol', d: "Ens dona llum i calor. La Terra hi fa una volta en 365 dies: moviment de <b>translació</b>.", col: '#ffc040', r: 4 },
 };
@@ -72,7 +72,7 @@ R.mira = [
   { t: "Busca Barcelona (la bandereta groga) i fes passar un dia.", enter: showTag, custom: (R, S) => R.btn('▶ Gira 24 hores', async () => { auto = 'day'; await R.wait(6000); auto = null; S.finish("Barcelona passa del costat il·luminat al costat fosc: per això hi ha <b>dia i nit</b>. El Sol no es mou: som nosaltres que girem.", 'Següent'); }) },
   { tap: 'eix', zoom: false, t: "Toca la línia vermella que travessa la Terra.", ok: `<b>Eix inclinat.</b> ${INFO.eix.d}` },
   { cam: CAM_Y, t: "Ara mirem-ho de lluny: la Terra fa una volta al Sol cada any.", enter: yearMode, custom: (R, S) => R.btn('▶ Passa un any', async () => { auto = 'year'; await R.wait(7600); auto = null; S.finish("Fixa't en l'eix: sempre apunta cap al mateix lloc. Al juny, el nord s'<b>inclina cap al Sol</b> (estiu); al desembre, en sentit contrari (hivern).", 'Següent'); }) },
-  { t: "<b>Rotació</b> (24 h) → dia i nit. <b>Translació</b> (365 dies) + <b>eix inclinat</b> → estacions.", d: "A l'estiu els raigs arriben més drets i escalfen més, i els dies són més llargs.", cam: CAM_Y, enter: yearMode, btn: 'Anem als reptes →' },
+  { t: "<b>Rotació</b> (24 h) → dia i nit. <b>Translació</b> (365 dies) + <b>eix inclinat</b> → estacions.", d: "A l'estiu els raigs arriben <b>més drets</b> i escalfen més, i els dies són <b>més llargs</b>.", cam: CAM_Y, enter: yearMode, btn: 'Anem als reptes →' },
 ];
 /* ── PREDIU I COMPROVA ── */
 async function spinTo(h1, ms) { const h0 = hour; await tween(ms, k => setHour(h0 + (h1 - h0) * k)); hour = h1; }

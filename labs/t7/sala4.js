@@ -1,11 +1,11 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain, leafTex, leafGeo } from '../../lib/bio3d.js';
 import { butterfly, caterpillar, chrysalis, eggs, am } from '../../lib/animals.js';
 import { tube } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
-  ou: { n: 'Ous', g: '1 · Ou', d: "La papallona pon els ous sota les fulles de la planta que menjarà la larva.", col: '#f0e8c0', r: 1 },
+  ou: { n: 'Ous', g: '1 · Ou', d: "La papallona pon els ous <b>sota les fulles</b> de la planta que menjarà la larva.", col: '#f0e8c0', r: 1 },
   eruga: { n: 'Eruga', g: '2 · Larva', d: "La <b>larva</b> només menja i creix. Muda la pell diverses vegades.", col: '#6ab83a', r: 1.2 },
   crisalide: { n: 'Crisàlide', g: '3 · Pupa', d: "Immòbil, sense menjar. A dins, el cos de l'eruga es <b>transforma completament</b> en el d'una papallona.", col: '#7a9a4a', r: 1 },
   papallona: { n: 'Papallona', g: '4 · Adult', d: "L'<b>adult</b> té ales, beu nèctar i es reprodueix.", col: '#f08a20', r: 1.2 },

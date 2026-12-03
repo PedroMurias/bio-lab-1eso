@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { flowerPlant, roots, pm, flowerHead } from '../../lib/plants.js';
 import { leafGeo, leafTex, organic } from '../../lib/bio3d.js';
@@ -10,7 +10,7 @@ const INFO = {
   fulla: { n: 'Fulla', d: "Hi fa la <b>fotosíntesi</b>: amb llum, aigua i CO₂ fabrica el seu aliment. És verda per la <b>clorofil·la</b>.", col: '#5ab040', r: 1.2 },
   flor: { n: 'Flor', d: "L'òrgan de la <b>reproducció</b>: d'ella sortiran les llavors.", col: '#f06090', r: 1 },
   fruit: { n: 'Fruit', d: "Protegeix les <b>llavors</b> i ajuda a escampar-les.", col: '#e8702a', r: 1 },
-  llum: { n: 'Llum', d: "Les plantes la necessiten per fer la fotosíntesi.", col: '#ffe070', r: 1.6 },
+  llum: { n: 'Llum', d: "Les plantes la necessiten per fer la <b>fotosíntesi</b>.", col: '#ffe070', r: 1.6 },
 };
 const R = room({
   unit: 't6', sala: 'sala1', unitName: 'Les plantes', title: 'Què és una planta?',

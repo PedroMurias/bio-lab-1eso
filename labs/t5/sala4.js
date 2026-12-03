@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { organic, grain } from '../../lib/bio3d.js';
 import { bolet, miceli, floridura, llevat, microMat } from '../../lib/microbes.js';
 import { detectiveSteps, microView } from '../../lib/games.js';
@@ -6,7 +6,7 @@ import { detectiveSteps, microView } from '../../lib/games.js';
 const INFO = {
   barret: { n: 'Barret', d: "La part de dalt del bolet. El bolet és només el «fruit» del fong: serveix per fer <b>espores</b>.", col: '#b06a3a' },
   lamines: { n: 'Làmines', d: "Sota el barret: aquí es formen milions d'<b>espores</b>, que el vent escampa per fer fongs nous.", col: '#d8b89a' },
-  peu: { n: 'Peu', d: "Aguanta el barret enlaire perquè les espores arribin més lluny.", col: '#eee0c8' },
+  peu: { n: 'Peu', d: "Aguanta el barret enlaire perquè les <b>espores</b> arribin més lluny.", col: '#eee0c8' },
   miceli: { n: 'Miceli', g: 'El fong de veritat', d: "Xarxa de fils prims (<b>hifes</b>) sota terra. Absorbeix l'aliment de les restes mortes: el fong és <b>heteròtrof</b> i <b>sapròfit</b>.", col: '#f4efe4' },
   pa: { n: 'Pa florit', g: 'Floridura', d: "La <b>floridura</b> és un fong pluricel·lular fet d'hifes. Creix sobre el menjar en llocs <b>humits i calents</b>.", col: '#4a6a3a' },
   llevat: { n: 'Llevat', g: 'Fong unicel·lular', d: "Fong d'una sola cèl·lula. <b>Fermenta</b> el sucre i desprèn diòxid de carboni (CO₂): les bombolles inflen la massa del pa.", col: '#e8d6a8' },

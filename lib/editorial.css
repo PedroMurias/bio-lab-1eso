@@ -65,3 +65,7 @@ body.cov #card,body.cov #phases{visibility:hidden}
 #chips .ch.sm{font-size:15px;padding:7px 11px;border-radius:10px}@media(max-width:600px){#chips .ch.sm{font-size:14px;padding:6px 9px}}
 #chips .ch.pick{border-color:var(--am);background:rgba(255,198,92,.15)}
 #sld{display:none;align-items:center;gap:12px;margin-top:10px}#sld.on{display:flex}#sld input{flex:1;accent-color:var(--am);height:30px}#sld b{min-width:84px;text-align:right;font-size:17px;color:var(--am)}
+/* Paraules clau: destacades per facilitar la lectura */
+#cd b,#fx .tx b,#fx .intro b,#sub b,.sl b,#qe b,#ip b,#cardD b{color:#f3d27a;font-weight:700;background:linear-gradient(transparent 62%,rgba(233,196,106,.18) 62%);padding:0 1px}
+#cd.bad b{color:var(--rd);background:none}
+#fx .tx{font-size:17px}

@@ -1,10 +1,10 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { mineral, MINERALS } from '../../lib/geo.js';
 
 const INFO = {}; for (const k in MINERALS) INFO[k] = { n: MINERALS[k].n, g: `Duresa ${String(MINERALS[k].dur).replace('.', ',')} · brillantor ${MINERALS[k].brill} · ratlla ${MINERALS[k].ratlla}`, d: MINERALS[k].d, col: MINERALS[k].col, r: 1 };
 INFO.placa = { n: 'Placa de porcellana', d: "En fregar-hi un mineral, deixa una ratlla de pols. El <b>color de la ratlla</b> és sempre el mateix per a cada mineral, encara que el color del tros canviï.", col: '#ffffff', r: 1.2 };
-INFO.clau = { n: "Clau d'acer", d: "Té una duresa d'uns 5,5. Ratlla els minerals més tous que ell.", col: '#b0b8c0', r: 1 };
+INFO.clau = { n: "Clau d'acer", d: "Té una duresa d'uns <b>5,5</b>. Ratlla els minerals més tous que ell.", col: '#b0b8c0', r: 1 };
 INFO.mohs = { n: 'Escala de Mohs', d: "Ordena 10 minerals del més tou (talc, 1) al més dur (diamant, 10). Cada mineral <b>ratlla</b> els que té a l'esquerra.", col: '#ffc65c', r: 3 };
 const MOHS = ['talc', 'guix', 'calcita', 'fluorita', 'apatit', 'ortosa', 'quars', 'topazi', 'corindo', 'diamant'];
 const R = room({

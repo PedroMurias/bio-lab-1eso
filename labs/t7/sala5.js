@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { sponge, jellyfish, earthworm, snail, octopus, starfish, spider, crab, insect, mussel, butterfly, caterpillar } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -22,7 +22,7 @@ R.on((dt, t) => { if (!A.medusa.userData.placed) A.medusa.position.y = .1 + Math
 R.onReset(() => { for (const k in A) { A[k].position.copy(A[k].userData.home); A[k].userData.placed = false; } for (const b in BINS) BINS[b].n = 0; });
 
 R.mira = [
-  { t: "La col·lecció d'invertebrats del museu.", d: "Els classifiquem en grups segons com és el seu cos.", btn: 'Comencem' },
+  { t: "La col·lecció d'invertebrats del museu.", d: "Els classifiquem en <b>grups</b> segons com és el seu <b>cos</b>.", btn: 'Comencem' },
   { tap: ['esponja', 'medusa'], t: "Toca l'esponja i la medusa: els invertebrats més senzills.", ok: k => `<b>${INFO[k].n}</b> · ${INFO[k].g}. ${INFO[k].d}` },
   { tap: ['cuc', 'cargol'], t: "Toca el cuc i el cargol.", ok: k => `<b>${INFO[k].n}</b> · ${INFO[k].g}. ${INFO[k].d}` },
   { tap: ['estrella', 'aranya'], t: "Toca l'estrella i l'aranya.", ok: k => `<b>${INFO[k].n}</b> · ${INFO[k].g}. ${INFO[k].d}` },

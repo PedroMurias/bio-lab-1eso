@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { bacil, cocs, espiril, microMat } from '../../lib/microbes.js';
 
 const INFO = {
@@ -8,7 +8,7 @@ const INFO = {
   espiril: { n: 'Espiril', g: 'Forma d\'hèlix', d: "Els <b>espirils</b> tenen forma de molla o tirabuixó.", col: '#d4c24a' },
   lacto: { n: 'Lactobacil', g: 'Bacil · fa iogurt', d: "Bacils que transformen el sucre de la llet en àcid: la llet s'espesseix i es fa <b>iogurt</b>.", col: '#e8d8b0' },
   diplo: { n: 'Diplococ', g: 'Coc · en parella', d: "Cocs units de dos en dos.", col: '#8a6ad0' },
-  pot: { n: 'Pot de llet', g: 'Experiment del iogurt', d: "Llet + una cullerada de iogurt (amb lactobacils vius) + temperatura adequada = iogurt.", col: '#f4f0e6' },
+  pot: { n: 'Pot de llet', g: 'Experiment del iogurt', d: "Llet + una cullerada de iogurt (amb <b>lactobacils vius</b>) + temperatura adequada = iogurt.", col: '#f4f0e6' },
   cullera: { n: 'Cullerada de iogurt', d: "Porta milions de lactobacils vius.", col: '#f4f0e6' },
 };
 const R = room({
@@ -94,7 +94,7 @@ R.mira = [
   { tap: 'bacil', r: 1.1, t: "Toca el bacil, el que té forma de bastó i cua.", ok: `<b>Bacil.</b> ${INFO.bacil.d} El fil blau és el seu <b>ADN</b>.` },
   { tap: ['estafilo', 'estrepto'], t: "Toca els dos grups de boletes: els <b>cocs</b>.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
   { tap: 'espiril', t: "Toca el que sembla una molla.", ok: `<b>Espiril.</b> ${INFO.espiril.d}` },
-  { t: "Tres formes bàsiques: <b>cocs</b> (rodons), <b>bacils</b> (bastons) i <b>espirils</b> (hèlix).", d: "Són petitíssims: un bacil fa 0,002 mm. En un punt de llapis n'hi caben milers.", btn: 'Següent' },
+  { t: "Tres formes bàsiques: <b>cocs</b> (rodons), <b>bacils</b> (bastons) i <b>espirils</b> (hèlix).", d: "Són petitíssims: un bacil fa <b>0,002 mm</b>. En un punt de llapis n'hi caben milers.", btn: 'Següent' },
   { tap: 'pot', cam: CAM_B, zoom: false, t: "Alguns bacteris són molt útils. Toca el pot de llet.", ok: `<b>Iogurt casolà.</b> ${INFO.pot.d} Ho provaràs als reptes.` },
   { t: "Hi ha bacteris <b>beneficiosos</b> (iogurt, digestió, descomposició) i <b>perjudicials</b> (infeccions com el tètanus o la salmonel·losi).", btn: 'Anem als reptes →' },
 ];

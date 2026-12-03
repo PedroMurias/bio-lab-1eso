@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { skeleton, mammal, lizard, fish, bird, snail, spider, crab, frog } from '../../lib/animals.js';
 import { realify } from '../../lib/real.js';
@@ -9,7 +9,7 @@ const INFO = {
   crani: { n: 'Crani', d: "Caixa d'os que protegeix l'<b>encèfal</b>.", col: '#f0e8d8', r: 1 },
   columna: { n: 'Columna vertebral', d: "Una filera de petits ossos (<b>vèrtebres</b>) que sosté el cos i protegeix la <b>medul·la espinal</b>. Els animals que la tenen són <b>vertebrats</b>.", col: '#f0e8d8', r: 1.6 },
   costelles: { n: 'Costelles', d: "Protegeixen el cor i els pulmons.", col: '#f0e8d8', r: 1.2 },
-  extremitats: { n: 'Extremitats', d: "Potes, ales o aletes: en tots els vertebrats tenen ossos per dins.", col: '#f0e8d8', r: 1.2 },
+  extremitats: { n: 'Extremitats', d: "Potes, ales o aletes: en tots els vertebrats tenen <b>ossos</b> per dins.", col: '#f0e8d8', r: 1.2 },
   gat: { n: 'Gat', g: 'Mamífer', d: "Per fora, pell i pèl; per dins, un esquelet d'os articulat que creix amb l'animal (<b>endosquelet</b>).", col: '#c88a4a', r: 1.6 },
   vSar: { n: 'Sargantana', col: '#6a8a4a' }, vCar: { n: 'Cargol', col: '#b8a080' }, vPei: { n: 'Peix', col: '#8a9aa8' }, vAra: { n: 'Aranya', col: '#2a2018' }, vOce: { n: 'Pardal', col: '#8a6a4a' }, vCra: { n: 'Cranc', col: '#d0602a' },
 };
@@ -40,7 +40,7 @@ R.mira = [
   { t: "Un gat... vist amb raigs X.", d: "Els <b>vertebrats</b> tenen un esquelet d'os per dins amb una <b>columna vertebral</b>.", btn: 'Comencem' },
   { tap: ['crani', 'columna'], t: "Toca el crani i la columna vertebral.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
   { tap: ['costelles', 'extremitats'], t: "Toca les costelles i una pota.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
-  { t: "Hi ha cinc grups de vertebrats: <b>peixos, amfibis, rèptils, ocells i mamífers</b>.", d: "Només són el 5 % de les espècies animals, però inclouen els animals més grans.", btn: 'Anem als reptes →' },
+  { t: "Hi ha cinc grups de vertebrats: <b>peixos, amfibis, rèptils, ocells i mamífers</b>.", d: "Només són el <b>5 %</b> de les espècies animals, però inclouen <b>els animals més grans</b>.", btn: 'Anem als reptes →' },
 ];
 /* ── DETECTIU: LA CAIXA MISTERIOSA ── */
 const DX = 8;

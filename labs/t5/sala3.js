@@ -1,14 +1,14 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { organic } from '../../lib/bio3d.js';
 import { bacil, virus, leucocit, microMat } from '../../lib/microbes.js';
 
 const INFO = {
   virus: { n: 'Virus', g: 'No és una cèl·lula', d: "Només té una coberta de proteïnes i material genètic. <b>No és viu</b> fora d'una cèl·lula: per fer còpies ha d'entrar dins d'una cèl·lula i fer-la treballar per a ell.", col: '#e05a8a' },
-  cel: { n: 'Cèl·lula humana', d: "Cèl·lula del nostre cos. Si un virus hi entra, la converteix en una fàbrica de virus.", col: '#f0a0a0' },
+  cel: { n: 'Cèl·lula humana', d: "Cèl·lula del nostre cos. Si un virus hi entra, la converteix en una <b>fàbrica de virus</b>.", col: '#f0a0a0' },
   leuco: { n: 'Glòbul blanc', g: 'Defensa del cos', d: "Viatja per la sang i <b>envolta i destrueix</b> els microbis que entren al cos. Alguns fabriquen <b>anticossos</b>.", col: '#e8eef6' },
   bact: { n: 'Bacteri patogen', d: "Bacteri que causa una infecció.", col: '#d99a5a' },
-  placaB: { n: 'Placa de Petri amb bacteris', d: "Cada puntet és una colònia de milions de bacteris que creixen sobre l'agar (aliment).", col: '#f2e2a0' },
-  placaV: { n: 'Cultiu infectat amb virus', d: "Cèl·lules humanes infectades amb el virus de la grip.", col: '#f0b0c0' },
+  placaB: { n: 'Placa de Petri amb bacteris', d: "Cada puntet és una <b>colònia</b> de milions de bacteris que creixen sobre l'<b>agar</b> (aliment).", col: '#f2e2a0' },
+  placaV: { n: 'Cultiu infectat amb virus', d: "Cèl·lules humanes infectades amb el <b>virus de la grip</b>.", col: '#f0b0c0' },
   disc: { n: 'Disc d\'antibiòtic', g: 'Medicament', d: "Un <b>antibiòtic</b> és una substància que mata bacteris (bactericida). <b>No fa res contra els virus.</b>", col: '#ffffff' },
   disc2: { n: 'Disc d\'antibiòtic', d: "Un altre disc del mateix antibiòtic.", col: '#ffffff' },
   vacuna: { n: 'Vacuna', g: 'Prevenció', d: "Conté microbis morts, debilitats o trossos d'ells. <b>Ensenya</b> el sistema immunitari a reconèixer el microbi abans que arribi de veritat.", col: '#7ad0ff' },

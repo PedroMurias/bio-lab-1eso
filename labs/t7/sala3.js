@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { insect, spider, crab, caterpillar, am } from '../../lib/animals.js';
 
@@ -6,7 +6,7 @@ const INFO = {
   cap: { n: 'Cap', d: "Hi ha els ulls (compostos, fets de milers d'ullets), la boca i un parell d'<b>antenes</b>.", col: '#5a3a20', r: 1 },
   antenes: { n: 'Antenes', d: "Òrgans dels sentits: toquen i <b>oloren</b>. Els insectes en tenen un parell.", col: '#3a2a10', r: 1 },
   torax: { n: 'Tòrax', d: "La part del mig: d'aquí surten les <b>3 parells de potes</b> i, si en té, les <b>ales</b>.", col: '#5a3a20', r: 1 },
-  abdomen: { n: 'Abdomen', d: "La part de darrere: hi ha l'aparell digestiu, respiratori i reproductor.", col: '#5a3a20', r: 1 },
+  abdomen: { n: 'Abdomen', d: "La part de darrere: hi ha l'<b>aparell digestiu, respiratori i reproductor</b>.", col: '#5a3a20', r: 1 },
   potes: { n: 'Potes articulades', d: "<b>Artròpode</b> vol dir «potes articulades»: estan fetes de peces que es dobleguen.", col: '#2a1a10', r: 1.2 },
   aranya: { n: 'Aranya', g: 'Aràcnid', d: "Dues parts (<b>cefalotòrax</b> i abdomen), <b>4 parells de potes</b> i <b>cap antena</b>.", col: '#2a2018', r: 1.4 },
   cranc: { n: 'Cranc', g: 'Crustaci', d: "<b>Dos parells d'antenes</b>, 5 parells de potes (les primeres són pinces) i respira per <b>brànquies</b>. Té un exosquelet dur amb calci.", col: '#d0602a', r: 1.6 },

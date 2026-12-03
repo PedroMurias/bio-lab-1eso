@@ -1,17 +1,17 @@
-import { room, V, THREE, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, tray } from '../../lib/room.js?v=9';
 import { planet, sun, moon, starfield, orbit, PLANETS } from '../../lib/space.js';
 import { glowTex } from '../../lib/bio3d.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
-  terra: { n: 'La Terra', d: "El nostre planeta. La Lluna és a 384.000 km: la llum hi arriba en poc més d'1 segon.", col: '#4a8ad0', r: 2 },
+  terra: { n: 'La Terra', d: "El nostre planeta. La Lluna és a <b>384.000 km</b>: la llum hi arriba en poc més d'1 segon.", col: '#4a8ad0', r: 2 },
   lluna: { n: 'La Lluna', d: "El nostre satèl·lit, a 384.000 km.", col: '#cccccc', r: 1 },
   sol: { n: 'El Sol', g: 'Una estrella', d: "La llum del Sol tarda <b>8 minuts</b> a arribar a la Terra (150 milions de km).", col: '#ffc040', r: 4 },
   proxima: { n: 'Pròxima Centauri', g: 'Estrella més propera', d: "L'estrella més propera al Sol, a <b>4,2 anys llum</b>: la seva llum tarda 4 anys i 2 mesos a arribar-nos. <b>No</b> és del sistema solar.", col: '#ff7a5a', r: 3 },
-  sirius: { n: 'Sírius', g: 'Estrella', d: "L'estrella més brillant del cel nocturn, a 8,6 anys llum.", col: '#cfe0ff', r: 3 },
+  sirius: { n: 'Sírius', g: 'Estrella', d: "L'estrella més brillant del cel nocturn, a <b>8,6 anys llum</b>.", col: '#cfe0ff', r: 3 },
   galaxia: { n: 'La Via Làctia', g: 'La nostra galàxia', d: "Una <b>galàxia</b> espiral amb uns 200.000 milions d'estrelles. Fa 100.000 anys llum d'un extrem a l'altre. El Sol és en un dels braços.", col: '#cfd8ff', r: 12 },
-  sol2: { n: 'El Sol', g: 'Una estrella més', d: "Vist de lluny, el Sol és una estrella com les altres.", col: '#ffc040', r: 3 },
-  nosaltres: { n: 'Som aquí', d: "El Sol, en un braç de la Via Làctia, a uns 26.000 anys llum del centre.", col: '#ffc65c', r: 4 },
+  sol2: { n: 'El Sol', g: 'Una estrella més', d: "Vist de lluny, el Sol és <b>una estrella com les altres</b>.", col: '#ffc040', r: 3 },
+  nosaltres: { n: 'Som aquí', d: "El Sol, en un braç de la <b>Via Làctia</b>, a uns 26.000 anys llum del centre.", col: '#ffc65c', r: 4 },
   andromeda: { n: 'Andròmeda', g: 'Galàxia veïna', d: "La galàxia gran més propera, a <b>2,5 milions d'anys llum</b>. Es pot veure a ull nu en una nit molt fosca.", col: '#ffd8b0', r: 8 },
   univers: { n: "L'Univers", d: "Milers de milions de galàxies. Tot plegat és l'<b>Univers</b>: tot l'espai, la matèria i l'energia.", col: '#b0a0ff', r: 30 },
 };
@@ -89,7 +89,7 @@ R.mira = [
   { tap: 'proxima', zoom: false, t: "Fora del sistema solar hi ha altres estrelles. Toca l'estrella vermella.", ...hop(2), ok: `<b>Pròxima Centauri.</b> ${INFO.proxima.d}`, d: "Un <b>any llum</b> és la distància que recorre la llum en un any: 9,5 bilions de km." },
   { tap: 'nosaltres', zoom: false, t: "Totes aquestes estrelles formen part d'una galàxia. Troba on som nosaltres.", ...hop(3), ok: `<b>Som aquí.</b> ${INFO.galaxia.d}` },
   { tap: 'andromeda', zoom: false, t: "I la nostra galàxia és una entre milers de milions. Toca la galàxia veïna.", ...hop(4), ok: `<b>Andròmeda.</b> ${INFO.andromeda.d}` },
-  { t: "Terra → sistema solar → galàxia → <b>Univers</b>.", d: "L'Univers és tot el que existeix. Té uns 13.800 milions d'anys.", ...hop(4), btn: 'Anem als reptes →' },
+  { t: "Terra → sistema solar → galàxia → <b>Univers</b>.", d: "L'Univers és <b>tot el que existeix</b>. Té uns <b>13.800 milions d'anys</b>.", ...hop(4), btn: 'Anem als reptes →' },
 ];
 /* ── CONTRARELLOTGE: QUIN ÉS MÉS GRAN / MÉS LLUNY? ── */
 const DUEL = [

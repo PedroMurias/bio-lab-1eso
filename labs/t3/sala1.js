@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { starfield } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -73,12 +73,12 @@ R.on((dt, t) => {
 R.onReset(() => { bal.visible = false; balTag = null; });
 const CAM_LOW = { t: V(.3, 1.3, 0), r: 2.8, dir: V(0, .2, 1) };
 R.mira = [
-  { t: "L'<b>atmosfera</b>: la capa d'aire que envolta la Terra.", d: "Les distàncies no són a escala: les capes de dalt són molt més gruixudes del que es veu.", btn: 'Comencem' },
+  { t: "L'<b>atmosfera</b>: la capa d'aire que envolta la Terra.", d: "Les distàncies <b>no són a escala</b>: les capes de dalt són molt més gruixudes del que es veu.", btn: 'Comencem' },
   { tap: 'tropo', cam: CAM_LOW, zoom: false, t: "Toca la capa on volen els avions i hi ha els núvols.", ok: `<b>Troposfera.</b> ${LAY[0][5]}` },
   { tap: 'estrato', zoom: false, t: "Toca la capa següent.", ok: `<b>Estratosfera.</b> ${LAY[1][5]}` },
   { tap: 'meso', zoom: false, t: "Toca la capa de les estrelles fugaces.", ok: `<b>Mesosfera.</b> ${LAY[2][5]}` },
   { tap: ['termo', 'exo'], zoom: false, t: "Toca les dues capes de dalt de tot.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
-  { t: "La línia vermella és la <b>temperatura</b>: baixa, puja, baixa i torna a pujar.", d: "I com més amunt, menys aire: a 5.500 m ja només hi ha la meitat.", btn: 'Anem als reptes →' },
+  { t: "La línia vermella és la <b>temperatura</b>: baixa, puja, baixa i torna a pujar.", d: "I com més amunt, <b>menys aire</b>: a 5.500 m ja només hi ha la meitat.", btn: 'Anem als reptes →' },
 ];
 /* ── JOC: PILOTA EL GLOBUS SONDA ── */
 const GH = hud();

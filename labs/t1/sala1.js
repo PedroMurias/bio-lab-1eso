@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=8';
+import { room, V, THREE } from '../../lib/room.js?v=9';
 import { planet, sun, starfield, orbit, PLANETS } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
@@ -46,13 +46,13 @@ R.onReset(() => { frozen = false; yearsMode = false; years = 0; for (const k of 
 const CAM_IN = { t: V(0, 0, 0), r: 5.2, dir: V(0, .6, 1) };
 const CAM_SORT = { t: V(1.5, 0, 1.6), r: 10, dir: V(0, 1.3, 1), pz: 1.7 };
 R.mira = [
-  { t: "El <b>sistema solar</b>: el Sol i tot el que gira al seu voltant.", d: "Les mides dels planetes estan augmentades perquè es puguin veure; les distàncies, reduïdes.", btn: 'Comencem' },
+  { t: "El <b>sistema solar</b>: el Sol i tot el que gira al seu voltant.", d: "Les mides dels planetes estan <b>augmentades</b> perquè es puguin veure; les distàncies, <b>reduïdes</b>.", btn: 'Comencem' },
   { tap: 'sol', t: "Toca el Sol.", ok: `<b>El Sol.</b> ${INFO.sol.d}` },
   { tap: 'terra', cam: CAM_IN, t: "Busca la Terra, el tercer planeta, i toca-la.", ok: `<b>La Terra.</b> ${PLANETS.terra.d}` },
   { tap: ['mercuri', 'venus', 'mart'], cam: CAM_IN, t: "Toca els altres tres planetes interiors: Mercuri, Venus i Mart.", ok: k => `<b>${PLANETS[k].n}.</b> ${PLANETS[k].d}`, d: '<b>Planetes rocosos:</b> petits i fets de roca.' },
   { tap: 'cinturo', t: "Entre Mart i Júpiter hi ha una frontera de roques. Toca-la.", ok: `<b>Cinturó d'asteroides.</b> ${INFO.cinturo.d}` },
   { tap: ['jupiter', 'saturn'], t: "Ara els gegants: toca Júpiter i Saturn.", ok: k => `<b>${PLANETS[k].n}.</b> ${PLANETS[k].d}`, d: '<b>Planetes gasosos:</b> enormes, fets de gas, amb anells i moltes llunes.' },
-  { t: "Els 8 planetes: <b>4 rocosos</b> (a prop del Sol) i <b>4 gasosos</b> (lluny). Tots fan voltes al Sol: <b>translació</b>.", d: "Com més lluny, més tarden: Mercuri fa una volta en 88 dies; Neptú, en 165 anys.", btn: 'Anem als reptes →' },
+  { t: "Els 8 planetes: <b>4 rocosos</b> (a prop del Sol) i <b>4 gasosos</b> (lluny). Tots fan voltes al Sol: <b>translació</b>.", d: "<b>Com més lluny, més tarden</b>: Mercuri fa una volta en 88 dies; Neptú, en 165 anys.", btn: 'Anem als reptes →' },
 ];
 /* ── JOC: PILOTA LA SONDA ESPACIAL ── */
 const PRB = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .14, 12), new THREE.MeshStandardMaterial({ color: 0xd8c070, metalness: .7, roughness: .3, emissive: 0x332200 })); PRB.add(b); const d = new THREE.Mesh(new THREE.SphereGeometry(.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x444444, side: THREE.DoubleSide })); d.rotation.x = Math.PI / 2; d.position.z = .1; PRB.add(d);

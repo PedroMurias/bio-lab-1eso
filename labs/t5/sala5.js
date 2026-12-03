@@ -1,14 +1,14 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { organic, grain, organism, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { bolet, floridura, bacil, microMat } from '../../lib/microbes.js';
 
 const INFO = {
   tronc: { n: 'Tronc mort', d: "Restes d'un ésser viu. Està fet de <b>matèria orgànica</b>.", col: '#7a5030' },
-  fulles: { n: 'Fulles caigudes', d: "Restes d'un ésser viu: matèria orgànica que es podria acumular per sempre... si no fos pels descomponedors.", col: '#b06a2a' },
+  fulles: { n: 'Fulles caigudes', d: "Restes d'un ésser viu: <b>matèria orgànica</b> que es podria acumular per sempre... si no fos pels <b>descomponedors</b>.", col: '#b06a2a' },
   descomp: { n: 'Fongs descomponedors', g: 'Descomponedors', d: "Fongs i bacteris que s'alimenten de restes mortes i les transformen en <b>sals minerals</b>.", col: '#e8d0a0' },
   planta: { n: 'Planta', g: 'Productora', d: "Absorbeix les <b>sals minerals</b> per les arrels i, amb la llum, fabrica matèria orgànica nova.", col: '#4aa83a' },
   estany: { n: 'Algues i cianobacteris', g: 'Productors', d: "Fan la <b>fotosíntesi</b> a l'aigua i alliberen <b>oxigen</b>. Les algues del mar fan més de la meitat de l'oxigen del planeta.", col: '#3a9a6a' },
-  sals: { n: 'Sals minerals', d: "El resultat de la descomposició: aliment per a les plantes.", col: '#7ad0ff' },
+  sals: { n: 'Sals minerals', d: "El resultat de la descomposició: <b>aliment per a les plantes</b>.", col: '#7ad0ff' },
   // classificar
   rAlga: { n: 'Alga verda', col: '#3fae3a' }, rCiano: { n: 'Cianobacteri', col: '#2a9a8a' }, rBolet: { n: 'Bolet', col: '#b06a3a' }, rBact: { n: 'Bacteri del sòl', col: '#d99a5a' }, rFlor: { n: 'Floridura', col: '#4a6a3a' },
 };

@@ -1,11 +1,11 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { stars } from '../../lib/games.js';
 
 const INFO = {
-  salada: { n: 'Aigua salada', g: '97 ampolles de 100', d: "Mars i oceans. No es pot beure ni regar sense treure-li la sal (dessalinitzar).", col: '#2a6ab0', r: 3.4 },
+  salada: { n: 'Aigua salada', g: '97 ampolles de 100', d: "Mars i oceans. No es pot beure ni regar sense treure-li la <b>sal</b> (<b>dessalinitzar</b>).", col: '#2a6ab0', r: 3.4 },
   gel: { n: 'Gel', g: '2 ampolles', d: "Glaceres i casquets polars: hi ha la <b>major part de l'aigua dolça</b>, però congelada.", col: '#e8f4ff', r: 2 },
-  sub: { n: 'Aigües subterrànies', g: 'Gairebé 1 ampolla', d: "Aigua dolça dins de les roques (aqüífers). En traiem amb pous.", col: '#6a8aa0', r: 2 },
+  sub: { n: 'Aigües subterrànies', g: 'Gairebé 1 ampolla', d: "<b>Aigua dolça</b> dins de les roques (<b>aqüífers</b>). En traiem amb pous.", col: '#6a8aa0', r: 2 },
   rius: { n: 'Rius, llacs i atmosfera', g: '0,03 L: un culleradet!', d: "L'aigua dolça fàcil d'agafar és una part petitíssima. Per això cal <b>estalviar-la</b>.", col: '#5ad0ff', r: 1.2 },
   got: { n: "Got d'aigua", d: "Aigua líquida a temperatura ambient.", col: '#8ad0ff', r: 1.2 },
   glacó: { n: 'Glaçó', d: "Aigua sòlida.", col: '#ffffff', r: 1 },
