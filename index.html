@@ -92,6 +92,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 import { UNITATS, PASSOS, usuari, setUsuari, teSegell, totalSegells } from './lib/bio.js';
 import { eyeToggle } from './lib/ui.js';
 eyeToggle(document.getElementById('eye'));
@@ -145,15 +146,48 @@ camera.position.set(-2.2, 1.65, 8.6);
 scene.add(new THREE.HemisphereLight(0x9fd6ff, 0x0a1a14, 0.55));
 const R = 13, H = 6.2;
 
-// terra i sostre
-const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ color: 0x1a2630, roughness: 0.35, metalness: 0.4 }));
+// ---------- textures procedurals (sense descàrregues) ----------
+const rnd = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+function cvTex(w, h, draw, { srgb = true, rep = [1, 1] } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const speck = (g, w, h, n, a, cols) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[(rnd() * cols.length) | 0]; g.globalAlpha = a * rnd(); const r = rnd() * 1.6 + .3; g.fillRect(rnd() * w, rnd() * h, r, r); } g.globalAlpha = 1; };
+const blot = (g, w, h, n, a, col) => { for (let i = 0; i < n; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 120; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace('A', a * rnd())); gr.addColorStop(1, col.replace('A', 0)); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } };
+// terra: rajoles grans de resina gris fosc amb juntes i taques suaus
+const TILE = 4;
+const floorDraw = (rough) => (g, w, h) => { g.fillStyle = rough ? '#6a6a6a' : '#1d272f'; g.fillRect(0, 0, w, h);
+  blot(g, w, h, 60, rough ? .25 : .5, rough ? 'rgba(150,150,150,A)' : 'rgba(40,55,66,A)'); blot(g, w, h, 40, rough ? .2 : .35, rough ? 'rgba(40,40,40,A)' : 'rgba(12,18,24,A)');
+  speck(g, w, h, 9000, rough ? .5 : .35, rough ? ['#888', '#444'] : ['#3b4a55', '#0c1318', '#55646e']);
+  const n = TILE, s = w / n; g.strokeStyle = rough ? '#dcdcdc' : '#0a1015'; g.lineWidth = 3; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } };
+const fRep = [R * 2 / 8, R * 2 / 8];
+const floorMap = cvTex(1024, 1024, floorDraw(false), { rep: fRep }), floorRgh = cvTex(1024, 1024, floorDraw(true), { srgb: false, rep: fRep });
+// reflex real al terra (mig-resolució) + capa de resina semitransparent per sobre
+const refl = new Reflector(new THREE.CircleGeometry(R, 64), { textureWidth: innerWidth * (innerWidth < 800 ? .35 : .5), textureHeight: innerHeight * (innerWidth < 800 ? .35 : .5), color: 0x4c5860 });
+refl.rotation.x = -Math.PI / 2; refl.position.y = -0.002; scene.add(refl);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshPhysicalMaterial({ map: floorMap, roughnessMap: floorRgh, roughness: .55, metalness: .1, clearcoat: .8, clearcoatRoughness: .25, bumpMap: floorRgh, bumpScale: .4, transparent: true, opacity: .86 }));
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
 const rug = new THREE.Mesh(new THREE.RingGeometry(3.2, 3.3, 96), new THREE.MeshBasicMaterial({ color: 0x2fd3c0, transparent: true, opacity: 0.5 }));
 rug.rotation.x = -Math.PI / 2; rug.position.y = 0.01; scene.add(rug);
-const ceil = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ color: 0x0d1720, roughness: 0.9 }));
+// sostre: plafons acústics amb perforacions
+const ceilMap = cvTex(512, 512, (g, w, h) => { g.fillStyle = '#16212a'; g.fillRect(0, 0, w, h); const n = 4, s = w / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? '#1a2630' : '#18242d'; g.fillRect(i * s + 3, j * s + 3, s - 6, s - 6); g.fillStyle = 'rgba(0,0,0,.35)'; for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) g.fillRect(i * s + 10 + a * (s - 20) / 10, j * s + 10 + b * (s - 20) / 10, 2, 2); }
+  g.strokeStyle = '#2e3c47'; g.lineWidth = 4; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } }, { rep: [R / 2, R / 2] });
+const ceil = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ map: ceilMap, roughness: .9, bumpMap: ceilMap, bumpScale: .6 }));
 ceil.rotation.x = Math.PI / 2; ceil.position.y = H; scene.add(ceil);
-const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 128, 1, true), new THREE.MeshStandardMaterial({ color: 0x1b2833, roughness: 0.7, metalness: 0.2, side: THREE.BackSide }));
+// paret: panells verticals de metall lacat amb juntes, sòcol i franja de llum
+const wallDraw = (rough) => (g, w, h) => { g.fillStyle = rough ? '#8a8a8a' : '#1e2b36'; g.fillRect(0, 0, w, h); const n = 8, s = w / n;
+  for (let i = 0; i < n; i++) { const v = rnd() * .06; g.fillStyle = rough ? `rgba(${255 * v | 0},${255 * v | 0},${255 * v | 0},.6)` : `rgba(255,255,255,${v * .5})`; g.fillRect(i * s + 4, 0, s - 8, h);
+    const gr = g.createLinearGradient(i * s, 0, i * s + s, 0); gr.addColorStop(0, rough ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,.18)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, rough ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,.12)'); g.fillStyle = gr; g.fillRect(i * s, 0, s, h); }
+  speck(g, w, h, 4000, .2, rough ? ['#999', '#666'] : ['#2b3a46', '#121a21']);
+  g.fillStyle = rough ? '#222' : '#0b1218'; for (let i = 0; i <= n; i++) g.fillRect(i * s - 3, 0, 6, h); g.fillRect(0, h * .62, w, 5);
+  g.fillStyle = rough ? '#555' : '#121b22'; g.fillRect(0, h - h * .06, w, h * .06); };
+const wRep = [Math.round(2 * Math.PI * R / 8), 1];
+const wallMap = cvTex(1024, 512, wallDraw(false), { rep: wRep }), wallRgh = cvTex(1024, 512, wallDraw(true), { srgb: false, rep: wRep });
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 128, 1, true), new THREE.MeshPhysicalMaterial({ map: wallMap, roughnessMap: wallRgh, roughness: .8, metalness: .35, bumpMap: wallRgh, bumpScale: 1.2, clearcoat: .2, side: THREE.BackSide }));
 wall.position.y = H / 2; scene.add(wall);
+// metall raspallat (pedestal, marcs)
+const brushed = cvTex(512, 512, (g, w, h) => { g.fillStyle = '#7d8a94'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1600; i++) { g.strokeStyle = `rgba(${rnd() > .5 ? '255,255,255' : '0,0,0'},${rnd() * .08})`; g.lineWidth = rnd() * 1.5; const y = rnd() * h; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + rnd() * 4 - 2); g.stroke(); } }, { srgb: false });
 
 // angles: θ=0 davant (−z)
 const pos = (th, r, y) => new THREE.Vector3(r * Math.sin(th), y, -r * Math.cos(th));
@@ -269,7 +303,7 @@ UNITATS.forEach(makeDoor);
 
 // ---------- arbre de la vida ----------
 const tree = new THREE.Group(); scene.add(tree);
-const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.7, 8), new THREE.MeshStandardMaterial({ color: 0x2a3844, metalness: .8, roughness: .3 }));
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.7, 8), new THREE.MeshPhysicalMaterial({ color: 0x3a4a56, metalness: .85, roughness: .38, roughnessMap: brushed, bumpMap: brushed, bumpScale: .3, clearcoat: .3 }));
 ped.position.y = 0.35; scene.add(ped);
 const pedRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.03, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2fd3c0).multiplyScalar(3) }));
 pedRing.rotation.x = Math.PI / 2; pedRing.position.y = 0.7; scene.add(pedRing);
@@ -304,6 +338,11 @@ UNITATS.forEach(t => {
 
 // ---------- mobiliari ----------
 const benchM = new THREE.MeshStandardMaterial({ color: 0x9eabb5, roughness: .55, metalness: .1 });
+const epoxy = new THREE.MeshPhysicalMaterial({ map: cvTex(512, 256, (g, w, h) => { g.fillStyle = '#15191c'; g.fillRect(0, 0, w, h); speck(g, w, h, 3000, .35, ['#2a3035', '#0a0c0e']); }), roughness: .35, clearcoat: 1, clearcoatRoughness: .12 });
+const cabMap = cvTex(1024, 288, (g, w, h) => { g.fillStyle = '#c9d0d4'; g.fillRect(0, 0, w, h); speck(g, w, h, 2500, .15, ['#b0b8bd', '#dfe4e7']); const n = 4, s = w / n;
+  for (let i = 0; i < n; i++) { g.strokeStyle = '#8f999f'; g.lineWidth = 4; g.strokeRect(i * s + 6, 10, s - 12, h - 40); g.fillStyle = '#6d777d'; g.fillRect(i * s + s / 2 - 40, 34, 80, 8); }
+  g.fillStyle = '#2a3035'; g.fillRect(0, h - 26, w, 26); });
+const cabM = new THREE.MeshStandardMaterial({ map: cabMap, roughness: .6, metalness: .05, bumpMap: cabMap, bumpScale: .5 });
 const darkM = new THREE.MeshStandardMaterial({ color: 0x33414c, roughness: .5, metalness: .4 });
 function microscope(x, z, ry) {
   const g = new THREE.Group();
@@ -315,8 +354,8 @@ function microscope(x, z, ry) {
 }
 function bench(x, z, ry) {
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, .08, 1.1), benchM); top.position.y = .92; g.add(top);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(3.1, .88, 1.0), new THREE.MeshStandardMaterial({ color: 0x7d8b96, roughness: .7 })); body.position.y = .44; g.add(body);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, .06, 1.1), epoxy); top.position.y = .92; g.add(top);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(3.1, .89, 1.0), [cabM, cabM, new THREE.MeshStandardMaterial({ color: 0xb8c0c5, roughness: .6 }), new THREE.MeshStandardMaterial({ color: 0x2a3035 }), cabM, cabM]); body.position.y = .44; g.add(body);
   g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
   const c = Math.cos(ry), s = Math.sin(ry);
   microscope(x - c * .9, z + s * .9, ry); microscope(x + c * .6, z - s * .6, ry + .4);
@@ -392,7 +431,7 @@ function loop() {
 }
 loop();
 window.hub = { camera, set: (y, p) => { yaw = y; pitch = p; } };
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 85 : 68; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { const k = innerWidth < 800 ? .35 : .5; refl.getRenderTarget().setSize(innerWidth * k, innerHeight * k); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 85 : 68; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
 if (u0) $('who').textContent = `${u0.nom} · ${totalSegells()} de 24 segells`;
 </script>
 </body>
