@@ -1,6 +1,7 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { grain, glowTex, leafTex } from '../../lib/bio3d.js';
 import { sun } from '../../lib/space.js';
+import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
   sol: { n: 'El Sol', d: "L'<b>energia</b> que mou tot el cicle de l'aigua: escalfa l'aigua i la fa evaporar.", col: '#ffc040', r: 3 },
@@ -16,7 +17,7 @@ const R = room({
   how: ["Segueix una gota d'aigua: mar, núvol, pluja i riu.", 'Escalfa el Sol fins que plogui i ordena el cicle.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: el cicle en marxa.'],
   bg: 0x0a1820, info: INFO, view: { t: V(0, .6, 0), r: 5, dir: V(.1, .45, 1), pz: 1.5 },
 });
-const { W, scene } = R;
+const { W, scene, tween } = R;
 scene.fog = new THREE.Fog(0x0a1820, 16, 34);
 scene.background = new THREE.Color(0x4a7aa0);
 R.hemi.intensity = .9;
@@ -80,10 +81,49 @@ R.mira = [
   { tap: 'aquifer', zoom: false, t: "Toca la capa blava de sota terra.", ok: `<b>Infiltració.</b> ${INFO.aquifer.d}` },
   { t: "Evaporació → condensació → precipitació → escolament i infiltració → i tornem a començar.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: el núvol és massa petit per ploure. Escalfa el Sol per fer més evaporació.", enter: () => { heat = .3; setCloud(.5); raining = 0; }, slider: { min: 0, max: 100, step: 1, val: 30, fmt: v => `Sol ${v}%`, on: (R, v) => { heat = v / 100; }, goal: () => raining > .5, ok: "<b>✓ Plou!</b> Més calor → més evaporació → núvols més grans → precipitació." } },
-  { t: "Repte 2: ordena el viatge d'una gota que surt del mar.", order: { items: ['Evaporació', 'Condensació', 'Precipitació', 'Escolament'], onStep: (R, i) => R.label(['Evaporació', 'Condensació', 'Precipitació', 'Escolament'][i], R.objs[['mar', 'nuvol', 'pluja', 'riu'][i]]) } },
-  { t: "Repte 3: pensa-hi.", choice: [
+/* ── JOC: PILOTA UNA GOTA D'AIGUA ── */
+const DROP = new THREE.Group(); { const b = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x5ab8ff, transmission: .5, roughness: .05, clearcoat: 1, transparent: true, opacity: .95 })); b.scale.y = 1.15; DROP.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(.09, .14, 20), b.material); tip.position.y = .17; DROP.add(tip);
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.025, 10, 8), new THREE.MeshBasicMaterial({ color: 0x0a1a2a })); e.position.set(sx * .045, .02, .12); DROP.add(e); } DROP.userData.body = b; } DROP.scale.setScalar(2.2); DROP.visible = false; W.add(DROP);
+const VAPC = new THREE.Group(); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .5 })); m.position.set(Math.cos(i) * .1, Math.sin(i * 1.7) * .1, Math.sin(i) * .1); VAPC.add(m); } VAPC.scale.setScalar(2.2); VAPC.visible = false; W.add(VAPC);
+const GW = { st: 'mar', flags: {}, steps: 0, busy: false, mi: 0 };
+const GMI = [
+  { t: "Missió 1 · Ets una gota del mar. Fes el viatge i <b>torna al mar baixant pel riu</b>.", need: 'riu', ok: "Evaporació → condensació → precipitació → <b>escolament</b> pel riu fins al mar." },
+  { t: "Missió 2 · Torna al mar passant per <b>l'aigua de sota terra</b> (aqüífer).", need: 'aquifer', ok: "Per <b>infiltració</b> l'aigua baixa a l'aqüífer i hi pot estar <b>anys</b> abans d'arribar al mar o a una font." },
+  { t: "Missió 3 · Fes el viatge passant per <b>dins d'un arbre</b>.", need: 'arbre', ok: "Les arrels absorbeixen l'aigua, puja per la tija i surt per les fulles: és la <b>transpiració</b>." },
+];
+let GW_STEP = null;
+const SEA = V(2.4, -.1, .5), CLOUDY = 2.5;
+function dropAt(p) { DROP.position.copy(p); }
+async function travel(pts, ms, obj = DROP) { const c = new THREE.CatmullRomCurve3(pts); await tween(ms, k => obj.position.copy(c.getPointAt(k))); }
+function gwReset() { Object.assign(GW, { st: 'mar', flags: {}, steps: 0, busy: false }); DROP.visible = true; VAPC.visible = false; dropAt(SEA); heat = .5; setCloud(.6); cloud.position.x = -1.2; }
+function where() { const x = cloud.position.x; return x < -2 ? 'muntanya' : x < 1.2 ? 'bosc' : 'mar'; }
+function gwDraw() { const chips = document.getElementById('chips'); const A = {
+    mar: [['evap', '☀ Escalfa\'t i evapora\'t']], vapor: [['puja', '⬆ Puja amb l\'aire calent']], nuvol: [['ve', '◀ Vent'], ['vd', 'Vent ▶'], ['plou', '🌧 Uneix-te i cau']],
+    terra: [['riu', '〰 Escola pel riu'], ['inf', '⬇ Infiltra\'t a terra'], ['arrel', '🌳 Entra a una arrel']], aquifer: [['font', '➡ Avança sota terra fins al mar']], fulla: [['transp', '💨 Surt per un estoma']] }[GW.st] || [];
+  chips.innerHTML = A.map(([k, n]) => `<button class="ch" data-a="${k}">${n}</button>`).join(''); chips.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a)); }
+async function act(a) { if (GW.busy) return; GW.busy = true; GW.steps++; document.getElementById('chips').innerHTML = ''; const M = GMI[GW.mi];
+  if (a === 'evap') { heat = .9; R.say("☀ La calor del Sol et converteix en <b>vapor</b>: ara ets invisible i lleugera. (<b>Evaporació</b>)"); DROP.visible = false; VAPC.visible = true; VAPC.position.copy(DROP.position); GW.st = 'vapor'; }
+  else if (a === 'puja') { await travel([VAPC.position.clone(), V(VAPC.position.x - .3, 1.4, 0), V(cloud.position.x + .3, CLOUDY, -.2)], 1600, VAPC); R.say("Allà dalt fa fred: el vapor es refreda i es torna gotetes minúscules. Formes part d'un <b>núvol</b>! (<b>Condensació</b>) El vent et pot moure."); GW.st = 'nuvol'; heat = .5; }
+  else if (a === 've' || a === 'vd') { const x1 = Math.max(-2.8, Math.min(2.4, cloud.position.x + (a === 've' ? -1 : 1))); const x0 = cloud.position.x; await tween(600, k => { cloud.position.x = x0 + (x1 - x0) * k; VAPC.position.x = cloud.position.x + .3; }); GW.steps--; R.say(`El núvol és sobre ${{ muntanya: 'la <b>muntanya</b>', bosc: 'el <b>bosc</b>', mar: 'el <b>mar</b>' }[where()]}.`); }
+  else if (a === 'plou') { setCloud(1); VAPC.visible = false; DROP.visible = true; const x = cloud.position.x, z = .3; const gy = where() === 'mar' ? -.1 : H(x, z) + .1; dropAt(V(x, CLOUDY - .2, z)); await travel([DROP.position.clone(), V(x, gy, z)], 900); setCloud(.6);
+    if (where() === 'mar') { R.say("🌧 Has caigut directament al <b>mar</b>! (<b>Precipitació</b>)"); return arrive(); } R.say(`🌧 Has caigut ${where() === 'muntanya' ? 'a la muntanya' : 'al bosc'}. (<b>Precipitació</b>) I ara?`); GW.st = 'terra'; }
+  else if (a === 'riu') { GW.flags.riu = true; const pts = []; for (let u = 0; u <= 1; u += .1) pts.push(riverPt(u)); pts.unshift(DROP.position.clone()); pts.push(SEA.clone()); await travel(pts, 2400); R.say("〰 Has baixat pel <b>riu</b> fins al mar. (<b>Escolament</b>)"); return arrive(); }
+  else if (a === 'inf') { GW.flags.aquifer = true; const p = DROP.position.clone(); await travel([p, V(p.x, -.4, BD / 2 + .05), V(p.x + .1, -.8, BD / 2 + .05)], 1500); R.say("⬇ T'has filtrat entre les roques fins a l'<b>aqüífer</b>. (<b>Infiltració</b>) Aquí l'aigua es mou molt a poc a poc."); GW.st = 'aquifer'; }
+  else if (a === 'font') { const p = DROP.position.clone(); R.say("Passen <b>molts anys</b>..."); await travel([p, V(.5, -.8, BD / 2 + .05), V(1.8, -.5, BD / 2 + .05), SEA.clone()], 2600); R.say("Has arribat al mar per sota terra."); return arrive(); }
+  else if (a === 'arrel') { GW.flags.arbre = true; const t = R.wpos(trA); const p = DROP.position.clone(); await travel([p, V(t.x, H(t.x, t.z) - .1, t.z), V(t.x, H(t.x, t.z) + .3, t.z)], 1600); R.say("🌳 Les <b>arrels</b> t'han absorbit i has pujat per la tija fins a una fulla."); GW.st = 'fulla'; }
+  else if (a === 'transp') { R.say("💨 Has sortit per un estoma convertida en vapor. (<b>Transpiració</b>) Torna a pujar!"); DROP.visible = false; VAPC.visible = true; VAPC.position.copy(DROP.position); GW.st = 'vapor'; }
+  GW.busy = false; gwDraw(); }
+function arrive() { GW.busy = false; const M = GMI[GW.mi]; if (GW.flags[M.need]) { const st = GW.steps <= ({ riu: 6, aquifer: 7, arbre: 9 }[M.need]) ? 3 : 2; retry(R, GW_STEP); GW_STEP.st.finish(`${stars(st)} · ${GW.steps} passos<br><b style="color:var(--gr)">Viatge complet!</b> ${M.ok}`, GW.mi < 2 ? 'Missió següent →' : 'Següent →'); return; }
+  GW.st = 'mar'; R.say(`Has tornat al mar... però la missió era: ${M.t.replace(/^Missió \d · /, '')} Torna-hi!`); gwDraw(); }
+function dropStep(mi) { const step = { t: GMI[mi].t, cam: { t: V(0, -.3, 0), r: 5, dir: V(.1, .45, 1) },
+  enter: () => { GW.mi = mi; gwReset(); }, leave: () => { DROP.visible = false; VAPC.visible = false; },
+  custom: (R, St) => { step.st = St; GW_STEP = step; GW.mi = mi; gwReset(); R.say("Tria què fas a cada moment."); gwDraw(); } };
+  return step; }
+R.GW = GW; R.act = act;
+R.onReset(() => { DROP.visible = false; VAPC.visible = false; });
+R.fes = [ dropStep(0), dropStep(1), dropStep(2),
+  { t: "Repte 4: el núvol és massa petit per ploure. Escalfa el Sol per fer més evaporació.", enter: () => { heat = .3; setCloud(.5); raining = 0; }, slider: { min: 0, max: 100, step: 1, val: 30, fmt: v => `Sol ${v}%`, on: (R, v) => { heat = v / 100; }, goal: () => raining > .5, ok: "<b>✓ Plou!</b> Més calor → més evaporació → núvols més grans → precipitació." } },
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina és la font d'energia que mou el cicle de l'aigua?", o: ['El Sol', 'El vent', 'La Lluna'], a: 'El Sol', e: "Sense la calor del Sol, no hi hauria evaporació." },
     { q: "Si analitzes l'aigua de pluja que s'ha evaporat del mar, com serà?", o: ['Dolça, perquè la sal no s\'evapora', 'Salada', 'Mig salada'], a: 'Dolça, perquè la sal no s\'evapora', e: "Per això la pluja és d'aigua dolça." },
     { q: "Què fa que l'aigua dels rius baixi cap al mar?", o: ['La gravetat', 'El Sol', 'El vent'], a: 'La gravetat', e: "L'aigua sempre baixa cap als llocs més baixos." },
