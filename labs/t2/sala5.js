@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
 import { mineral, rock, MINERALS } from '../../lib/geo.js';
+import { retry, stars } from '../../lib/games.js';
 
 const OBJ = {
   llapis: ['Llapis', 'grafit', "La mina del llapis és <b>grafit</b> barrejat amb argila."],
@@ -20,7 +21,7 @@ const R = room({
   how: ["D'on surten els materials de les coses de cada dia.", 'Porta cada mineral a l\'objecte que se\'n fa.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: objectes i minerals.'],
   bg: 0x0e1316, info: INFO, view: { t: V(0, .3, .2), r: 3.0, dir: V(0, .7, 1) },
 });
-const { W, scene, mesh, M } = R;
+const { W, scene, mesh, M, tween } = R;
 scene.fog = new THREE.Fog(0x0e1316, 12, 26);
 const wood = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#6a4a30'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(30,15,5,${Math.random() * .2})`; g.fillRect(0, y, w, 1 + Math.random() * 2); } });
 const top = mesh(null, new THREE.BoxGeometry(7, .12, 4.2), { map: wood, roughness: .5, clearcoat: .3 }); top.position.y = -.06;
@@ -47,13 +48,53 @@ R.mira = [
   { tap: 'mobil', t: "I el mòbil?", ok: `<b>Mòbil.</b> ${INFO.mobil.d}` },
   { t: "Els recursos minerals <b>no es renoven</b>: es formen en milions d'anys. Cal fer-los durar: reparar, reutilitzar i reciclar.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: arrossega cada mineral fins a l'objecte que se'n fa.", cam: { t: V(.2, .2, .1), r: 3.2, dir: V(0, .9, 1) },
+/* ── TALLER: MUNTA UN MÒBIL ── */
+const PXm = 12;
+const bench = mesh(null, new THREE.BoxGeometry(4.6, .12, 3), { map: wood, roughness: .5, clearcoat: .3 }); bench.position.set(PXm, -.06, 0);
+{ const L = new THREE.DirectionalLight(0xffffff, 1.2); L.position.set(PXm + 1, 5, 3); L.target.position.set(PXm, 0, 0); L.castShadow = true; W.add(L, L.target); }
+const PH = {}; const mm = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, ...o });
+PH.carcassa = new THREE.Mesh(new THREE.BoxGeometry(.9, .08, 1.7), mm(0xb8bcc4, { metalness: .9, roughness: .25 }));
+PH.placa = new THREE.Mesh(new THREE.BoxGeometry(.78, .03, 1.0), mm(0x1a6a3a)); 
+PH.xip = new THREE.Mesh(new THREE.BoxGeometry(.22, .04, .22), mm(0x2a2a2e, { metalness: .4 }));
+PH.contactes = new THREE.Group(); for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.03, .012, .12), mm(0xe8c040, { metalness: 1, roughness: .2 })); c.position.x = (i - 2.5) * .05; PH.contactes.add(c); }
+PH.bateria = new THREE.Mesh(new THREE.BoxGeometry(.7, .05, .6), mm(0x3a3a40, { metalness: .3 }));
+PH.pantalla = new THREE.Mesh(new THREE.BoxGeometry(.86, .02, 1.66), mm(0x0a0e14, { roughness: .05, clearcoat: 1 }));
+const PPOS = { carcassa: [0, .04, 0], placa: [0, .1, -.3], xip: [0, .13, -.4], contactes: [.2, .125, -.65], bateria: [0, .105, .45], pantalla: [0, .14, 0] };
+const PFAR = { carcassa: [-1.6, .04, .6], placa: [1.6, .1, -.6], xip: [1.5, .1, .5], contactes: [1.6, .1, .95], bateria: [-1.5, .1, -.7], pantalla: [0, .1, 1.3] };
+for (const k in PH) { PH[k].traverse(m => { if (m.isMesh) m.castShadow = true; }); W.add(PH[k]); PH[k].visible = false; }
+const PARTS = [
+  ['carcassa', 'la carcassa', 'alumini', "És d'<b>alumini</b>, lleuger i resistent, que s'obté de la <b>bauxita</b>."],
+  ['placa', 'els circuits i cables', 'coure', "Els circuits porten <b>coure</b>, que condueix molt bé l'electricitat."],
+  ['xip', 'el processador (xip)', 'silici', "Els xips són de <b>silici</b> purificat, que s'extreu del <b>quars</b>."],
+  ['contactes', 'els contactes', 'or', "Els contactes porten una mica d'<b>or</b>: no s'oxida mai."],
+  ['bateria', 'la bateria', 'liti', "Les bateries són de <b>liti</b> (i cobalt). Es treu de salines i mines."],
+  ['pantalla', 'la pantalla', 'vidre', "La pantalla és de <b>vidre</b> (sorra de quars) amb una capa d'<b>indi</b> per fer-la tàctil."],
+];
+const MATS = { alumini: 'Alumini (bauxita)', coure: 'Coure', silici: 'Silici (del quars)', or: 'Or', liti: 'Liti', vidre: 'Vidre (sorra de quars)', halita: 'Halita (sal)', guix: 'Guix' };
+const MB = { i: 0, err: 0 };
+function mbReset() { MB.i = 0; MB.err = 0; for (const k in PH) { PH[k].visible = true; PH[k].position.set(PXm + PFAR[k][0], PFAR[k][1], PFAR[k][2]); } }
+function mbHide() { for (const k in PH) PH[k].visible = false; R.untag(true); }
+let MB_STEP = null;
+function mbDraw() { const [k, n] = PARTS[MB.i]; R.untag(true); R.tag(`❓ ${n}`, '#ffc65c', PH[k], .3); const chips = document.getElementById('chips');
+  chips.innerHTML = `<div style="width:100%;font-size:14px">Peça ${MB.i + 1}/6: <b>${n}</b>. De quin material es fa?</div>` + Object.entries(MATS).map(([m, nm]) => `<button class="ch sm" data-mt="${m}">${nm}</button>`).join('');
+  chips.querySelectorAll('[data-mt]').forEach(b => b.onclick = async () => { const P = PARTS[MB.i]; if (b.dataset.mt !== P[2]) { MB.err++; R.say(`<b style="color:var(--rd)">No.</b> ${b.dataset.mt === 'halita' || b.dataset.mt === 'guix' ? `Amb ${MATS[b.dataset.mt].toLowerCase()} no es fa cap peça del mòbil.` : `${MATS[b.dataset.mt]} va en una altra peça.`} Torna-hi.`); return; }
+    chips.innerHTML = ''; R.untag(true); const o = PH[P[0]], to = V(PXm + PPOS[P[0]][0], PPOS[P[0]][1], PPOS[P[0]][2]); await R.moveTo(o, to, 600); R.say(`✓ ${P[3]}`); MB.i++;
+    if (MB.i >= PARTS.length) { const st = MB.err === 0 ? 3 : MB.err <= 2 ? 2 : 1; await tween(600, q => PH.pantalla.material.emissive?.setRGB(.05 * q, .15 * q, .3 * q)); retry(R, MB_STEP);
+      MB_STEP.st.finish(`${stars(st)} · ${MB.err} errors<br>📱 <b>Funciona!</b> Un mòbil porta més de <b>30 elements</b> de la geosfera, molts d'ells escassos. Per això els mòbils vells són <b>mines urbanes</b>: cal portar-los a reciclar.`, 'Següent →'); return; }
+    setTimeout(mbDraw, 700); }); }
+function phoneStep() { const step = { t: "Repte 1 · <b>Munta un mòbil.</b> Cada peça es fa amb materials que surten de la geosfera. Tria el material de cada peça i el mòbil es muntarà.", cam: { t: V(PXm, -.75, .55), r: 2.7, dir: V(0, 1.4, 1) },
+  enter: () => mbReset(), leave: () => mbHide(),
+  custom: (R, St) => { step.st = St; MB_STEP = step; mbReset(); mbDraw(); } };
+  return step; }
+R.MB = MB;
+R.onReset(() => mbHide());
+R.fes = [ phoneStep(),
+  { t: "Repte 2: arrossega cada mineral fins a l'objecte que se'n fa.", cam: { t: V(.2, .2, .1), r: 3.2, dir: V(0, .9, 1) },
     drag: { items: Object.keys(SRC).map(k => 'm' + k), y: 0, lift: .4, r: .6, to: k => O[Object.keys(OBJ).find(o => OBJ[o][1] === k.slice(1))],
       wrong: (R, k) => { const p = R.wpos(R.objs[k]); const o = Object.keys(OBJ).find(o => R.near(R.objs[k], O[o], .6)); return o ? `Amb ${SRC[k.slice(1)].toLowerCase()} no es fa: ${OBJ[o][0].toLowerCase()}.` : null; },
       onDrop: async (R, k, ob) => { const o = Object.keys(OBJ).find(o => OBJ[o][1] === k.slice(1)); await R.moveTo(ob, R.wpos(O[o]).add(V(0, .1, .45)), 350); R.label(OBJ[o][0], O[o]); R.ok(OBJ[o][2]); },
       ok: "<b>✓ Tots relacionats!</b> Darrere de cada objecte hi ha una mina o una pedrera." } },
-  { t: "Repte 2: consum responsable.", choice: [
+  { t: "Últim repte: consum responsable.", choice: [
     { q: "Quin és un impacte ambiental d'una mina a cel obert?", o: ['Destrueix el paisatge i genera residus que poden contaminar', 'Fa ploure més', 'No en té cap'], a: 'Destrueix el paisatge i genera residus que poden contaminar', e: "Per això cal restaurar les mines quan es tanquen." },
     { q: "Per què es diu que els mòbils vells són «mines urbanes»?", o: ['Perquè contenen metalls valuosos que es poden recuperar', 'Perquè es fabriquen dins de mines', 'Perquè pesen molt'], a: 'Perquè contenen metalls valuosos que es poden recuperar', e: "Reciclar-los evita obrir mines noves." },
     { q: "Quina acció és un ús més responsable dels recursos minerals?", o: ['Reparar i reciclar els aparells', 'Canviar de mòbil cada any', 'Llençar-los a les escombraries'], a: 'Reparar i reciclar els aparells', e: "Com més duren les coses, menys minerals cal extreure." },
