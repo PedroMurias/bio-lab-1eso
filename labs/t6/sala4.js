@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, organic, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { seedCut, pm, tube } from '../../lib/plants.js';
+import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
   tegument: { n: 'Tegument (pell)', d: "La coberta dura que protegeix la llavor.", col: '#a05a3a', r: 1.4 },
@@ -58,17 +59,61 @@ R.mira = [
   { cam: CAM_G, t: "Al germinador hi ha una mongeta amb cotó humit. Fes passar 12 dies.", custom: (R, S) => R.btn('▶ Germina', async () => { await tween(5000, k => setDay(k * 12), k => k); S.finish("Primer surt l'<b>arrel</b>, després la <b>tija</b> amb els cotilèdons, i finalment les primeres <b>fulles</b>. Ja és una <b>plàntula</b>.", 'Següent'); }) },
   { cam: CAM_G, t: "Mentre no té fulles, d'on treu l'aliment?", d: "Dels <b>cotilèdons</b>: fixa't que s'han anat arrugant fins a desaparèixer.", btn: 'Anem als reptes →' },
 ];
+/* ── DISSENYA L'EXPERIMENT DE GERMINACIÓ ── */
+const EX = 12;
+const eTop = mesh(null, new THREE.BoxGeometry(5, .12, 3), { color: 0x9a948a, roughness: .7 }); eTop.position.set(EX, -.06, .3);
+{ const L = new THREE.DirectionalLight(0xffffff, .8); L.position.set(EX + 1, 5, 3); L.target.position.set(EX, 0, 0); L.castShadow = true; W.add(L, L.target); }
+const fridge = new THREE.Mesh(new THREE.BoxGeometry(4.4, .04, .95), new THREE.MeshPhysicalMaterial({ color: 0x6aa8c8, roughness: .3, transparent: true, opacity: .8 })); fridge.position.set(EX, .02, -1); W.add(fridge); { const l = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .3), new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, g => { g.fillStyle = '#6aa8c8'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#fff'; g.font = 'bold 32px sans-serif'; g.textAlign = 'center'; g.fillText('❄ NEVERA 5 °C', 128, 44); }) })); l.rotation.x = -Math.PI / 2; l.position.set(EX, .045, -1.33); W.add(l); }
+const VARS = { aigua: [['sec', 'Sec'], ['humit', 'Humit'], ['negat', 'Negat']], llum: [['llum', 'Amb llum'], ['fosc', 'A les fosques']], temp: [['20', 'Taula 20 °C'], ['5', 'Nevera 5 °C']] };
+const VN = { aigua: 'Aigua', llum: 'Llum', temp: 'Temperatura' };
+const DISH = []; const DX0 = [-1.5, -.5, .5, 1.5];
+const mkLbl = t => new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), new THREE.MeshBasicMaterial({ map: lblTex(t) }));
+const cottonM = pm(0xf8f8f4, { roughness: 1, bumpScale: 4 }), wetM = pm(0xd8e4ea, { roughness: .3, clearcoat: .6 }), floodM = new THREE.MeshPhysicalMaterial({ color: 0x8ac0e0, transparent: true, opacity: .55, roughness: .05 });
+DX0.forEach((x, i) => { const g = new THREE.Group(); g.position.set(EX + x, 0, 0); W.add(g); const d = new THREE.Mesh(new THREE.CylinderGeometry(.36, .32, .07, 40), jarM); d.position.y = .035; g.add(d);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(.32, .3, .03, 32), cottonM); c.position.y = .03; g.add(c); const fl = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .05, 32), floodM); fl.position.y = .07; g.add(fl); fl.visible = false;
+  const lb = mkLbl('ABCD'[i]); lb.rotation.x = -Math.PI / 2; lb.position.set(0, .005, .5); g.add(lb);
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(.8, .5, .8), pm(0x2a2a2a, { roughness: .9 })); cover.position.y = .26; cover.visible = false; g.add(cover);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.42, .02, 6, 40).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffc65c })); ring.position.y = .01; ring.visible = false; g.add(ring);
+  const sprouts = []; for (let j = 0; j < 8; j++) { const sg = new THREE.Group(); const a = j * .785, r = .17; sg.position.set(Math.cos(a) * r, .06, Math.sin(a) * r); const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8).scale(1.4, .9, .8), pm(0xa05a3a, { clearcoat: .5 })); sg.add(b); g.add(sg); sprouts.push(sg); }
+  const hit = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .5, 12), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = .2; g.add(hit);
+  DISH.push({ g, c, fl, cover, ring, sprouts, hit, cfg: { aigua: 'humit', llum: 'llum', temp: '20' }, lab: 'ABCD'[i] }); });
+function showCfg(D) { D.c.material = D.cfg.aigua === 'sec' ? cottonM : wetM; D.fl.visible = D.cfg.aigua === 'negat'; D.cover.visible = D.cfg.llum === 'fosc'; D.g.position.z = D.cfg.temp === '5' ? -1 : 0; D.c.material.color && 0; }
+function clearSprouts(D) { D.sprouts.forEach(s => { while (s.children.length > 1) s.remove(s.children[1]); s.children[0].visible = true; s.children[0].material = pm(0xa05a3a, { clearcoat: .5 }); }); }
+function germRate(c) { if (c.aigua === 'sec' || c.temp === '5') return 0; if (c.aigua === 'negat') return .25; return 1; }
+function growDish(D, k) { clearSprouts(D); const n = Math.round(germRate(D.cfg) * 8); const dark = D.cfg.llum === 'fosc'; const rotten = D.cfg.aigua === 'negat';
+  D.sprouts.forEach((s, j) => { if (j >= n) { if (rotten && k > .5) s.children[0].material = pm(0x4a3a2a, { roughness: 1 }); return; } const h = (dark ? .42 : .3) * k; if (h < .01) return; s.add(tube([V(0, 0, 0), V(.01, h * .5, 0), V(0, h, 0)], .008, dark ? 0xe8e0a0 : 0x7ab84a, 8)); if (k > .6) { const l = new THREE.Mesh(new THREE.SphereGeometry(.03, 10, 6).scale(1.6, .4, 1), pm(dark ? 0xe0d890 : 0x5ab040)); l.position.y = h; s.add(l); } }); }
+const EM = [
+  { v: 'aigua', pair: ['sec', 'humit'], t: "Missió 1 · Demostra si les llavors <b>necessiten aigua</b> per germinar.", res: "Sense aigua <b>no germinen</b>: la llavor necessita aigua per despertar l'embrió." },
+  { v: 'llum', pair: ['llum', 'fosc'], t: "Missió 2 · Les llavors <b>necessiten llum</b> per germinar? Dissenya l'experiment.", res: "Sorpresa: <b>germinen igual a les fosques!</b> Però les plàntules surten <b>grogues i allargades</b>: sense llum no fan clorofil·la ni fotosíntesi." },
+  { v: 'temp', pair: ['20', '5'], t: "Missió 3 · Afecta la <b>temperatura</b>? Compara la taula i la nevera.", res: "A la <b>nevera no germinen</b>: necessiten una temperatura adequada." },
+  { v: 'aigua', pair: ['humit', 'negat'], t: "Missió 4 · L'aigua, <b>com més millor</b>? Compara humit i negat.", res: "Negades gairebé <b>no germinen i es podreixen</b>: sota l'aigua els falta <b>oxigen</b>." },
+];
+const EXS = { sel: 0, tries: 0, ran: false };
+function fair(M) { const keys = Object.keys(VARS); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { if (i === j) continue; const a = DISH[i].cfg, b = DISH[j].cfg; if (a[M.v] === M.pair[0] && b[M.v] === M.pair[1] && keys.every(k => k === M.v || a[k] === b[k])) return [DISH[i], DISH[j]]; } return null; }
+function eReset() { EXS.ran = false; EXS.sel = 0; DISH.forEach(D => { D.cfg = { aigua: 'humit', llum: 'llum', temp: '20' }; showCfg(D); clearSprouts(D); D.ring.visible = false; }); }
+const CAM_E = { t: V(EX, -.55, .35), r: 2.9, dir: V(0, 1.25, 1) };
+function expStep(mi) { const M = EM[mi]; const step = { t: M.t + " <small style=\"color:var(--mu);font-weight:500\">Toca un plat i canvia'n les condicions.</small>", cam: CAM_E,
+  enter: () => { eReset(); EXS.tries = 0; }, leave: () => { eReset(); tapSel = null; },
+  custom: (R, St) => { eReset(); EXS.tries = 0; const chips = document.getElementById('chips');
+    const draw = () => { const D = DISH[EXS.sel]; DISH.forEach((d, i) => d.ring.visible = i === EXS.sel && !EXS.ran);
+      chips.innerHTML = EXS.ran ? '<button class="ch" id="erst">↻ Canvia l\'experiment</button>' : `<div style="width:100%;font-size:13px;color:var(--mu)">Plat <b style="color:var(--am)">${D.lab}</b> (toca un altre plat per canviar-lo)</div>` + Object.keys(VARS).map(v => VARS[v].map(([k, n]) => `<button class="ch sm ${D.cfg[v] === k ? 'pick' : ''}" data-v="${v}" data-k="${k}">${n}</button>`).join('') + '<span style="width:6px"></span>').join('') + '<div style="width:100%;height:2px"></div><button class="ch" id="erun" style="border-color:var(--am)">▶ Passa una setmana</button>';
+      chips.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { D.cfg[b.dataset.v] = b.dataset.k; showCfg(D); draw(); });
+      const r = document.getElementById('erun'); if (r) r.onclick = run; const rs = document.getElementById('erst'); if (rs) rs.onclick = () => { EXS.ran = false; DISH.forEach(d => { clearSprouts(d); showCfg(d); }); draw(); R.say(M.t); }; };
+    const run = async () => { EXS.ran = true; EXS.tries++; draw(); DISH.forEach(D => D.cover.visible = D.cfg.llum === 'fosc'); await tween(2200, k => DISH.forEach(D => growDish(D, k))); DISH.forEach(D => D.cover.visible = false);
+      const pr = fair(M); const sumr = DISH.map(D => `${D.lab}: ${Math.round(germRate(D.cfg) * 8)}/8`).join(' · ');
+      if (pr) { const st = EXS.tries === 1 ? 3 : EXS.tries === 2 ? 2 : 1; retry(R, step); St.finish(`${stars(st)} · ${sumr}<br><b style="color:var(--gr)">Experiment just!</b> Els plats <b>${pr[0].lab}</b> i <b>${pr[1].lab}</b> només es diferencien en <b>${VN[M.v].toLowerCase()}</b>. ${M.res}`, mi < EM.length - 1 ? 'Missió següent →' : 'Següent →'); }
+      else { const diffMany = DISH.some((a, i) => DISH.some((b, j) => i !== j && a.cfg[M.v] !== b.cfg[M.v])); R.say(`${sumr}<br><b style="color:var(--rd)">Amb aquest muntatge no ho pots saber.</b> ${diffMany ? `Necessites dos plats que només es diferenciïn en <b>${VN[M.v].toLowerCase()}</b> (${VARS[M.v].find(x => x[0] === M.pair[0])[1].toLowerCase()} i ${VARS[M.v].find(x => x[0] === M.pair[1])[1].toLowerCase()}); tota la resta igual.` : `Cap plat té una condició de <b>${VN[M.v].toLowerCase()}</b> diferent dels altres.`}`); } };
+    tapSel = i => { if (EXS.ran) return; EXS.sel = i; draw(); };
+    R.say(M.t); draw(); } };
+  return step; }
+let tapSel = null;
+R.renderer.domElement.addEventListener('pointerdown', e => { if (!tapSel || !R.fes || !EM) return; const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), R.camera); const h = ray.intersectObjects(DISH.map(d => d.hit)); if (!h.length) return; const i = DISH.findIndex(d => d.hit === h[0].object); e.stopImmediatePropagation(); tapSel(i); }, true);
+R.EXS = EXS; R.DISH = DISH;
+R.onReset(() => { tapSel = null; eReset(); });
 R.fes = [
   { t: "Repte 1: fes créixer la plàntula fins que tingui les primeres fulles ben obertes.", cam: CAM_G, enter: () => setDay(0), slider: { min: 0, max: 12, step: .1, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => setDay(v), goal: v => v >= 11, ok: "<b>✓ Plàntula amb fulles!</b> Ara ja pot fer la fotosíntesi pel seu compte." } },
-  { t: "Repte 2: experiment. Mulla els plats A i B (el C queda sec) i tapa el B amb la caixa fosca.", cam: CAM_X,
-    drag: { items: ['gotaA', 'gotaB', 'caixa'], y: .1, lift: .4, r: .45, to: k => k === 'gotaA' ? PL.platA : PL.platB,
-      wrong: (R, k) => R.near(R.objs[k], PL.platC, .45) ? 'El plat C el deixem sec: és el control sense aigua.' : null,
-      onDrop: async (R, k, ob) => { if (k === 'caixa') { await R.moveTo(ob, PL.platB.position.clone().add(V(0, .25, 0)), 300); boxed = true; } else { await tween(400, s => ob.scale.setScalar(1 - s)); ob.visible = false; ob.scale.setScalar(1); wet.add(k === 'gotaA' ? 'platA' : 'platB'); } },
-      ok: "<b>✓ Experiment preparat:</b> A = aigua + llum · B = aigua sense llum · C = sense aigua." } },
-  { t: "Repte 3: deixa passar una setmana i aixeca la caixa per veure el plat B.", cam: CAM_X, enter: () => { if (!wet.size) { wet.add('platA'); wet.add('platB'); boxed = true; box.position.copy(PL.platB.position).add(V(0, .25, 0)); drops.gotaA.visible = drops.gotaB.visible = false; } },
-    slider: { min: 0, max: 7, step: .1, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => { grow(v); if (v > 6.5) box.position.y = .25 + (v - 6.5) * 2; }, goal: v => v >= 7, ok: "<b>Resultat:</b> A i B han germinat; C, no. Les plàntules de B són <b>grogues i llargues</b>: sense llum no fan clorofil·la." } },
-  { t: "Repte 4: treu conclusions.", cam: CAM_X, choice: [
-    { q: "Comparant A (amb aigua) i C (sense aigua), què en treus?", o: ['Les llavors necessiten aigua per germinar', 'Les llavors necessiten llum per germinar', 'No en podem treure res'], a: 'Les llavors necessiten aigua per germinar', e: "Només canvia l'aigua, i el resultat canvia." },
+  expStep(0), expStep(1), expStep(2), expStep(3),
+  { t: "Últim repte: pensa-hi.", cam: CAM_E, choice: [
     { q: "Per què els plançons del plat B són groguencs?", o: ['Perquè sense llum no fabriquen clorofil·la', 'Perquè tenen fred', 'Perquè tenen massa aigua'], a: 'Perquè sense llum no fabriquen clorofil·la', e: "I s'allarguen buscant la llum." },
     { q: "Com pot créixer una plàntula uns dies sota terra, a les fosques?", o: ['Fa servir les reserves de la llavor (cotilèdons)', 'Fa la fotosíntesi igualment', 'Menja terra'], a: 'Fa servir les reserves de la llavor (cotilèdons)', e: "Per això la llum no és necessària per germinar, però sí per créixer després." },
   ] },
