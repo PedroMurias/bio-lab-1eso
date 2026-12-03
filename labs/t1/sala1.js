@@ -1,5 +1,6 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { planet, sun, starfield, orbit, PLANETS } from '../../lib/space.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const KEYS = Object.keys(PLANETS);
 const INFO = { sol: { n: 'El Sol', g: 'Estrella', d: "Una <b>estrella</b>: una bola de gas que fa <b>llum i calor pròpies</b>. Té el 99,8 % de la massa del sistema solar i tot gira al seu voltant.", col: '#ffc040', r: 3 },
@@ -53,15 +54,49 @@ R.mira = [
   { tap: ['jupiter', 'saturn'], t: "Ara els gegants: toca Júpiter i Saturn.", ok: k => `<b>${PLANETS[k].n}.</b> ${PLANETS[k].d}`, d: '<b>Planetes gasosos:</b> enormes, fets de gas, amb anells i moltes llunes.' },
   { t: "Els 8 planetes: <b>4 rocosos</b> (a prop del Sol) i <b>4 gasosos</b> (lluny). Tots fan voltes al Sol: <b>translació</b>.", d: "Com més lluny, més tarden: Mercuri fa una volta en 88 dies; Neptú, en 165 anys.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: els planetes s'han escapat! Arrossega cada un fins a l'anell de la seva òrbita.", cam: CAM_SORT, enter: () => { frozen = true; scatter(); for (const s in SLOTS) SLOTS[s].obj.visible = true; },
+/* ── JOC: PILOTA LA SONDA ESPACIAL ── */
+const PRB = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .14, 12), new THREE.MeshStandardMaterial({ color: 0xd8c070, metalness: .7, roughness: .3, emissive: 0x332200 })); PRB.add(b); const d = new THREE.Mesh(new THREE.SphereGeometry(.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x444444, side: THREE.DoubleSide })); d.rotation.x = Math.PI / 2; d.position.z = .1; PRB.add(d);
+  for (const sx of [-1, 1]) { const pnl = new THREE.Mesh(new THREE.BoxGeometry(.3, .01, .1), new THREE.MeshStandardMaterial({ color: 0x2a4aa0, emissive: 0x101a40, metalness: .5 })); pnl.position.x = sx * .22; PRB.add(pnl); } }
+PRB.scale.setScalar(3.2); PRB.visible = false; W.add(PRB);
+const FLAME = new THREE.Mesh(new THREE.ConeGeometry(.06, .3, 10), new THREE.MeshBasicMaterial({ color: 0x8ad0ff, transparent: true, opacity: .8, blending: THREE.AdditiveBlending })); FLAME.visible = false; W.add(FLAME);
+const TRAIL = []; for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.04, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .6 })); m.visible = false; W.add(m); TRAIL.push(m); }
+const PJH = hud();
+const PJ = { on: false, p: V(), v: V(), thr: null, fuel: 1, mi: 0, t: 0, ti: 0, burnt: false };
+const PMIS = [['venus', 'Fes una foto de <b>Venus</b>, el veí més proper al Sol. Compte amb la calor!', "El més calent (460 °C): la seva atmosfera de CO₂ atrapa la calor."], ['mart', 'Ara fotografia <b>Mart</b>, el planeta vermell.', "Sòl d'òxid de ferro i el volcà més alt del sistema solar."], ['jupiter', 'Ara la missió més llarga: fotografia <b>Júpiter</b>.', "Un gegant de gas: hi cabrien 1.300 Terres."]];
+function pjReset() { frozen = true; Object.assign(ang, { mercuri: .6, venus: 2.4, terra: Math.PI, mart: 3.9, jupiter: 4.6, saturn: 5.6, ura: 1.2, neptu: .2 }); Object.assign(PJ, { on: false, fuel: 1, mi: 0, t: 150, ti: 0, burnt: false, thr: null }); const e = P.terra.position; PJ.p.copy(e).add(V(.4, 0, 0)); const tan = V(-e.z, 0, e.x).normalize(); PJ.v.copy(tan).multiplyScalar(Math.sqrt(1.0 / PJ.p.length())); PRB.visible = true; PRB.position.copy(PJ.p); TRAIL.forEach(m => m.visible = false); }
+function pjHud() { const r = PJ.p.length(); const T = Math.round(278 / Math.sqrt(r / 3.5) - 273); PJH.set(`<span>📸 ${PJ.mi}/3</span><span>Combustible ${'▮'.repeat(Math.ceil(PJ.fuel * 8))}${'▯'.repeat(8 - Math.ceil(PJ.fuel * 8))}</span><span style="color:${T > 100 ? '#ff7a6a' : T < -100 ? '#7ab8ff' : '#e8fff9'}">🌡 ${T} °C</span><span>⏱ ${Math.max(0, Math.ceil(PJ.t))}</span>`); }
+R.on((dt, t) => { if (!PJ.on) return; dt = Math.min(dt, .05); PJ.t -= dt;
+  const r = PJ.p.length(); const g = PJ.p.clone().multiplyScalar(-1.0 / (r * r * r)); if (r < 1.9 && Math.floor(t * 2) % 4 === 0) R.say('🔥 <b>Massa a prop del Sol!</b> Allunya\'t!'); PJ.v.addScaledVector(g, dt);
+  let thrusting = false; if (PJ.thr && PJ.fuel > 0) { const d = PJ.thr.clone().sub(PJ.p).setY(0); if (d.length() > .1) { d.normalize(); PJ.v.addScaledVector(d, 1.5 * dt); PJ.fuel = Math.max(0, PJ.fuel - dt * .045); thrusting = true; FLAME.position.copy(PJ.p).addScaledVector(d, -.28); FLAME.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().negate()); } }
+  FLAME.visible = thrusting; const sp = PJ.v.length(); if (sp > 2.6) PJ.v.multiplyScalar(2.6 / sp);
+  PJ.p.addScaledVector(PJ.v, dt); PRB.position.copy(PJ.p); PRB.rotation.y += dt;
+  PJ.ti = (PJ.ti + 1) % 60; if (Math.floor(t * 20) % 2 === 0) { const m = TRAIL[PJ.ti]; m.visible = true; m.position.copy(PJ.p); }
+  if (r < 1.25) { PJ.burnt = true; R.say("☀🔥 <b>La sonda s'ha acostat massa al Sol i s'ha fos!</b>"); return pjEnd(); }
+  if (r > 12) { R.say("La sonda s'ha perdut cap a l'espai profund..."); return pjEnd(); }
+  const [k, , fact] = PMIS[PJ.mi]; if (PJ.p.distanceTo(P[k].position) < PLANETS[k].r * 1.6 + .45) { PJ.mi++; R.untag(true); if (PJ.mi < 3) R.tag(`📸 ${PLANETS[PMIS[PJ.mi][0]].n}`, '#ffc65c', P[PMIS[PJ.mi][0]], .6, false); R.say(`📸 <b>Foto de ${PLANETS[k].n}!</b> ${fact}${PJ.mi < 3 ? `<br>Següent: ${PMIS[PJ.mi][1]}` : ''}`); if (PJ.mi >= 3) return pjEnd(); }
+  if (PJ.t <= 0) return pjEnd(); pjHud(); });
+let PJ_STEP = null;
+function pjEnd() { PJ.on = false; PJH.hide(); FLAME.visible = false; R.controls.enabled = true; retry(R, PJ_STEP); const st = PJ.mi >= 3 ? (PJ.fuel > .3 ? 3 : 2) : PJ.mi >= 1 ? 1 : 0;
+  PJ_STEP.st.finish(`${stars(st)} · ${PJ.mi}/3 fotos · combustible ${Math.round(PJ.fuel * 100)} %<br>El <b>Sol</b> ho atrau tot amb la seva <b>gravetat</b>: per això els planetes giren al seu voltant. Fixa't en el termòmetre: com més a prop del Sol, més calor; com més lluny, més fred.`, 'Següent →'); }
+const pjPt = e => { const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), R.camera); const q = V(); return ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), 0), q) ? q : null; };
+let pjDown = false; const cvs1 = R.renderer.domElement;
+cvs1.addEventListener('pointerdown', e => { if (!PJ.on) return; e.stopImmediatePropagation(); pjDown = true; PJ.thr = pjPt(e); }, true);
+cvs1.addEventListener('pointermove', e => { if (PJ.on && pjDown) PJ.thr = pjPt(e); }, true);
+addEventListener('pointerup', () => { pjDown = false; PJ.thr = null; });
+function probeStep() { const step = { t: "Repte 1 · <b>Pilota la sonda.</b> Mantén el dit on vols que vagi (els motors l'empenyen cap allà). El <b>Sol l'atrau</b>! Tens 3 fotos per fer i poc combustible.", cam: { t: V(0, 0, 2.4), r: 11.5, dir: V(0, 2.4, 1) },
+  enter: () => pjReset(), leave: () => { PJ.on = false; PJH.hide(); R.untag(true); PRB.visible = false; FLAME.visible = false; TRAIL.forEach(m => m.visible = false); R.controls.enabled = true; frozen = false; },
+  custom: (R, St) => { step.st = St; PJ_STEP = step; pjReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="pjgo" style="border-color:var(--am)">🚀 Enlaira</button>';
+    document.getElementById('pjgo').onclick = () => { PJ.on = true; R.controls.enabled = false; PJH.show(); chips.innerHTML = ''; R.untag(true); R.tag(`📸 ${PLANETS[PMIS[0][0]].n}`, '#ffc65c', P[PMIS[0][0]], .6, false); R.say(`Missió 1: ${PMIS[0][1]}`); }; } };
+  return step; }
+R.PJ = PJ; R.P = P;
+R.onReset(() => { PJ.on = false; PJH.hide(); PRB.visible = false; FLAME.visible = false; TRAIL.forEach(m => m.visible = false); });
+R.fes = [ probeStep(),
+  { t: "Repte 2: els planetes s'han escapat! Arrossega cada un fins a l'anell de la seva òrbita.", cam: CAM_SORT, enter: () => { frozen = true; scatter(); for (const s in SLOTS) SLOTS[s].obj.visible = true; },
     sort: { y: 0, lift: .2, items: SORTK.map(k => ({ k, ans: 's_' + k })), bins: SLOTS, hint: true,
       why: (x, got) => { const g = got.slice(2), a = PLANETS[x.k].a, b = PLANETS[g].a; return `${PLANETS[x.k].n} ${a < b ? 'és més a prop' : 'és més lluny'} del Sol que aquesta òrbita.`; },
       place: (b) => R.wpos(b.obj), onPlace: (R, x) => { P[x.k].userData.slot = true; SLOTS['s_' + x.k].obj.visible = false; R.ok(`${PLANETS[x.k].n}: ${KEYS.indexOf(x.k) + 1}r planeta.`); },
       done: e => `<b>✓ Sistema solar complet${e ? '' : ' a la primera'}!</b> Mercuri, Venus, Terra, Mart · Júpiter, Saturn, Urà, Neptú.` } },
-  { t: "Repte 2: fes passar el temps fins que la Terra faci <b>una volta completa</b> al Sol.", cam: { t: V(0, 0, 0), r: 6.5, dir: V(0, 1.4, 1) }, enter: () => { for (const k of KEYS) { P[k].userData.slot = false; P[k].userData.loose = false; } yearsMode = true; frozen = true; for (const k of KEYS) ang[k] = 0; },
-    slider: { min: 0, max: 2, step: .02, val: 0, fmt: v => `${Math.round(v * 365)} dies`, on: (R, v) => { years = v; R.say(`Mercuri: <b>${(v / .24).toFixed(1)}</b> voltes · Terra: <b>${v.toFixed(2)}</b> · Mart: <b>${(v / 1.88).toFixed(2)}</b>`); }, goal: v => Math.abs(v - 1) < .03, ok: "<b>✓ 365 dies = 1 any.</b> En aquest temps Mercuri ha fet unes 4 voltes i Mart només mitja: com més lluny, més lent." } },
-  { t: "Repte 3: dades dels planetes.", choice: [
+  { t: "Últim repte: dades dels planetes.", choice: [
     { q: "Quin planeta tarda més de 600 dies a fer una volta al Sol, però menys de dos anys terrestres?", o: ['Mart', 'Venus', 'Júpiter'], a: 'Mart', e: "Mart tarda 687 dies (1,88 anys)." },
     { q: "Quin planeta té una mida semblant a la de la Terra?", o: ['Venus', 'Mercuri', 'Neptú'], a: 'Venus', e: "Venus és gairebé tan gran com la Terra, però molt més calent." },
     { q: "Un cos petit i rocós, sense llum pròpia, que gira al voltant del Sol entre Mart i Júpiter és...", o: ['Un asteroide', 'Un cometa', 'Una estrella'], a: 'Un asteroide', e: "Forma part del cinturó d'asteroides." },
