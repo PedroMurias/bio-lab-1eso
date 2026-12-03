@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { mineral, rock, MINERALS } from '../../lib/geo.js';
 import { retry, stars } from '../../lib/games.js';
@@ -82,14 +82,14 @@ function mbDraw() { const [k, n] = PARTS[MB.i]; R.untag(true); R.tag(`❓ ${n}`,
     if (MB.i >= PARTS.length) { const st = MB.err === 0 ? 3 : MB.err <= 2 ? 2 : 1; await tween(600, q => PH.pantalla.material.emissive?.setRGB(.05 * q, .15 * q, .3 * q)); retry(R, MB_STEP);
       MB_STEP.st.finish(`${stars(st)} · ${MB.err} errors<br>📱 <b>Funciona!</b> Un mòbil porta més de <b>30 elements</b> de la geosfera, molts d'ells escassos. Per això els mòbils vells són <b>mines urbanes</b>: cal portar-los a reciclar.`, 'Següent →'); return; }
     setTimeout(mbDraw, 700); }); }
-function phoneStep() { const step = { t: "Repte 1 · <b>Munta un mòbil.</b> Cada peça es fa amb materials que surten de la geosfera. Tria el material de cada peça i el mòbil es muntarà.", cam: { t: V(PXm, -.75, .55), r: 2.7, dir: V(0, 1.4, 1) },
+function phoneStep() { const step = { t: "<b>Munta un mòbil.</b> Cada peça es fa amb materials que surten de la geosfera. Tria el material de cada peça i el mòbil es muntarà.", cam: { t: V(PXm, -.75, .55), r: 2.7, dir: V(0, 1.4, 1) },
   enter: () => mbReset(), leave: () => mbHide(),
   custom: (R, St) => { step.st = St; MB_STEP = step; mbReset(); mbDraw(); } };
   return step; }
 R.MB = MB;
 R.onReset(() => mbHide());
 R.fes = [ phoneStep(),
-  { t: "Repte 2: arrossega cada mineral fins a l'objecte que se'n fa.", cam: { t: V(.2, .2, .1), r: 3.2, dir: V(0, .9, 1) },
+  { t: "Arrossega cada mineral fins a l'objecte que se'n fa.", cam: { t: V(.2, .2, .1), r: 3.2, dir: V(0, .9, 1) },
     drag: { items: Object.keys(SRC).map(k => 'm' + k), y: 0, lift: .4, r: .6, to: k => O[Object.keys(OBJ).find(o => OBJ[o][1] === k.slice(1))],
       wrong: (R, k) => { const p = R.wpos(R.objs[k]); const o = Object.keys(OBJ).find(o => R.near(R.objs[k], O[o], .6)); return o ? `Amb ${SRC[k.slice(1)].toLowerCase()} no es fa: ${OBJ[o][0].toLowerCase()}.` : null; },
       onDrop: async (R, k, ob) => { const o = Object.keys(OBJ).find(o => OBJ[o][1] === k.slice(1)); await R.moveTo(ob, R.wpos(O[o]).add(V(0, .1, .45)), 350); R.label(OBJ[o][0], O[o]); R.ok(OBJ[o][2]); },

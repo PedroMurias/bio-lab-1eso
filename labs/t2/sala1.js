@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=7';
+import { room, V, THREE } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { planet, starfield } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -80,7 +80,7 @@ let DR_STEP = null;
 function drEnd() { if (!DR.on && !DR.broken) return; DR.on = false; DH.hide(); retry(R, DR_STEP); const n = Object.keys(DR.got).length; const st = n === 4 ? (DR.cool >= 2 ? 3 : 2) : n >= 2 ? 1 : 0;
   DR_STEP.st.finish(`${stars(st)} · ${n}/4 mostres${DR.broken ? ' · sonda espatllada' : ''}<br>Has comprovat que com més endins, més <b>calor</b> i més <b>densos</b> els materials: roques lleugeres a l'escorça, roca calenta al mantell i <b>ferro i níquel</b> al nucli. (En realitat, el forat més profund només fa 12 km!)`, 'Següent →'); }
 const holdB = (id, d, u) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); d(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = u; };
-function drillStep() { const step = { t: "Repte 1 · <b>Pilota la sonda perforadora</b> fins al centre de la Terra i porta <b>una mostra de cada capa</b>. Vigila que no s'escalfi massa!", cam: { t: V(.6, -.3, .6), r: 3, dir: V(.9, .45, 1) },
+function drillStep() { const step = { t: "<b>Pilota la sonda perforadora</b> fins al centre de la Terra i porta <b>una mostra de cada capa</b>. Vigila que no s'escalfi massa!", cam: { t: V(.6, -.3, .6), r: 3, dir: V(.9, .45, 1) },
   enter: () => drReset(), leave: () => { DR.on = false; DH.hide(); probe.visible = false; },
   custom: (R, St) => { step.st = St; DR_STEP = step; drReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="drgo" style="border-color:var(--am)">▶ Engega la sonda</button>';
     const draw = () => { chips.innerHTML = `<button class="ch" id="drD">▼ Perfora</button><button class="ch" id="drU">▲ Puja</button><button class="ch" id="drC">❄ Refreda (${DR.cool})</button><button class="ch" id="drS" style="border-color:var(--am)">🧪 Pren mostra</button>`;
@@ -91,7 +91,7 @@ function drillStep() { const step = { t: "Repte 1 · <b>Pilota la sonda perforad
 R.DR = DR; R.sample = sample;
 R.onReset(() => { DR.on = false; DH.hide(); });
 R.fes = [ drillStep(),
-  { t: "Repte 2: toca les capes de fora cap a dins.", order: { items: ['Escorça', 'Mantell', 'Nucli extern', 'Nucli intern'], onStep: (R, i) => { const k = LAY[i][0]; R.label(LAY[i][1], R.objs[k]); } } },
+  { t: "Toca les capes de fora cap a dins.", order: { items: ['Escorça', 'Mantell', 'Nucli extern', 'Nucli intern'], onStep: (R, i) => { const k = LAY[i][0]; R.label(LAY[i][1], R.objs[k]); } } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina capa és la més gruixuda?", o: ['El mantell', "L'escorça", 'El nucli intern'], a: 'El mantell', e: "Uns 2.900 km de gruix." },
     { q: "Quina capa és líquida?", o: ['El nucli extern', 'El nucli intern', "L'escorça"], a: 'El nucli extern', e: "Ferro i níquel fosos. El nucli intern, tot i ser més calent, és sòlid per la pressió enorme." },

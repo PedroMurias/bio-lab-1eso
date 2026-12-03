@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=7';
+import { room, V, THREE } from '../../lib/room.js?v=8';
 import { planet, sun, starfield, orbit } from '../../lib/space.js';
 import { stars } from '../../lib/games.js';
 
@@ -95,9 +95,9 @@ function pdStep(i) { const P = PD[i]; const step = { t: `Repte ${i + 1} · <b>Pr
       St.finish(`${stars(ok ? 3 : 1)}<br>${ok ? '<b style="color:var(--gr)">Encertat!</b>' : `<b style="color:var(--am)">Era: ${P.a.toLowerCase()}.</b>`} ${P.e}`, 'Següent →'); }); } };
   return step; }
 R.fes = [ pdStep(0), pdStep(1), pdStep(2), pdStep(3),
-  { t: "Repte 5: gira la Terra fins que a Barcelona sigui <b>plena nit</b>.", enter: () => { setMode('dia'); setHour(12); showTag(); }, slider: { min: 0, max: 24, step: .1, val: 12, fmt: v => `${String(Math.floor(v)).padStart(2, '0')}:${String(Math.round((v % 1) * 60)).padStart(2, '0')}`,
+  { t: "Gira la Terra fins que a Barcelona sigui <b>plena nit</b>.", enter: () => { setMode('dia'); setHour(12); showTag(); }, slider: { min: 0, max: 24, step: .1, val: 12, fmt: v => `${String(Math.floor(v)).padStart(2, '0')}:${String(Math.round((v % 1) * 60)).padStart(2, '0')}`,
     on: (R, v) => setHour(v), goal: () => isDay() < -.55, ok: "<b>✓ Nit a Barcelona!</b> Barcelona mira cap a l'altre costat del Sol. Mentrestant, a l'altra banda del món, és de dia." } },
-  { t: "Repte 6: porta la Terra al moment de l'any en què és <b>estiu</b> a l'hemisferi nord.", cam: CAM_Y, enter: () => { setMode('any'); setMonth(0); showTag(); }, slider: { min: 0, max: 11.9, step: .1, val: 0, fmt: v => MES[Math.floor(v)],
+  { t: "Porta la Terra al moment de l'any en què és <b>estiu</b> a l'hemisferi nord.", cam: CAM_Y, enter: () => { setMode('any'); setMonth(0); showTag(); }, slider: { min: 0, max: 11.9, step: .1, val: 0, fmt: v => MES[Math.floor(v)],
     on: (R, v) => setMonth(v), goal: v => v >= 5.6 && v <= 7.4, ok: "<b>✓ Juny-juliol:</b> el pol nord s'inclina cap al Sol. Els raigs arriben més perpendiculars i els dies són més llargs." } },
   { t: "Últim repte: raona-ho.", cam: CAM_Y, enter: yearMode, choice: [
     { q: "Què passaria si l'eix de la Terra no estigués gens inclinat?", o: ['Pràcticament no hi hauria estacions', 'No hi hauria dia i nit', 'Faria més calor tot l\'any'], a: 'Pràcticament no hi hauria estacions', e: "Les estacions es deuen a la inclinació de l'eix." },

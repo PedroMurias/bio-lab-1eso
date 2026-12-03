@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { organic, grain, organism, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { bolet, floridura, bacil, microMat } from '../../lib/microbes.js';
 
@@ -125,8 +125,8 @@ const fhud = document.createElement('div'); fhud.style.cssText = 'position:fixed
 const TOOLS = { bac: ['🦠 Bacteris', 1], fong: ['🍄 Fongs', 2] };
 const SPEED = { fulles: { bac: 2.5, fong: 4 }, fruita: { bac: 2, fong: 3.5 }, fusta: { bac: 0, fong: 5 } };
 const FROUNDS = {
-  f1: { t: "Repte 1 · És tardor i cauen <b>fulles</b>. Fes créixer els <b>3 arbres</b>: toca cada pila de fulles per posar-hi descomponedors.", kinds: ['fulles'], tools: ['bac'], dur: 60 },
-  f2: { t: "Repte 2 · Ara també cauen <b>branques</b> i <b>fruita</b>. Tria bé qui envies a cada resta.", kinds: ['fulles', 'fusta', 'fruita', 'fusta'], tools: ['bac', 'fong'], dur: 75 },
+  f1: { t: "És tardor i cauen <b>fulles</b>. Fes créixer els <b>3 arbres</b>: toca cada pila de fulles per posar-hi descomponedors.", kinds: ['fulles'], tools: ['bac'], dur: 60 },
+  f2: { t: "Ara també cauen <b>branques</b> i <b>fruita</b>. Tria bé qui envies a cada resta.", kinds: ['fulles', 'fusta', 'fruita', 'fusta'], tools: ['bac', 'fong'], dur: 75 },
 };
 const F = { on: false, tool: 'bac', spores: 5, debris: [], xt: [], spawnT: 0, t: 0, K: null, wrong: 0 };
 const SPOTS = []; for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + .3, r = 1.3 + (k % 3) * .55; SPOTS.push(V(FX + Math.cos(a) * r, 0, Math.sin(a) * r * .9 + .5)); }
@@ -172,7 +172,7 @@ R.renderer.domElement.addEventListener('pointerdown', e => { if (!F.on) return; 
 R.F = F; R.TREES = TREES;
 R.onReset(() => { F.on = false; fhud.style.display = 'none'; fClean(); });
 R.fes = [ fStep('f1'), fStep('f2'),
-  { t: "Repte 3: ordena el cicle de la matèria al bosc. Toca els passos en ordre.", cam: { t: V(0, .3, 0), r: 4.2, dir: V(.3, 1, 1) }, order: { items: ['La planta fabrica matèria orgànica', 'Un animal se la menja', 'Queden restes i excrements', 'Fongs i bacteris els descomponen', 'Les sals minerals tornen al sòl'],
+  { t: "Ordena el cicle de la matèria al bosc. Toca els passos en ordre.", cam: { t: V(0, .3, 0), r: 4.2, dir: V(.3, 1, 1) }, order: { items: ['La planta fabrica matèria orgànica', 'Un animal se la menja', 'Queden restes i excrements', 'Fongs i bacteris els descomponen', 'Les sals minerals tornen al sòl'],
     onStep: async (R, i) => { if (i === 3) await tween(1500, k => setDecay(k)); if (i === 4) { salsK = 0; SALS.visible = true; } }, ok: "<b>✓ Un cicle tancat:</b> la matèria no s'acaba mai, es recicla." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Què passaria al bosc si desapareguessin tots els fongs i bacteris descomponedors?", o: ["Les restes s'acumularien i el sòl perdria sals minerals", "Els arbres creixerien més ràpid", "No passaria res"], a: "Les restes s'acumularien i el sòl perdria sals minerals", e: "Sense descomponedors, el cicle de la matèria s'atura." },

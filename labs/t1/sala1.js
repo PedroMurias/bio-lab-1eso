@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=7';
+import { room, V, THREE } from '../../lib/room.js?v=8';
 import { planet, sun, starfield, orbit, PLANETS } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
@@ -83,7 +83,7 @@ let pjDown = false; const cvs1 = R.renderer.domElement;
 cvs1.addEventListener('pointerdown', e => { if (!PJ.on) return; e.stopImmediatePropagation(); pjDown = true; PJ.thr = pjPt(e); }, true);
 cvs1.addEventListener('pointermove', e => { if (PJ.on && pjDown) PJ.thr = pjPt(e); }, true);
 addEventListener('pointerup', () => { pjDown = false; PJ.thr = null; });
-function probeStep() { const step = { t: "Repte 1 · <b>Pilota la sonda.</b> Mantén el dit on vols que vagi (els motors l'empenyen cap allà). El <b>Sol l'atrau</b>! Tens 3 fotos per fer i poc combustible.", cam: { t: V(0, 0, 2.4), r: 11.5, dir: V(0, 2.4, 1) },
+function probeStep() { const step = { t: "<b>Pilota la sonda.</b> Mantén el dit on vols que vagi (els motors l'empenyen cap allà). El <b>Sol l'atrau</b>! Tens 3 fotos per fer i poc combustible.", cam: { t: V(0, 0, 2.4), r: 11.5, dir: V(0, 2.4, 1) },
   enter: () => pjReset(), leave: () => { PJ.on = false; PJH.hide(); R.untag(true); PRB.visible = false; FLAME.visible = false; TRAIL.forEach(m => m.visible = false); R.controls.enabled = true; frozen = false; },
   custom: (R, St) => { step.st = St; PJ_STEP = step; pjReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="pjgo" style="border-color:var(--am)">🚀 Enlaira</button>';
     document.getElementById('pjgo').onclick = () => { PJ.on = true; R.controls.enabled = false; PJH.show(); chips.innerHTML = ''; R.untag(true); R.tag(`📸 ${PLANETS[PMIS[0][0]].n}`, '#ffc65c', P[PMIS[0][0]], .6, false); R.say(`Missió 1: ${PMIS[0][1]}`); }; } };
@@ -91,7 +91,7 @@ function probeStep() { const step = { t: "Repte 1 · <b>Pilota la sonda.</b> Man
 R.PJ = PJ; R.P = P;
 R.onReset(() => { PJ.on = false; PJH.hide(); PRB.visible = false; FLAME.visible = false; TRAIL.forEach(m => m.visible = false); });
 R.fes = [ probeStep(),
-  { t: "Repte 2: els planetes s'han escapat! Arrossega cada un fins a l'anell de la seva òrbita.", cam: CAM_SORT, enter: () => { frozen = true; scatter(); for (const s in SLOTS) SLOTS[s].obj.visible = true; },
+  { t: "Els planetes s'han escapat! Arrossega cada un fins a l'anell de la seva òrbita.", cam: CAM_SORT, enter: () => { frozen = true; scatter(); for (const s in SLOTS) SLOTS[s].obj.visible = true; },
     sort: { y: 0, lift: .2, items: SORTK.map(k => ({ k, ans: 's_' + k })), bins: SLOTS, hint: true,
       why: (x, got) => { const g = got.slice(2), a = PLANETS[x.k].a, b = PLANETS[g].a; return `${PLANETS[x.k].n} ${a < b ? 'és més a prop' : 'és més lluny'} del Sol que aquesta òrbita.`; },
       place: (b) => R.wpos(b.obj), onPlace: (R, x) => { P[x.k].userData.slot = true; SLOTS['s_' + x.k].obj.visible = false; R.ok(`${PLANETS[x.k].n}: ${KEYS.indexOf(x.k) + 1}r planeta.`); },

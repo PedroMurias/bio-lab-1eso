@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=7';
+import { room, V, THREE } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { rock } from '../../lib/geo.js';
 import { retry, stars } from '../../lib/games.js';
@@ -135,7 +135,7 @@ function cycleStep(mi) { const M = MIS[mi]; const step = { t: M.t, cam: { t: V(0
 R.TS = TS; R.doAct = doAct;
 R.onReset(() => { TOK.visible = false; });
 R.fes = [ cycleStep(0), cycleStep(1), cycleStep(2), cycleStep(3),
-  { t: "Repte 5: porta cada roca al lloc on es forma.", cam: { t: V(0, -1, 1.6), r: 5.6, dir: V(0, .45, 1), pz: 1.7 }, enter: () => showRocks(true), leave: () => showRocks(false),
+  { t: "Porta cada roca al lloc on es forma.", cam: { t: V(0, -1, 1.6), r: 5.6, dir: V(0, .45, 1), pz: 1.7 }, enter: () => showRocks(true), leave: () => showRocks(false),
     drag: { items: ['rgranit', 'rbasalt', 'rgres', 'rmarbre'], y: -2.0, to: k => R.objs[RIN[k.slice(1)].to], r: 1.0,
       wrong: (R, k) => { const p = R.wpos(R.objs[k]); let best = null, bd = 9; for (const z of ['cambra', 'volca', 'mar', 'fons']) { const q = R.wpos(R.objs[z]); const dd = Math.hypot(p.x - q.x, p.z - q.z); if (dd < bd) { bd = dd; best = z; } } return bd < 1.2 ? `El ${RIN[k.slice(1)].n.toLowerCase()} no es forma aquí (${INFO[best].n.toLowerCase()}).` : null; },
       onDrop: async (R, k, ob) => { const z = RIN[k.slice(1)].to; await R.moveTo(ob, R.wpos(R.objs[z]).add(V(0, .15, .25)), 400); R.ok(`<b>${RIN[k.slice(1)].n}</b> → ${INFO[z].n.toLowerCase()}. ${INFO[z].d}`); },

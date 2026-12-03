@@ -1,4 +1,4 @@
-import { room, V, THREE } from '../../lib/room.js?v=7';
+import { room, V, THREE } from '../../lib/room.js?v=8';
 import { grain, glowTex, leafTex } from '../../lib/bio3d.js';
 import { sun } from '../../lib/space.js';
 import { retry, stars } from '../../lib/games.js';
@@ -122,7 +122,7 @@ function dropStep(mi) { const step = { t: GMI[mi].t, cam: { t: V(0, -.3, 0), r: 
 R.GW = GW; R.act = act;
 R.onReset(() => { DROP.visible = false; VAPC.visible = false; });
 R.fes = [ dropStep(0), dropStep(1), dropStep(2),
-  { t: "Repte 4: el núvol és massa petit per ploure. Escalfa el Sol per fer més evaporació.", enter: () => { heat = .3; setCloud(.5); raining = 0; }, slider: { min: 0, max: 100, step: 1, val: 30, fmt: v => `Sol ${v}%`, on: (R, v) => { heat = v / 100; }, goal: () => raining > .5, ok: "<b>✓ Plou!</b> Més calor → més evaporació → núvols més grans → precipitació." } },
+  { t: "El núvol és massa petit per ploure. Escalfa el Sol per fer més evaporació.", enter: () => { heat = .3; setCloud(.5); raining = 0; }, slider: { min: 0, max: 100, step: 1, val: 30, fmt: v => `Sol ${v}%`, on: (R, v) => { heat = v / 100; }, goal: () => raining > .5, ok: "<b>✓ Plou!</b> Més calor → més evaporació → núvols més grans → precipitació." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina és la font d'energia que mou el cicle de l'aigua?", o: ['El Sol', 'El vent', 'La Lluna'], a: 'El Sol', e: "Sense la calor del Sol, no hi hauria evaporació." },
     { q: "Si analitzes l'aigua de pluja que s'ha evaporat del mar, com serà?", o: ['Dolça, perquè la sal no s\'evapora', 'Salada', 'Mig salada'], a: 'Dolça, perquè la sal no s\'evapora', e: "Per això la pluja és d'aigua dolça." },

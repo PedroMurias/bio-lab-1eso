@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { starfield } from '../../lib/space.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -104,7 +104,7 @@ let GB_STEP = null;
 function gbEnd() { GB.on = false; GH.hide(); retry(R, GB_STEP); const done = GB.mi >= 3 && GB.popped; const st = done ? (GB.err === 0 ? 3 : GB.err <= 2 ? 2 : 1) : GB.mi >= 2 ? 1 : 0;
   GB_STEP.st.finish(`${stars(st)} · ${GB.mi}/3 mesures · ${GB.err} errors<br>Has vist que la temperatura <b>baixa</b> a la troposfera, <b>puja</b> a l'estratosfera per l'ozó, i que com més amunt, <b>menys aire</b> hi ha.`, 'Següent →'); }
 const hold = (id, d, u) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); d(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = u; };
-function balStep() { const step = { t: "Repte 1 · <b>Pilota el globus sonda.</b> Puja i baixa amb els botons i <b>pren mesures</b> on et demani la missió.", cam: { t: V(.3, -.5, .5), r: 3.2, dir: V(0, .15, 1) },
+function balStep() { const step = { t: "<b>Pilota el globus sonda.</b> Puja i baixa amb els botons i <b>pren mesures</b> on et demani la missió.", cam: { t: V(.3, -.5, .5), r: 3.2, dir: V(0, .15, 1) },
   enter: () => { gbReset(); balTag = null; }, leave: () => { GB.on = false; GH.hide(); bal.visible = false; },
   custom: (R, St) => { step.st = St; GB_STEP = step; gbReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="gbgo" style="border-color:var(--am)">▶ Deixa anar el globus</button>';
     document.getElementById('gbgo').onclick = () => { GB.on = true; GH.show(); R.say(GMIS[0].t);
@@ -114,7 +114,7 @@ function balStep() { const step = { t: "Repte 1 · <b>Pilota el globus sonda.</b
 R.GB = GB; R.measure = measure;
 R.onReset(() => { GB.on = false; GH.hide(); });
 R.fes = [ balStep(),
-  { t: "Repte 2: toca les capes de baix a dalt.", order: { items: LAY.map(l => l[1]), onStep: (R, i) => R.label(LAY[i][1], R.objs[LAY[i][0]]) } },
+  { t: "Toca les capes de baix a dalt.", order: { items: LAY.map(l => l[1]), onStep: (R, i) => R.label(LAY[i][1], R.objs[LAY[i][0]]) } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què a dalt d'una muntanya molt alta costa més respirar?", o: ["L'aire és menys dens i cada inspiració porta menys oxigen", "A dalt no hi ha oxigen", 'Perquè fa fred'], a: "L'aire és menys dens i cada inspiració porta menys oxigen", e: "Hi ha oxigen (21 %), però l'aire està més «estirat»." },
     { q: "Una ampolla tancada a dalt d'una muntanya es baixa a la platja i queda aixafada. Per què?", o: ['A baix la pressió atmosfèrica és més gran i la comprimeix', "L'aire de dins s'escalfa", 'El plàstic es fon'], a: 'A baix la pressió atmosfèrica és més gran i la comprimeix', e: "A baix tenim més aire a sobre que ens empeny." },

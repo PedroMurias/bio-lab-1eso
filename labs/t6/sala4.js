@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, organic, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { seedCut, pm, tube } from '../../lib/plants.js';
 import { retry, stars } from '../../lib/games.js';
@@ -111,7 +111,7 @@ R.renderer.domElement.addEventListener('pointerdown', e => { if (!tapSel || !R.f
 R.EXS = EXS; R.DISH = DISH;
 R.onReset(() => { tapSel = null; eReset(); });
 R.fes = [
-  { t: "Repte 1: fes créixer la plàntula fins que tingui les primeres fulles ben obertes.", cam: CAM_G, enter: () => setDay(0), slider: { min: 0, max: 12, step: .1, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => setDay(v), goal: v => v >= 11, ok: "<b>✓ Plàntula amb fulles!</b> Ara ja pot fer la fotosíntesi pel seu compte." } },
+  { t: "Fes créixer la plàntula fins que tingui les primeres fulles ben obertes.", cam: CAM_G, enter: () => setDay(0), slider: { min: 0, max: 12, step: .1, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => setDay(v), goal: v => v >= 11, ok: "<b>✓ Plàntula amb fulles!</b> Ara ja pot fer la fotosíntesi pel seu compte." } },
   expStep(0), expStep(1), expStep(2), expStep(3),
   { t: "Últim repte: pensa-hi.", cam: CAM_E, choice: [
     { q: "Per què els plançons del plat B són groguencs?", o: ['Perquè sense llum no fabriquen clorofil·la', 'Perquè tenen fred', 'Perquè tenen massa aigua'], a: 'Perquè sense llum no fabriquen clorofil·la', e: "I s'allarguen buscant la llum." },

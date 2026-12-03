@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, leafTex, leafGeo } from '../../lib/bio3d.js';
 import { butterfly, caterpillar, chrysalis, eggs, am } from '../../lib/animals.js';
 import { tube } from '../../lib/plants.js';
@@ -78,7 +78,7 @@ function drawCR() { const chips = document.getElementById('chips'); if (!CR.on) 
   chips.querySelectorAll('[data-f]').forEach(b => b.onclick = () => feed(b.dataset.f));
   const o = document.getElementById('openP'); if (o) o.onclick = () => mistake("No l'obris! Si l'ajudes a sortir abans d'hora, la papallona no es podrà formar bé. Cal esperar.");
   const f = document.getElementById('freeB'); if (f) f.onclick = release; }
-function rearStep() { const step = { t: "Repte 2 · <b>Cria una papallona</b> des de l'ou. Fes el que necessiti a cada fase... i només el que necessiti.", cam: { t: V(.28, 1.0, .6), r: 1.25, dir: V(.2, .45, 1) },
+function rearStep() { const step = { t: "<b>Cria una papallona</b> des de l'ou. Fes el que necessiti a cada fase... i només el que necessiti.", cam: { t: V(.28, 1.0, .6), r: 1.25, dir: V(.2, .45, 1) },
   enter: () => crReset(), leave: () => { CR.on = false; BH.hide(); showAll(true); },
   custom: (R, St) => { step.st = St; CR_STEP = step; crReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="cstart" style="border-color:var(--am)">▶ Comença</button>';
     document.getElementById('cstart').onclick = () => { CR.on = true; BH.show(); R.say("Tens una posta d'<b>ous</b> sota la fulla. Passen els dies..."); drawCR(); }; } };
@@ -86,7 +86,7 @@ function rearStep() { const step = { t: "Repte 2 · <b>Cria una papallona</b> de
 R.CR = CR;
 R.onReset(() => { CR.on = false; BH.hide(); });
 R.fes = [
-  { t: "Repte 1: ordena les fases de la metamorfosi.", order: { items: ['Ou', 'Larva', 'Pupa', 'Adult'], onStep: (R, i) => R.label(['Ous', 'Eruga', 'Crisàlide', 'Papallona'][i], [E, C, P, B][i]) } },
+  { t: "Ordena les fases de la metamorfosi.", order: { items: ['Ou', 'Larva', 'Pupa', 'Adult'], onStep: (R, i) => R.label(['Ous', 'Eruga', 'Crisàlide', 'Papallona'][i], [E, C, P, B][i]) } },
   rearStep(),
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina diferència hi ha entre la metamorfosi completa i la incompleta?", o: ['La completa té una fase de pupa', 'La incompleta té més fases', 'No hi ha diferència'], a: 'La completa té una fase de pupa', e: "Ou-larva-pupa-adult o ou-nimfa-adult." },

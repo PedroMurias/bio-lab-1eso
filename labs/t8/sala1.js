@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { skeleton, mammal, lizard, fish, bird, snail, spider, crab, frog } from '../../lib/animals.js';
 import { detectiveSteps, microView } from '../../lib/games.js';

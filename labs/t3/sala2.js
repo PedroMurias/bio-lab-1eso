@@ -1,4 +1,4 @@
-import { room, V, THREE, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, tray } from '../../lib/room.js?v=8';
 import { molecule, ATOM, glowTex } from '../../lib/bio3d.js';
 import { planet, sun, starfield } from '../../lib/space.js';
 import { retry, stars } from '../../lib/games.js';
@@ -96,13 +96,13 @@ async function gvNext() { const em = ['carbo', 'gas'].reduce((a, k) => a + (GV.p
   if (GV.dec >= 5) return gvEnd(); R.say(`${msg} Ara la ${['', 'solar i l\'eòlica són més barates', 'demanda d\'energia creix', 'tecnologia renovable és encara més barata', 'població necessita encara més energia'][GV.dec]}. Dècada ${2025 + GV.dec * 10}–${2035 + GV.dec * 10}.`); gvDraw(); }
 function gvEnd() { const w = warm(GV.ppm); const st = w <= 1.5 ? 3 : w <= 2 ? 2 : 1; retry(R, GV_STEP);
   GV_STEP.st.finish(`${stars(st)} · el 2075: <b>+${w.toFixed(1)} °C</b> (${Math.round(GV.ppm)} ppm)<br>${w <= 1.5 ? "<b style=\"color:var(--gr)\">Objectiu complert!</b> " : w <= 2 ? "Per poc! " : "<b style=\"color:var(--rd)\">Massa escalfament.</b> "}Cremar carbó i gas allibera <b>CO₂</b>, que reforça l'<b>efecte hivernacle</b>. Les renovables, estalviar energia i els boscos (que absorbeixen CO₂) frenen l'escalfament.`, 'Següent →'); }
-function govStep() { const step = { t: "Repte 1 · <b>Governa el planeta.</b> Cada dècada has de donar <b>prou energia</b> a la població amb <b>10 💰</b>. Objectiu: arribar al 2075 sense passar de <b>+1,5 °C</b>.", cam: { t: V(PX + .3, .1, 0), r: 3.3, dir: V(0, .25, 1) },
+function govStep() { const step = { t: "<b>Governa el planeta.</b> Cada dècada has de donar <b>prou energia</b> a la població amb <b>10 💰</b>. Objectiu: arribar al 2075 sense passar de <b>+1,5 °C</b>.", cam: { t: V(PX + .3, .1, 0), r: 3.3, dir: V(0, .25, 1) },
   enter: () => { showT = true; gvReset(); }, leave: () => { showT = false; setCO2(420); },
   custom: (R, St) => { step.st = St; GV_STEP = step; gvReset(); R.say("Dècada 2025–2035. Tria fonts d'energia i, si vols, alguna mesura."); gvDraw(); } };
   return step; }
 R.GV = GV;
 R.fes = [ govStep(),
-  { t: "Repte 2: arrossega cada gas on toca.", cam: { t: V(0, .2, 2.6), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SORTG.visible = true; showT = false; }, leave: () => { SORTG.visible = false; },
+  { t: "Arrossega cada gas on toca.", cam: { t: V(0, .2, 2.6), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SORTG.visible = true; showT = false; }, leave: () => { SORTG.visible = false; },
     sort: { y: .3, items: [{ k: 'sO2', ans: 'resp', why: "L'oxigen és el que respirem." }, { k: 'sCO2', ans: 'hiv', why: 'El CO₂ reté calor: és un gas hivernacle.' }, { k: 'sH2O', ans: 'hiv', why: "El vapor d'aigua també reté calor." }, { k: 'sCH4', ans: 'hiv', why: 'El metà (vaques, abocadors) és un gas hivernacle molt potent.' }, { k: 'sN2', ans: 'cap', why: "El nitrogen ni el respirem ni reté calor." }, { k: 'sAr', ans: 'cap', why: "L'argó no reacciona amb res." }], bins: BINS,
       place: (b, n) => R.wpos(b.obj).add(V((n - 1) * .5, .3, 0)) } },
   { t: "Últim repte: pensa-hi.", cam: CAM_P, choice: [

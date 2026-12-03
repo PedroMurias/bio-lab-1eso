@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex, molecule } from '../../lib/bio3d.js';
 import { flowerPlant, roots, pm } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -104,7 +104,7 @@ R.on((dt, t) => { if (!S.on) return; dt = Math.min(dt, .05); S.t += dt; const ph
 function sEnd() { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; (scene.background?.isColor ? scene.background.copy(bg0) : (scene.backgroundIntensity = .85)); retry(R, S_STEP);
   const st = S.hp <= 0 ? 0 : S.grow >= .9 && S.hp > .6 ? 3 : S.grow >= .6 ? 2 : 1;
   S_STEP.st.finish(`${stars(st)} · creixement ${Math.round(S.grow * 100)} % · salut ${Math.round(S.hp * 100)}<br>${S.hp <= 0 ? "<b style=\"color:var(--rd)\">La planta s'ha mort.</b> " : ''}La planta necessita <b>aigua</b>, <b>CO₂</b> (estomes oberts) i <b>llum</b> per fer la fotosíntesi. Però amb estomes oberts també <b>perd aigua</b>: quan fa molta calor, convé tancar-los. I de nit gasta glucosa <b>respirant</b>.`, 'Següent →'); }
-function simStep() { const step = { t: "Repte 2 · <b>Mantén viva la planta 3 dies</b> i fes-la créixer. Tens <b>6 regs</b> i pots obrir o tancar els <b>estomes</b>.", cam: { t: V(.2, .45, 0), r: 3.6, dir: V(0, .3, 1) },
+function simStep() { const step = { t: "<b>Mantén viva la planta 3 dies</b> i fes-la créixer. Tens <b>6 regs</b> i pots obrir o tancar els <b>estomes</b>.", cam: { t: V(.2, .45, 0), r: 3.6, dir: V(0, .3, 1) },
   enter: () => { sReset(); wDrop.visible = cDrop.visible = false; }, leave: () => { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; (scene.background?.isColor ? scene.background.copy(bg0) : (scene.backgroundIntensity = .85)); P.scale.setScalar(1); P.rotation.z = 0; setOpen(.6); },
   custom: (R, St) => { step.st = St; S_STEP = step; sReset(); const chips = document.getElementById('chips');
     const draw = () => { chips.innerHTML = S.on ? `<button class="ch" id="sw">💧 Rega (${S.tank})</button><button class="ch" id="so">${S.open ? '🔓 Estomes oberts' : '🔒 Estomes tancats'}</button>` : '<button class="ch" id="sgo" style="border-color:var(--am)">▶ Comença</button>';
@@ -116,13 +116,13 @@ function simStep() { const step = { t: "Repte 2 · <b>Mantén viva la planta 3 d
 R.S = S;
 R.onReset(() => { S.on = false; SH.hide(); bubbles.visible = false; });
 R.fes = [
-  { t: "Repte 1: la planta s'ha quedat sense aigua ni CO₂. Arrossega la gota a les arrels i el CO₂ a l'estoma.", cam: { t: V(.3, .3, .3), r: 3.6, dir: V(0, .3, 1) }, enter: () => { water = 0; co2 = 0; wDrop.visible = true; cDrop.visible = true; },
+  { t: "La planta s'ha quedat sense aigua ni CO₂. Arrossega la gota a les arrels i el CO₂ a l'estoma.", cam: { t: V(.3, .3, .3), r: 3.6, dir: V(0, .3, 1) }, enter: () => { water = 0; co2 = 0; wDrop.visible = true; cDrop.visible = true; },
     drag: { items: ['aigua', 'co2'], y: 0, lift: .2, r: .7, to: k => k === 'aigua' ? RT.userData.anchor : ST,
       wrong: (R, k) => k === 'aigua' && R.near(R.objs.aigua, ST, .8) ? "L'aigua entra per les arrels, no per la fulla." : k === 'co2' && R.near(R.objs.co2, RT.userData.anchor, .8) ? "El CO₂ és un gas de l'aire: entra per les fulles." : null,
       onDrop: async (R, k, ob) => { await tween(400, s => ob.scale.setScalar(1 - s)); ob.visible = false; ob.scale.setScalar(1); if (k === 'aigua') { water = 1; R.ok("Aigua a les arrels: la <b>saba bruta</b> puja pel xilema."); } else { co2 = 1; R.ok("CO₂ a l'estoma: ja pot fer la fotosíntesi."); } },
       ok: "<b>✓ Ara la planta té aigua, CO₂ i llum:</b> fa la fotosíntesi i la <b>saba elaborada</b> (taronja) baixa per repartir la glucosa." } },
   simStep(),
-  { t: "Repte 3: el camí del carboni, des de l'aire fins a la fusta d'un arbre.", order: { items: ['Entra per l\'estoma', 'Fotosíntesi al cloroplast', 'Glucosa a la saba elaborada', 'Forma la fusta'] } },
+  { t: "El camí del carboni, des de l'aire fins a la fusta d'un arbre.", order: { items: ['Entra per l\'estoma', 'Fotosíntesi al cloroplast', 'Glucosa a la saba elaborada', 'Forma la fusta'] } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Si untem amb vaselina el revers de les fulles, què passarà?", o: ['Es taparan els estomes i gairebé no intercanviarà gasos', 'Farà més fotosíntesi', 'No passarà res'], a: 'Es taparan els estomes i gairebé no intercanviarà gasos', e: "La majoria d'estomes són al revers." },
     { q: "Un amic diu: «Les plantes fan oxigen, així que no respiren». Què li respons?", o: ['Sí que respiren, però de dia fan més oxigen del que gasten', 'Té raó', 'Només respiren de dia'], a: 'Sí que respiren, però de dia fan més oxigen del que gasten', e: "Respiren sempre; la fotosíntesi només amb llum." },

@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { retry, stars } from '../../lib/games.js';
 
@@ -91,14 +91,14 @@ async function ptRun() { PT.tries++; const { w, log } = analyse(); const ok = !w
   if (ok) { const st = PT.tries === 1 ? 3 : PT.tries === 2 ? 2 : 1; retry(R, PT_STEP); PT_STEP.st.finish(`${stars(st)}<br>${log.join('<br>')}<br><b style="color:var(--gr)">🚰 Aigua potable!</b> L'ordre importa: primer el més gros, després el més petit i, al final, els microbis.`, 'Següent →'); return; }
   const left = Object.entries(w).filter(([, v]) => v).map(([k]) => ({ branques: 'branques', fang: 'fang', fines: 'partícules', microbis: 'microbis' }[k]));
   R.say(`${log.join('<br>')}<br><b style="color:var(--rd)">L'aigua encara té: ${left.join(', ')}.</b> Canvia la planta i torna-ho a provar.`); ptDraw(); }
-function plantStep() { const step = { t: "Repte 1 · <b>Munta la potabilitzadora.</b> Tens 4 llocs entre el riu i el dipòsit. Tria quins mòduls hi poses i en quin <b>ordre</b>.", cam: { t: V(0, -.7, .4), r: 5.2, dir: V(0, .7, 1) },
+function plantStep() { const step = { t: "<b>Munta la potabilitzadora.</b> Tens 4 llocs entre el riu i el dipòsit. Tria quins mòduls hi poses i en quin <b>ordre</b>.", cam: { t: V(0, -.7, .4), r: 5.2, dir: V(0, .7, 1) },
   enter: () => { ptReset(); PT.tries = 0; bottle.visible = false; }, leave: () => { ptRestore(); bottle.visible = true; },
   custom: (R, St) => { step.st = St; PT_STEP = step; ptReset(); PT.tries = 0; ptDraw(); } };
   return step; }
 R.PT = PT;
 R.onReset(() => ptRestore());
 R.fes = [ plantStep(),
-  { t: "Repte 3: al dipòsit de desinfecció encara hi ha microbis (verds). Afegeix-hi el clor.", cam: { t: V(2.6, .4, .5), r: 2, dir: V(0, .7, 1) }, enter: () => { chlorine = false; bugLife = 1; },
+  { t: "Al dipòsit de desinfecció encara hi ha microbis (verds). Afegeix-hi el clor.", cam: { t: V(2.6, .4, .5), r: 2, dir: V(0, .7, 1) }, enter: () => { chlorine = false; bugLife = 1; },
     drag: { items: 'ampolla', to: 'clor', r: .6, y: 0, lift: 1.0, onDrop: async () => { await R.moveTo(bottle, V(2.6, 1.0, 0), 300); await tween(400, k => bottle.rotation.z = k * 1.8); await tween(1600, k => { bugLife = 1 - k; }); chlorine = true; bottle.rotation.z = 0; await R.moveTo(bottle, bottle.userData.home, 400); },
       ok: "<b>✓ Microbis eliminats.</b> L'aigua ja és <b>potable</b>: transparent, sense microbis i sense substàncies perilloses." } },
   { t: "Últim repte: casos de contaminació.", choice: [

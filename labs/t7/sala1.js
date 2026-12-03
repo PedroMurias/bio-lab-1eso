@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { sponge, jellyfish, starfish, butterfly, earthworm, snail, crab, mussel, octopus, am } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -98,7 +98,7 @@ tapPick(R, () => [...ROCKS.filter(r => !flipped.has(r)), ...PAN.filter(a => !a.u
   const C = CLUES[P.clue]; if (C.ok.includes(k)) { o.userData.found = true; R.tag(`✓ ${PK[k][0]}`, '#5ad06a', o, .35); P.clue++; pHud(); if (P.clue >= CLUES.length) return pEnd(); R.say(`<b style="color:var(--gr)">✓ ${PK[k][0]}!</b> Següent pista: ${CLUES[P.clue].q}`); }
   else { P.err++; pHud(); R.say(`<b style="color:var(--rd)">És ${PK[k][0].toLowerCase()}:</b> ${PK[k][2]} No encaixa. Pista: ${C.q}`); } }, () => P.on);
 R.on(dt => { if (P.on && P.mode === 'cens') { P.t -= dt; pHud(); if (P.t <= 0) pEnd(); } });
-function poolStep(mode) { const step = { t: mode === 'cens' ? "Repte 1 · <b>Cens de la bassa</b>: troba els <b>10 animals</b>. Alguns semblen pedres o plantes... i d'altres s'amaguen <b>sota les roques</b> (toca-les per girar-les)." : "Repte 2 · <b>Pistes</b>: llegeix la pista i toca l'animal que hi encaixa.", cam: CAM_P,
+function poolStep(mode) { const step = { t: mode === 'cens' ? "<b>Cens de la bassa</b>: troba els <b>10 animals</b>. Alguns semblen pedres o plantes... i d'altres s'amaguen <b>sota les roques</b> (toca-les per girar-les)." : "<b>Pistes</b>: llegeix la pista i toca l'animal que hi encaixa.", cam: CAM_P,
   enter: () => resetPool(), leave: () => { P.on = false; PH.hide(); R.untag(true); },
   custom: (R, St) => { step.st = St; P_STEP = step; Object.assign(P, { mode, on: false, t: 75, found: 0, err: 0, clue: 0, flips: 0 }); const chips = document.getElementById('chips');
     chips.innerHTML = '<button class="ch" id="pstart" style="border-color:var(--am)">▶ Comença</button>';
@@ -107,7 +107,7 @@ function poolStep(mode) { const step = { t: mode === 'cens' ? "Repte 1 · <b>Cen
 R.P = P; R.ROCKS = ROCKS; R.PAN = PAN;
 R.onReset(() => { P.on = false; PH.hide(); resetPool(); });
 R.fes = [ poolStep('cens'), poolStep('pistes'),
-  { t: "Repte 3: gira el mirall fins que divideixi la papallona en dues meitats iguals.", cam: { t: V(.4, .3, .7), r: 1.8, dir: V(0, 1.2, 1) }, enter: () => { mirror.visible = true; setMirror(60); }, leave: () => { mirror.visible = false; },
+  { t: "Gira el mirall fins que divideixi la papallona en dues meitats iguals.", cam: { t: V(.4, .3, .7), r: 1.8, dir: V(0, 1.2, 1) }, enter: () => { mirror.visible = true; setMirror(60); }, leave: () => { mirror.visible = false; },
     slider: { min: -90, max: 90, step: 1, val: 60, fmt: v => `${v}°`, on: (R, v) => setMirror(v), goal: v => Math.abs(v) <= 4, ok: "<b>✓ Simetria bilateral!</b> Només hi ha un pla que la divideix en dues meitats iguals: el que va del cap a la cua." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina característica tenen TOTS els animals?", o: ["Són heteròtrofs: s'alimenten d'altres éssers vius", 'Tenen esquelet', 'Es desplacen'], a: "Són heteròtrofs: s'alimenten d'altres éssers vius", e: "Les esponges no es desplacen i molts no tenen esquelet." },

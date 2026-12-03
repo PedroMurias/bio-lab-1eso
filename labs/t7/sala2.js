@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { snail, mussel, octopus, fish, crab } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -99,7 +99,7 @@ let oDown = false; const cv = R.renderer.domElement;
 cv.addEventListener('pointerdown', e => { if (!O.on) return; e.stopImmediatePropagation(); oDown = true; O.tgt = ndcP(e); }, true);
 cv.addEventListener('pointermove', e => { if (O.on && oDown) O.tgt = ndcP(e); }, true);
 addEventListener('pointerup', () => { oDown = false; if (O.on) O.tgt = null; });
-function popStep() { const step = { t: "Repte 1 · <b>Pilota el pop.</b> Arrossega el dit per moure'l i menja <b>5 crancs</b>. Compte amb el <b>tauró</b>!", cam: { t: V(OX, 0, .4), r: 4.6, dir: V(0, 1.6, 1) },
+function popStep() { const step = { t: "<b>Pilota el pop.</b> Arrossega el dit per moure'l i menja <b>5 crancs</b>. Compte amb el <b>tauró</b>!", cam: { t: V(OX, 0, .4), r: 4.6, dir: V(0, 1.6, 1) },
   enter: () => oReset(), leave: () => { O.on = false; OH.hide(); R.controls.enabled = true; },
   custom: (R, St) => { step.st = St; O_STEP = step; oReset(); const chips = document.getElementById('chips');
     const draw = () => { chips.innerHTML = O.on ? `<button class="ch" id="oboost">💨 Propulsió</button><button class="ch" id="oink">⚫ Tinta · ${O.ink}</button>` : '<button class="ch" id="ostart" style="border-color:var(--am)">▶ Comença</button>';
@@ -111,7 +111,7 @@ function popStep() { const step = { t: "Repte 1 · <b>Pilota el pop.</b> Arrosse
 R.O = O; R.OP = OP; R.PREY = PREY;
 R.onReset(() => { O.on = false; OH.hide(); });
 R.fes = [ popStep(),
-  { t: "Repte 2: classifica cada mol·lusc al seu grup.", cam: { t: V(0, .2, 2.7), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
+  { t: "Classifica cada mol·lusc al seu grup.", cam: { t: V(0, .2, 2.7), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
     sort: { y: 0, items: [{ k: 'sCar', ans: 'gas', why: 'El cargol camina sobre el peu: gasteròpode.' }, { k: 'sBav', ans: 'gas', why: 'El llimac és un gasteròpode sense closca.' }, { k: 'sMus', ans: 'biv', why: 'El musclo té dues valves.' }, { k: 'sClo', ans: 'biv', why: 'La cloïssa té dues valves.' }, { k: 'sPop', ans: 'cef', why: 'El pop té els braços al cap.' }, { k: 'sCal', ans: 'cef', why: 'El calamar té braços al cap i una closca interna (la ploma).' }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - .5) * .7, .02, 0)) } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quin d'aquests animals NO és un mol·lusc?", o: ['La gamba', 'El calamar', 'La cloïssa', 'El llimac'], a: 'La gamba', e: "La gamba és un crustaci (artròpode)." },

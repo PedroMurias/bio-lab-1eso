@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain, organic } from '../../lib/bio3d.js';
 import { moss, fern, pine, pineCone, bloomTree, pm, tube } from '../../lib/plants.js';
 import { rock } from '../../lib/geo.js';
@@ -84,7 +84,7 @@ tapPick(R, () => TP.filter(p => !p.found).map(p => p.hit), o => { const p = TP.f
     else { T.err++; R.say(`<b style="color:var(--rd)">No és ${GRP[g][0].toLowerCase()}.</b> Torna a mirar la pista: ${p.d}`); tHud(); } }); }, () => T.on);
 function tEnd() { T.on = false; TH.hide(); retry(R, T_STEP); const st = T.err === 0 ? 3 : T.err <= 2 ? 2 : 1;
   T_STEP.st.finish(`${stars(st)} · herbari complet · ${T.err} errors<br>Per classificar mira: té <b>vasos</b>? fa <b>llavors</b>? les llavors són dins d'un <b>fruit</b>?`, 'Següent →'); }
-function tripStep() { const step = { t: "Repte 1 · <b>Excursió botànica.</b> Busca pel camí i toca les plantes. Omple l'herbari amb <b>un exemplar de cada grup</b>. Compte: no tot el que creix al bosc és una planta!", cam: { t: V(TX, -.3, .4), r: 4.6, dir: V(0, 1.1, 1) },
+function tripStep() { const step = { t: "<b>Excursió botànica.</b> Busca pel camí i toca les plantes. Omple l'herbari amb <b>un exemplar de cada grup</b>. Compte: no tot el que creix al bosc és una planta!", cam: { t: V(TX, -.3, .4), r: 4.6, dir: V(0, 1.1, 1) },
   enter: () => tReset(), leave: () => { T.on = false; TH.hide(); R.untag(true); },
   custom: (R, St) => { step.st = St; T_STEP = step; tReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="tgo" style="border-color:var(--am)">▶ Comença l\'excursió</button>';
     document.getElementById('tgo').onclick = () => { T.on = true; TH.show(); tHud(); chips.innerHTML = ''; R.say("Pots girar la càmera per mirar per tot arreu."); }; } };
@@ -92,7 +92,7 @@ function tripStep() { const step = { t: "Repte 1 · <b>Excursió botànica.</b> 
 R.T = T; R.TP = TP;
 R.onReset(() => { T.on = false; TH.hide(); });
 R.fes = [ tripStep(),
-  { t: "Repte 2: clau dicotòmica. Respon per a cada planta.", choice: [
+  { t: "Clau dicotòmica. Respon per a cada planta.", choice: [
     { enter: () => R.focus('falguera', 2.2), q: "Falguera · 1. Té vasos conductors?", o: ['Sí', 'No'], shuffle: false, a: 'Sí', e: "Té arrels, tija i fulles amb vasos. Passa a la 2." },
     { enter: () => R.focus('falguera', 2.2), q: "Falguera · 2. Fa llavors?", o: ['Sí', 'No'], shuffle: false, a: 'No', e: "No: espores. → <b>Falguera</b> (pteridòfit)." },
     { enter: () => R.focus('pi', 3), q: "Pi · 2. Fa llavors? 3. Les llavors són dins d'un fruit?", o: ['Sí fa llavors, però no dins d\'un fruit', 'Sí, dins d\'un fruit', 'No fa llavors'], a: 'Sí fa llavors, però no dins d\'un fruit', e: "Llavors nues a la pinya → <b>Gimnosperma</b>." },

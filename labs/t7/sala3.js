@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { insect, spider, crab, caterpillar, am } from '../../lib/animals.js';
 
@@ -63,11 +63,11 @@ const MAKE = {
 };
 const NAME = { cap: 'Cap', torax: 'Tòrax', abdomen: 'Abdomen', cefalo: 'Cefalotòrax', abdomenA: 'Abdomen (aranya)', pota: 'Pota', antena: 'Antena', ala: 'Ala' };
 const LEVELS = {
-  insecte: { title: "Repte 1: munta una <b>abella</b>. Primer el cos (de davant a darrere) i després potes, antenes i ales. Hi ha peces que sobren!", slots: [['cap', .52], ['torax', .14], ['abdomen', -.34]], kit: ['abdomen', 'cap', 'cefalo', 'torax', ...Array(8).fill('pota'), ...Array(4).fill('antena'), ...Array(4).fill('ala')],
+  insecte: { title: "Munta una <b>abella</b>. Primer el cos (de davant a darrere) i després potes, antenes i ales. Hi ha peces que sobren!", slots: [['cap', .52], ['torax', .14], ['abdomen', -.34]], kit: ['abdomen', 'cap', 'cefalo', 'torax', ...Array(8).fill('pota'), ...Array(4).fill('antena'), ...Array(4).fill('ala')],
     mount: { pota: 'torax', antena: 'cap', ala: 'torax' }, rule: { pota: [6], antena: [2], ala: [0, 2, 4] },
     bad: { pota: n => n === 8 ? "Amb <b>8 potes</b> seria un aràcnid, no un insecte!" : n < 6 ? `Té ${n} potes. Els insectes en tenen <b>6</b> (3 parells).` : `Té ${n} potes. Els insectes en tenen <b>6</b>.`, antena: n => n === 4 ? "<b>Dos parells d'antenes</b> són de crustaci, no d'insecte." : "Els insectes tenen <b>un parell</b> d'antenes.", ala: () => "Les ales van de dues en dues: un o dos parells." },
     win: "<b>Bzzz! L'abella vola!</b> Cap amb antenes i ulls, tòrax amb <b>6 potes</b> i <b>4 ales</b>, i abdomen." },
-  aranya: { title: "Repte 2: ara munta una <b>aranya</b>. Compte: el seu cos és diferent.", slots: [['cefalo', .3], ['abdomenA', -.22]], kit: ['abdomenA', 'cefalo', 'cap', 'torax', ...Array(8).fill('pota'), ...Array(2).fill('antena'), ...Array(2).fill('ala')],
+  aranya: { title: "Ara munta una <b>aranya</b>. Compte: el seu cos és diferent.", slots: [['cefalo', .3], ['abdomenA', -.22]], kit: ['abdomenA', 'cefalo', 'cap', 'torax', ...Array(8).fill('pota'), ...Array(2).fill('antena'), ...Array(2).fill('ala')],
     mount: { pota: 'cefalo', antena: 'cefalo', ala: 'cefalo' }, rule: { pota: [8], antena: [0], ala: [0] },
     bad: { pota: n => n === 6 ? "Amb <b>6 potes</b> seria un insecte! Les aranyes en tenen <b>8</b>." : `Té ${n} potes. Les aranyes en tenen <b>8</b> (4 parells).`, antena: () => "Les aranyes <b>no tenen antenes</b>.", ala: () => "Les aranyes <b>no tenen ales</b>." },
     win: "<b>L'aranya camina!</b> Dues parts (cefalotòrax i abdomen), <b>8 potes</b> i cap antena." },
@@ -131,8 +131,8 @@ R.onReset(() => { clearKit(); ANT.visible = SPI.visible = CR.visible = true; });
 Object.defineProperty(R, 'KITp', { get: () => KIT }); R.kitDrop = kitDrop; R.kitTest = () => test();
 R.fes = [
   buildStep('insecte'), buildStep('aranya'),
-  { t: "Repte 3: el cranc ha crescut i la closca li va petita. Fes-lo mudar.", cam: { t: V(2.3, .3, -.2), r: 2.2, dir: V(-.2, .7, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => v < 30 ? 'closca vella' : v < 95 ? 'muda: closca tova' : 'closca nova', on: (R, v) => moult(v / 100), goal: v => v >= 98, ok: "<b>Muda feta.</b> L'exosquelet no creix: per fer-se gran, l'artròpode se'n desprèn i en fa un de nou. Mentre és tou, és molt <b>vulnerable</b>." } },
-  { t: "Repte 4: pensa-hi.", choice: [
+  { t: "El cranc ha crescut i la closca li va petita. Fes-lo mudar.", cam: { t: V(2.3, .3, -.2), r: 2.2, dir: V(-.2, .7, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => v < 30 ? 'closca vella' : v < 95 ? 'muda: closca tova' : 'closca nova', on: (R, v) => moult(v / 100), goal: v => v >= 98, ok: "<b>Muda feta.</b> L'exosquelet no creix: per fer-se gran, l'artròpode se'n desprèn i en fa un de nou. Mentre és tou, és molt <b>vulnerable</b>." } },
+  { t: "Pensa-hi.", choice: [
     { q: "Un animal té 4 parells de potes, no té antenes i té el cos en dues parts. És...", o: ['Un aràcnid', 'Un insecte', 'Un crustaci'], a: 'Un aràcnid', e: "Com les aranyes, els escorpins i les paparres." },
     { q: "Quin grup té dos parells d'antenes i respira per brànquies?", o: ['Crustacis', 'Insectes', 'Miriàpodes'], a: 'Crustacis', e: "Crancs, gambes, llagostes..." },
     { q: "D'on surten les potes i les ales d'un insecte?", o: ['Del tòrax', 'Del cap', "De l'abdomen"], a: 'Del tòrax', e: "El tòrax és el «motor» de l'insecte." },

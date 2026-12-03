@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { bird, mammal, eggs, am } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -118,7 +118,7 @@ function designStep(mi) { const M = MISS[mi]; const step = { t: M.t, cam: { t: V
 R.DS = DS;
 R.onReset(() => { DS.anim = null; DB.visible = false; });
 R.fes = [ designStep(0), designStep(1), designStep(2),
-  { t: "Repte 4: arriba l'hivern. Baixa la temperatura i mira com es protegeix el pardal.", cam: { t: V(-1.4, 1.1, 0), r: 1.4, dir: V(0, .3, 1) }, slider: { min: -10, max: 25, step: 1, val: 20, fmt: v => `${v} °C`, on: (R, v) => setCold(v), goal: v => v <= -5, ok: "<b>S'estufa!</b> Infla les plomes per atrapar aire, que aïlla com un abric. També menja més per fer més calor." } },
+  { t: "Arriba l'hivern. Baixa la temperatura i mira com es protegeix el pardal.", cam: { t: V(-1.4, 1.1, 0), r: 1.4, dir: V(0, .3, 1) }, slider: { min: -10, max: 25, step: 1, val: 20, fmt: v => `${v} °C`, on: (R, v) => setCold(v), goal: v => v <= -5, ok: "<b>S'estufa!</b> Infla les plomes per atrapar aire, que aïlla com un abric. També menja més per fer més calor." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què els mamífers tenen dents de diferents tipus?", o: ['Cada tipus fa una funció: tallar, esquinçar o triturar', 'Per fer bonic', 'Perquè els cauen'], a: 'Cada tipus fa una funció: tallar, esquinçar o triturar', e: "Incisives, canines, premolars i molars." },
     { q: "Quin és l'únic grup de mamífers capaç de volar activament?", o: ['Els ratpenats', 'Els esquirols voladors', 'Cap'], a: 'Els ratpenats', e: "Les seves ales són pell entre els dits." },

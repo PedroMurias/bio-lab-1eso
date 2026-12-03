@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { retry, stars } from '../../lib/games.js';
 
@@ -108,7 +108,7 @@ function expStep2(mi) { const M = DMIS[mi]; const step = { t: M.t, cam: { t: V(D
     R.say("Prepara els dos muntatges (A i B). En un experiment just només es canvia <b>una cosa</b>."); draw(); } };
   return step; }
 R.fes = [ expStep2(0), expStep2(1), expStep2(2),
-  { t: "Repte 4: ordena els passos del mètode científic.", order: { items: ['Observar un fenomen', 'Fer-se una pregunta', 'Proposar una hipòtesi', 'Fer un experiment', 'Treure conclusions'] } },
+  { t: "Ordena els passos del mètode científic.", order: { items: ['Observar un fenomen', 'Fer-se una pregunta', 'Proposar una hipòtesi', 'Fer un experiment', 'Treure conclusions'] } },
   { t: "Últim repte: astronomia o astrologia?", choice: [
     { q: "«Mart té dues llunes: Fobos i Deimos.»", o: ['Astronomia', 'Astrologia'], a: 'Astronomia', shuffle: false, e: "Es pot comprovar amb un telescopi." },
     { q: "«Els nascuts sota el signe d'Àries són valents.»", o: ['Astronomia', 'Astrologia'], a: 'Astrologia', shuffle: false, e: "No es pot comprovar amb experiments: no té base científica." },

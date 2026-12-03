@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../lib/ui.css">
 <link rel="stylesheet" href="../../lib/guided.css">
+<link rel="stylesheet" href="../../lib/editorial.css?v=8">
 <style>
-#cover{background:radial-gradient(circle at 60% 35%,rgba(120,200,255,.35),transparent 55%),linear-gradient(to top,rgba(3,12,12,.97) 22%,rgba(3,20,26,.6)),#06202a}
 .tag{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);padding:3px 10px;border-radius:9px;font-weight:700;font-size:15px;background:rgba(4,16,14,.85);border:2px solid;white-space:nowrap;display:none}
 #chips .ch{border:2px solid var(--bd);background:#0a1f22;color:var(--tx);border-radius:12px;padding:11px 16px;font-size:17px;font-weight:600;cursor:pointer}
 #chips .ch:hover{border-color:var(--te)}#chips .ch.ok{border-color:var(--gr);background:rgba(61,220,151,.15)}#chips .ch.no{border-color:var(--rd);background:rgba(255,107,107,.12)}
@@ -18,24 +18,17 @@
 </head>
 <body class="full">
 <canvas id="c"></canvas>
-<div id="cover"><div class="in">
-  <div class="k">T5 · Moneres, protoctists i fongs</div>
-  <h1>Una gota de bassa</h1>
-  <div class="how">
-    <button data-p="0"><b><i>1</i>Mira</b><small>Qui neda dins d'una gota d'aigua d'un toll?</small></button>
-    <button data-p="1"><b><i>2</i>Fes</b><small>Separa protozous i algues i endevina com es mouen.</small></button>
-    <button data-p="2"><b><i>3</i>Comprova</b><small>Tres preguntes per guanyar el segell.</small></button>
-    <button data-p="3"><b><i>4</i>Observa</b><small>Mode lliure: segueix cada ésser amb la càmera.</small></button>
-  </div>
-  <button class="btn pri" id="go">Comença</button>
-</div></div>
+<div id="cover"><div class="ed"><div class="num">01</div><div class="kk">Unitat 5 · Moneres, protoctists i fongs</div><h1>Una gota de bassa</h1><div class="rule"></div>
+<p class="lead">Una gota d'aigua d'un toll a 400 augments. Amebes, paramecis, euglenes i algues: el regne dels protoctists, viu i en moviment.</p>
+<div class="stats"><div><b>5</b>organismes</div><div><b>4</b>experiments</div><div><b>400×</b>augments</div></div>
+<div class="cta"><button class="btn pri" id="go">Comença →</button><button class="lnk" id="free">Exploració lliure</button></div></div></div>
 
 <a class="btn pn" id="back" href="index.html">← T5</a>
-<div id="phases" class="pn"><span id="ph0"><i>1</i>Mira</span><span id="ph1"><i>2</i>Fes</span><span id="ph2"><i>3</i>Comprova</span><span id="ph3"><i>4</i>Observa</span></div>
-<div id="pin" data-t="Toca"></div>
+<div id="phases" class="pn"><span id="ph0"><i>01</i>Explora</span><span id="ph1"><i>02</i>Experimenta</span><span id="ph2"><i>03</i>Avalua</span><span id="ph3"><i>04</i>Lliure</span></div>
+<div id="pin" data-t="+"></div>
 <div id="lbl"></div>
 <div id="card" class="pn"><div class="tx"><div id="ck"></div><div id="ct"></div><div id="cd"></div><div id="chips"></div></div><button class="btn pri" id="cb">Següent</button></div>
-<div id="quiz"><div class="box pn"><div id="qbody"><div class="k" id="qk"></div><div id="qq"></div><div id="qo"></div><div id="qe"></div><button class="btn pri" id="qn">Següent</button></div><div id="qres"></div></div></div>
+<div id="quiz"><div class="box pn"><div id="qbody"><div class="k" id="qk"></div><div id="qbar"></div><div id="qq"></div><div id="qo"></div><div id="qe"></div><button class="btn pri" id="qn">Següent</button></div><div id="qres"></div></div></div>
 <div id="obs" class="pn min"><div id="oinfo"></div><button id="olh">Llista ▾</button><div id="olist"></div></div>
 
 <script type="module">
@@ -155,7 +148,7 @@ let follow = null;
 async function followB(k, zoom = 1.3) { follow = null; const g = BEINGS[k]; freeze = g; await camTo(g.position.clone(), fitDist(zoom), 900, V(.15, .8, .9)); follow = g; }
 const pin = $('pin'), lbl = $('lbl');
 let pinObj = null, pinAt = null, lblObj = null;
-function showPin(obj, txt = 'Toca') { pinObj = obj; pin.dataset.t = txt; pin.style.pointerEvents = txt === 'Toca' ? '' : 'none'; pin.style.display = 'block'; }
+function showPin(obj, txt = '+') { pinObj = obj; pin.dataset.t = txt; pin.style.pointerEvents = txt === '+' ? '' : 'none'; pin.style.display = 'block'; }
 function hidePin() { pinObj = null; pin.style.display = 'none'; }
 function showLbl(t, obj) { lblObj = obj; lbl.innerHTML = t; lbl.style.display = 'block'; }
 function hideLbl() { lblObj = null; lbl.style.display = 'none'; }
@@ -211,25 +204,25 @@ async function dropped(o) {
   o.userData.held = true; await into(o, TUBES[got]); say(`<b>✓ ${INFO[k].n}:</b> ${got === 'alga' ? 'alga, autòtrofa: fa la fotosíntesi.' : 'protozou, heteròtrof: captura el seu aliment.'}`); checkSort();
 }
 async function into(o, T) { const n = T.n++, p = T.g.position.clone().add(V(0, .35 + n * .45, 0)), p0 = o.position.clone(); await tween(600, k => { o.position.lerpVectors(p0, p, k); }); o.scale.setScalar(.6); }
-function checkSort() { if (Object.values(BEINGS).every(g => g.userData.held)) { say(`<b>✓ Tot classificat${fesErr ? '' : ' sense cap error'}!</b> Protozous heteròtrofs, algues autòtrofes: tots són protoctists.`); cb.hidden = false; cb.textContent = 'Següent repte →'; cb.onclick = nextTask; } }
+function checkSort() { if (Object.values(BEINGS).every(g => g.userData.held)) { say(`<b>✓ Tot classificat${fesErr ? '' : ' sense cap error'}!</b> Protozous heteròtrofs, algues autòtrofes: tots són protoctists.`); cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask; } }
 function say(h) { cd.innerHTML = h; cd.className = h ? 'on' : ''; }
 
 /* ───────── fase 1 · MIRA ───────── */
 const STEPS = [
   { t: "Una gota d'aigua d'un toll, vista amb el microscopi a 400 augments.", d: "Sembla aigua neta, però és plena de vida: <b>protozous</b> i <b>algues</b>, tots del regne dels <b>protoctists</b>.", btn: 'Comencem' },
-  { tap: 'ameba', t: "Toca l'ameba, la taca transparent que canvia de forma." },
-  { feed: true, t: "L'ameba té gana. Arrossega un bacteri (els bastonets blaus) fins a ella." },
-  { tap: 'parameci', t: "Toca el parameci, el que neda ràpid i gira." },
-  { tap: 'euglena', t: "Toca l'euglena, la verda amb una cua." },
-  { tap: 'diatomea', t: "Toca la diatomea, la closca daurada." },
-  { tap: 'volvox', t: "Toca el volvox, la bola verda que roda." },
-  { t: "<b>Protozous</b> (ameba, parameci): s'alimenten d'altres éssers, són heteròtrofs. <b>Algues</b> (diatomea, volvox): fan la fotosíntesi.", d: "Tots són <b>protoctists</b>: tenen nucli però no formen teixits.", btn: 'Anem als reptes →', act: () => { done.add(0); goPhase(1); } },
+  { tap: 'ameba', t: "L'<b>ameba</b>: la taca transparent que canvia de forma contínuament." },
+  { feed: true, t: "Com s'alimenta? Arrossega un bacteri (bastonet blau) fins a l'ameba i observa-ho." },
+  { tap: 'parameci', t: "El <b>parameci</b>: el que neda ràpid i gira sobre si mateix." },
+  { tap: 'euglena', t: "L'<b>euglena</b>: verda, amb un flagel a la part davantera." },
+  { tap: 'diatomea', t: "La <b>diatomea</b>: la closca daurada de sílice." },
+  { tap: 'volvox', t: "El <b>volvox</b>: la colònia esfèrica que roda lentament." },
+  { t: "<b>Protozous</b> (ameba, parameci): s'alimenten d'altres éssers, són heteròtrofs. <b>Algues</b> (diatomea, volvox): fan la fotosíntesi.", d: "Tots són <b>protoctists</b>: tenen nucli però no formen teixits.", btn: 'Experimenta →', act: () => { done.add(0); goPhase(1); } },
 ];
 let phase = 0, si = 0;
 const card = $('card'), ck = $('ck'), ct = $('ct'), cd = $('cd'), chips = $('chips'), cb = $('cb');
 function step(i) {
   si = i; const s = STEPS[i]; hidePin(); hideLbl(); cb.hidden = true; chips.innerHTML = ''; freeze = null; follow = null;
-  ck.textContent = `Mira · pas ${i + 1} de ${STEPS.length}`; ct.innerHTML = s.t; say(s.d || '');
+  ck.textContent = `Explora · ${i + 1} de ${STEPS.length}`; ct.innerHTML = s.t; say(s.d || '');
   if (s.tap) { viewAll(900); showPin(BEINGS[s.tap]); }
   else if (s.feed) { followB('ameba', 2.6); const f = FOOD.find(f => !f.userData.eaten); FOOD.forEach(f => { f.userData.home = AMEBA.position.clone().add(V((Math.random() - .5) * 2.4, 0, 1 + Math.random())); f.position.copy(f.userData.home); }); showPin(f, 'Arrossega'); }
   else { cb.hidden = false; cb.textContent = s.btn || 'Següent'; viewAll(); }
@@ -247,10 +240,10 @@ cb.onclick = stepClick;
 
 /* ───────── fase 2 · FES ───────── */
 const TASKS = [
-  { kind: 'hunt', t: "Repte 1: tens gana! Ara <b>ets l'ameba</b>. Mou el dit (o el ratolí) i caça <b>8 bacteris</b> abans de 30 segons." },
-  { kind: 'sort', t: "Repte 2: atrapa'ls! Arrossega cada ésser al tub que toqui: <b style='color:#ff9a5c'>PROTOZOUS</b> o <b style='color:#6ccf4a'>ALGUES</b>." },
-  { kind: 'move', t: "Repte 3: mira com es mou cada un i tria com ho fa." },
-  { kind: 'size', t: "Repte 4: un parameci mesura 0,2 mm. Al microscopi de 100 augments, quant semblarà que fa?" },
+  { kind: 'hunt', t: "<b>Ets l'ameba.</b> Desplaça't amb el dit o el ratolí i fagocita <b>8 bacteris</b> en 30 segons." },
+  { kind: 'sort', t: "Classifica la mostra: arrossega cada organisme al tub de <b style='color:#ff9a5c'>PROTOZOUS</b> o d'<b style='color:#6ccf4a'>ALGUES</b>." },
+  { kind: 'move', t: "Observa el desplaçament de cada organisme i identifica l'estructura que fa servir." },
+  { kind: 'size', t: "Un parameci mesura 0,2 mm. Amb un microscopi de 100 augments, quina mida aparent tindrà?" },
 ];
 let ti = 0, fesErr = 0, moveQ = [];
 const HUNT = { on: false, t0: 0, n: 0, goal: 8, dur: 30, tgt: new THREE.Vector3(), reach: 0, best: 0 };
@@ -269,7 +262,7 @@ function endHunt() {
   HUNT.best = Math.max(HUNT.best, st);
   say(`<b style="font-size:22px;color:var(--am)">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b><br>${HUNT.n >= HUNT.goal ? "<b>Fagocitosi completa!</b> Cada bacteri ha quedat tancat en un <b>vacúol digestiu</b>." : `Has caçat ${HUNT.n} de ${HUNT.goal}. Els bacteris fugen: un <b>protozou heteròtrof</b> ha de caçar el seu aliment.`}`);
   chips.innerHTML = '<button class="ch" id="again">↻ Torna-ho a provar</button>'; $('again').onclick = () => { chips.innerHTML = ''; startHunt(); };
-  cb.hidden = false; cb.textContent = 'Següent repte →'; cb.onclick = nextTask;
+  cb.hidden = false; cb.textContent = 'Següent experiment →'; cb.onclick = nextTask;
 }
 function huntTick(dt, t) {
   if (!HUNT.on) return;
@@ -293,7 +286,7 @@ function nextTask() { cb.onclick = stepClick; resetBeings(); if (ti < TASKS.leng
 function resetBeings() { for (const k in BEINGS) { const g = BEINGS[k]; g.userData.held = false; g.scale.setScalar(1); const a = Math.random() * 6.28, r = 1 + Math.random() * 2.5; g.position.set(Math.cos(a) * r, g.userData.y, Math.sin(a) * r); } for (const t in TUBES) { TUBES[t].g.visible = false; TUBES[t].n = 0; } dropTags(); freeze = null; follow = null; }
 function task(i) {
   ti = i; const T = TASKS[i]; hidePin(); hideLbl(); cb.hidden = true; cb.onclick = stepClick; fesErr = 0; resetBeings();
-  ck.textContent = `Fes · repte ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; say(''); chips.innerHTML = '';
+  ck.textContent = `Experiment ${i + 1} de ${TASKS.length}`; ct.innerHTML = T.t; say(''); chips.innerHTML = '';
   if (T.kind === 'sort') { for (const t in TUBES) { TUBES[t].g.visible = true; tag(TUBES[t].txt, '#' + TUBES[t].col.toString(16).padStart(6, '0'), TUBES[t].g, 1.75); } camTo(V(0, .3, .8), fitDist(portrait() ? 8.5 : 6.8), 1000, V(0, .85, .8)); say("Toca'n un per saber com es diu."); }
   else if (T.kind === 'hunt') startHunt();
   else if (T.kind === 'move') { moveQ = shuffle(['ameba', 'parameci', 'euglena']); askMove(); }
@@ -305,12 +298,12 @@ function task(i) {
 }
 async function askMove() {
   const k = moveQ[0]; await followB(k, 1.6); hideLbl();
-  ct.innerHTML = `Repte 2 · Com es mou aquest ésser? <small style="color:var(--mu);font-weight:500">(${4 - moveQ.length} de 3)</small>`; say('');
+  ct.innerHTML = `Com es desplaça aquest organisme? <small style="color:var(--mu);font-weight:500">(${4 - moveQ.length} de 3)</small>`; say('');
   chips.innerHTML = shuffle(['Pseudòpodes', 'Cilis', 'Flagel']).map(x => `<button class="ch" data-x="${x}">${x}</button>`).join('');
   chips.querySelectorAll('.ch').forEach(b => b.onclick = () => {
     const good = INFO[k].mou, ok = b.dataset.x === good; chips.querySelectorAll('.ch').forEach(x => { x.disabled = true; if (x.dataset.x === good) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
     showLbl(INFO[k].n, BEINGS[k]); say(`<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No.'}</b> ${INFO[k].d}`);
-    moveQ.shift(); cb.hidden = false; cb.textContent = moveQ.length ? 'Següent →' : 'Següent repte →';
+    moveQ.shift(); cb.hidden = false; cb.textContent = moveQ.length ? 'Següent →' : 'Següent experiment →';
     cb.onclick = () => { cb.hidden = true; if (moveQ.length) askMove(); else nextTask(); };
   });
 }
@@ -322,18 +315,18 @@ const QS = [
   { q: "Observant aigua de toll al microscopi, la Salma veu un ésser unicel·lular verd que neda amb un flagel. Què és el més probable?", o: ["Un protoctist, com l'euglena", "Un fong, com el llevat", "Un virus"], a: 0, e: "És verd (té cloroplasts) i es mou amb un flagel: és una euglena, un protoctist." },
 ];
 let qi = 0, score = 0;
-function startQuiz() { setPhase(2); viewAll(800); controls.autoRotate = true; $('quiz').classList.add('on'); $('qbody').style.display = ''; $('qres').style.display = 'none'; qi = 0; score = 0; ask(); }
+function startQuiz() { setPhase(2); if (innerWidth > 820) { ST.S.shiftX = -Math.round(innerWidth * .2); ST.layout(); } viewAll(800); controls.autoRotate = true; $('quiz').classList.add('on'); $('qbody').style.display = ''; $('qres').style.display = 'none'; qi = 0; score = 0; ask(); }
 function ask() {
-  const Q = QS[qi]; $('qk').textContent = `Comprova · pregunta ${qi + 1} de ${QS.length}`; $('qq').textContent = Q.q; $('qe').style.display = 'none'; $('qn').style.display = 'none';
-  $('qo').innerHTML = Q.o.map((t, i) => `<button data-i="${i}">${t}</button>`).join('');
+  const Q = QS[qi]; $('qk').textContent = `Avaluació · ${qi + 1} de ${QS.length}`; $('qbar').innerHTML = QS.map((_, j) => `<i class="${j < qi ? 'd' : j === qi ? 'c' : ''}"></i>`).join(''); $('qq').textContent = Q.q; $('qe').style.display = 'none'; $('qn').style.display = 'none';
+  $('qo').innerHTML = Q.o.map((t, i) => `<button data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${t}</span></button>`).join('');
   $('qo').querySelectorAll('button').forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === Q.a; if (ok) score++; $('qo').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === Q.a) x.classList.add('ok'); }); if (!ok) b.classList.add('no'); $('qe').innerHTML = `<b style="color:${ok ? 'var(--gr)' : 'var(--rd)'}">${ok ? '✓ Correcte!' : '✗ No és ben bé així.'}</b> ${Q.e}`; $('qe').style.display = 'block'; $('qn').style.display = 'inline-block'; $('qn').textContent = qi < QS.length - 1 ? 'Següent' : 'Veure el resultat'; });
 }
 $('qn').onclick = () => { if (qi < QS.length - 1) { qi++; ask(); } else end(); };
 function end() {
   const ok = score >= 2; let extra = '';
-  if (ok) { done.add(2); setPhase(2); const r = salaSuperada('t5', 'sala1'); extra = r.nou ? '<p style="color:var(--am);font-weight:700">Has guanyat el segell Lab 3D del T5!</p>' : ''; }
+  if (ok) { done.add(2); setPhase(2); const r = salaSuperada('t5', 'sala1'); extra = r.nou ? '<p style="color:#e9c46a;font-weight:600;margin:-8px 0 20px">Has guanyat el segell Lab 3D del T5!</p>' : ''; }
   $('qbody').style.display = 'none'; const q = $('qres'); q.style.display = 'block';
-  q.innerHTML = `<div style="text-align:center">${ok ? '<div class="seal">✓</div>' : ''}<div class="k">Resultat</div><h2 style="margin:6px 0;font-size:28px">${score} de ${QS.length} encerts</h2><p style="color:#d7eeea;font-size:17px;margin:0 0 14px">${ok ? 'Repte superat.' : 'Necessites 2 encerts. Torna-ho a provar!'}</p>${extra}<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="rq">Torna-ho a provar</button><button class="btn" id="ro">Observa lliurement</button><a class="btn pri" style="text-decoration:none" href="index.html">Tornar al T5</a></div></div>`;
+  q.innerHTML = `<div class="rs">${ok ? '<div class="seal">✓</div>' : ''}<div class="k" style="color:#e9c46a;letter-spacing:.24em">Resultat</div><h2>${score}<span style="opacity:.45"> / ${QS.length}</span></h2><p class="rp">${ok ? 'Repte superat. Has demostrat que ho entens.' : 'Calen 2 encerts per superar la sala. Revisa i torna-ho a provar.'}</p>${extra}<div class="rb"><a class="btn pri" style="text-decoration:none" href="index.html">Tornar al T5</a><button class="btn" id="rq">Torna-ho a provar</button><button class="btn" id="ro">Exploració lliure</button></div></div>`;
   $('rq').onclick = () => goPhase(2); $('ro').onclick = () => goPhase(3);
 }
 
@@ -357,10 +350,12 @@ $('olh').onclick = () => obs.classList.toggle('min');
 const done = new Set();
 function setPhase(p) { phase = p; [0, 1, 2, 3].forEach(i => { $('ph' + i).className = (i === p ? 'on' : '') + (done.has(i) && i !== p ? ' ok' : ''); }); }
 function reset() { if (HUNT.on) { HUNT.on = false; hud.style.display = 'none'; for (const k in BEINGS) BEINGS[k].visible = true; } card.style.display = 'none'; $('quiz').classList.remove('on'); obs.classList.remove('on'); hidePin(); hideLbl(); resetBeings(); FOOD.forEach(f => { f.userData.eaten = false; f.visible = true; f.scale.setScalar(1); }); controls.autoRotate = false; controls.enabled = true; busy = false; drag = null; cb.onclick = stepClick; controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); } }
-function goPhase(p) { $('cover').classList.add('off'); reset(); if (p === 0) { card.style.display = ''; setPhase(0); step(0); } else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs(); }
+function goPhase(p) { $('cover').classList.add('off'); coverOff(); reset(); if (p === 0) { card.style.display = ''; setPhase(0); step(0); } else if (p === 1) startFes(); else if (p === 2) startQuiz(); else startObs(); }
 [0, 1, 2, 3].forEach(i => $('ph' + i).onclick = () => goPhase(i));
-document.querySelectorAll('#cover .how button').forEach(b => b.onclick = () => goPhase(+b.dataset.p));
+$('free').onclick = () => goPhase(3);
 $('go').onclick = () => goPhase(0);
+let S0 = null; function coverOff() { document.body.classList.remove('cov'); if (S0) { ST.S.shiftX = S0.x; ST.S.shiftY = S0.y; ST.layout(); S0 = null; } }
+document.body.classList.add('cov'); S0 = { x: ST.S.shiftX, y: ST.S.shiftY }; if (innerWidth > 820) ST.S.shiftX = -Math.round(innerWidth * .22); else ST.S.shiftY = .3; ST.layout();
 
 setPhase(0); controls.target.copy(VIEW.t); camera.position.copy(VIEW.t).addScaledVector(VIEW.dir.clone().normalize(), fitDist(VIEW.r) * 1.1); controls.autoRotate = true;
 const clock = new THREE.Clock(); let tp = 0;

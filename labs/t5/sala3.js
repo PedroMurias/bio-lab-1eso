@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { organic } from '../../lib/bio3d.js';
 import { bacil, virus, leucocit, microMat } from '../../lib/microbes.js';
 
@@ -127,9 +127,9 @@ const AREA = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48).rotateX(-Math.PI /
 const G = { on: false, tool: 'leu', energy: 6, spawned: 0, total: 0, kind: 'bac', vax: false, t: 0, next: 0, mic: [], leus: [], abs: [], areaT: 0, wasted: 0, msg: '' };
 const ghud = document.createElement('div'); ghud.style.cssText = 'position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:9;display:none;gap:16px;padding:8px 16px;border-radius:14px;background:rgba(4,16,14,.88);border:2px solid var(--te);font-weight:700;font-size:16px;color:#e8fff9;pointer-events:none;white-space:nowrap'; document.body.appendChild(ghud);
 const ROUNDS = {
-  r1: { t: "Repte 1 · Una <b>ferida</b> s'ha infectat de <b>bacteris</b>. Protegeix les cèl·lules! Tria una defensa i toca on la vols.", kind: 'bac', total: 16, tools: ['leu', 'anti'], vax: false },
-  r2: { t: "Repte 2 · Arriba la <b>grip</b>: són <b>virus</b>. Quina defensa funcionarà ara?", kind: 'vir', total: 10, tools: ['leu', 'anti'], vax: false },
-  r3: { t: "Repte 3 · Torna la grip... però aquest cop hi ha <b>vacuna</b>. Fes-la servir <b>abans</b> que arribin els virus.", kind: 'vir', total: 12, tools: ['vax', 'leu', 'anti'], vax: true },
+  r1: { t: "Una <b>ferida</b> s'ha infectat de <b>bacteris</b>. Protegeix les cèl·lules! Tria una defensa i toca on la vols.", kind: 'bac', total: 16, tools: ['leu', 'anti'], vax: false },
+  r2: { t: "Arriba la <b>grip</b>: són <b>virus</b>. Quina defensa funcionarà ara?", kind: 'vir', total: 10, tools: ['leu', 'anti'], vax: false },
+  r3: { t: "Torna la grip... però aquest cop hi ha <b>vacuna</b>. Fes-la servir <b>abans</b> que arribin els virus.", kind: 'vir', total: 12, tools: ['vax', 'leu', 'anti'], vax: true },
 };
 const TOOL = { leu: ['Glòbul blanc', 3], anti: ['Antibiòtic', 4], vax: ['Vacuna', 0] };
 function cleanup() { for (const k in POOL) POOL[k].forEach(o => o.visible = false); G.mic = []; G.leus = []; G.abs = []; AREA.visible = false; }

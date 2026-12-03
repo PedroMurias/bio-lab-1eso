@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { stars } from '../../lib/games.js';
 
@@ -103,7 +103,7 @@ function predStep(i) { const P = PRED[i]; const step = { t: `Repte ${i + 1} · <
   return step; }
 R.onReset(() => { qClear(); });
 R.fes = [ predStep(0), predStep(1), predStep(2), predStep(3),
-  { t: "Repte 5: arrossega cada mostra d'aigua a la safata que toca.", cam: { t: V(0, .2, 2.8), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
+  { t: "Arrossega cada mostra d'aigua a la safata que toca.", cam: { t: V(0, .2, 2.8), r: 3.2, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
     sort: { y: 0, items: [{ k: 'mMar', ans: 'sal', why: "L'aigua de mar és salada." }, { k: 'mGlac', ans: 'sol', why: 'El gel de glacera és aigua dolça sòlida.' }, { k: 'mNeu', ans: 'sol', why: 'La neu és aigua dolça sòlida.' }, { k: 'mPou', ans: 'liq', why: "L'aigua de pou és dolça i líquida (subterrània)." }, { k: 'mRiu', ans: 'liq', why: "L'aigua de riu és dolça." }, { k: 'mLlac', ans: 'liq', why: "L'aigua dels llacs (com l'Estany de Banyoles) és dolça." }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - 1) * .5, .02, 0)) } },
   { t: "Últim repte: pensa-hi.", cam: CAM_EX, choice: [
     { q: "Una ampolla de vidre plena d'aigua i tancada es trenca dins del congelador. Per què?", o: ["L'aigua augmenta de volum en congelar-se", 'El vidre es contrau amb el fred', 'El fred trenca el vidre'], a: "L'aigua augmenta de volum en congelar-se", e: "El gel ocupa més espai: empeny i trenca l'ampolla." },

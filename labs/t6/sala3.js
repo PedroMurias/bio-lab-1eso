@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, organic } from '../../lib/bio3d.js';
 import { flowerCut, flowerHead, pm } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -101,7 +101,7 @@ let bzDown = false; const cv2 = R.renderer.domElement;
 cv2.addEventListener('pointerdown', e => { if (!BZ.on) return; e.stopImmediatePropagation(); bzDown = true; BZ.tgt = ndc(e); }, true);
 cv2.addEventListener('pointermove', e => { if (BZ.on && bzDown) BZ.tgt = ndc(e); }, true);
 addEventListener('pointerup', () => { bzDown = false; });
-function beeStep() { const step = { t: "Repte 1 · <b>Pilota l'abella.</b> Arrossega el dit per volar i atura't sobre una flor per beure nèctar. Pol·linitza <b>6 flors</b>!", cam: { t: V(MX, -.3, .5), r: 3.7, dir: V(0, 1.5, 1) },
+function beeStep() { const step = { t: "<b>Pilota l'abella.</b> Arrossega el dit per volar i atura't sobre una flor per beure nèctar. Pol·linitza <b>6 flors</b>!", cam: { t: V(MX, -.3, .5), r: 3.7, dir: V(0, 1.5, 1) },
   enter: () => { bzReset(); bee.visible = false; }, leave: () => { BZ.on = false; BH.hide(); R.controls.enabled = true; B2.visible = false; bee.visible = true; },
   custom: (R, St) => { step.st = St; BZ_STEP = step; bzReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="bzgo" style="border-color:var(--am)">▶ A volar!</button>';
     document.getElementById('bzgo').onclick = () => { BZ.on = true; R.controls.enabled = false; BH.show(); chips.innerHTML = ''; R.say("Hi ha tres espècies: <b>roselles</b> (vermelles), <b>romaní</b> (lila) i <b>margarides</b> (blanques)."); }; } };
@@ -109,11 +109,11 @@ function beeStep() { const step = { t: "Repte 1 · <b>Pilota l'abella.</b> Arros
 R.BZ = BZ; R.MF = MF; R.B2 = B2;
 R.onReset(() => { BZ.on = false; BH.hide(); B2.visible = false; bee.visible = true; });
 R.fes = [ beeStep(),
-  { t: "Repte 2: pol·linitza tu la flor. Arrossega el gra de pol·len des de l'antera fins a l'estigma.", enter: () => { pol.visible = true; pol.position.copy(antPos()).add(V(0, .05, 0)); pol.userData.home = pol.position.clone(); },
+  { t: "Pol·linitza tu la flor. Arrossega el gra de pol·len des de l'antera fins a l'estigma.", enter: () => { pol.visible = true; pol.position.copy(antPos()).add(V(0, .05, 0)); pol.userData.home = pol.position.clone(); },
     drag: { items: 'pollen', to: 'estigma', r: .25, y: 1.2, lift: .05,
       onDrop: async (R, k, ob) => { await R.moveTo(ob, R.wpos(FP.estigma).add(V(0, .06, 0)), 300); R.say("Pol·linització feta! Ara el pol·len fa créixer un <b>tub</b> cap a l'òvul..."); await tween(2200, k => growTube(k)); },
       ok: "<b>✓ Fecundació!</b> El tub pol·línic ha portat la cèl·lula masculina fins a l'òvul." } },
-  { t: "Repte 3: fes passar les setmanes i mira què passa amb la flor.", slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${Math.round(v / 100 * 12)} setmanes`, on: (R, v) => setGrow(v / 100), goal: v => v >= 98, ok: "<b>✓ Un préssec!</b> Els pètals han caigut, l'<b>ovari</b> s'ha convertit en el <b>fruit</b> i l'<b>òvul</b> en la <b>llavor</b> (dins del pinyol)." } },
+  { t: "Fes passar les setmanes i mira què passa amb la flor.", slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${Math.round(v / 100 * 12)} setmanes`, on: (R, v) => setGrow(v / 100), goal: v => v >= 98, ok: "<b>✓ Un préssec!</b> Els pètals han caigut, l'<b>ovari</b> s'ha convertit en el <b>fruit</b> i l'<b>òvul</b> en la <b>llavor</b> (dins del pinyol)." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina diferència hi ha entre la pol·linització i la fecundació?", o: ["La pol·linització porta el pol·len a l'estigma; la fecundació uneix les cèl·lules sexuals dins de l'òvul", 'Són el mateix', 'La fecundació passa abans'], a: "La pol·linització porta el pol·len a l'estigma; la fecundació uneix les cèl·lules sexuals dins de l'òvul", e: "Primer pol·linització, després fecundació." },
     { q: "Si un pesticida elimina les abelles d'una zona de fruiters, què passarà?", o: ['Hi haurà menys pol·linització i menys fruits', 'Hi haurà més fruits', 'No canviarà res'], a: 'Hi haurà menys pol·linització i menys fruits', e: "Sense pol·linitzadors, moltes flors no es fecunden." },

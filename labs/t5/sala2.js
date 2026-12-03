@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { bacil, cocs, espiril, microMat } from '../../lib/microbes.js';
 
 const INFO = {
@@ -120,12 +120,12 @@ function resetLab() { JARS.forEach(j => { j.position.copy(j.userData.home); j.us
 const CAM_X = { t: V(EXX, .1, .25), r: 2.6, dir: V(0, 1.5, 1) };
 let tries = 0;
 const MISSIONS = {
-  m1: { t: "Repte 1 · Experiment. Algú diu que la llet es fa iogurt «sola», sense bacteris. <b>Dissenya un experiment</b> per demostrar si cal posar-hi bacteris.", hint: "Posa almenys dos pots a la mateixa zona: un amb cullerada de iogurt i un sense.",
+  m1: { t: "Experiment. Algú diu que la llet es fa iogurt «sola», sense bacteris. <b>Dissenya un experiment</b> per demostrar si cal posar-hi bacteris.", hint: "Posa almenys dos pots a la mateixa zona: un amb cullerada de iogurt i un sense.",
     check: placed => { const groups = {}; placed.forEach(j => (groups[j.userData.zone] = groups[j.userData.zone] || []).push(j));
       for (const z in groups) { const g = groups[z]; if (g.some(j => j.userData.culture) && g.some(j => !j.userData.culture)) { if (act(ZP[z].T) < .5) return { ok: false, msg: `Bona comparació, però a ${ZP[z].T} °C els bacteris gairebé no treballen: <b>cap pot</b> s'ha fet iogurt i no en pots treure res. Tria una temperatura on funcioni.` }; return { ok: true, msg: `<b>Experiment vàlid!</b> Tots dos pots a ${ZP[z].T} °C: només canvia una cosa, els bacteris. El que en té s'ha fet iogurt; l'altre continua sent llet. <b>Són els bacteris</b> qui fan el iogurt.` }; } }
       if (placed.length >= 2 && placed.some(j => j.userData.culture) && placed.some(j => !j.userData.culture)) return { ok: false, msg: "Els pots amb i sense bacteris són a <b>temperatures diferents</b>: has canviat dues coses alhora i no saps quina ha fet l'efecte." };
       return { ok: false, msg: "Per comparar necessites <b>dos pots iguals</b> que només es diferenciïn en una cosa: un amb bacteris i un sense, a la mateixa temperatura." }; } },
-  m2: { t: "Repte 2 · Experiment. Ara vols saber <b>quina temperatura</b> és la millor per fer iogurt. Dissenya l'experiment.", hint: "Posa bacteris a tots els pots i reparteix-los per zones diferents.",
+  m2: { t: "Experiment. Ara vols saber <b>quina temperatura</b> és la millor per fer iogurt. Dissenya l'experiment.", hint: "Posa bacteris a tots els pots i reparteix-los per zones diferents.",
     check: placed => { if (placed.some(j => !j.userData.culture)) return { ok: false, msg: "Hi ha pots <b>sense bacteris</b>: així no compares només la temperatura." };
       const zs = new Set(placed.map(j => j.userData.zone)); if (zs.size < 3) return { ok: false, msg: "Necessites provar <b>almenys tres temperatures</b> diferents per veure quina és la millor." };
       return { ok: true, msg: "<b>Experiment vàlid!</b> A <b>42 °C</b> s'ha fet un iogurt espès. A la nevera i a 20 °C, gairebé res. A 70 °C, res: la calor <b>mata</b> els bacteris." }; } },

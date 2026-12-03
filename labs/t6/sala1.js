@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { flowerPlant, roots, pm, flowerHead } from '../../lib/plants.js';
 import { leafGeo, leafTex, organic } from '../../lib/bio3d.js';
@@ -75,8 +75,8 @@ const PSLOT = { arrelF: 'arrel', arrelP: 'arrel', tijaP: 'tija', tijaC: 'tija', 
 // slots: [tipus, x, z, rotY]
 const SLOTS0 = [['arrel', 0, GZ + .3, 0, GZ], ['tija', 0, GZ - .3, 0, GZ], ['fulla', .05, -.15, 0], ['fulla', -.05, -.15, Math.PI], ['fulla', .05, -.55, 0], ['flor', 0, -.88, 0]];
 const PLV = [
-  { t: "Repte 1 · Munta una <b>planta amb flor</b> a l'herbari: posa cada part al seu lloc. Compte, a la safata hi ha coses que <b>no</b> són d'una planta!", kit: ['flor', 'bolet', 'tijaP', 'fulla', 'arrelF', 'ploma', 'fulla', 'fulla'], need: null, env: 'test' },
-  { t: "Repte 2 · Ara munta una planta que pugui viure al <b>desert</b>: molt sol i gairebé gens d'aigua. Tria bé les peces.", kit: ['arrelF', 'arrelP', 'tijaP', 'tijaC', 'fulla', 'espina', 'fulla', 'espina', 'espina', 'flor'], need: { arrel: 'arrelP', tija: 'tijaC', fulla: 'espina' }, env: 'desert' },
+  { t: "Munta una <b>planta amb flor</b> a l'herbari: posa cada part al seu lloc. Compte, a la safata hi ha coses que <b>no</b> són d'una planta!", kit: ['flor', 'bolet', 'tijaP', 'fulla', 'arrelF', 'ploma', 'fulla', 'fulla'], need: null, env: 'test' },
+  { t: "Ara munta una planta que pugui viure al <b>desert</b>: molt sol i gairebé gens d'aigua. Tria bé les peces.", kit: ['arrelF', 'arrelP', 'tijaP', 'tijaC', 'fulla', 'espina', 'fulla', 'espina', 'espina', 'flor'], need: { arrel: 'arrelP', tija: 'tijaC', fulla: 'espina' }, env: 'desert' },
 ];
 const WHYP = { arrelP: "l'arrel llarga arriba a l'aigua profunda", arrelF: "les arrels fines i curtes no arriben a l'aigua del fons", tijaC: 'la tija carnosa guarda aigua', tijaP: 'la tija prima no guarda aigua', espina: 'les espines no perden aigua per transpiració (i la defensen)', fulla: 'les fulles grans perden molta aigua per transpiració' };
 const H = { kit: [], slots: [], err: 0, lv: null, grown: null, done: false };
@@ -116,7 +116,7 @@ function plantStep(i) { const step = { t: PLV[i].t, cam: { t: V(PX + .45, -.1, .
 R.H = H; R.hDrop = hDrop;
 R.onReset(() => { hClear(); });
 R.fes = [ plantStep(0), plantStep(1),
-  { t: "Repte 3: les plantes també reaccionen. Mou la llum cap a un costat i espera.", enter: () => { lamp.visible = true; setLight(0); }, slider: { min: -80, max: 80, step: 1, val: 0, fmt: v => v === 0 ? 'a dalt' : v < 0 ? `${-v}° esquerra` : `${v}° dreta`, on: (R, v) => setLight(v), goal: () => Math.abs(bend) > .2, ok: "<b>La tija es corba cap a la llum!</b> És el <b>fototropisme positiu</b>: un moviment de creixement en resposta a la llum." } },
+  { t: "Les plantes també reaccionen. Mou la llum cap a un costat i espera.", enter: () => { lamp.visible = true; setLight(0); }, slider: { min: -80, max: 80, step: 1, val: 0, fmt: v => v === 0 ? 'a dalt' : v < 0 ? `${-v}° esquerra` : `${v}° dreta`, on: (R, v) => setLight(v), goal: () => Math.abs(bend) > .2, ok: "<b>La tija es corba cap a la llum!</b> És el <b>fototropisme positiu</b>: un moviment de creixement en resposta a la llum." } },
   { t: "Últim repte: relació de les plantes.", choice: [
     { q: "Quan toques una mimosa púdica, plega les fulles, la toquis pel costat que la toquis. És...", o: ['Una nàstia', 'Un tropisme', 'Una fotosíntesi'], a: 'Una nàstia', e: "Les nàsties no depenen de la direcció de l'estímul; els tropismes, sí." },
     { q: "La maduixera fa tiges llargues que s'arrosseguen per terra i fan arrels on toquen el sòl. Com es diuen?", o: ['Estolons', 'Bulbs', 'Tubercles'], a: 'Estolons', e: "És una reproducció asexual: les noves plantes són iguals que la mare." },

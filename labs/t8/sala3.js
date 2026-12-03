@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { frog, tadpole, lizard, eggs, am } from '../../lib/animals.js';
 import { rock } from '../../lib/geo.js';
@@ -96,7 +96,7 @@ R.on((dt, t) => { if (!D.on) return; dt = Math.min(dt, .05); D.h += dt * 14 / 70
 function dEnd() { D.on = false; LH.hide(); R.controls.enabled = true; retry(R, D_STEP); const home = D.place === 'cau'; const st = D.hp <= 0 ? 0 : (D.eat >= D.goal && D.hp > .6 && home ? 3 : D.eat >= 4 && D.hp > .3 ? 2 : 1);
   D_STEP.st.finish(`${stars(st)} · ${D.eat} marietes · salut ${Math.round(D.hp * 100)} %${home ? ' · al cau a la nit' : ' · <b>s\'ha quedat fora de nit!</b>'}<br>La sargantana és <b>ectoterma</b>: no fabrica calor. Al matí <b>pren el sol</b> (sobre la roca s'escalfa més de pressa), al migdia <b>busca ombra</b> i a la nit s'amaga al <b>cau</b>.`, 'Següent →'); }
 tapPick(R, () => [lGround], (o, pt) => { D.tgt = V(pt.x, 0, pt.z); }, () => D.on);
-function dayStep() { const step = { t: "Repte 1 · <b>Un dia de sargantana.</b> Toca on vols anar. Ha d'estar <b>calenta</b> per caçar <b>6 marietes</b>, sense passar-se de calor, i tornar al <b>cau</b> abans de les 8 del vespre.", cam: { t: V(LX, -.2, .2), r: 4.6, dir: V(0, 1.35, 1) },
+function dayStep() { const step = { t: "<b>Un dia de sargantana.</b> Toca on vols anar. Ha d'estar <b>calenta</b> per caçar <b>6 marietes</b>, sense passar-se de calor, i tornar al <b>cau</b> abans de les 8 del vespre.", cam: { t: V(LX, -.2, .2), r: 4.6, dir: V(0, 1.35, 1) },
   enter: () => dReset(), leave: () => { D.on = false; LH.hide(); R.controls.enabled = true; LZ2.visible = false; BUGS.forEach(b => b.o.visible = false); },
   custom: (R, St) => { step.st = St; D_STEP = step; dReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="dgo" style="border-color:var(--am)">▶ Comença el dia</button>';
     document.getElementById('dgo').onclick = () => { D.on = true; R.controls.enabled = false; LH.show(); dHud(); chips.innerHTML = ''; R.say("Són les 7 del matí i fa fred. La sargantana va molt lenta..."); }; } };
@@ -104,7 +104,7 @@ function dayStep() { const step = { t: "Repte 1 · <b>Un dia de sargantana.</b> 
 R.D = D; R.LZ2 = LZ2; R.BUGS = BUGS; R.HOLE = HOLE; R.LROCKS = LROCKS;
 R.onReset(() => { D.on = false; LH.hide(); LZ2.visible = false; BUGS.forEach(b => b.o.visible = false); });
 R.fes = [ dayStep(),
-  { t: "Repte 2: segueix un ou de granota durant 3 mesos.", cam: { t: V(-.6, .2, .3), r: 1.3, dir: V(0, .5, 1) }, enter: () => { MET.visible = true; morph(0); }, leave: () => { MET.visible = false; },
+  { t: "Segueix un ou de granota durant 3 mesos.", cam: { t: V(-.6, .2, .3), r: 1.3, dir: V(0, .5, 1) }, enter: () => { MET.visible = true; morph(0); }, leave: () => { MET.visible = false; },
     slider: { min: 0, max: 80, step: .5, val: 0, fmt: v => `dia ${Math.floor(v)}`, on: (R, v) => R.say(`<b>${morph(v)}</b>`), goal: v => v >= 78, ok: "<b>✓ Metamorfosi completa!</b> De capgròs amb brànquies a granota amb pulmons: la cua s'ha reabsorbit." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què els amfibis han de viure en llocs humits?", o: ['Respiren en part per la pell, que ha d\'estar humida', 'Perquè no saben caminar', 'Perquè només mengen peixos'], a: 'Respiren en part per la pell, que ha d\'estar humida', e: "Si la pell s'asseca, no poden respirar bé." },

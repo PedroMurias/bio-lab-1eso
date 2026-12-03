@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { fish, frog, lizard, bird, mammal, am } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -58,7 +58,7 @@ function mqAnswer(g) { if (!MQ.on || MQ.lock) return; const a = MQ.order[MQ.i];
 R.on((dt, t) => { if (MQ.o) MQ.o.rotation.y = t * .5; if (!MQ.on) return; MQ.t -= dt; if (!MQ.lock) { MQ.ct += dt; if (MQ.ct > 3.2 && MQ.clue < 5) { MQ.clue++; MQ.ct = 0; mqSay(); } } if (MQ.t <= 0) return mqEnd(); mqHud(); });
 function mqEnd() { MQ.on = false; MH.hide(); spot.intensity = 0; retry(R, MQ_STEP); const max = MQ.order.length * 5; const st = MQ.pts >= max * .6 ? 3 : MQ.pts >= max * .4 ? 2 : MQ.pts > 0 ? 1 : 0;
   MQ_STEP.st.finish(`${stars(st)} · ${MQ.pts} punts · ${MQ.solved} de ${MQ.order.length} animals<br>Les pistes «fluixes» (té potes, pon ous) serveixen per a molts grups. Les <b>clau</b> són: <b>plomes</b> → ocell; <b>pèl i llet</b> → mamífer; <b>pell nua i humida</b> → amfibi; <b>escates i pulmons</b> → rèptil; <b>brànquies i aletes</b> → peix.`, 'Següent →'); }
-function mysStep() { const step = { t: "Repte 1 · <b>L'animal misteriós.</b> Les pistes van sortint i l'animal s'il·lumina. Com <b>abans</b> l'endevinis, <b>més punts</b>... però si falles, en perds 2!", cam: { t: V(MX, .05, 0), r: 1.9, dir: V(0, .5, 1) },
+function mysStep() { const step = { t: "<b>L'animal misteriós.</b> Les pistes van sortint i l'animal s'il·lumina. Com <b>abans</b> l'endevinis, <b>més punts</b>... però si falles, en perds 2!", cam: { t: V(MX, .05, 0), r: 1.9, dir: V(0, .5, 1) },
   enter: () => { MQ.on = false; spot.intensity = 30; }, leave: () => { MQ.on = false; MH.hide(); spot.intensity = 0; if (MQ.o) { W.remove(MQ.o); MQ.o = null; } },
   custom: (R, St) => { step.st = St; MQ_STEP = step; const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="mgo" style="border-color:var(--am)">▶ Comença</button>';
     document.getElementById('mgo').onclick = () => { Object.assign(MQ, { on: true, i: 0, pts: 0, err: 0, t: 120, solved: 0, order: [...MYS].sort(() => Math.random() - .5).slice(0, 7) }); spot.intensity = 30; MH.show(); mqNext(); mqHud();
@@ -68,7 +68,7 @@ function mysStep() { const step = { t: "Repte 1 · <b>L'animal misteriós.</b> L
 R.MQ = MQ; R.mqAnswer = mqAnswer;
 R.onReset(() => { MQ.on = false; MH.hide(); spot.intensity = 0; if (MQ.o) { W.remove(MQ.o); MQ.o = null; } });
 R.fes = [ mysStep(),
-  { t: "Repte 2: arrossega cada vertebrat al seu grup.", sort: { y: 0, items: keys.map(k => ({ k, ans: AN[k][1], why: `${AN[k][0]}: ${G[AN[k][1]][2]}` })), bins: BINS, place: (b, n) => R.wpos(b.obj).add(V(0, .02, (n - .5) * .55)), done: e => `<b>✓ Cinc grups${e ? '' : ' sense errors'}!</b> Fixa't: la tortuga és un rèptil i el ratpenat, un mamífer.` } },
+  { t: "Arrossega cada vertebrat al seu grup.", sort: { y: 0, items: keys.map(k => ({ k, ans: AN[k][1], why: `${AN[k][0]}: ${G[AN[k][1]][2]}` })), bins: BINS, place: (b, n) => R.wpos(b.obj).add(V(0, .02, (n - .5) * .55)), done: e => `<b>✓ Cinc grups${e ? '' : ' sense errors'}!</b> Fixa't: la tortuga és un rèptil i el ratpenat, un mamífer.` } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "El tauró (peix) i el dofí (mamífer) tenen una forma molt semblant. Per què?", o: ['Tots dos estan adaptats a nedar ràpid a l\'aigua', 'Són parents molt propers', 'Per casualitat'], a: 'Tots dos estan adaptats a nedar ràpid a l\'aigua', e: "Ambients iguals, solucions semblants." },
     { q: "Per què no s'ha d'alliberar mai una tortuga de Florida que teníem a casa?", o: ['És una espècie invasora que competeix amb les autòctones', 'Perquè es moriria de fred', 'Perquè mossega'], a: 'És una espècie invasora que competeix amb les autòctones', e: "Ha desplaçat les tortugues d'aigua d'aquí." },

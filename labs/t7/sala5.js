@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { sponge, jellyfish, earthworm, snail, octopus, starfish, spider, crab, insect, mussel, butterfly, caterpillar } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -59,7 +59,7 @@ R.on((dt, t) => { beltT.offset.x -= dt * (K.on ? K.speed : .1) * 1.7; if (!K.on)
   if (K.done >= K.total && !K.items.some(i => i.st === 'fly')) kEnd(); });
 function kEnd() { K.on = false; BH.hide(); retry(R, K_STEP); const bad = K.err + K.miss; const st = bad === 0 ? 3 : bad <= 3 ? 2 : K.ok >= 7 ? 1 : 0;
   K_STEP.st.finish(`${stars(st)} · ${K.ok} de ${K.total} encerts · millor ratxa ${K.best}<br>Fixa't en la clau: <b>potes articulades</b> → artròpode; <b>cos tou</b> (amb closca o braços) → mol·lusc; <b>anells</b> → anèl·lid; <b>espines i 5 parts</b> → equinoderm; <b>tentacles urticants</b> → cnidari; <b>porus</b> → porífer.`, 'Següent →'); }
-function beltStep() { const step = { t: "Repte 1 · <b>Contrarellotge!</b> Els animals arriben per la cinta. Toca el <b>grup</b> del primer abans que caigui. Com més encertes, més de pressa va!", cam: { t: V(BX, .1, -.8), r: 3.6, dir: V(0, 1.3, 1) },
+function beltStep() { const step = { t: "<b>Contrarellotge!</b> Els animals arriben per la cinta. Toca el <b>grup</b> del primer abans que caigui. Com més encertes, més de pressa va!", cam: { t: V(BX, .1, -.8), r: 3.6, dir: V(0, 1.3, 1) },
   enter: () => kReset(), leave: () => { K.on = false; BH.hide(); kClean(); },
   custom: (R, St) => { step.st = St; K_STEP = step; kReset(); const chips = document.getElementById('chips');
     chips.innerHTML = '<button class="ch" id="kstart" style="border-color:var(--am)">▶ Engega la cinta</button>';
@@ -70,7 +70,7 @@ function beltStep() { const step = { t: "Repte 1 · <b>Contrarellotge!</b> Els a
 R.K = K; R.kAnswer = kAnswer; R.front = front;
 R.onReset(() => { K.on = false; BH.hide(); kClean(); });
 R.fes = [ beltStep(),
-  { t: "Repte 2: clau dicotòmica.", choice: [
+  { t: "Clau dicotòmica.", choice: [
     { enter: () => R.focus('cuc', 1.3), q: "Cuc de terra · Té potes articulades?", o: ['Sí', 'No'], shuffle: false, a: 'No', e: "No és artròpode. Seguim." },
     { enter: () => R.focus('cuc', 1.3), q: "Cuc de terra · Té el cos tou amb closca o braços?", o: ['Sí', 'No'], shuffle: false, a: 'No', e: "No és mol·lusc. Seguim." },
     { enter: () => R.focus('cuc', 1.3), q: "Cuc de terra · Té el cos dividit en anells?", o: ['Sí', 'No'], shuffle: false, a: 'Sí', e: "→ <b>Anèl·lid</b>." },

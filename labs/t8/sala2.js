@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { fish, jellyfish } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -146,7 +146,7 @@ function swEnd(win) { SW_.on = false; PHd.hide(); retry(R, SW_STEP); const st = 
   const L = SW_.mode === 'peix' ? "Amb la <b>bufeta natatòria</b> el peix puja (més gas) o baixa (menys gas) <b>sense gastar energia</b> nedant." : "El tauró és un peix <b>cartilaginós</b>: <b>no té bufeta</b>. Si para de nedar, s'enfonsa. Per això gasta tanta energia (i té un fetge ple d'oli que l'ajuda a surar una mica).";
   SW_STEP.st.finish(`${stars(st)} · ${SW_.food} gambetes · ${SW_.lives} vides<br>${L}`, 'Següent →'); }
 const holdBtn = (id, down, up) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); down(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = up; };
-function swimStep(mode) { const step = { t: mode === 'peix' ? "Repte 1 · <b>Pilota el llobarro.</b> Omple o buida la <b>bufeta natatòria</b> per pujar i baixar. Menja <b>8 gambetes</b> i evita xarxes i meduses." : "Repte 2 · Ara ets un <b>tauró</b>. Mateixa missió... però <b>no tens bufeta</b>!", cam: { t: V(SX, .95, 0), r: 4.3, dir: V(0, .05, 1) },
+function swimStep(mode) { const step = { t: mode === 'peix' ? "<b>Pilota el llobarro.</b> Omple o buida la <b>bufeta natatòria</b> per pujar i baixar. Menja <b>8 gambetes</b> i evita xarxes i meduses." : "Ara ets un <b>tauró</b>. Mateixa missió... però <b>no tens bufeta</b>!", cam: { t: V(SX, .95, 0), r: 4.3, dir: V(0, .05, 1) },
   enter: () => swReset(mode), leave: () => { SW_.on = false; PHd.hide(); swClean(); PF.visible = SHK.visible = false; },
   custom: (R, St) => { step.st = St; SW_STEP = step; swReset(mode); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="swgo" style="border-color:var(--am)">▶ Comença</button>';
     document.getElementById('swgo').onclick = () => { SW_.on = true; PHd.show(); swHud();
@@ -156,7 +156,7 @@ function swimStep(mode) { const step = { t: mode === 'peix' ? "Repte 1 · <b>Pil
 R.SW = SW_;
 R.onReset(() => { SW_.on = false; PHd.hide(); swClean(); PF.visible = SHK.visible = false; });
 R.fes = [ swimStep('peix'), swimStep('tauro'),
-  { t: "Repte 3: aixeca l'opercle amb les pinces per veure què hi ha a sota.", cam: { t: V(.55, .5, .2), r: 1.2, dir: V(.3, .3, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${v}%`, on: (R, v) => opercle(v / 100), goal: v => v >= 85, ok: "<b>Brànquies!</b> Són de color vermell intens perquè estan plenes de vasos sanguinis: aquí la sang agafa l'oxigen de l'aigua." } },
+  { t: "Aixeca l'opercle amb les pinces per veure què hi ha a sota.", cam: { t: V(.55, .5, .2), r: 1.2, dir: V(.3, .3, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${v}%`, on: (R, v) => opercle(v / 100), goal: v => v >= 85, ok: "<b>Brànquies!</b> Són de color vermell intens perquè estan plenes de vasos sanguinis: aquí la sang agafa l'oxigen de l'aigua." } },
   { t: "Últim repte: pensa-hi.", choice: [
     { q: "Què li passa a un peix si queda fora de l'aigua?", o: ["Les brànquies s'enganxen i s'assequen, i no pot captar oxigen", 'Respira per la pell', 'No li passa res'], a: "Les brànquies s'enganxen i s'assequen, i no pot captar oxigen", e: "Per això s'ofega, encara que a l'aire hi hagi més oxigen." },
     { q: "La classe compara el llobarro amb un gat (petit tauró). Quina diferència trobaran?", o: ['El gat és cartilaginós i no té opercle; el llobarro és ossi', 'El gat té pulmons', 'Cap'], a: 'El gat és cartilaginós i no té opercle; el llobarro és ossi', e: "Els taurons tenen fenedures branquials a la vista." },

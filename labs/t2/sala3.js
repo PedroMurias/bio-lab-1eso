@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=8';
 import { grain } from '../../lib/bio3d.js';
 import { rock } from '../../lib/geo.js';
 import { organic } from '../../lib/bio3d.js';
@@ -78,14 +78,14 @@ tapPick(R, () => Object.values(ER).filter(e => !e.got).map(e => e.hit), o => { c
   else { GX_.err++; R.say(`<b style="color:var(--rd)">Aquesta roca no és la que busques.</b> Fes servir la lupa o l'àcid abans de recollir. Missió: ${M.q}`); gxHud(); } }, () => GX_.on);
 function gxEnd() { GX_.on = false; GHd.hide(); retry(R, GX_STEP); const st = GX_.err === 0 ? 3 : GX_.err <= 2 ? 2 : 1;
   GX_STEP.st.finish(`${stars(st)} · ${GX_.err} errors<br>Un bon geòleg <b>observa</b> (lupa), fa <b>proves</b> (àcid) i pensa <b>on</b> ha trobat la roca: al costat del volcà, al riu, al penya-segat...`, 'Següent →'); }
-function geoStep() { const step = { t: "Repte 1 · <b>Excursió geològica.</b> Tria una eina i toca les roques del paisatge. Quan trobis la que demana la missió, <b>recull-la</b>.", cam: { t: V(EX, -.4, .3), r: 4.7, dir: V(0, 1.2, 1) },
+function geoStep() { const step = { t: "<b>Excursió geològica.</b> Tria una eina i toca les roques del paisatge. Quan trobis la que demana la missió, <b>recull-la</b>.", cam: { t: V(EX, -.4, .3), r: 4.7, dir: V(0, 1.2, 1) },
   enter: () => { Object.values(ER).forEach(e => { e.got = false; e.r.visible = true; }); }, leave: () => { GX_.on = false; GHd.hide(); },
   custom: (R, St) => { step.st = St; GX_STEP = step; Object.assign(GX_, { on: true, tool: 'lupa', mi: 0, err: 0, uses: 0 }); Object.values(ER).forEach(e => { e.got = false; e.r.visible = true; }); GHd.show(); gxHud(); R.say(`Missió 1: ${GMISS[0].q}`); gxDraw(); } };
   return step; }
 R.GX = GX_; R.ER = ER;
 R.onReset(() => { GX_.on = false; GHd.hide(); });
 R.fes = [ geoStep(),
-  { t: "Repte 2: arrossega cada roca a la safata del seu origen.", cam: CAM_SORT, leave: () => { for (const b in BINS) { BINS[b].obj.visible = false; BINS[b].n = 0; } for (const k in ROCKS) { ROCKS[k].position.copy(ROCKS[k].userData.home); ROCKS[k].userData.placed = false; } }, sort: { y: 0, items: keys.map(k => ({ k, ans: RK[k][1], why: `${RK[k][0]}: ${RK[k][3].replace(/<[^>]+>/g, '')}` })), bins: BINS,
+  { t: "Arrossega cada roca a la safata del seu origen.", cam: CAM_SORT, leave: () => { for (const b in BINS) { BINS[b].obj.visible = false; BINS[b].n = 0; } for (const k in ROCKS) { ROCKS[k].position.copy(ROCKS[k].userData.home); ROCKS[k].userData.placed = false; } }, sort: { y: 0, items: keys.map(k => ({ k, ans: RK[k][1], why: `${RK[k][0]}: ${RK[k][3].replace(/<[^>]+>/g, '')}` })), bins: BINS,
     place: (b, n) => R.wpos(b.obj).add(V((n % 3 - 1) * .6, .02, (Math.floor(n / 3) - .3) * .5)), done: e => `<b>✓ Classificades${e ? '' : ' sense errors'}!</b> L'origen és el que decideix el grup, no el color.` } },
   { t: "Últim repte: fes de geòleg.", choice: [
     { q: "Té cristalls visibles a simple vista? Sí → plutònica. No → volcànica. Una roca negra sense cristalls visibles és...", o: ['Volcànica, com el basalt', 'Plutònica, com el granit', 'Sedimentària'], a: 'Volcànica, com el basalt', e: "La lava es refreda tan de pressa que els cristalls no tenen temps de créixer." },
