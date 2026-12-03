@@ -1,5 +1,6 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { planet, sun, moon, starfield, orbit } from '../../lib/space.js';
+import { stars } from '../../lib/games.js';
 
 const INFO = {
   lluna: { n: 'La Lluna', g: 'Satèl·lit de la Terra', d: "No té llum pròpia: <b>reflecteix la llum del Sol</b>. Fa una volta a la Terra cada 29,5 dies.", col: '#cccccc', r: 1.4 },
@@ -59,12 +60,33 @@ R.mira = [
   { cam: CAM_TOP, enter: () => { showBox = true; setDay(14.8); eclShadow(true); }, leave: () => eclShadow(false), t: "Lluna plena: la Terra és entre el Sol i la Lluna. Si queden ben alineats, l'ombra de la Terra la tapa: <b>eclipsi de Lluna</b>.", d: "I amb lluna nova, si la Lluna tapa el Sol: <b>eclipsi de Sol</b>.", btn: 'Següent' },
   { t: "La Lluna també estira l'aigua dels oceans: provoca les <b>marees</b>.", d: "Dues vegades al dia el mar puja (plenamar) i baixa (baixamar).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: mou la Lluna fins que des de la Terra es vegi <b>lluna plena</b>.", cam: CAM_TOP, enter: () => { showBox = true; setDay(3); }, slider: { min: 0, max: 29.5, step: .1, val: 3, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => Math.abs(v - 14.8) < .9, ok: "<b>✓ Lluna plena!</b> La Lluna és a l'altra banda de la Terra, i en veiem tota la cara il·luminada." } },
-  { t: "Repte 2: ara busca el <b>quart creixent</b> (mitja lluna amb forma de D).", cam: CAM_TOP, enter: () => { showBox = true; setDay(14.8); }, slider: { min: 0, max: 29.5, step: .1, val: 14.8, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => Math.abs(v - 7.4) < .9, ok: "<b>✓ Quart creixent</b>, una setmana després de la lluna nova. La Lluna fa angle recte amb el Sol." } },
-  { t: "Repte 3: fes un <b>eclipsi de Sol</b>. Mou la Lluna perquè tapi el Sol vist des de la Terra.", cam: CAM_TOP, enter: () => { showBox = true; lookSun = true; setDay(8); }, leave: () => { lookSun = false; }, slider: { min: 0, max: 29.5, step: .1, val: 8, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => v < .5 || v > 29, ok: "<b>✓ Eclipsi de Sol!</b> Passa amb <b>lluna nova</b>: la Lluna es posa just entre el Sol i la Terra." } },
-  { t: "Repte 4: ordena les fases, començant per la lluna nova.", order: { items: ['Lluna nova', 'Quart creixent', 'Lluna plena', 'Quart minvant'], onStep: (R, i) => { showBox = true; setDay([0, 7.4, 14.8, 22.1][i]); } } },
-  { t: "Repte 5: pensa-hi.", cam: CAM_TOP, enter: () => { showBox = true; }, choice: [
+/* ── EL DIARI DE LA LLUNA DE LA LAIA ── */
+function moonPic(d, sz = 84) { const c = document.createElement('canvas'); c.width = c.height = sz; const g = c.getContext('2d'); const r = sz * .4, cx = sz / 2, cy = sz / 2;
+  g.fillStyle = '#0b1424'; g.fillRect(0, 0, sz, sz); for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect((i * 37) % sz, (i * 53) % sz, 1, 1); }
+  g.fillStyle = '#2a2e38'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  const k = ((d % 29.5) + 29.5) % 29.5 / 29.5, a = k * Math.PI * 2, wax = k < .5, cs = Math.cos(a);
+  g.fillStyle = '#f2ecd8'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, !wax); g.closePath(); g.fill();
+  g.fillStyle = cs > 0 ? '#2a2e38' : '#f2ecd8'; g.beginPath(); g.ellipse(cx, cy, Math.abs(cs) * r + .01, r, 0, 0, 7); g.fill();
+  return c.toDataURL(); }
+const DIARY = [[1, 'dl. 3 de març'], [4, 'dj. 6 de març', 14.8], [8, 'dl. 10 de març'], [15, 'dl. 17 de març'], [19, 'dv. 21 de març'], [23, 'dt. 25 de març']];
+function diaryStep() { const step = { t: "Repte 1 · <b>El diari de la Laia.</b> La Laia va dibuixar la Lluna cada pocs dies. Però <b>una pàgina és impossible</b>! Toca les pàgines per comprovar-les al model i troba-la.", cam: CAM_TOP,
+  enter: () => { showBox = true; setDay(1); }, custom: (R, St) => { showBox = true; let err = 0; const chips = document.getElementById('chips');
+    chips.innerHTML = DIARY.map(([d, lbl, fake], i) => `<button class="ch" data-pg="${i}" style="display:flex;flex-direction:column;align-items:center;padding:4px 6px"><img src="${moonPic(fake ?? d, 64)}" style="width:38px;height:38px;border-radius:6px"><small style="font-size:11px">${lbl.replace(/^\S+ /, "").replace(" de març", " març")}</small></button>`).join('') + `<div style="width:100%;font-size:13px;color:var(--mu)">La lluna nova va ser el 2 de març. Toca una pàgina per veure-la al model; quan trobis l'error, marca-la.</div><button class="ch sm" id="dfake" style="border-color:var(--am)" disabled>❌ Aquesta pàgina és impossible</button>`;
+    let sel = null; chips.querySelectorAll('[data-pg]').forEach(b => b.onclick = async () => { sel = +b.dataset.pg; chips.querySelectorAll('[data-pg]').forEach(x => x.style.borderColor = ''); b.style.borderColor = 'var(--am)'; const d = DIARY[sel][0]; const d0 = day; await tween(900, k => setDay(d0 + ((d - d0 + 29.5) % 29.5) * k)); R.say(`${DIARY[sel][1]}: han passat <b>${d} dies</b> des de la lluna nova. Al model es veu: <b>${phaseName(d).toLowerCase()}</b>. Compara-ho amb el dibuix.`); document.getElementById('dfake').disabled = false; });
+    document.getElementById('dfake').onclick = () => { if (sel === null) return; if (DIARY[sel][2] !== undefined) { St.finish(`${stars(err === 0 ? 3 : err === 1 ? 2 : 1)}<br><b style="color:var(--gr)">Trobada!</b> El 6 de març només feia <b>4 dies</b> de la lluna nova: s'havia de veure una <b>lluna creixent</b> prima, no una lluna plena. La lluna plena arriba uns <b>15 dies</b> després de la nova.`, 'Següent →'); }
+      else { err++; R.say(`<b style="color:var(--rd)">Aquesta és correcta:</b> el dibuix coincideix amb el model. Busca'n una altra.`); } }; } };
+  return step; }
+const PICKS = [[7.4, 'D'], [22.1, 'C'], [14.8, 'O'], [3, ')']];
+function predictDiary() { const step = { t: "Repte 2 · Al diari hi falta el <b>dl. 24 de març</b> (22 dies després de la lluna nova). Quin dibuix hi va?", cam: CAM_TOP,
+  enter: () => { showBox = true; setDay(19); }, custom: (R, St) => { showBox = true; const chips = document.getElementById('chips'); const opts = [...PICKS].sort(() => Math.random() - .5);
+    chips.innerHTML = opts.map(([d]) => `<button class="ch" data-dd="${d}" style="padding:6px"><img src="${moonPic(d, 72)}" style="width:60px;height:60px;border-radius:8px"></button>`).join('');
+    chips.querySelectorAll('[data-dd]').forEach(b => b.onclick = async () => { const ok = +b.dataset.dd === 22.1; chips.innerHTML = ''; R.say('Comprovem-ho al model...'); const d0 = day; await tween(1400, k => setDay(d0 + (22 - d0) * k));
+      St.finish(`${stars(ok ? 3 : 1)}<br>${ok ? '<b style="color:var(--gr)">Correcte!</b>' : '<b style="color:var(--am)">No era aquest.</b>'} 22 dies després de la nova és <b>quart minvant</b>: mitja lluna il·luminada per l'<b>esquerra</b>, amb forma de <b>C</b>. Truc: la Lluna és mentidera: quan fa C, decreix; quan fa D, creix.`, 'Següent →'); }); } };
+  return step; }
+R.fes = [ diaryStep(), predictDiary(),
+  { t: "Repte 3: mou la Lluna fins que des de la Terra es vegi <b>lluna plena</b>.", cam: CAM_TOP, enter: () => { showBox = true; setDay(3); }, slider: { min: 0, max: 29.5, step: .1, val: 3, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => Math.abs(v - 14.8) < .9, ok: "<b>✓ Lluna plena!</b> La Lluna és a l'altra banda de la Terra, i en veiem tota la cara il·luminada." } },
+  { t: "Repte 4: fes un <b>eclipsi de Sol</b>. Mou la Lluna perquè tapi el Sol vist des de la Terra.", cam: CAM_TOP, enter: () => { showBox = true; lookSun = true; setDay(8); }, leave: () => { lookSun = false; }, slider: { min: 0, max: 29.5, step: .1, val: 8, fmt: v => `dia ${Math.round(v)}`, on: (R, v) => setDay(v), goal: v => v < .5 || v > 29, ok: "<b>✓ Eclipsi de Sol!</b> Passa amb <b>lluna nova</b>: la Lluna es posa just entre el Sol i la Terra." } },
+  { t: "Últim repte: pensa-hi.", cam: CAM_TOP, enter: () => { showBox = true; }, choice: [
     { q: "La Laia diu: «Ahir hi va haver lluna plena; d'aquí a una setmana hi haurà lluna nova.» Té raó?", o: ['No: d\'aquí a una setmana hi haurà quart minvant', 'Sí, sempre és així', 'No: hi haurà quart creixent'], a: 'No: d\'aquí a una setmana hi haurà quart minvant', e: "Entre plena i nova passen unes dues setmanes; a mig camí hi ha el quart minvant." },
     { q: "Cada mes hi ha lluna plena. Per què no hi ha un eclipsi de Lluna cada mes?", o: ["L'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra", 'Perquè la Lluna s\'amaga', 'Perquè el Sol no sempre il·lumina'], a: "L'òrbita de la Lluna està una mica inclinada i sol passar per sobre o per sota de l'ombra", e: "Mira com, inclinant l'òrbita, la Lluna esquiva l'ombra.", after: async () => { eclShadow(true); incl = .3; setDay(14.8); } },
   ] },
