@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
 import { bacil, cocs, espiril, microMat } from '../../lib/microbes.js';
 
 const INFO = {

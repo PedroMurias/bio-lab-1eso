@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
 import { grain } from '../../lib/bio3d.js';
 import { bird, mammal, eggs, am } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -49,7 +49,7 @@ heads.forEach(([k, b], i) => { const g = new THREE.Group(); g.position.set(-2.2 
   g.add(bk); for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.025, 10, 8), am(0x111111, { bumpMap: null })); e.position.set(.08, .05, s * .11); g.add(e); }
   const st = new THREE.Mesh(new THREE.CylinderGeometry(.03, .1, .25, 12), am(0x303438, { bumpMap: null })); st.position.y = -.2; g.add(st); g.userData.dy = .35; R.part(k, g); BK[k] = g; });
 let puff = 0;
-function setCold(v) { const k = Math.max(0, Math.min(1, (10 - v) / 15)); puff = k; BI.userData.parts.cos.scale.set(1 + k * .25, 1 + k * .25, 1 + k * .25); BI.userData.parts.ales.scale.setScalar(1 + k * .15); scene.background.setRGB(.055 + k * .05, .08 + k * .06, .09 + k * .1); }
+function setCold(v) { const k = Math.max(0, Math.min(1, (10 - v) / 15)); puff = k; BI.userData.parts.cos.scale.set(1 + k * .25, 1 + k * .25, 1 + k * .25); BI.userData.parts.ales.scale.setScalar(1 + k * .15); if (scene.background?.isColor) scene.background.setRGB(.055 + k * .05, .08 + k * .06, .09 + k * .1); else scene.backgroundIntensity = .85 - k * .3; }
 R.on((dt, t) => { BI.rotation.y = Math.sin(t * .7) * .2; BI.position.y = 1.0 + Math.abs(Math.sin(t * 2.3)) * .01; });
 R.onReset(() => setCold(15));
 

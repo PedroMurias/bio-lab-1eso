@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=7';
 import { grain } from '../../lib/bio3d.js';
 import { sponge, jellyfish, starfish, butterfly, earthworm, snail, crab, mussel, octopus, am } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';

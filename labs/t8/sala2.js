@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
 import { grain } from '../../lib/bio3d.js';
 import { fish, jellyfish } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -76,11 +76,11 @@ function buildBones() { // esquelet ajustat al perfil real del peix
   const bl = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), airM); bl.scale.set(L * .17, hh * .12, at(Wd, U(.5)) * .45); bl.position.set(X(.5), spY(.5) - hh * .1, zc); BONES.add(bl);
 }
 let XR = 0, xrTarget = 0;
-const bgN = scene.background.clone(), bgX = new THREE.Color(0x01040a); const L0 = { h: R.hemi.intensity, k: R.key.intensity, e: scene.environmentIntensity ?? 1 };
+const bgN = new THREE.Color(0x0b1517), bgX = new THREE.Color(0x01040a); const L0 = { h: R.hemi.intensity, k: R.key.intensity, e: scene.environmentIntensity ?? 1 };
 R.on((dt) => { if (Math.abs(XR - xrTarget) < .001) return; XR += Math.sign(xrTarget - XR) * Math.min(Math.abs(xrTarget - XR), dt * 1.4);
   xrSkin.uniforms.k.value = XR; boneM.opacity = XR * .95; airM.opacity = XR * .55; BONES.children.forEach(c => { if (c.userData.plate) c.material.opacity = XR * .35; }); BONES.visible = XR > .01; if (xrMesh) xrMesh.visible = XR > .01;
   if (realMesh) { const mt = realMesh.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = 1 - XR * .97; mt.depthWrite = XR < .5; }
-  scene.background.copy(bgN).lerp(bgX, XR); R.hemi.intensity = L0.h * (1 - XR * .95); R.key.intensity = L0.k * (1 - XR * .95); scene.environmentIntensity = L0.e * (1 - XR * .92); });
+  if (scene.background?.isColor) scene.background.copy(bgN).lerp(bgX, XR); else { scene.backgroundIntensity = .85 * (1 - XR * .97); } R.hemi.intensity = L0.h * (1 - XR * .95); R.key.intensity = L0.k * (1 - XR * .95); scene.environmentIntensity = L0.e * (1 - XR * .92); });
 function xray(on) { xrTarget = on ? 1 : 0; xBtn.classList.toggle('on', on); xBtn.innerHTML = on ? '☢ Raigs X: ON' : '☢ Raigs X'; }
 const xBtn = document.createElement('button'); xBtn.className = 'ch'; xBtn.style.cssText = 'position:fixed;left:12px;top:60px;z-index:9;background:rgba(4,16,14,.88);border-color:#8ac8ff;color:#cfe6ff;display:none'; xBtn.innerHTML = '☢ Raigs X'; document.body.appendChild(xBtn); xBtn.onclick = () => xray(xrTarget < .5);
 new GLTFLoader().load('../../assets/models/barramundi.glb', g => { const m = g.scene.getObjectByProperty('isMesh', true); if (!m) return;

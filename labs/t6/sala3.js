@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
 import { grain, organic } from '../../lib/bio3d.js';
 import { flowerCut, flowerHead, pm } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';

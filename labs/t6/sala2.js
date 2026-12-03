@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js?v=6';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=7';
 import { grain, glowTex, molecule } from '../../lib/bio3d.js';
 import { flowerPlant, roots, pm } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -83,14 +83,14 @@ const S = { on: false, t: 0, w: .7, sug: .3, grow: 0, hp: 1, open: true, tank: 6
 const DAY = 22; // segons per dia (16 de llum + 6 de nit)
 const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(.025, 8, 6), new THREE.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: .7 }), 30); bubbles.frustumCulled = false; W.add(bubbles); bubbles.visible = false;
 const sunS = new THREE.DirectionalLight(0xfff0c8, 0); sunS.position.set(PX + 2, 4, 2); sunS.target.position.set(PX, .5, 0); W.add(sunS, sunS.target);
-let S_STEP = null; const bg0 = scene.background.clone();
+let S_STEP = null; const bg0 = new THREE.Color(0x0b1517); const bgSet = c => { if (scene.background?.isColor) scene.background.copy(c); else scene.backgroundIntensity = .85 * (1 - c.r * 0); };
 function sReset() { Object.assign(S, { on: false, t: 0, w: .7, sug: .3, grow: 0, hp: 1, open: true, tank: 6, o2: 0, msg: 0, ev: '' }); setOpen(.6); P.scale.setScalar(.8); P.rotation.z = 0; }
 function phase(t) { const d = Math.floor(t / DAY), u = (t % DAY) / DAY; const isDay = u < 16 / 22; const L = isDay ? Math.sin(u / (16 / 22) * Math.PI) : 0; const heat = d === 1 && isDay ? 2.6 : 1; const cloudy = d === 2 && u > .15 && u < .45; return { d, u, isDay, L: cloudy ? L * .3 : L, heat, cloudy }; }
 function sHud(ph) { const bar = (v, c) => `<span style="display:inline-block;width:56px;height:9px;border-radius:5px;background:#203034;vertical-align:middle"><span style="display:block;height:100%;width:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%;background:${c};border-radius:5px"></span></span>`;
   SH.set(`<span>Dia ${ph.d + 1}/3 ${ph.isDay ? (ph.cloudy ? '☁' : ph.heat > 1 ? '🔥' : '☀') : '🌙'}</span><span>💧 ${bar(S.w, S.w < .2 ? '#ff7a6a' : '#6ac8ff')}</span><span>🍬 ${bar(S.sug, '#ffa040')}</span><span>🌱 ${Math.round(S.grow * 100)}%</span><span>❤ ${Math.round(S.hp * 100)}</span>`); }
 R.on((dt, t) => { if (!S.on) return; dt = Math.min(dt, .05); S.t += dt; const ph = phase(S.t);
   light = ph.L; co2 = S.open ? 1 : .05; water = Math.max(.02, S.w); setOpen(S.open ? .7 : .02);
-  sunS.intensity = ph.L * 2.2; scene.background.copy(bg0).lerp(new THREE.Color(ph.heat > 1 ? 0x3a2a18 : 0x23384a), ph.L * .6);
+  sunS.intensity = ph.L * 2.2; if (scene.background?.isColor) scene.background.copy(bg0).lerp(new THREE.Color(ph.heat > 1 ? 0x3a2a18 : 0x23384a), ph.L * .6); else scene.backgroundIntensity = .25 + ph.L * .7;
   const ps = ph.L * (S.open ? 1 : 0) * (S.w > .1 ? 1 : .2); // fotosíntesi
   const tr = (S.open ? 1 : .08) * (.25 + ph.L) * ph.heat * .028; // transpiració
   S.w = Math.max(0, S.w - tr * dt - ps * .01 * dt); S.sug = Math.min(1, S.sug + ps * .06 * dt); S.sug = Math.max(0, S.sug - .012 * dt); // respiració dia i nit
@@ -101,11 +101,11 @@ R.on((dt, t) => { if (!S.on) return; dt = Math.min(dt, .05); S.t += dt; const ph
   const ev = ph.d === 1 && ph.isDay ? 'calor' : ph.cloudy ? 'nuvol' : !ph.isDay ? 'nit' : 'dia';
   if (ev !== S.ev) { S.ev = ev; R.say({ calor: "🔥 <b>Onada de calor!</b> Amb els estomes oberts la planta perd molta aigua per <b>transpiració</b>.", nuvol: "☁ Passen núvols: poca llum, poca fotosíntesi.", nit: "🌙 <b>Nit.</b> Sense llum no hi ha fotosíntesi, però la planta <b>continua respirant</b> i gasta glucosa.", dia: "☀ Es fa de dia: llum per a la <b>fotosíntesi</b>." }[ev]); }
   if (S.hp <= 0 || S.t >= DAY * 3) return sEnd(); sHud(ph); });
-function sEnd() { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; scene.background.copy(bg0); retry(R, S_STEP);
+function sEnd() { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; (scene.background?.isColor ? scene.background.copy(bg0) : (scene.backgroundIntensity = .85)); retry(R, S_STEP);
   const st = S.hp <= 0 ? 0 : S.grow >= .9 && S.hp > .6 ? 3 : S.grow >= .6 ? 2 : 1;
   S_STEP.st.finish(`${stars(st)} · creixement ${Math.round(S.grow * 100)} % · salut ${Math.round(S.hp * 100)}<br>${S.hp <= 0 ? "<b style=\"color:var(--rd)\">La planta s'ha mort.</b> " : ''}La planta necessita <b>aigua</b>, <b>CO₂</b> (estomes oberts) i <b>llum</b> per fer la fotosíntesi. Però amb estomes oberts també <b>perd aigua</b>: quan fa molta calor, convé tancar-los. I de nit gasta glucosa <b>respirant</b>.`, 'Següent →'); }
 function simStep() { const step = { t: "Repte 2 · <b>Mantén viva la planta 3 dies</b> i fes-la créixer. Tens <b>6 regs</b> i pots obrir o tancar els <b>estomes</b>.", cam: { t: V(.2, .45, 0), r: 3.6, dir: V(0, .3, 1) },
-  enter: () => { sReset(); wDrop.visible = cDrop.visible = false; }, leave: () => { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; scene.background.copy(bg0); P.scale.setScalar(1); P.rotation.z = 0; setOpen(.6); },
+  enter: () => { sReset(); wDrop.visible = cDrop.visible = false; }, leave: () => { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; (scene.background?.isColor ? scene.background.copy(bg0) : (scene.backgroundIntensity = .85)); P.scale.setScalar(1); P.rotation.z = 0; setOpen(.6); },
   custom: (R, St) => { step.st = St; S_STEP = step; sReset(); const chips = document.getElementById('chips');
     const draw = () => { chips.innerHTML = S.on ? `<button class="ch" id="sw">💧 Rega (${S.tank})</button><button class="ch" id="so">${S.open ? '🔓 Estomes oberts' : '🔒 Estomes tancats'}</button>` : '<button class="ch" id="sgo" style="border-color:var(--am)">▶ Comença</button>';
       const g = document.getElementById('sgo'); if (g) g.onclick = () => { S.on = true; SH.show(); draw(); };
