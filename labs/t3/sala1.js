@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { starfield } from '../../lib/space.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 // altitud (km) → alçada a l'escena
 const KM = [0, 12, 50, 85, 600, 10000], YS = [0, 1.3, 2.6, 3.5, 5.0, 6.0];
@@ -79,11 +80,42 @@ R.mira = [
   { tap: ['termo', 'exo'], zoom: false, t: "Toca les dues capes de dalt de tot.", ok: k => `<b>${INFO[k].n}.</b> ${INFO[k].d}` },
   { t: "La línia vermella és la <b>temperatura</b>: baixa, puja, baixa i torna a pujar.", d: "I com més amunt, menys aire: a 5.500 m ja només hi ha la meitat.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: deixa anar el globus sonda i puja'l fins a la <b>capa d'ozó</b>.", cam: { t: V(.3, 1.6, .5), r: 3.4, dir: V(0, .15, 1) }, enter: () => { bal.visible = true; balTag = R.tag('', '#ffc65c', bal, .45); setAlt(0); }, leave: () => { bal.visible = false; balTag = null; },
-    slider: { min: 0, max: 60, step: .5, val: 0, fmt: v => `${v} km`, on: (R, v) => setAlt(v), goal: v => v >= 20 && v <= 32, ok: "<b>✓ Capa d'ozó, uns 25 km, a l'estratosfera.</b> Fixa't: aquí la temperatura torna a pujar perquè l'ozó absorbeix els raigs ultraviolats. I gairebé no queda aire: el globus s'ha inflat molt." } },
+/* ── JOC: PILOTA EL GLOBUS SONDA ── */
+const GH = hud();
+const GB = { on: false, km: 0, v: 0, up: 0, mi: 0, err: 0, t: 0, popped: false };
+const GMIS = [
+  { a: 1, b: 7, t: "Missió 1 · Puja <b>dins dels núvols</b> i pren una mesura.", ok: "☁ <b>Troposfera.</b> Aquí hi ha el vapor d'aigua, els núvols i la pluja: és on passa el <b>temps meteorològic</b>." },
+  { a: 10, b: 15, t: "Missió 2 · Busca on fa <b>més fred</b> de la troposfera (mira el termòmetre!) i mesura.", ok: "🥶 <b>−56 °C</b> al límit de la troposfera (uns 12 km). Fins aquí, com més amunt, més fred." },
+  { a: 20, b: 32, t: "Missió 3 · Troba la <b>capa d'ozó</b> i mesura.", ok: "🛡 <b>Capa d'ozó</b>, a l'estratosfera (~25 km). Absorbeix els raigs <b>ultraviolats</b> i per això aquí la temperatura <b>torna a pujar</b>." },
+  { a: 34, b: 999, t: "Missió 4 · Puja tan amunt com puguis!", ok: "" },
+];
+const camOff = V();
+function gbReset() { Object.assign(GB, { on: false, km: 0, v: 0, up: 0, mi: 0, err: 0, t: 120, popped: false }); bal.visible = true; bal.children[0].visible = true; setAlt(0); }
+function gbHud() { const L = LAY.find(l => GB.km >= l[2] && GB.km <= l[3]) || LAY[4]; const T = Math.round(TEMP(GB.km)); GH.set(`<span>${GB.km.toFixed(1)} km</span><span style="color:${L[4]}">${L[1]}</span><span style="color:${T < -30 ? '#7ab8ff' : '#ffc65c'}">🌡 ${T} °C</span><span>Missió ${Math.min(GB.mi + 1, 4)}/4</span><span>⏱ ${Math.max(0, Math.ceil(GB.t))}</span>`); }
+R.on((dt, t) => { if (!GB.on) return; dt = Math.min(dt, .05); GB.t -= dt;
+  const acc = GB.up * 2.2 - GB.v * .9 + Math.sin(t * .7) * .15; GB.v += acc * dt; GB.km = Math.max(0, GB.km + GB.v * dt * 2.2); if (GB.km === 0 && GB.v < 0) GB.v = 0;
+  bal.position.x = .3 + Math.sin(t * .4 + GB.km * .1) * .4; const y0 = bal.position.y; setAlt(GB.km); const dy = bal.position.y - y0; R.camera.position.y += dy; R.controls.target.y += dy;
+  if (GB.km >= 35 && !GB.popped) { GB.popped = true; bal.children[0].visible = false; R.say("💥 <b>El globus ha esclatat!</b> Cap als 35 km l'aire és tan prim (menys de l'1 %) que el globus s'infla fins a rebentar. Per anar més amunt caldria un <b>coet</b>."); setTimeout(() => gbEnd(), 1800); GB.on = false; return; }
+  if (GB.t <= 0) return gbEnd(); gbHud(); });
+function measure() { if (!GB.on) return; const M = GMIS[GB.mi]; if (Math.abs(GB.v) > .35) { R.say("El globus es mou massa: <b>atura'l</b> (deixa anar els botons) abans de mesurar."); return; }
+  if (GB.km >= M.a && GB.km <= M.b) { GB.mi++; R.say(`<b style="color:var(--gr)">✓ Mesura correcta!</b> ${M.ok}<br><br>${GMIS[GB.mi].t}`); }
+  else { GB.err++; const L = LAY.find(l => GB.km >= l[2] && GB.km <= l[3]); R.say(`<b style="color:var(--rd)">Aquí no és.</b> Ets a ${GB.km.toFixed(0)} km (${L ? L[1].toLowerCase() : ''}, ${Math.round(TEMP(GB.km))} °C). ${M.t}`); } gbHud(); }
+let GB_STEP = null;
+function gbEnd() { GB.on = false; GH.hide(); retry(R, GB_STEP); const done = GB.mi >= 3 && GB.popped; const st = done ? (GB.err === 0 ? 3 : GB.err <= 2 ? 2 : 1) : GB.mi >= 2 ? 1 : 0;
+  GB_STEP.st.finish(`${stars(st)} · ${GB.mi}/3 mesures · ${GB.err} errors<br>Has vist que la temperatura <b>baixa</b> a la troposfera, <b>puja</b> a l'estratosfera per l'ozó, i que com més amunt, <b>menys aire</b> hi ha.`, 'Següent →'); }
+const hold = (id, d, u) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); d(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = u; };
+function balStep() { const step = { t: "Repte 1 · <b>Pilota el globus sonda.</b> Puja i baixa amb els botons i <b>pren mesures</b> on et demani la missió.", cam: { t: V(.3, -.5, .5), r: 3.2, dir: V(0, .15, 1) },
+  enter: () => { gbReset(); balTag = null; }, leave: () => { GB.on = false; GH.hide(); bal.visible = false; },
+  custom: (R, St) => { step.st = St; GB_STEP = step; gbReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="gbgo" style="border-color:var(--am)">▶ Deixa anar el globus</button>';
+    document.getElementById('gbgo').onclick = () => { GB.on = true; GH.show(); R.say(GMIS[0].t);
+      chips.innerHTML = '<button class="ch" id="gbU">▲ Llença llast (puja)</button><button class="ch" id="gbD">▼ Treu heli (baixa)</button><button class="ch" id="gbM" style="border-color:var(--am)">📏 Pren mesura</button>';
+      hold('gbU', () => GB.up = 1, () => GB.up = 0); hold('gbD', () => GB.up = -1, () => GB.up = 0); document.getElementById('gbM').onclick = measure; }; } };
+  return step; }
+R.GB = GB; R.measure = measure;
+R.onReset(() => { GB.on = false; GH.hide(); });
+R.fes = [ balStep(),
   { t: "Repte 2: toca les capes de baix a dalt.", order: { items: LAY.map(l => l[1]), onStep: (R, i) => R.label(LAY[i][1], R.objs[LAY[i][0]]) } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què a dalt d'una muntanya molt alta costa més respirar?", o: ["L'aire és menys dens i cada inspiració porta menys oxigen", "A dalt no hi ha oxigen", 'Perquè fa fred'], a: "L'aire és menys dens i cada inspiració porta menys oxigen", e: "Hi ha oxigen (21 %), però l'aire està més «estirat»." },
     { q: "Una ampolla tancada a dalt d'una muntanya es baixa a la platja i queda aixafada. Per què?", o: ['A baix la pressió atmosfèrica és més gran i la comprimeix', "L'aire de dins s'escalfa", 'El plàstic es fon'], a: 'A baix la pressió atmosfèrica és més gran i la comprimeix', e: "A baix tenim més aire a sobre que ens empeny." },
     { q: "Quina afirmació sobre les capes és correcta?", o: ["A l'estratosfera la temperatura augmenta amb l'altura", 'A la troposfera fa més calor com més amunt', 'Els núvols es formen a la mesosfera'], a: "A l'estratosfera la temperatura augmenta amb l'altura", e: "Per culpa (o gràcies) a l'ozó." },
