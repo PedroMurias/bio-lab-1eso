@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
+import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=6';
 import { organic, grain, organism, leafGeo, leafTex } from '../../lib/bio3d.js';
 import { bolet, floridura, bacil, microMat } from '../../lib/microbes.js';
 

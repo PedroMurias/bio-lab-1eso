@@ -1,4 +1,4 @@
-import { room, V, THREE, canvasTex } from '../../lib/room.js';
+import { room, V, THREE, canvasTex } from '../../lib/room.js?v=6';
 import { grain } from '../../lib/bio3d.js';
 import { fish, jellyfish } from '../../lib/animals.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -13,7 +13,7 @@ const INFO = {
   bufeta: { n: 'Bufeta natatòria', d: "Una bossa de gas: si s'omple, el peix puja; si es buida, baixa. Així <b>regula la flotació</b> sense esforç.", col: '#f0f0e0', r: 1.4 },
 };
 const R = room({
-  unit: 't8', sala: 'sala2', unitName: 'Els animals vertebrats', title: 'Els peixos',
+  unit: 't8', sala: 'sala2', explore: 'B', unitName: 'Els animals vertebrats', title: 'Els peixos',
   how: ['Un llobarro al laboratori, per fora i per dins.', "Aixeca l'opercle i fes pujar el peix a l'aquari.", 'Tres preguntes per guanyar el segell.', 'Mode lliure: el llobarro.'],
   bg: 0x0a1418, info: INFO, view: { t: V(0, .4, 0), r: 2.2, dir: V(.1, .4, 1) },
 });
@@ -82,7 +82,7 @@ R.on((dt) => { if (Math.abs(XR - xrTarget) < .001) return; XR += Math.sign(xrTar
   if (realMesh) { const mt = realMesh.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = 1 - XR * .97; mt.depthWrite = XR < .5; }
   scene.background.copy(bgN).lerp(bgX, XR); R.hemi.intensity = L0.h * (1 - XR * .95); R.key.intensity = L0.k * (1 - XR * .95); scene.environmentIntensity = L0.e * (1 - XR * .92); });
 function xray(on) { xrTarget = on ? 1 : 0; xBtn.classList.toggle('on', on); xBtn.innerHTML = on ? '☢ Raigs X: ON' : '☢ Raigs X'; }
-const xBtn = document.createElement('button'); xBtn.className = 'ch'; xBtn.style.cssText = 'position:fixed;right:14px;top:64px;z-index:9;background:rgba(4,16,14,.88);border-color:#8ac8ff;color:#cfe6ff;display:none'; xBtn.innerHTML = '☢ Raigs X'; document.body.appendChild(xBtn); xBtn.onclick = () => xray(xrTarget < .5);
+const xBtn = document.createElement('button'); xBtn.className = 'ch'; xBtn.style.cssText = 'position:fixed;left:12px;top:60px;z-index:9;background:rgba(4,16,14,.88);border-color:#8ac8ff;color:#cfe6ff;display:none'; xBtn.innerHTML = '☢ Raigs X'; document.body.appendChild(xBtn); xBtn.onclick = () => xray(xrTarget < .5);
 new GLTFLoader().load('../../assets/models/barramundi.glb', g => { const m = g.scene.getObjectByProperty('isMesh', true); if (!m) return;
   REAL.add(g.scene); g.scene.updateMatrixWorld(true); let bb = new THREE.Box3().setFromObject(g.scene); const sz = bb.getSize(V());
   // el model és llarg en z: el girem perquè quedi en x, amb el cap a +x com el llobarro procedural

@@ -26,10 +26,23 @@ const css = document.createElement('style'); css.textContent = `
 #inset b{position:absolute;left:0;right:0;bottom:-24px;text-align:center;color:var(--te);font-size:14px}
 #tool{position:fixed;right:12px;top:12px;z-index:10;display:flex;gap:6px}
 @media (max-width:640px){#inset{top:112px}#card{padding:12px}#card h2{font-size:17px}#card p{font-size:14px}.ch{font-size:14px;padding:8px 11px}#diary{top:58px}#diary .pg{width:38px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap');
+#cover{position:fixed;inset:0;z-index:30;background:linear-gradient(90deg,#090c11 0%,#090c11 34%,rgba(9,12,17,.7) 50%,rgba(9,12,17,0) 72%);transition:opacity .5s}
+#cover.off{opacity:0;pointer-events:none}
+#cover .ed{position:absolute;left:clamp(24px,6vw,96px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
+#cover .num{position:absolute;top:-128px;left:-10px;font-family:Fraunces,Georgia,serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06)}
+#cover .kk{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#e9c46a;font-weight:700}
+#cover h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(44px,6.2vw,92px);line-height:1;margin:16px 0 22px}
+#cover .rule{width:60px;height:3px;background:#e9c46a;margin-bottom:22px}
+#cover .lead{font-size:clamp(16px,1.5vw,20px);line-height:1.55;color:#c9d2da;margin:0}
+#cover .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 34px;font-size:13px;color:#8a97a3}#cover .stats b{display:block;color:#fff;font-size:26px}
+#cover .go{background:#e9c46a;border:0;color:#1b1406;font:inherit;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px;cursor:pointer}
+@media(max-width:820px){#cover{background:linear-gradient(0deg,#090c11 0%,#090c11 48%,rgba(9,12,17,.6) 64%,rgba(9,12,17,0) 80%)}#cover .ed{left:22px;right:22px;width:auto;top:auto;bottom:max(26px,env(safe-area-inset-bottom));transform:none}#cover .num{font-size:110px;top:-80px}#cover h1{margin:10px 0 14px}#cover .stats{margin:18px 0 20px}}
 `; document.head.appendChild(css);
 document.body.insertAdjacentHTML('beforeend', `<canvas id="c"></canvas><a class="btn pn" id="back" href="index.html">← T1</a>
 <div id="diary" class="pn" style="display:none"></div><div id="tool"></div><div id="hint"></div><div id="inset"><b id="insetL"></b></div>
-<div id="card" class="pn"><div class="k" id="ck"></div><h2 id="ct"></h2><p id="cd"></p><div id="opts"></div></div>`);
+<div id="cover"><div class="ed"><div class="num">03</div><div class="kk">Unitat 1 · La Terra a l'Univers</div><h1>La Lluna</h1><div class="rule"></div><p class="lead">Cada nit té una forma diferent. Durant un mes la vigilaràs des del camp i després pujaràs a l'espai a descobrir per què.</p><div class="stats"><div><b>7</b>nits d'observació</div><div><b>4</b>reptes al model</div><div><b>15′</b>durada aprox.</div></div><button class="go" id="cgo">Obre el diari →</button></div></div><div id="card" class="pn"><div class="k" id="ck"></div><h2 id="ct"></h2><p id="cd"></p><div id="opts"></div></div>`);
 
 /* ── renderer i dues escenes: el camp de nit i l'espai ── */
 const cv = $('c'); const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -95,10 +108,9 @@ function drawDiary() { $('diary').style.display = 'flex'; $('diary').innerHTML =
 const tool = (on) => { $('tool').innerHTML = on ? '<button class="ch" id="bino">🔭 Prismàtics</button>' : ''; if (on) $('bino').onclick = () => { if (zoomed) { fovT = 58; zoomed = false; } else if (MOON.visible) { aimAt(MOON.position, 8); zoomed = true; } else { R_hint('Primer busca la Lluna al cel.'); } }; };
 const R_hint = t => { $('hint').textContent = t; $('hint').style.display = 'block'; clearTimeout(R_hint.t); R_hint.t = setTimeout(() => $('hint').style.display = 'none', 1800); };
 
-function intro() { card("T1 · La Terra a l'Univers", "El diari de la Lluna", "Ets la <b>Laia</b>. La profe t'ha encarregat un diari: durant un mes sortiràs cada pocs dies a les <b>21 h</b> a mirar el cel i dibuixaràs la Lluna tal com la vegis. Arrossega per mirar al voltant.");
-  btn('Surt a mirar el cel →', 'pri', () => night(0)); }
+function intro() { $('card').style.visibility = 'hidden'; $('cgo').onclick = () => { $('cover').classList.add('off'); $('card').style.visibility = ''; night(0); }; }
 function night(i) { di = i; zoomed = false; fovT = 58; const [d, l] = DAYS[i]; setSkyMoon(d); drawDiary(); tool(true);
-  card(`Diari · ${l} de març · 21:00`, i === 0 ? 'Busca la Lluna al cel' : 'Torna a buscar la Lluna', `Fa ${d} ${d === 1 ? 'dia' : 'dies'} de la lluna nova. Gira la vista arrossegant. Quan la trobis, <b>toca-la</b> per mirar-la amb els prismàtics.`);
+  card(`Diari · ${l} de març · 21:00`, i === 0 ? 'On és la Lluna?' : 'Una altra nit', `${d} ${d === 1 ? 'dia' : 'dies'} des de la lluna nova. Arrossega per recórrer el cel; quan la localitzis, selecciona-la per observar-la amb els prismàtics.`);
   btn("No la trobo enlloc", '', () => noMoon()); }
 function onTap(e) { if (active !== sky || di < 0 || !MOON.visible) return; const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), cam); if (ray.ray.distanceToPoint(MOON.position) < MR * 2.5) found(); }
 function found() { if (zoomed && $('opts').querySelector('.pic')) return; aimAt(MOON.position, 9); zoomed = true; const d = DAYS[di][0]; const p = moonAt(d);
