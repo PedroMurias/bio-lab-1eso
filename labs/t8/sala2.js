@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
-import { fish } from '../../lib/animals.js';
+import { fish, jellyfish } from '../../lib/animals.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   aletes: { n: 'Aletes', d: "Per nedar i mantenir l'equilibri. La <b>cua</b> (aleta caudal) empeny el peix endavant.", col: '#9aa4ac', r: 1.6 },
@@ -47,10 +48,57 @@ R.mira = [
   { tap: 'bufeta', t: "Mirem per dins. Toca la bossa blanca.", enter: () => inside(true), leave: () => inside(false), ok: `<b>Bufeta natatòria.</b> ${INFO.bufeta.d}` },
   { t: "Peixos <b>ossis</b> (llobarro, sardina): esquelet d'os, opercle i bufeta. Peixos <b>cartilaginosos</b> (taurons, rajades): esquelet de cartílag, sense opercle ni bufeta.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: aixeca l'opercle amb les pinces per veure què hi ha a sota.", cam: { t: V(.55, .5, .2), r: 1.2, dir: V(.3, .3, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${v}%`, on: (R, v) => opercle(v / 100), goal: v => v >= 85, ok: "<b>Brànquies!</b> Són de color vermell intens perquè estan plenes de vasos sanguinis: aquí la sang agafa l'oxigen de l'aigua." } },
-  { t: "Repte 2: a l'aquari, omple la bufeta natatòria perquè el peix pugi a la superfície.", cam: CAM_AQ, slider: { min: 0, max: 100, step: 1, val: 30, fmt: v => `gas ${v}%`, on: (R, v) => setGas(v / 100), goal: () => swimY > 1.45, ok: "<b>✓ Puja!</b> Amb més gas a la bufeta, el peix és menys dens i sura més. Sense moure ni una aleta." } },
-  { t: "Repte 3: pensa-hi.", choice: [
+/* ── JOC: PILOTA EL PEIX (bufeta) i EL TAURÓ (sense bufeta) ── */
+const SX = 18, SW = 7, SH = 3;
+const seaBack = mesh(null, new THREE.PlaneGeometry(SW + 2, SH + .6), { color: 0x0e4a6a, roughness: 1 }); seaBack.position.set(SX, SH / 2, -1.2); seaBack.material = new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5ab8e0'); gr.addColorStop(.5, '#1a6a9a'); gr.addColorStop(1, '#0a2a40'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) });
+const seaBed = mesh(null, new THREE.BoxGeometry(SW + 2, .3, 1.6), { color: 0xb8a070, roughness: 1, bumpMap: grain, bumpScale: 3 }); seaBed.position.set(SX, -.15, -.4);
+const surf = new THREE.Mesh(new THREE.PlaneGeometry(SW + 2, 1.6).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x9ad8f0, transparent: true, opacity: .35, roughness: .05, side: THREE.DoubleSide })); surf.position.set(SX, SH, -.4); W.add(surf);
+{ const L = new THREE.DirectionalLight(0xffffff, 1.3); L.position.set(SX, 6, 4); L.target.position.set(SX, 1, 0); W.add(L, L.target); }
+const PF = fish({ s: .9 }); PF.position.set(SX - 2, 1.5, 0); W.add(PF); PF.visible = false; const pBl = PF.userData.parts.bufeta; pBl.material = pBl.material.clone(); pBl.material.opacity = .9; PF.userData.parts.cos.material = PF.userData.parts.cos.material.clone(); PF.userData.parts.cos.material.transparent = true; PF.userData.parts.cos.material.opacity = .55;
+const SHK = fish({ s: .95, col: 0x6a7a88 }); SHK.position.copy(PF.position); W.add(SHK); SHK.visible = false; SHK.userData.parts.bufeta.visible = false; { const sh = new THREE.Shape(); sh.moveTo(-.12, 0); sh.lineTo(.08, 0); sh.quadraticCurveTo(-.02, .12, -.16, .3); sh.quadraticCurveTo(-.12, .1, -.12, 0); const fin = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .02, bevelEnabled: false }).translate(0, 0, -.01), new THREE.MeshPhysicalMaterial({ color: 0x5a6a78, roughness: .5 })); const bb = new THREE.Box3().setFromObject(SHK); fin.position.set((bb.min.x + bb.max.x) / 2 - SHK.position.x, bb.max.y - SHK.position.y - .03, 0); SHK.add(fin); }
+const foodM = new THREE.MeshPhysicalMaterial({ color: 0xff8a4a, roughness: .4, clearcoat: .6, emissive: 0x6a2a0a, emissiveIntensity: .3 });
+const netT = canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#e8e0c8'; g.lineWidth = 3; for (let i = 0; i <= w; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }); netT.wrapS = netT.wrapT = THREE.RepeatWrapping; netT.repeat.set(2, 2);
+function mkItem(kind) { if (kind === 'food') { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.CapsuleGeometry(.04, .1, 3, 8), foodM); s.rotation.z = Math.PI / 2 + i * .25; s.position.set(i * .05 - .1, Math.sin(i) * .04, 0); g.add(s); } g.scale.setScalar(1.4); return g; }
+  if (kind === 'net') { const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, .9), new THREE.MeshBasicMaterial({ map: netT, transparent: true, side: THREE.DoubleSide })); return m; }
+  const j = jellyfish(); j.scale.setScalar(.65); return j; }
+const PHd = hud();
+const SW_ = { on: false, mode: 'peix', y: 1.5, vy: 0, gas: .5, gRate: 0, up: false, energy: 1, items: [], spawnT: 0, t: 0, food: 0, lives: 3, hitT: 0, goal: 8 };
+let SW_STEP = null;
+function swClean() { SW_.items.forEach(i => W.remove(i.o)); SW_.items = []; }
+function swReset(mode) { swClean(); Object.assign(SW_, { on: false, mode, y: 1.5, vy: 0, gas: .5, gRate: 0, up: false, energy: 1, spawnT: 0, t: 45, food: 0, lives: 3, hitT: 0 }); PF.visible = mode === 'peix'; SHK.visible = mode === 'tauro'; }
+function swHud() { const bar = (v, c) => `<span style="display:inline-block;width:70px;height:10px;border-radius:5px;background:#203034;vertical-align:middle"><span style="display:block;height:100%;width:${Math.round(v * 100)}%;background:${c};border-radius:5px"></span></span>`;
+  PHd.set(`<span>🦐 ${SW_.food}/${SW_.goal}</span><span>${'❤'.repeat(SW_.lives)}${'♡'.repeat(3 - SW_.lives)}</span>${SW_.mode === 'peix' ? `<span>Gas ${bar(SW_.gas, '#9ad8ff')}</span>` : `<span>Energia ${bar(SW_.energy, SW_.energy < .25 ? '#ff7a6a' : '#ffc65c')}</span>`}<span>⏱ ${Math.max(0, Math.ceil(SW_.t))}</span>`); }
+function spawn() { const r = Math.random(); const kind = r < .55 ? 'food' : r < .78 ? 'jelly' : 'net'; const o = mkItem(kind); const y = kind === 'net' ? SH - .45 : .35 + Math.random() * (SH - .9); o.position.set(SX + SW / 2 + .5, y, 0); W.add(o); SW_.items.push({ o, kind, hit: false }); }
+R.on((dt, t) => { if (!SW_.on) return; dt = Math.min(dt, .05); SW_.t -= dt; SW_.hitT -= dt;
+  const F_ = SW_.mode === 'peix' ? PF : SHK;
+  if (SW_.mode === 'peix') { SW_.gas = Math.max(0, Math.min(1, SW_.gas + SW_.gRate * dt * .45)); pBl.scale.setScalar(.4 + SW_.gas * 1.1); const ty = .3 + SW_.gas * (SH - .6); SW_.vy += ((ty - SW_.y) * 1.8 - SW_.vy * 1.6) * dt; }
+  else { if (SW_.up && SW_.energy > 0) { SW_.vy += 2.6 * dt; SW_.energy = Math.max(0, SW_.energy - dt * .09); } else { SW_.vy -= 1.1 * dt; SW_.energy = Math.min(1, SW_.energy + dt * .015); } SW_.vy *= (1 - dt * 1.2); }
+  SW_.y += SW_.vy * dt; if (SW_.y < .25) { SW_.y = .25; SW_.vy = 0; } if (SW_.y > SH - .2) { SW_.y = SH - .2; SW_.vy = 0; }
+  F_.position.set(SX - 2, SW_.y, 0); F_.rotation.z = Math.max(-.4, Math.min(.4, SW_.vy * .5)); F_.userData.parts.cua.rotation.y = Math.sin(t * (SW_.mode === 'tauro' && SW_.up ? 14 : 6)) * .3;
+  F_.visible = SW_.hitT <= 0 || Math.floor(t * 10) % 2 === 0;
+  SW_.spawnT -= dt; if (SW_.spawnT <= 0) { spawn(); SW_.spawnT = .9 + Math.random() * .6; }
+  for (const it of [...SW_.items]) { it.o.position.x -= dt * 1.4; if (it.kind === 'jelly') it.o.position.y += Math.sin(t * 2 + it.o.id) * dt * .3;
+    if (!it.hit && it.o.position.distanceTo(F_.position) < (it.kind === 'net' ? .55 : .38)) { it.hit = true;
+      if (it.kind === 'food') { SW_.food++; W.remove(it.o); SW_.items.splice(SW_.items.indexOf(it), 1); if (SW_.food >= SW_.goal) return swEnd(true); continue; }
+      else if (SW_.hitT <= 0) { SW_.lives--; SW_.hitT = 1.5; R.say(it.kind === 'net' ? '<b style="color:var(--rd)">La xarxa!</b> A prop de la superfície pesquen.' : '<b style="color:var(--rd)">Una medusa urticant!</b>'); if (SW_.lives <= 0) return swEnd(false); } }
+    if (it.o.position.x < SX - SW / 2 - .6) { W.remove(it.o); SW_.items.splice(SW_.items.indexOf(it), 1); } }
+  if (SW_.t <= 0) return swEnd(SW_.food >= SW_.goal); swHud(); });
+function swEnd(win) { SW_.on = false; PHd.hide(); retry(R, SW_STEP); const st = win ? SW_.lives : SW_.food >= 4 ? 1 : 0;
+  const L = SW_.mode === 'peix' ? "Amb la <b>bufeta natatòria</b> el peix puja (més gas) o baixa (menys gas) <b>sense gastar energia</b> nedant." : "El tauró és un peix <b>cartilaginós</b>: <b>no té bufeta</b>. Si para de nedar, s'enfonsa. Per això gasta tanta energia (i té un fetge ple d'oli que l'ajuda a surar una mica).";
+  SW_STEP.st.finish(`${stars(st)} · ${SW_.food} gambetes · ${SW_.lives} vides<br>${L}`, 'Següent →'); }
+const holdBtn = (id, down, up) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); down(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = up; };
+function swimStep(mode) { const step = { t: mode === 'peix' ? "Repte 1 · <b>Pilota el llobarro.</b> Omple o buida la <b>bufeta natatòria</b> per pujar i baixar. Menja <b>8 gambetes</b> i evita xarxes i meduses." : "Repte 2 · Ara ets un <b>tauró</b>. Mateixa missió... però <b>no tens bufeta</b>!", cam: { t: V(SX, .95, 0), r: 4.3, dir: V(0, .05, 1) },
+  enter: () => swReset(mode), leave: () => { SW_.on = false; PHd.hide(); swClean(); PF.visible = SHK.visible = false; },
+  custom: (R, St) => { step.st = St; SW_STEP = step; swReset(mode); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="swgo" style="border-color:var(--am)">▶ Comença</button>';
+    document.getElementById('swgo').onclick = () => { SW_.on = true; PHd.show(); swHud();
+      if (mode === 'peix') { chips.innerHTML = '<button class="ch" id="gUp" style="min-width:150px">＋ Omple la bufeta</button><button class="ch" id="gDn" style="min-width:150px">－ Buida la bufeta</button>'; holdBtn('gUp', () => SW_.gRate = 1, () => SW_.gRate = 0); holdBtn('gDn', () => SW_.gRate = -1, () => SW_.gRate = 0); R.say('Mantén premut el botó. El peix no ha de nedar amunt ni avall: només canvia el gas.'); }
+      else { chips.innerHTML = '<button class="ch" id="sUp" style="min-width:200px">⬆ Neda amunt (mantén)</button>'; holdBtn('sUp', () => SW_.up = true, () => SW_.up = false); R.say("Si deixes de nedar, t'enfonses. Vigila l'energia!"); } }; } };
+  return step; }
+R.SW = SW_;
+R.onReset(() => { SW_.on = false; PHd.hide(); swClean(); PF.visible = SHK.visible = false; });
+R.fes = [ swimStep('peix'), swimStep('tauro'),
+  { t: "Repte 3: aixeca l'opercle amb les pinces per veure què hi ha a sota.", cam: { t: V(.55, .5, .2), r: 1.2, dir: V(.3, .3, 1) }, slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${v}%`, on: (R, v) => opercle(v / 100), goal: v => v >= 85, ok: "<b>Brànquies!</b> Són de color vermell intens perquè estan plenes de vasos sanguinis: aquí la sang agafa l'oxigen de l'aigua." } },
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Què li passa a un peix si queda fora de l'aigua?", o: ["Les brànquies s'enganxen i s'assequen, i no pot captar oxigen", 'Respira per la pell', 'No li passa res'], a: "Les brànquies s'enganxen i s'assequen, i no pot captar oxigen", e: "Per això s'ofega, encara que a l'aire hi hagi més oxigen." },
     { q: "La classe compara el llobarro amb un gat (petit tauró). Quina diferència trobaran?", o: ['El gat és cartilaginós i no té opercle; el llobarro és ossi', 'El gat té pulmons', 'Cap'], a: 'El gat és cartilaginós i no té opercle; el llobarro és ossi', e: "Els taurons tenen fenedures branquials a la vista." },
     { q: "Un pescador puja de cop un peix de molta fondària i té el ventre inflat. Per què?", o: ['El gas de la bufeta natatòria s\'expandeix en baixar la pressió', 'Ha menjat massa', 'Ha empassat aire'], a: 'El gas de la bufeta natatòria s\'expandeix en baixar la pressió', e: "A dalt hi ha menys pressió i el gas ocupa més." },
