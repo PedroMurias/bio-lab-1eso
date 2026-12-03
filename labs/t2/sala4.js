@@ -1,6 +1,6 @@
 import { room, V, THREE } from '../../lib/room.js?v=11';
 import { grain, glowTex } from '../../lib/bio3d.js';
-import { rock } from '../../lib/geo.js';
+import { rock, terrainMat } from '../../lib/geo.js';
 import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
@@ -22,10 +22,11 @@ R.key.position.set(4, 10, 6);
 // relleu
 const BW = 8, BD = 4, BASE = -2.2;
 const g2 = (x, z, cx, cz, sx, sz) => Math.exp(-((x - cx) ** 2) / (2 * sx * sx) - ((z - cz) ** 2) / (2 * sz * sz));
-const H = (x, z) => { let h = .25 + 1.7 * g2(x, z, -2.6, -.3, .9, .9) + .5 * g2(x, z, -1.4, .6, .7, .6); const dv = Math.hypot(x - .9, z + .1); h += Math.max(0, 1.45 - dv * 1.25) - (dv < .3 ? (.3 - dv) * 1.2 : 0); const sea = 1 / (1 + Math.exp(-(x - 2.6) * 4)); h = h * (1 - sea) + (-.55) * sea; h -= .18 * g2(x, z, -.6, .9 - (x + 2) * .05, 2.5, .12) * (x < 2.4 ? 1 : 0); return h; };
+const rz = x => .9 - (x + 2) * .05 + .6 * Math.exp(-((x - .9) ** 2) / .7);
+const H = (x, z) => { let h = .25 + 1.7 * g2(x, z, -2.6, -.3, .9, .9) + .5 * g2(x, z, -1.4, .6, .7, .6); const dv = Math.hypot(x - .9, z + .1); h += Math.max(0, 1.45 - dv * 1.25) - (dv < .3 ? (.3 - dv) * 1.2 : 0); const sea = 1 / (1 + Math.exp(-(x - 2.6) * 4)); h = h * (1 - sea) + (-.55) * sea; h -= .18 * Math.exp(-((x + .6) ** 2) / (2 * 2.5 * 2.5) - ((z - rz(x)) ** 2) / (2 * .12 * .12)) * (x < 2.4 ? 1 : 0); return h; };
 const top = new THREE.PlaneGeometry(BW, BD, 160, 80); top.rotateX(-Math.PI / 2);
 { const p = top.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = H(x, z); p.setY(i, h); let col; if (h < -.3) col = [.82, .74, .55]; else if (h < .35) col = [.36, .52, .25]; else if (h < 1.1) col = [.42, .48, .3]; else col = [.55, .53, .5]; if (Math.hypot(x - .9, z + .1) < .55) col = [.25, .22, .22]; c.set(col, i * 3); } top.setAttribute('color', new THREE.BufferAttribute(c, 3)); top.computeVertexNormals(); }
-const topM = new THREE.Mesh(top, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .9, bumpMap: grain, bumpScale: 2 })); topM.receiveShadow = topM.castShadow = true; W.add(topM);
+const topM = new THREE.Mesh(top, terrainMat({ bump: grain, snow: 1.75 })); topM.receiveShadow = topM.castShadow = true; W.add(topM);
 // cara frontal tallada amb capes
 const FW = 1024, FH = 512; const fcv = document.createElement('canvas'); fcv.width = FW; fcv.height = FH; const fg = fcv.getContext('2d');
 const yMax = 2.2, toPx = (x, y) => [(x + BW / 2) / BW * FW, (yMax - y) / (yMax - BASE) * FH];
@@ -52,12 +53,20 @@ for (const sx of [-1, 1]) { const s2 = new THREE.Shape(); s2.moveTo(-BD / 2, BAS
 // mar
 const sea = new THREE.Mesh(new THREE.BoxGeometry(BW / 2 - 2.6 + 1.4, .62, BD), new THREE.MeshPhysicalMaterial({ color: 0x1a6aa0, transmission: .3, roughness: .05, transparent: true, opacity: .75, clearcoat: 1 })); sea.position.set(2.6 - .7 + (BW / 2 - 2.6 + 1.4) / 2 - .0, -.55 + .31 + .02, 0); W.add(sea);
 // lava
-const lava = new THREE.Mesh(new THREE.CircleGeometry(.28, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff7a20 })); lava.position.set(.9, H(.9, -.1) + .02, -.1); W.add(lava);
+const lavaCv = document.createElement('canvas'); lavaCv.width = lavaCv.height = 256; { const g = lavaCv.getContext('2d'); g.fillStyle = '#ff6a10'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 260; i++) { const x = Math.random() * 256, y = Math.random() * 256, r = 4 + Math.random() * 22; const gr = g.createRadialGradient(x, y, 0, x, y, r); const crust = Math.random() < .55; gr.addColorStop(0, crust ? 'rgba(40,12,6,.9)' : 'rgba(255,230,120,.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } }
+const lavaTex = new THREE.CanvasTexture(lavaCv); lavaTex.colorSpace = THREE.SRGBColorSpace; lavaTex.wrapS = lavaTex.wrapT = THREE.RepeatWrapping;
+const lava = new THREE.Mesh(new THREE.CircleGeometry(.28, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: lavaTex }));
+R.on((dt, t) => { lavaTex.offset.set(t * .02, Math.sin(t * .3) * .05); lavaTex.rotation = t * .03; }); lava.position.set(.9, H(.9, -.1) + .02, -.1); W.add(lava);
 const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff6a20, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(1.6); glow.position.copy(lava.position).add(V(0, .2, 0)); W.add(glow);
 const SMOKE = new THREE.InstancedMesh(new THREE.SphereGeometry(.12, 10, 8), new THREE.MeshStandardMaterial({ color: 0x8a8480, transparent: true, opacity: .35, depthWrite: false }), 24); W.add(SMOKE);
 // riu (partícules d'aigua)
-const RIV = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0x8ad0ff }), 90); W.add(RIV);
-const riverPt = u => { const x = -1.9 + u * 4.6, z = .9 - (x + 2) * .05; return V(x, H(x, z) + .03, z); };
+const RIV = new THREE.InstancedMesh(new THREE.SphereGeometry(.014, 6, 4), new THREE.MeshBasicMaterial({ color: 0xd8f0ff, transparent: true, opacity: .7 }), 90); W.add(RIV);
+const riverPt = u => { const x = -1.9 + u * 4.6, z = rz(x); return V(x, H(x, z) + .03, z); };
+// llit del riu: cinta d'aigua que segueix el relleu
+{ const N = 120, Wd = .16, pos = [], idx = []; for (let i = 0; i <= N; i++) { const u = i / N * .97, x = -1.9 + u * 4.6, z = rz(x), w = Wd * (.6 + .6 * u);
+    for (const sd of [-1, 1]) { const zz = z + sd * w / 2; pos.push(x, H(x, zz) + .012, zz); } if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const rv = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x2f6f9a, roughness: .08, clearcoat: 1, transparent: true, opacity: .88, side: THREE.DoubleSide })); rv.renderOrder = 1; W.add(rv); }
 // sediments que cauen al mar
 const SED = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.025, 0), new THREE.MeshStandardMaterial({ color: 0xc8a878 }), 40); W.add(SED);
 // àncores
@@ -76,7 +85,7 @@ const shelf = new THREE.Mesh(new THREE.BoxGeometry(5.6, .08, .7), new THREE.Mesh
 R.on((dt, t) => {
   const d = new THREE.Object3D();
   for (let i = 0; i < 24; i++) { const ph = (t * .15 + i / 24) % 1; d.position.copy(lava.position).add(V(Math.sin(i * 3) * .2 * ph, .2 + ph * 1.8, Math.cos(i * 2) * .2 * ph + ph * .3)); d.scale.setScalar(.5 + ph * 2.2); d.updateMatrix(); SMOKE.setMatrixAt(i, d.matrix); } SMOKE.instanceMatrix.needsUpdate = true;
-  for (let i = 0; i < 90; i++) { const u = (t * .08 + i / 90) % 1; const p = riverPt(u); d.position.copy(p).add(V(0, 0, Math.sin(i * 7) * .05)); d.scale.setScalar(1); d.updateMatrix(); RIV.setMatrixAt(i, d.matrix); } RIV.instanceMatrix.needsUpdate = true;
+  for (let i = 0; i < 90; i++) { const u = (t * .08 + i / 90) % 1; const p = riverPt(u); d.position.copy(p).add(V(0, -.01, Math.sin(i * 7) * .04)); d.scale.setScalar(1); d.updateMatrix(); RIV.setMatrixAt(i, d.matrix); } RIV.instanceMatrix.needsUpdate = true;
   for (let i = 0; i < 40; i++) { const ph = (t * .1 + i / 40) % 1; d.position.set(2.75 + ph * 1.2 + Math.sin(i) * .1, -.05 - ph * .45, .2 + Math.cos(i * 3) * 1.4); d.updateMatrix(); SED.setMatrixAt(i, d.matrix); } SED.instanceMatrix.needsUpdate = true;
   glow.material.opacity = .7 + Math.sin(t * 3) * .2;
 });

@@ -1,4 +1,5 @@
 import { room, V, THREE } from '../../lib/room.js?v=11';
+import { terrainMat } from '../../lib/geo.js';
 import { grain, glowTex, leafTex } from '../../lib/bio3d.js';
 import { sun } from '../../lib/space.js';
 import { retry, stars } from '../../lib/games.js';
@@ -26,7 +27,7 @@ const g2 = (x, z, cx, cz, s) => Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (2 *
 const H = (x, z) => { let h = .2 + 1.9 * g2(x, z, -2.8, -.4, .9) + .6 * g2(x, z, -1.6, .5, .7); const sea = 1 / (1 + Math.exp(-(x - 1.6) * 4)); h = h * (1 - sea) - .4 * sea; h -= .12 * Math.exp(-((z - (.7 - (x + 2) * .08)) ** 2) / .01) * (x > -2.2 && x < 1.6 ? 1 : 0); return h; };
 const top = new THREE.PlaneGeometry(BW, BD, 160, 72); top.rotateX(-Math.PI / 2);
 { const p = top.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = H(x, z); p.setY(i, h); c.set(h > 1.5 ? [.95, .96, .98] : h > .9 ? [.5, .48, .45] : h < -.25 ? [.8, .72, .52] : [.3, .5, .22], i * 3); } top.setAttribute('color', new THREE.BufferAttribute(c, 3)); top.computeVertexNormals(); }
-const land = new THREE.Mesh(top, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .9, bumpMap: grain, bumpScale: 2 })); land.receiveShadow = land.castShadow = true; W.add(land);
+const land = new THREE.Mesh(top, terrainMat({ bump: grain, snow: 1.75 })); land.receiveShadow = land.castShadow = true; W.add(land);
 // cara frontal amb aqüífer
 const fcv = document.createElement('canvas'); fcv.width = 1024; fcv.height = 400; const fg = fcv.getContext('2d'); const yMax = 2.2, toPx = (x, y) => [(x + BW / 2) / BW * 1024, (yMax - y) / (yMax - BASE) * 400];
 fg.fillStyle = '#7a5a3a'; fg.fillRect(0, 0, 1024, 400); for (let i = 0; i < 3000; i++) { fg.fillStyle = `rgba(${50 + Math.random() * 60},${35 + Math.random() * 40},${20 + Math.random() * 20},.4)`; fg.fillRect(Math.random() * 1024, Math.random() * 400, 3, 3); }
