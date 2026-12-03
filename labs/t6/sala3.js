@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, organic } from '../../lib/bio3d.js';
 import { flowerCut, flowerHead, pm } from '../../lib/plants.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   sepals: { n: 'Sèpals', d: "Fulletes verdes que protegeixen la flor quan encara és un botó. Tots junts formen el <b>calze</b>.", col: '#5aa83a', r: 1.6 },
@@ -63,13 +64,57 @@ R.mira = [
   { t: "Com arriba el pol·len a una altra flor?", custom: (R, S) => R.btn('▶ Segueix l\'abella', async () => { await beeVisit(); S.finish("Insectes, vent o ocells porten el pol·len d'una flor a l'estigma d'una altra.", 'Següent'); }) },
   { t: "<b>Pol·linització</b>: el pol·len arriba a l'estigma. <b>Fecundació</b>: dins de l'òvul s'uneixen les cèl·lules sexuals.", d: "Després, l'òvul es fa <b>llavor</b> i l'ovari es fa <b>fruit</b>.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: pol·linitza tu la flor. Arrossega el gra de pol·len des de l'antera fins a l'estigma.", enter: () => { pol.visible = true; pol.position.copy(antPos()).add(V(0, .05, 0)); pol.userData.home = pol.position.clone(); },
+/* ── JOC: PILOTA L'ABELLA ── */
+const MX = 16, MR = 3.2;
+const meadow = mesh(null, organic(new THREE.CylinderGeometry(MR, MR + .1, .3, 72, 2), .02, 3), { color: 0x4a7a2a, roughness: 1, bumpMap: grain, bumpScale: 3 }); meadow.position.set(MX, -.15, 0);
+{ const L = new THREE.DirectionalLight(0xfff4e0, 1.4); L.position.set(MX + 2, 6, 3); L.target.position.set(MX, 0, 0); L.castShadow = true; L.shadow.camera.left = L.shadow.camera.bottom = -4; L.shadow.camera.right = L.shadow.camera.top = 4; W.add(L, L.target); }
+const SPC = { rosella: [0xe03030, 'Rosella'], romani: [0x8a7ae0, 'Romaní'], margarida: [0xf4f0e0, 'Margarida'] };
+const MF = []; const sp = Object.keys(SPC);
+for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + (i % 2) * .2, r = 1.0 + (i % 3) * .75; const k = sp[i % 3]; const g = new THREE.Group(); g.position.set(MX + Math.cos(a) * r, 0, Math.sin(a) * r * .85); W.add(g);
+  const h = .35 + (i % 4) * .08; const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .016, h, 6).translate(0, h / 2, 0), pm(0x4a8a3a)); g.add(st); const fh = flowerHead({ petal: SPC[k][0], s: .8 }); fh.position.y = h; g.add(fh);
+  const fr = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), pm(k === 'rosella' ? 0x6a8a3a : k === 'romani' ? 0x5a4a3a : 0xb8a050)); fr.position.y = h + .02; fr.visible = false; g.add(fr);
+  MF.push({ g, k, h, fh, fr, done: false, top: V(g.position.x, h + .05, g.position.z) }); }
+const B2 = bee.clone(); B2.scale.setScalar(1.4); B2.userData.wings = B2.children.filter(c => c.geometry?.type === 'CircleGeometry'); B2.userData.pb = B2.children.find(c => c.geometry?.type === 'SphereGeometry' && c.position.y < -.05); B2.visible = false; W.add(B2);
+const BH = hud();
+const BZ = { on: false, t: 0, n: 0, goal: 6, en: 1, carry: null, tgt: null, land: null, landT: 0, wrong: 0 };
+let BZ_STEP = null;
+function bzReset() { Object.assign(BZ, { on: false, t: 60, n: 0, en: 1, carry: null, tgt: null, land: null, landT: 0, wrong: 0 }); MF.forEach(f => { f.done = false; f.fh.visible = true; f.fr.visible = false; f.fh.scale.setScalar(1); }); B2.position.set(MX, .9, 1.8); B2.visible = true; B2.userData.pb.visible = false; }
+function bzHud() { const bar = v => `<span style="display:inline-block;width:60px;height:9px;border-radius:5px;background:#203034;vertical-align:middle"><span style="display:block;height:100%;width:${Math.round(v * 100)}%;background:${v < .25 ? '#ff7a6a' : '#ffc65c'};border-radius:5px"></span></span>`;
+  BH.set(`<span>🌸 ${BZ.n}/${BZ.goal} pol·linitzades</span><span>Nèctar ${bar(BZ.en)}</span><span>${BZ.carry ? `Pol·len: <b style="color:#${SPC[BZ.carry][0].toString(16).padStart(6, '0')}">${SPC[BZ.carry][1]}</b>` : 'Sense pol·len'}</span><span>⏱ ${Math.max(0, Math.ceil(BZ.t))}</span>`); }
+R.on((dt, t) => { if (!BZ.on) return; dt = Math.min(dt, .05); BZ.t -= dt; B2.userData.wings.forEach((w, i) => w.rotation.z = Math.sin(t * 60) * .5 * (i ? 1 : -1));
+  const p = B2.position; let moving = false;
+  if (BZ.tgt) { const d = V(BZ.tgt.x - p.x, 0, BZ.tgt.z - p.z); const L = d.length(); if (L > .05) { moving = true; const sp = BZ.en > 0 ? 1.6 : .5; d.multiplyScalar(Math.min(L, sp * dt) / L); p.add(d); B2.rotation.y = -Math.atan2(d.z, d.x); } }
+  const near = MF.find(f => !f.done && Math.hypot(f.top.x - p.x, f.top.z - p.z) < .22);
+  const ty = near ? near.top.y + .12 : .9; p.y += (ty + Math.sin(t * 5) * .03 - p.y) * Math.min(1, dt * 4);
+  BZ.en = Math.max(0, BZ.en - dt * (moving ? .045 : .015));
+  if (near && !moving) { if (BZ.land !== near) { BZ.land = near; BZ.landT = 0; } BZ.landT += dt; if (BZ.landT > .7) { BZ.landT = -99; visit(near); } } else if (!near) BZ.land = null;
+  if (BZ.n >= BZ.goal || BZ.t <= 0) return bzEnd(); bzHud(); });
+function visit(f) { BZ.en = Math.min(1, BZ.en + .35);
+  if (BZ.carry === f.k) { f.done = true; BZ.n++; BZ.carry = null; B2.userData.pb.visible = false; tween(900, k => { f.fh.scale.setScalar(1 - k * .9); f.fr.visible = k > .4; f.fr.scale.setScalar(Math.max(.01, (k - .4) / .6)); }).then(() => f.fh.visible = false); R.say(`✓ <b>${SPC[f.k][1]} pol·linitzada!</b> El pol·len d'una flor de la <b>mateixa espècie</b> ha arribat a l'estigma: es formarà un fruit.`); return; }
+  if (BZ.carry && BZ.carry !== f.k) { BZ.wrong++; R.say(`<b style="color:var(--rd)">Pol·len de ${SPC[BZ.carry][1].toLowerCase()} en una ${SPC[f.k][1].toLowerCase()}?</b> No serveix: ha de ser de la mateixa espècie. Ara l'abella s'empolvora de pol·len nou.`); }
+  else R.say(`🍯 Nèctar! I l'abella s'ha empolvorat de pol·len de <b>${SPC[f.k][1].toLowerCase()}</b>. Porta'l a una altra flor <b>igual</b>.`);
+  BZ.carry = f.k; B2.userData.pb.visible = true; B2.userData.pb.material = pm(SPC[f.k][0] === 0xf4f0e0 ? 0xf0d040 : 0xffd040, { roughness: 1 }); }
+function bzEnd() { BZ.on = false; BH.hide(); R.controls.enabled = true; retry(R, BZ_STEP); const st = BZ.n >= BZ.goal ? (BZ.wrong <= 1 ? 3 : 2) : BZ.n >= 3 ? 1 : 0;
+  BZ_STEP.st.finish(`${stars(st)} · ${BZ.n} flors pol·linitzades<br>L'abella hi va pel <b>nèctar</b> i, sense voler, transporta <b>pol·len</b> d'una flor a l'<b>estigma</b> d'una altra de la <b>mateixa espècie</b>. Així les plantes es poden reproduir i fer fruits.`, 'Següent →'); }
+const ndc = e => { const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), R.camera); const q = V(); return ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), -.5), q) ? q : null; };
+let bzDown = false; const cv2 = R.renderer.domElement;
+cv2.addEventListener('pointerdown', e => { if (!BZ.on) return; e.stopImmediatePropagation(); bzDown = true; BZ.tgt = ndc(e); }, true);
+cv2.addEventListener('pointermove', e => { if (BZ.on && bzDown) BZ.tgt = ndc(e); }, true);
+addEventListener('pointerup', () => { bzDown = false; });
+function beeStep() { const step = { t: "Repte 1 · <b>Pilota l'abella.</b> Arrossega el dit per volar i atura't sobre una flor per beure nèctar. Pol·linitza <b>6 flors</b>!", cam: { t: V(MX, -.3, .5), r: 3.7, dir: V(0, 1.5, 1) },
+  enter: () => { bzReset(); bee.visible = false; }, leave: () => { BZ.on = false; BH.hide(); R.controls.enabled = true; B2.visible = false; bee.visible = true; },
+  custom: (R, St) => { step.st = St; BZ_STEP = step; bzReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="bzgo" style="border-color:var(--am)">▶ A volar!</button>';
+    document.getElementById('bzgo').onclick = () => { BZ.on = true; R.controls.enabled = false; BH.show(); chips.innerHTML = ''; R.say("Hi ha tres espècies: <b>roselles</b> (vermelles), <b>romaní</b> (lila) i <b>margarides</b> (blanques)."); }; } };
+  return step; }
+R.BZ = BZ; R.MF = MF; R.B2 = B2;
+R.onReset(() => { BZ.on = false; BH.hide(); B2.visible = false; bee.visible = true; });
+R.fes = [ beeStep(),
+  { t: "Repte 2: pol·linitza tu la flor. Arrossega el gra de pol·len des de l'antera fins a l'estigma.", enter: () => { pol.visible = true; pol.position.copy(antPos()).add(V(0, .05, 0)); pol.userData.home = pol.position.clone(); },
     drag: { items: 'pollen', to: 'estigma', r: .25, y: 1.2, lift: .05,
       onDrop: async (R, k, ob) => { await R.moveTo(ob, R.wpos(FP.estigma).add(V(0, .06, 0)), 300); R.say("Pol·linització feta! Ara el pol·len fa créixer un <b>tub</b> cap a l'òvul..."); await tween(2200, k => growTube(k)); },
       ok: "<b>✓ Fecundació!</b> El tub pol·línic ha portat la cèl·lula masculina fins a l'òvul." } },
-  { t: "Repte 2: fes passar les setmanes i mira què passa amb la flor.", slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${Math.round(v / 100 * 12)} setmanes`, on: (R, v) => setGrow(v / 100), goal: v => v >= 98, ok: "<b>✓ Un préssec!</b> Els pètals han caigut, l'<b>ovari</b> s'ha convertit en el <b>fruit</b> i l'<b>òvul</b> en la <b>llavor</b> (dins del pinyol)." } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Repte 3: fes passar les setmanes i mira què passa amb la flor.", slider: { min: 0, max: 100, step: 1, val: 0, fmt: v => `${Math.round(v / 100 * 12)} setmanes`, on: (R, v) => setGrow(v / 100), goal: v => v >= 98, ok: "<b>✓ Un préssec!</b> Els pètals han caigut, l'<b>ovari</b> s'ha convertit en el <b>fruit</b> i l'<b>òvul</b> en la <b>llavor</b> (dins del pinyol)." } },
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina diferència hi ha entre la pol·linització i la fecundació?", o: ["La pol·linització porta el pol·len a l'estigma; la fecundació uneix les cèl·lules sexuals dins de l'òvul", 'Són el mateix', 'La fecundació passa abans'], a: "La pol·linització porta el pol·len a l'estigma; la fecundació uneix les cèl·lules sexuals dins de l'òvul", e: "Primer pol·linització, després fecundació." },
     { q: "Si un pesticida elimina les abelles d'una zona de fruiters, què passarà?", o: ['Hi haurà menys pol·linització i menys fruits', 'Hi haurà més fruits', 'No canviarà res'], a: 'Hi haurà menys pol·linització i menys fruits', e: "Sense pol·linitzadors, moltes flors no es fecunden." },
     { q: "La Martina talla un préssec: pell, polpa i pinyol. De quina part de la flor ve la polpa?", o: ["De l'ovari", 'Dels pètals', 'De l\'estigma'], a: "De l'ovari", e: "El fruit és l'ovari madur." },
