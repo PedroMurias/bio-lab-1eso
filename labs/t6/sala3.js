@@ -1,4 +1,5 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
+import { realify } from '../../lib/real.js';
 import { grain, organic } from '../../lib/bio3d.js';
 import { flowerCut, flowerHead, pm } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
@@ -37,6 +38,7 @@ const bee = new THREE.Group(); { const stripes = canvasTex(128, 64, (g, w, h) =>
   const wm = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: .8, roughness: .1, transparent: true, opacity: .5, side: THREE.DoubleSide, iridescence: .8 });
   bee.userData.wings = []; for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(.14, 20).scale(1.3, .6, 1), wm); w.position.set(0, .1, s * .08); w.rotation.x = -Math.PI / 2 + s * .4; bee.add(w); bee.userData.wings.push(w); }
   const pb = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), pm(0xffd040, { roughness: 1 })); pb.position.set(0, -.1, 0); pb.visible = false; bee.add(pb); bee.userData.pollen = pb; }
+realify(bee, 'abella').then(h => { if (!h) return; const m = bee.userData.pollen.material; m.colorWrite = true; m.depthWrite = true; m.transparent = false; });
 bee.position.set(1.6, 1.4, .6); W.add(bee); R.part('abella', bee);
 // gra de pol·len arrossegable
 const pol = new THREE.Mesh(organic(new THREE.IcosahedronGeometry(.07, 3), .015, 30), pm(0xffd040, { roughness: .9, bumpScale: 2 })); pol.castShadow = true; W.add(pol); R.part('pollen', pol); pol.visible = false; pol.userData.grab = .35; pol.userData.dy = .2;

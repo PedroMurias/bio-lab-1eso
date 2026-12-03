@@ -1,6 +1,8 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { sponge, jellyfish, starfish, butterfly, earthworm, snail, crab, mussel, octopus, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
+const rl = (g, k) => { g.userData.realP = realify(g, k); return g; };
 import { organic } from '../../lib/bio3d.js';
 import { hud, tapPick, retry, stars } from '../../lib/games.js';
 
@@ -22,10 +24,10 @@ scene.fog = new THREE.Fog(0x08141a, 12, 26);
 const sand = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#c8b088'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8000; i++) { g.fillStyle = `rgba(${120 + Math.random() * 80},${100 + Math.random() * 60},${60 + Math.random() * 40},.5)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
 const floor = mesh(null, new THREE.CylinderGeometry(3.4, 3.6, .2, 72), { map: sand, roughness: 1, bumpMap: sand, bumpScale: 2 }); floor.position.y = -.1;
 const add = (k, ob, x, z, y = 0) => { ob.position.set(x, y, z); W.add(ob); R.part(k, ob); return ob; };
-const SP = add('esponja', sponge(), -2.0, -.8);
+const SP = add('esponja', rl(sponge(), 'esponja'), -2.0, -.8);
 const JF = add('medusa', jellyfish(), -.6, -1.0, .4);
-const SF = add('estrella', starfish({ s: 1.2 }), 1.0, -.6);
-const BF = add('papallona', butterfly({ s: 1.8 }), .4, .7, .1);
+const SF = add('estrella', rl(starfish({ s: 1.2 }), 'estrella'), 1.0, -.6);
+const BF = add('papallona', rl(butterfly({ s: 1.8 }), 'papallona'), .4, .7, .1);
 const EW = add('cuc', earthworm({ L: 1.2 }), -1.4, .8); EW.rotation.y = .4;
 // mirall (pla de simetria) sobre la papallona
 const mirror = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .8), new THREE.MeshPhysicalMaterial({ color: 0x9ad8ff, transparent: true, opacity: .28, roughness: .05, metalness: .3, side: THREE.DoubleSide, depthWrite: false })); mirror.position.set(.4, .45, .7); mirror.visible = false; W.add(mirror);
@@ -36,7 +38,7 @@ R.on((dt, t) => { JF.position.y = .4 + Math.sin(t * 1.2) * .1; JF.userData.tent.
 // classificar per simetria
 const SG = new THREE.Group(); SG.visible = false; W.add(SG); const SM = {};
 const sAdd = (k, ob, i, sc) => { ob.scale.multiplyScalar(sc); ob.position.set(-2.2 + i * .9, 0, 2.0); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .5; SG.add(ob); R.part(k, ob); SM[k] = ob; };
-sAdd('sMed', jellyfish(), 0, .5); sAdd('sEst', starfish(), 1, .8); sAdd('sPap', butterfly(), 2, 1.2); sAdd('sCuc', earthworm({ L: .6 }), 3, 1); sAdd('sEsp', sponge(), 4, .55); sAdd('sCar', snail(), 5, 1);
+sAdd('sMed', jellyfish(), 0, .5); sAdd('sEst', rl(starfish(), 'estrella'), 1, .8); sAdd('sPap', rl(butterfly(), 'papallona'), 2, 1.2); sAdd('sCuc', earthworm({ L: .6 }), 3, 1); sAdd('sEsp', rl(sponge(), 'esponja'), 4, .55); sAdd('sCar', rl(snail(), 'cargol'), 5, 1);
 const BINS = {}; [['rad', -1.9, 'RADIAL', '#c8a8ff'], ['bil', 0, 'BILATERAL', '#f0b020'], ['cap', 1.9, 'SENSE SIMETRIA', '#8a9aa0']].forEach(([k, x, l, c]) => { const g = tray(R, x, 3.3, new THREE.Color(c).getHex(), { w: 1.7, d: 1.0 }); SG.add(g); BINS[k] = { obj: g, label: l, col: c, r: .9 }; });
 R.onReset(() => { mirror.visible = false; SG.visible = false; for (const k in SM) { SM[k].position.copy(SM[k].userData.home); SM[k].userData.placed = false; } for (const b in BINS) BINS[b].n = 0; });
 
@@ -60,7 +62,7 @@ function anemone(col = 0xd04a6a) { const g = new THREE.Group(); const m = am(col
 const PK = { // tipus d'animal → [nom, simetria, fet]
   esponja: ['Esponja', 'cap', 'Té porus i viu fixada.'], anemone: ['Anemone de mar', 'rad', 'És un cnidari amb tentacles urticants.'], estrella: ['Estrella de mar', 'rad', 'Equinoderm: cinc braços i espines.'],
   cranc: ['Cranc', 'bil', 'Artròpode amb exosquelet.'], musclo: ['Musclo', 'bil', 'Mol·lusc bivalve, fixat a la roca.'], cargol: ['Cargol de mar', 'bil', 'Mol·lusc gasteròpode.'], cuc: ['Cuc marí', 'bil', 'Anèl·lid: cos en anells.'], pop: ['Pop', 'bil', 'Mol·lusc cefalòpode que s\'amaga als forats.'] };
-const MAKE = { esponja: () => { const o = sponge(); o.scale.setScalar(.45); return o; }, anemone: () => anemone(), estrella: () => starfish({ s: .55 }), cranc: () => { const o = crab(); o.scale.multiplyScalar(.6); return o; }, musclo: () => { const o = mussel({ open: .1 }); o.scale.setScalar(.5); return o; }, cargol: () => { const o = snail({ s: .55 }); return o; }, cuc: () => earthworm({ L: .45, col: 0xd08a5a }), pop: () => { const o = octopus({ col: 0x8a6a5a }); o.scale.setScalar(.35); return o; } };
+const MAKE = { esponja: () => { const o = rl(sponge(), 'esponja'); o.scale.setScalar(.45); return o; }, anemone: () => anemone(), estrella: () => rl(starfish({ s: .55 }), 'estrella'), cranc: () => { const o = rl(crab(), 'cranc'); o.scale.multiplyScalar(.6); return o; }, musclo: () => { const o = rl(mussel({ open: .1 }), 'musclo'); o.scale.setScalar(.5); return o; }, cargol: () => { const o = rl(snail({ s: .55 }), 'cargol'); return o; }, cuc: () => earthworm({ L: .45, col: 0xd08a5a }), pop: () => { const o = rl(octopus({ col: 0x8a6a5a }), 'pop'); o.scale.setScalar(.35); return o; } };
 // [tipus, x, z, roca a sobre?, rotació]
 const LAYOUT = [['estrella', -1.6, .9, true], ['cranc', 1.2, 1.1, true], ['cuc', -.2, -1.6, true], ['pop', 2.0, -.6, true], ['esponja', -2.1, -.7, false], ['anemone', .4, .1, false], ['musclo', -.9, -.2, false], ['cargol', 1.0, -1.5, false], ['anemone', -1.0, 1.9, false], ['estrella', 2.2, 1.0, false]];
 const ROCKS = [], PAN = [];

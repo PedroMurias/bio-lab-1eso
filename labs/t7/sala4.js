@@ -1,6 +1,8 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js?v=9';
 import { grain, leafTex, leafGeo } from '../../lib/bio3d.js';
 import { butterfly, caterpillar, chrysalis, eggs, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
+const rl = (g, k) => { g.userData.realP = realify(g, k); return g; };
 import { tube } from '../../lib/plants.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
@@ -26,10 +28,10 @@ const LEAVES = []; for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(leafGe
 const E = eggs({ n: 14, r: .035, spread: .14 }); E.position.set(.35, .74, .25); E.rotation.x = -.4; W.add(E); R.part('ou', E);
 const C = caterpillar({ s: 2.2 }); C.position.set(-.4, .95, .3); C.rotation.set(-.3, .8, 0); W.add(C); R.part('eruga', C);
 const P = chrysalis({ s: 1.9 }); P.position.set(.5, .95, -.25); W.add(P); R.part('crisalide', P); P.userData.dy = .5;
-const B = butterfly({ s: 1.6 }); B.position.set(-.2, 1.9, .2); W.add(B); R.part('papallona', B);
+const B = rl(butterfly({ s: 1.6 }), 'papallona'); B.position.set(-.2, 1.9, .2); W.add(B); R.part('papallona', B);
 // individu que fa el cicle sencer (per al lliscador)
 const I = new THREE.Group(); W.add(I); I.visible = false;
-const iE = eggs({ n: 1, r: .04 }), iC = caterpillar({ s: 1.4 }), iP = chrysalis({ s: 1.3 }), iB = butterfly({ s: 1.4 }); [iE, iC, iP, iB].forEach(o => I.add(o));
+const iE = eggs({ n: 1, r: .04 }), iC = caterpillar({ s: 1.4 }), iP = chrysalis({ s: 1.3 }), iB = rl(butterfly({ s: 1.4 }), 'papallona'); [iE, iC, iP, iB].forEach(o => I.add(o));
 const holes = []; for (let i = 0; i < 8; i++) { const h = new THREE.Mesh(new THREE.CircleGeometry(.05 + Math.random() * .04, 10), new THREE.MeshBasicMaterial({ color: 0x0e1510 })); h.visible = false; LEAVES[2].add(h); h.position.set((Math.random() - .5) * .3, .002 + .01, .1 + Math.random() * .6); h.rotation.x = -Math.PI / 2; holes.push(h); }
 function stage(d) { // d: 0..30 dies
   const s = d < 4 ? 0 : d < 18 ? 1 : d < 27 ? 2 : 3; iE.visible = s === 0; iC.visible = s === 1; iP.visible = s === 2; iB.visible = s === 3;

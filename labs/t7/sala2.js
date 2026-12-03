@@ -1,6 +1,9 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { snail, mussel, octopus, fish, crab } from '../../lib/animals.js';
+import { rock as rockG } from '../../lib/geo.js';
+import { realify } from '../../lib/real.js';
+const rl = (g, k) => { g.userData.realP = realify(g, k); return g; };
 import { organic } from '../../lib/bio3d.js';
 import { hud, retry, stars } from '../../lib/games.js';
 
@@ -21,13 +24,13 @@ const { W, scene, mesh, tween } = R;
 scene.fog = new THREE.Fog(0x07131a, 12, 26);
 const sand = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#b8a078'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8000; i++) { g.fillStyle = `rgba(${110 + Math.random() * 80},${90 + Math.random() * 60},${60 + Math.random() * 40},.5)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
 const floor = mesh(null, new THREE.BoxGeometry(6.5, .2, 4), { map: sand, roughness: 1, bumpMap: sand, bumpScale: 2 }); floor.position.y = -.1;
-const rock = mesh(null, new THREE.DodecahedronGeometry(.5, 1), { color: 0x5a5a5a, roughness: .9, flatShading: true }); rock.position.set(.2, .1, -1); rock.scale.set(1.4, .6, 1);
-const SN = snail({ s: 1.8 }); SN.position.set(-1.8, 0, .2); W.add(SN); R.part('cargol', SN); SN.userData.dy = 1.0;
+const rock = rockG('calcaria', { s: .6, seed: 5 }); rock.position.set(.2, -.05, -1); rock.scale.set(1.5, .55, 1.1); W.add(rock);
+const SN = rl(snail({ s: 1.8 }), 'cargol'); SN.position.set(-1.8, 0, .2); W.add(SN); R.part('cargol', SN); SN.userData.dy = 1.0;
 R.part('peu', SN.userData.parts.peu); R.part('closca', SN.userData.parts.closca); SN.userData.parts.peu.userData.anchor = SN.userData.parts.peu.children[0]; SN.userData.parts.peu.userData.dy = .1; SN.userData.parts.closca.userData.dy = .45;
 R.objs.cargol = SN;
 SN.traverse(m => { if (m.isMesh && !['peu', 'closca'].includes(m.userData.part)) m.userData.part = 'cargol'; });
-const MU = mussel({ open: .35 }); MU.position.set(.2, .35, -1); MU.rotation.y = .4; MU.scale.setScalar(1.3); W.add(MU); R.part('musclo', MU);
-const OC = octopus(); OC.position.set(1.8, 0, .3); W.add(OC); R.part('pop', OC);
+const MU = rl(mussel({ open: .35 }), 'musclo'); MU.position.set(.2, .35, -1); MU.rotation.y = .4; MU.scale.setScalar(1.3); W.add(MU); R.part('musclo', MU);
+const OC = rl(octopus(), 'pop'); OC.position.set(1.8, 0, .3); W.add(OC); R.part('pop', OC);
 // tinta
 const INK = new THREE.InstancedMesh(new THREE.SphereGeometry(.08, 10, 8), new THREE.MeshStandardMaterial({ color: 0x0a0a12, transparent: true, opacity: .7, depthWrite: false }), 40); INK.visible = false; W.add(INK);
 let inkT = 0, inkAt = V();
@@ -36,10 +39,10 @@ R.on((dt, t) => { OC.userData.arms.forEach((a, i) => a.rotation.y = Math.sin(t *
 async function escape() { inkAt = OC.position.clone(); INK.visible = true; inkT = 3; const p0 = OC.position.clone(); await tween(900, k => { OC.position.set(p0.x + k * 1.6, p0.y + Math.sin(k * Math.PI) * .4, p0.z - k * 1.2); }); await R.wait(1200); await tween(1200, k => OC.position.lerpVectors(V(p0.x + 1.6, 0, p0.z - 1.2), p0, k)); }
 // mostres per classificar
 const SG = new THREE.Group(); SG.visible = false; W.add(SG); const SM = {};
-const slug = () => { const g = snail({ s: 1 }); g.remove(g.userData.parts.closca); return g; };
-const squid = () => { const g = octopus({ col: 0xe8c8b0 }); g.children[0].scale.set(.7, 2.2, .7); g.children[0].position.y = 1.0; g.scale.setScalar(.6); return g; };
-const clam = () => { const g = mussel({ open: .1 }); g.traverse(m => { if (m.isMesh && m.material.color && m.material.color.getHex() === 0x1a1a2a) { m.material = m.material.clone(); m.material.color.set(0xd8c8a8); } }); g.scale.set(.7, .9, 1.1); return g; };
-[['sCar', snail({ s: 1 })], ['sMus', mussel({ open: .1 })], ['sPop', octopus()], ['sBav', slug()], ['sCal', squid()], ['sClo', clam()]].forEach(([k, ob], i) => { if (k === 'sPop') ob.scale.multiplyScalar(.5); if (k === 'sMus') ob.scale.multiplyScalar(.7); ob.position.set(-2.3 + i * .92, 0, 2.2); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .5; SG.add(ob); R.part(k, ob); SM[k] = ob; });
+const slug = () => { const g = rl(snail({ s: 1 }), 'cargol'); g.remove(g.userData.parts.closca); return g; };
+const squid = () => { const g = rl(octopus({ col: 0xe8c8b0 }), 'pop'); g.children[0].scale.set(.7, 2.2, .7); g.children[0].position.y = 1.0; g.scale.setScalar(.6); return g; };
+const clam = () => { const g = rl(mussel({ open: .1 }), 'musclo'); g.traverse(m => { if (m.isMesh && m.material.color && m.material.color.getHex() === 0x1a1a2a) { m.material = m.material.clone(); m.material.color.set(0xd8c8a8); } }); g.scale.set(.7, .9, 1.1); return g; };
+[['sCar', rl(snail({ s: 1 }), 'cargol')], ['sMus', rl(mussel({ open: .1 }), 'musclo')], ['sPop', rl(octopus(), 'pop')], ['sBav', slug()], ['sCal', squid()], ['sClo', clam()]].forEach(([k, ob], i) => { if (k === 'sPop') ob.scale.multiplyScalar(.5); if (k === 'sMus') ob.scale.multiplyScalar(.7); ob.position.set(-2.3 + i * .92, 0, 2.2); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .5; SG.add(ob); R.part(k, ob); SM[k] = ob; });
 const BINS = {}; [['gas', -2, 'GASTERÒPODES', '#b8a080'], ['biv', 0, 'BIVALVES', '#6a8ab0'], ['cef', 2, 'CEFALÒPODES', '#c0504a'] ].forEach(([k, x, l, c]) => { const g = tray(R, x, 3.4, new THREE.Color(c).getHex(), { w: 1.8, d: 1.0 }); SG.add(g); BINS[k] = { obj: g, label: l, col: c, r: .95 }; });
 R.onReset(() => { SG.visible = false; for (const k in SM) { SM[k].position.copy(SM[k].userData.home); SM[k].userData.placed = false; } for (const b in BINS) BINS[b].n = 0; INK.visible = false; inkT = 0; OC.position.set(1.8, 0, .3); });
 
@@ -57,15 +60,16 @@ const oSand = mesh(null, organic(new THREE.CylinderGeometry(OR, OR + .1, .3, 80,
 const oRockM = new THREE.MeshPhysicalMaterial({ color: 0x6a6660, roughness: .85, flatShading: true });
 const OROCKS = [[-2.2, -1.4, .6], [1.8, -2.0, .5], [2.4, 1.2, .55], [-1.6, 1.9, .5], [.2, .1, .45]].map(([x, z, r], i) => { const m = new THREE.Mesh(organic(new THREE.DodecahedronGeometry(r, 1), .12, 30 + i), oRockM); m.scale.set(1.2, .55, 1); m.position.set(OX + x, .1, z); m.castShadow = m.receiveShadow = true; W.add(m); return m; });
 const DEN = V(OX - 2.6, 0, .2); { const d = new THREE.Mesh(new THREE.TorusGeometry(.38, .14, 10, 24, Math.PI).rotateY(Math.PI / 2), oRockM); d.position.copy(DEN); d.castShadow = true; W.add(d); }
-const OP = octopus({ col: 0xc0504a }); OP.scale.setScalar(.7); W.add(OP); const opMats = new Set(); OP.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); opMats.add(m.material); } }); const opCol = new THREE.Color(0xc0504a), sandCol = new THREE.Color(0xa89878), rockCol = new THREE.Color(0x6a6660);
-const SH = fish({ s: 1, col: 0x6a7a88 }); SH.scale.setScalar(1.35); W.add(SH);
-const PREY = []; for (let i = 0; i < 6; i++) { const c = crab(); c.scale.multiplyScalar(.55); c.visible = false; W.add(c); PREY.push(c); }
+const OP = rl(octopus({ col: 0xc0504a }), 'pop'); OP.scale.setScalar(.7); W.add(OP); const opMats = new Set(); OP.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); opMats.add(m.material); } }); const opCol = new THREE.Color(0xc0504a), sandCol = new THREE.Color(0xa89878), rockCol = new THREE.Color(0x6a6660);
+const SH = fish({ s: 1, col: 0x6a7a88 }); SH.scale.setScalar(1.35); W.add(SH); SH.visible = OP.visible = false;
+OP.userData.realP.then(h => h && h.traverse(m => { if (m.isMesh) { m.material.userData.base = new THREE.Color(1, 1, 1); opMats.add(m.material); } }));
+const PREY = []; for (let i = 0; i < 6; i++) { const c = rl(crab(), 'cranc'); c.scale.multiplyScalar(.55); c.visible = false; W.add(c); PREY.push(c); }
 const OINK = new THREE.InstancedMesh(new THREE.SphereGeometry(.12, 10, 8), new THREE.MeshStandardMaterial({ color: 0x0a0a12, transparent: true, opacity: .75, depthWrite: false }), 30); OINK.visible = false; W.add(OINK);
 const OH = hud();
 const O = { on: false, t: 0, n: 0, lives: 3, tgt: null, vel: V(), boost: 0, boostCd: 0, ink: 3, inkT: 0, inkAt: V(), still: 0, camo: 0, sh: { p: V(), a: 0, mode: 'patrol', lost: 0 }, hit: 0, goal: 5, camoOn: true };
 let O_STEP = null;
 function oReset() { OP.position.set(DEN.x + .5, .02, DEN.z); OP.rotation.y = 0; Object.assign(O, { t: 60, n: 0, lives: 3, tgt: null, boost: 0, boostCd: 0, ink: 3, inkT: 0, still: 0, camo: 0, hit: 0 }); O.sh.p.set(OX + 2.5, .35, 0); O.sh.mode = 'patrol'; O.sh.lost = 0;
-  PREY.forEach((c, i) => { const a = i / 6 * Math.PI * 2 + 1, r = 1 + (i % 3) * .75; c.position.set(OX + Math.cos(a) * r, 0, Math.sin(a) * r); c.visible = true; }); OINK.visible = false; opMats.forEach(m => m.color.copy(opCol)); OP.visible = true; SH.visible = true; }
+  PREY.forEach((c, i) => { const a = i / 6 * Math.PI * 2 + 1, r = 1 + (i % 3) * .75; c.position.set(OX + Math.cos(a) * r, 0, Math.sin(a) * r); c.visible = true; }); OINK.visible = false; opMats.forEach(m => m.color.copy(m.userData.base || opCol)); OP.visible = true; SH.visible = true; }
 function oHud() { OH.set(`<span>🦀 ${O.n}/${O.goal}</span><span>${'❤'.repeat(O.lives)}${'♡'.repeat(3 - O.lives)}</span><span>⏱ ${Math.max(0, Math.ceil(O.t))} s</span>${O.camo > .8 ? '<span style="color:#9ad8a0">camuflat</span>' : ''}`); }
 function hidden() { return O.camo > .8 || (O.inkT > 0 && OP.position.distanceTo(O.inkAt) < 1.3) || OP.position.distanceTo(DEN) < .5; }
 function oTick(dt, t) {
@@ -74,7 +78,7 @@ function oTick(dt, t) {
   if (O.tgt) { const d = V(O.tgt.x - p.x, 0, O.tgt.z - p.z); const L = d.length(); if (L > .08) { moving = true; const sp = O.boost > 0 ? 3.6 : 1.25; d.multiplyScalar(Math.min(L, sp * dt) / L); p.add(d); OP.rotation.y = -Math.atan2(d.z, d.x); } }
   const rr = Math.hypot(p.x - OX, p.z); if (rr > OR - .3) { p.x = OX + (p.x - OX) * (OR - .3) / rr; p.z = p.z * (OR - .3) / rr; }
   O.still = moving ? 0 : O.still + dt; O.camo = O.camoOn ? Math.max(0, Math.min(1, (O.still - .6) / .8)) : 0;
-  const onRock = OROCKS.some(r => Math.hypot(r.position.x - p.x, r.position.z - p.z) < .7); const bg = onRock ? rockCol : sandCol; opMats.forEach(m => m.color.copy(opCol).lerp(bg, O.camo));
+  const onRock = OROCKS.some(r => Math.hypot(r.position.x - p.x, r.position.z - p.z) < .7); const bg = onRock ? rockCol : sandCol; opMats.forEach(m => m.color.copy(m.userData.base || opCol).lerp(bg, O.camo));
   OP.userData.arms.forEach((a, i) => a.rotation.y = Math.sin(t * (moving ? 8 : 1.5) + i) * (moving ? .18 : .05)); OP.scale.set(.7 * (O.boost > 0 ? 1.25 : 1), .7 * (O.boost > 0 ? .8 : 1), .7);
   // presa
   PREY.forEach(c => { if (c.visible && Math.hypot(c.position.x - p.x, c.position.z - p.z) < .38) { c.visible = false; O.n++; if (O.n >= O.goal) oEnd(true); } });

@@ -1,6 +1,8 @@
 import { room, V, THREE, canvasTex, tray } from '../../lib/room.js?v=9';
 import { grain } from '../../lib/bio3d.js';
 import { insect, spider, crab, caterpillar, am } from '../../lib/animals.js';
+import { realify } from '../../lib/real.js';
+const rl = (g, k) => { g.userData.realP = realify(g, k); return g; };
 
 const INFO = {
   cap: { n: 'Cap', d: "Hi ha els ulls (compostos, fets de milers d'ullets), la boca i un parell d'<b>antenes</b>.", col: '#5a3a20', r: 1 },
@@ -24,16 +26,16 @@ const floor = mesh(null, new THREE.BoxGeometry(6.5, .2, 4.2), { map: soil, rough
 const ANT = insect({ kind: 'formiga', s: 3 }); ANT.position.set(-.2, 0, 0); W.add(ANT);
 const AP = ANT.userData.parts; for (const k of ['cap', 'antenes', 'torax', 'abdomen', 'potes']) R.part(k, AP[k]);
 AP.antenes.userData.anchor = AP.antenes.children[0]; AP.potes.userData.anchor = AP.potes.children[1]; AP.potes.userData.dy = .05; AP.antenes.userData.dy = .2; AP.cap.userData.dy = .25; AP.torax.userData.dy = .3; AP.abdomen.userData.dy = .45;
-const SPI = spider({ s: 1.6 }); SPI.position.set(-2.1, 0, -.6); SPI.rotation.y = .6; W.add(SPI); R.part('aranya', SPI);
-const CR = crab({ s: 1.7 }); CR.position.set(2.0, 0, -.4); CR.rotation.y = -.5; W.add(CR); R.part('cranc', CR);
+const SPI = rl(spider({ s: 1.6 }), 'aranya'); SPI.position.set(-2.1, 0, -.6); SPI.rotation.y = .6; W.add(SPI); R.part('aranya', SPI);
+const CR = rl(crab({ s: 1.7 }), 'cranc'); CR.position.set(2.0, 0, -.4); CR.rotation.y = -.5; W.add(CR); R.part('cranc', CR);
 // exosquelet vell (per a la muda)
-const old = crab({ s: 1.7 }); old.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = .5; m.material.color.set(0xb89070); } }); old.position.copy(CR.position); old.rotation.copy(CR.rotation); old.visible = false; W.add(old);
+const old = rl(crab({ s: 1.7 }), 'cranc'); old.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = .5; m.material.color.set(0xb89070); } }); old.position.copy(CR.position); old.rotation.copy(CR.rotation); old.visible = false; W.add(old);
 const crM = []; CR.traverse(m => { if (m.isMesh) crM.push(m.material); });
 function moult(k) { old.visible = k > .05; old.position.set(CR.position.x + k * .7, 0, CR.position.z + k * .3); CR.scale.setScalar(1.7 * (1 + Math.max(0, k - .4) * .25)); const soft = k > .3 && k < .95 ? 1 : 0; crM.forEach(m => { m.color.set(soft ? 0xf0b090 : 0xd0602a); m.roughness = soft ? .9 : .4; }); }
 // centpeus (miriàpode)
 function centipede() { const g = new THREE.Group(); const m = am(0xa05a2a, { roughness: .4, clearcoat: .6, bumpMap: null }); const lm = am(0x8a4a1a, { bumpMap: null }); for (let i = 0; i < 14; i++) { const x = (i - 7) * .06; { const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8).scale(1, .6, 1.4), m); b.position.set(x, .04, Math.sin(i * .6) * .02); g.add(b); } for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .1, 4), lm); l.position.set(x, .03, s * .06); l.rotation.x = s * 1.1; g.add(l); } } return g; }
 const SG = new THREE.Group(); SG.visible = false; W.add(SG); const SM = {};
-[['sForm', insect({ kind: 'formiga', s: .8 })], ['sAbe', insect({ kind: 'abella', s: .8 })], ['sMar', insect({ kind: 'marieta', s: .8 })], ['sAra', spider({ s: .8 })], ['sCra', crab({ s: .7 })], ['sCen', centipede()]].forEach(([k, ob], i) => { ob.position.set(-2.4 + i * .95, 0, 2.2); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .4; SG.add(ob); R.part(k, ob); SM[k] = ob; });
+[['sForm', insect({ kind: 'formiga', s: .8 })], ['sAbe', rl(insect({ kind: 'abella', s: .8 }), 'abella')], ['sMar', insect({ kind: 'marieta', s: .8 })], ['sAra', rl(spider({ s: .8 }), 'aranya')], ['sCra', rl(crab({ s: .7 }), 'cranc')], ['sCen', centipede()]].forEach(([k, ob], i) => { ob.position.set(-2.4 + i * .95, 0, 2.2); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .4; SG.add(ob); R.part(k, ob); SM[k] = ob; });
 const BINS = {}; [['ins', -2.4, 'INSECTES · 6', '#e0b020'], ['ara', -.8, 'ARÀCNIDS · 8', '#a08a70'], ['cru', .8, 'CRUSTACIS · 10', '#d0602a'], ['mir', 2.4, 'MIRIÀPODES · MOLTES', '#a05a2a']].forEach(([k, x, l, c]) => { const g = tray(R, x, 3.4, new THREE.Color(c).getHex(), { w: 1.5, d: 1.0 }); SG.add(g); BINS[k] = { obj: g, label: l, col: c, r: .8 }; });
 R.on((dt, t) => { ANT.position.y = Math.abs(Math.sin(t * 4)) * .005; AP.antenes.rotation.z = Math.sin(t * 2) * .05; });
 R.onReset(() => { SG.visible = false; for (const k in SM) { SM[k].position.copy(SM[k].userData.home); SM[k].userData.placed = false; } for (const b in BINS) BINS[b].n = 0; moult(0); });

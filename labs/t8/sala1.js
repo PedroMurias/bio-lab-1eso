@@ -38,7 +38,7 @@ function xray(k) { XK = k; catM.forEach(m => { m.opacity = 1 - k * .85; m.depthW
 xray(1);
 // vertebrats i invertebrats
 const SG = new THREE.Group(); SG.visible = false; W.add(SG); const SM = {};
-[['vSar', rl(lizard({ s: .8 }), 'sargantana')], ['vCar', snail({ s: .9 })], ['vPei', fish({ s: .55 })], ['vAra', spider({ s: .8 })], ['vOce', rl(bird({ s: .7 }), 'pardal')], ['vCra', crab({ s: .7 })]].forEach(([k, ob], i) => { ob.position.set(-2.4 + i * .95, 0, 1.8); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .55; SG.add(ob); R.part(k, ob); SM[k] = ob; });
+[['vSar', rl(lizard({ s: .8 }), 'sargantana')], ['vCar', rl(snail({ s: .9 }), 'cargol')], ['vPei', fish({ s: .55 })], ['vAra', rl(spider({ s: .8 }), 'aranya')], ['vOce', rl(bird({ s: .7 }), 'pardal')], ['vCra', rl(crab({ s: .7 }), 'cranc')]].forEach(([k, ob], i) => { ob.position.set(-2.4 + i * .95, 0, 1.8); ob.userData.home = ob.position.clone(); ob.userData.grab = .45; ob.userData.dy = .55; SG.add(ob); R.part(k, ob); SM[k] = ob; });
 const BINS = {}; [['ver', -1.3, 'VERTEBRATS', '#f0e8d8'], ['inv', 1.3, 'INVERTEBRATS', '#e0b020']].forEach(([k, x, l, c]) => { const g = tray(R, x, 3.1, new THREE.Color(c).getHex(), { w: 2.3, d: 1.1 }); SG.add(g); BINS[k] = { obj: g, label: l, col: c, r: 1.15 }; });
 R.onReset(() => { xray(1); SG.visible = false; for (const k in SM) { SM[k].position.copy(SM[k].userData.home); SM[k].userData.placed = false; } for (const b in BINS) BINS[b].n = 0; });
 
@@ -56,7 +56,7 @@ const BOX = new THREE.Group(); BOX.position.set(DX, 0, 0); W.add(BOX);
 const bBase = new THREE.Mesh(new THREE.BoxGeometry(1.2, .55, .8), boxM); bBase.position.y = .275; bBase.castShadow = true; BOX.add(bBase);
 const LID = new THREE.Group(); LID.position.set(0, .55, -.4); BOX.add(LID); const lid = new THREE.Mesh(new THREE.BoxGeometry(1.26, .06, .86), boxM); lid.position.set(0, .03, .4); LID.add(lid);
 { const h = new THREE.Mesh(new THREE.CircleGeometry(.07, 16), new THREE.MeshBasicMaterial({ color: 0x100a06 })); h.position.set(.3, .3, .401); BOX.add(h); const h2 = h.clone(); h2.position.x = -.3; BOX.add(h2); }
-const SAM = { gat: () => rl(mammal({ s: .9 }), 'gat'), sargantana: () => rl(lizard({ s: .9 }), 'sargantana'), cargol: () => snail({ s: 1.1 }), granota: () => rl(frog({ s: .9 }), 'granota') };
+const SAM = { gat: () => rl(mammal({ s: .9 }), 'gat'), sargantana: () => rl(lizard({ s: .9 }), 'sargantana'), cargol: () => rl(snail({ s: 1.1 }), 'cargol'), granota: () => rl(frog({ s: .9 }), 'granota') };
 const SOBJ = {}; for (const k in SAM) { const o = SAM[k](); o.position.set(DX, .58, 0); o.visible = false; W.add(o); SOBJ[k] = o; }
 const MVx = microView();
 const XR = {
