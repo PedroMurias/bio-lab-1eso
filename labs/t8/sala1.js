@@ -27,7 +27,13 @@ SK.userData.parts.columna.userData.anchor = SK.userData.parts.columna.children[1
 for (const k of ['columna', 'costelles', 'extremitats', 'crani']) R.objs[k].userData.dy = .15;
 const CAT = mammal({ s: 1.5 }); W.add(CAT); R.part('gat', CAT);
 let catM = [], XK = 1; CAT.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; catM.push(m.material); } });
-realify(CAT, 'gat').then(h => { if (!h) return; catM = []; h.traverse(m => { if (m.isMesh) { m.material.transparent = true; catM.push(m.material); } }); xray(XK); });
+realify(CAT, 'gat').then(h => { if (!h) return;
+  // encaixa el gat real amb l'esquelet: mateixa alçada (+ pelatge), morro just davant del crani, potes a terra
+  const wb = () => { W.updateMatrixWorld(true); return new THREE.Box3().setFromObject(h, true); };
+  let sb = new THREE.Box3().setFromObject(SK), b = wb(); h.scale.multiplyScalar((sb.max.y - sb.min.y) * 1.12 / (b.max.y - b.min.y)); b = wb();
+  const x0 = SK.position.x + (sb.max.x - SK.position.x) * 0; SK.scale.x *= (b.max.x - b.min.x) * .97 / (sb.max.x - sb.min.x); W.updateMatrixWorld(true); const sb2 = new THREE.Box3().setFromObject(SK); SK.position.x += sb.max.x - sb2.max.x; W.updateMatrixWorld(true); sb = new THREE.Box3().setFromObject(SK);
+  const cs = CAT.getWorldScale(new THREE.Vector3()).x; h.position.x += (sb.max.x + .05 - b.max.x) / cs; h.position.y += (sb.min.y - b.min.y) / cs; h.position.z += ((sb.min.z + sb.max.z) / 2 - (b.min.z + b.max.z) / 2) / cs;
+  catM = []; h.traverse(m => { if (m.isMesh) { m.material.transparent = true; catM.push(m.material); } }); xray(XK); });
 function xray(k) { XK = k; catM.forEach(m => { m.opacity = 1 - k * .85; m.depthWrite = k < .3; }); SK.visible = k > .05; }
 xray(1);
 // vertebrats i invertebrats
