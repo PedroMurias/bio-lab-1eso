@@ -2,6 +2,8 @@ import { room, V, THREE, canvasTex, tray } from '../../lib/room.js';
 import { grain, organic } from '../../lib/bio3d.js';
 import { moss, fern, pine, pineCone, bloomTree, pm, tube } from '../../lib/plants.js';
 import { rock } from '../../lib/geo.js';
+import { hud, tapPick, retry, stars } from '../../lib/games.js';
+import { bolet } from '../../lib/microbes.js';
 
 const INFO = {
   molsa: { n: 'Molsa', g: 'Briòfit · sense vasos', d: "Petita, sense arrels ni vasos conductors de veritat: l'aigua passa de cèl·lula a cèl·lula. Per això viu en llocs <b>humits</b>. Es reprodueix per <b>espores</b> (les capsuletes dels pèls marrons).", col: '#5a8a2a', r: 1.3 },
@@ -49,16 +51,54 @@ R.mira = [
   { tap: 'presseguer', t: "Toca l'arbre florit.", ok: `<b>Presseguer.</b> ${INFO.presseguer.d}` },
   { t: "<b>Sense llavors</b>: molses i falgueres (espores). <b>Amb llavors</b>: gimnospermes (llavor nua) i angiospermes (llavor dins d'un fruit).", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: clau dicotòmica. Respon per a cada planta.", choice: [
+/* ── EXCURSIÓ BOTÀNICA: OMPLE L'HERBARI ── */
+const TX = 16;
+const trail = mesh(null, organic(new THREE.CylinderGeometry(3.6, 3.8, .3, 72, 2), .02, 4), { map: grass, color: 0xa0a088, roughness: 1, bumpMap: grass, bumpScale: 2 }); trail.position.set(TX, -.15, 0);
+const pathM = new THREE.MeshPhysicalMaterial({ color: 0xb89a70, roughness: 1 }); { const pth = new THREE.Mesh(new THREE.PlaneGeometry(.6, 6.6).rotateX(-Math.PI / 2), pathM); pth.position.set(TX, .035, 0); pth.rotation.y = .5; W.add(pth); }
+const stream = new THREE.Mesh(new THREE.PlaneGeometry(.5, 5.4).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x3a7a8a, roughness: .05, clearcoat: 1, transparent: true, opacity: .85 })); stream.position.set(TX - 1.9, .04, 0); stream.rotation.y = -.2; W.add(stream);
+{ const L = new THREE.DirectionalLight(0xfff4e0, 1.2); L.position.set(TX + 2, 6, 3); L.target.position.set(TX, 0, 0); L.castShadow = true; L.shadow.camera.left = L.shadow.camera.bottom = -4; L.shadow.camera.right = L.shadow.camera.top = 4; W.add(L, L.target); }
+const GRP = { bri: ['Molses (briòfits)', '#5a8a2a', 'sense vasos ni llavors; espores; llocs humits'], pte: ['Falgueres (pteridòfits)', '#4a9a3a', 'amb vasos, sense llavors; espores sota les fulles'], gim: ['Gimnospermes', '#2a7a5a', 'llavors nues en pinyes'], ang: ['Angiospermes', '#f08ab0', 'flors i llavors dins d\'un fruit'], no: ['No és una planta', '#c8a060', ''] };
+const SPOTS = [
+  ['molsa', 'bri', -2.4, -1.2, () => { const g = new THREE.Group(); const r = rock('granit', { s: .35, seed: 21 }); g.add(r); const m = moss({ R: .3, n: 160 }); m.position.y = .36; g.add(m); return g; }, 'Catifa verda i tova sobre una roca humida, a la vora del rierol.'],
+  ['falguera', 'pte', -1.4, .9, () => fern({ n: 7, L: .8 }), 'Fulles grans i dividides. Al revers hi ha puntets marrons.'],
+  ['pi', 'gim', 1.6, -1.6, () => pine({ h: 1.8 }), 'Arbre amb fulles en forma d\'agulla i pinyes.'],
+  ['presseguer', 'ang', 2.2, 1.0, () => bloomTree({ h: 1.4 }), 'Arbre ple de flors rosades.'],
+  ['bolet', 'no', -.6, -1.7, () => { const b = bolet({ s: .6 }); return b; }, 'Té barret i peu, no és verd i surt de terra després de ploure.'],
+  ['rosella', 'ang', .6, 1.8, () => { const g = new THREE.Group(); for (let i = 0; i < 3; i++) { const st = tube([V(i * .1, 0, 0), V(i * .1 + .02, .35, 0)], .008, 0x5a9a3a, 6); g.add(st); const f = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), pm(0xe02a2a, { side: THREE.DoubleSide, bumpMap: null })); f.position.set(i * .1 + .02, .35, 0); g.add(f); } return g; }, 'Flors vermelles petites a la vora del camí.'],
+  ['molsa2', 'bri', -2.1, .1, () => { const m = moss({ R: .22, n: 90 }); m.position.y = .02; return m; }, 'Petites plantetes verdes enganxades a terra, ben arran de l\'aigua.'],
+  ['ginebre', 'gim', 2.8, -.3, () => { const p = pine({ h: 1.0 }); return p; }, 'Arbust d\'agulles punxegudes amb boletes (petites pinyes carnoses).'],
+];
+const TP = SPOTS.map(([k, g, x, z, mk, d]) => { const o = mk(); o.position.set(TX + x, 0, z); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); W.add(o); const bb = new THREE.Box3().setFromObject(o); const sz = bb.getSize(V()); const hit = new THREE.Mesh(new THREE.CylinderGeometry(Math.max(.25, Math.max(sz.x, sz.z) * .45), Math.max(.25, Math.max(sz.x, sz.z) * .45), Math.max(.4, sz.y), 10), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(TX + x, Math.max(.4, sz.y) / 2, z); W.add(hit); return { k, g, o, hit, d, found: false }; });
+const nameOf = { molsa: 'Molsa', falguera: 'Falguera', pi: 'Pi', presseguer: 'Presseguer', bolet: 'Bolet', rosella: 'Rosella', molsa2: 'Molsa', ginebre: 'Ginebre' };
+const TH = hud();
+const T = { on: false, cur: null, err: 0, got: {} };
+let T_STEP = null;
+function tReset() { T.on = false; T.cur = null; T.err = 0; T.got = {}; TP.forEach(p => p.found = false); R.untag(true); }
+function tHud() { TH.set(['bri', 'pte', 'gim', 'ang'].map(k => `<span style="color:${GRP[k][1]}">${T.got[k] ? '✓' : '○'} ${GRP[k][0].split(' ')[0]}</span>`).join('') + `<span>Errors ${T.err}</span>`); }
+tapPick(R, () => TP.filter(p => !p.found).map(p => p.hit), o => { const p = TP.find(x => x.hit === o); T.cur = p; R.focusObj?.(o);
+  const chips = document.getElementById('chips'); R.say(`<b>Has trobat una mostra.</b> ${p.d}<br>De quin grup és?`);
+  chips.innerHTML = Object.keys(GRP).map(k => `<button class="ch sm" data-g="${k}" style="border-color:${GRP[k][1]}">${GRP[k][0]}</button>`).join('');
+  chips.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = b.dataset.g; if (g === p.g) { p.found = true; R.tag(`✓ ${nameOf[p.k]}`, GRP[p.g][1], p.o, p.k === 'pi' ? 2 : p.k === 'presseguer' ? 1.6 : .6, false);
+      if (p.g === 'no') R.say(`✓ Ben vist! El <b>bolet</b> és un <b>fong</b>, no una planta: no té clorofil·la.`); else { const nw = !T.got[p.g]; T.got[p.g] = true; R.say(`✓ <b>${nameOf[p.k]}</b> → ${GRP[p.g][0]}: ${GRP[p.g][2]}.${nw ? ' Afegida a l\'herbari!' : ' (Ja en tenies una d\'aquest grup.)'}`); }
+      chips.innerHTML = ''; tHud(); if (['bri', 'pte', 'gim', 'ang'].every(k => T.got[k])) tEnd(); }
+    else { T.err++; R.say(`<b style="color:var(--rd)">No és ${GRP[g][0].toLowerCase()}.</b> Torna a mirar la pista: ${p.d}`); tHud(); } }); }, () => T.on);
+function tEnd() { T.on = false; TH.hide(); retry(R, T_STEP); const st = T.err === 0 ? 3 : T.err <= 2 ? 2 : 1;
+  T_STEP.st.finish(`${stars(st)} · herbari complet · ${T.err} errors<br>Per classificar mira: té <b>vasos</b>? fa <b>llavors</b>? les llavors són dins d'un <b>fruit</b>?`, 'Següent →'); }
+function tripStep() { const step = { t: "Repte 1 · <b>Excursió botànica.</b> Busca pel camí i toca les plantes. Omple l'herbari amb <b>un exemplar de cada grup</b>. Compte: no tot el que creix al bosc és una planta!", cam: { t: V(TX, -.3, .4), r: 4.6, dir: V(0, 1.1, 1) },
+  enter: () => tReset(), leave: () => { T.on = false; TH.hide(); R.untag(true); },
+  custom: (R, St) => { step.st = St; T_STEP = step; tReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="tgo" style="border-color:var(--am)">▶ Comença l\'excursió</button>';
+    document.getElementById('tgo').onclick = () => { T.on = true; TH.show(); tHud(); chips.innerHTML = ''; R.say("Pots girar la càmera per mirar per tot arreu."); }; } };
+  return step; }
+R.T = T; R.TP = TP;
+R.onReset(() => { T.on = false; TH.hide(); });
+R.fes = [ tripStep(),
+  { t: "Repte 2: clau dicotòmica. Respon per a cada planta.", choice: [
     { enter: () => R.focus('falguera', 2.2), q: "Falguera · 1. Té vasos conductors?", o: ['Sí', 'No'], shuffle: false, a: 'Sí', e: "Té arrels, tija i fulles amb vasos. Passa a la 2." },
     { enter: () => R.focus('falguera', 2.2), q: "Falguera · 2. Fa llavors?", o: ['Sí', 'No'], shuffle: false, a: 'No', e: "No: espores. → <b>Falguera</b> (pteridòfit)." },
     { enter: () => R.focus('pi', 3), q: "Pi · 2. Fa llavors? 3. Les llavors són dins d'un fruit?", o: ['Sí fa llavors, però no dins d\'un fruit', 'Sí, dins d\'un fruit', 'No fa llavors'], a: 'Sí fa llavors, però no dins d\'un fruit', e: "Llavors nues a la pinya → <b>Gimnosperma</b>." },
     { enter: () => R.focus('molsa', 1.6), q: "Molsa · 1. Té vasos conductors?", o: ['Sí', 'No'], shuffle: false, a: 'No', e: "→ <b>Molsa</b> (briòfit)." },
   ] },
-  { t: "Repte 2: arrossega cada mostra al grup de la planta d'on ve.", cam: { t: V(0, .2, 3.1), r: 3.6, dir: V(0, .9, 1), pz: 1.6 }, enter: () => { SG.visible = true; }, leave: () => { SG.visible = false; },
-    sort: { y: .1, items: [{ k: 'sMolsa', ans: 'bri', why: 'Les molses no tenen vasos.' }, { k: 'sFalg', ans: 'pte', why: 'La falguera fa espores al revers de les fulles.' }, { k: 'sPinya', ans: 'gim', why: 'La pinya és de les gimnospermes: llavors nues.' }, { k: 'sPoma', ans: 'ang', why: 'La poma és un fruit: angiosperma.' }, { k: 'sBlat', ans: 'ang', why: "El blat fa flors (petites) i el gra és un fruit: angiosperma." }], bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - .5) * .5, .1, 0)) } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Per què les molses són petites i viuen en llocs humits?", o: ["No tenen vasos conductors i l'aigua passa de cèl·lula a cèl·lula", 'Perquè no els agrada el sol', 'Perquè són molt joves'], a: "No tenen vasos conductors i l'aigua passa de cèl·lula a cèl·lula", e: "Sense vasos, no poden fer-se altes." },
     { q: "Quina és la principal diferència entre gimnospermes i angiospermes?", o: ['Les angiospermes tenen les llavors protegides dins d\'un fruit', 'Les gimnospermes no tenen fulles', 'Les angiospermes no fan llavors'], a: 'Les angiospermes tenen les llavors protegides dins d\'un fruit', e: "Angio = recipient." },
     { q: "Fulles amb nervis paral·lels, arrel fasciculada i flors amb peces de tres en tres. És...", o: ['Una monocotiledònia', 'Una dicotiledònia', 'Una gimnosperma'], a: 'Una monocotiledònia', e: "Com el blat, l'arròs o les palmeres." },
