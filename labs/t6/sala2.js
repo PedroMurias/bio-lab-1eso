@@ -1,6 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain, glowTex, molecule } from '../../lib/bio3d.js';
 import { flowerPlant, roots, pm } from '../../lib/plants.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   arrel: { n: 'Arrels', g: 'Absorció', d: "Absorbeixen <b>aigua i sals minerals</b>. Aquesta barreja és la <b>saba bruta</b>.", col: '#e8d8b0', r: 1.4 },
@@ -76,15 +77,53 @@ R.mira = [
   { tap: 'floema', r: 1.4, t: "Toca el tub per on baixen les boletes taronges.", ok: `<b>Floema.</b> ${INFO.floema.d}` },
   { t: "Aigua + CO₂ + <b>llum</b> → glucosa + oxigen. És la <b>fotosíntesi</b>.", d: "I, com nosaltres, la planta també <b>respira</b> dia i nit: gasta glucosa i oxigen per obtenir energia.", btn: 'Anem als reptes →' },
 ];
+/* ── SIMULACIÓ: MANTÉN VIVA LA PLANTA 3 DIES ── */
+const SH = hud();
+const S = { on: false, t: 0, w: .7, sug: .3, grow: 0, hp: 1, open: true, tank: 6, o2: 0, msg: 0, ev: '' };
+const DAY = 22; // segons per dia (16 de llum + 6 de nit)
+const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(.025, 8, 6), new THREE.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: .7 }), 30); bubbles.frustumCulled = false; W.add(bubbles); bubbles.visible = false;
+const sunS = new THREE.DirectionalLight(0xfff0c8, 0); sunS.position.set(PX + 2, 4, 2); sunS.target.position.set(PX, .5, 0); W.add(sunS, sunS.target);
+let S_STEP = null; const bg0 = scene.background.clone();
+function sReset() { Object.assign(S, { on: false, t: 0, w: .7, sug: .3, grow: 0, hp: 1, open: true, tank: 6, o2: 0, msg: 0, ev: '' }); setOpen(.6); P.scale.setScalar(.8); P.rotation.z = 0; }
+function phase(t) { const d = Math.floor(t / DAY), u = (t % DAY) / DAY; const isDay = u < 16 / 22; const L = isDay ? Math.sin(u / (16 / 22) * Math.PI) : 0; const heat = d === 1 && isDay ? 2.6 : 1; const cloudy = d === 2 && u > .15 && u < .45; return { d, u, isDay, L: cloudy ? L * .3 : L, heat, cloudy }; }
+function sHud(ph) { const bar = (v, c) => `<span style="display:inline-block;width:56px;height:9px;border-radius:5px;background:#203034;vertical-align:middle"><span style="display:block;height:100%;width:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%;background:${c};border-radius:5px"></span></span>`;
+  SH.set(`<span>Dia ${ph.d + 1}/3 ${ph.isDay ? (ph.cloudy ? '☁' : ph.heat > 1 ? '🔥' : '☀') : '🌙'}</span><span>💧 ${bar(S.w, S.w < .2 ? '#ff7a6a' : '#6ac8ff')}</span><span>🍬 ${bar(S.sug, '#ffa040')}</span><span>🌱 ${Math.round(S.grow * 100)}%</span><span>❤ ${Math.round(S.hp * 100)}</span>`); }
+R.on((dt, t) => { if (!S.on) return; dt = Math.min(dt, .05); S.t += dt; const ph = phase(S.t);
+  light = ph.L; co2 = S.open ? 1 : .05; water = Math.max(.02, S.w); setOpen(S.open ? .7 : .02);
+  sunS.intensity = ph.L * 2.2; scene.background.copy(bg0).lerp(new THREE.Color(ph.heat > 1 ? 0x3a2a18 : 0x23384a), ph.L * .6);
+  const ps = ph.L * (S.open ? 1 : 0) * (S.w > .1 ? 1 : .2); // fotosíntesi
+  const tr = (S.open ? 1 : .08) * (.25 + ph.L) * ph.heat * .028; // transpiració
+  S.w = Math.max(0, S.w - tr * dt - ps * .01 * dt); S.sug = Math.min(1, S.sug + ps * .06 * dt); S.sug = Math.max(0, S.sug - .012 * dt); // respiració dia i nit
+  if (S.sug > .25 && S.w > .15) { const g = .022 * dt; S.grow = Math.min(1, S.grow + g); S.sug -= g * .6; }
+  if (S.w < .08) S.hp -= .06 * dt; if (S.sug <= 0) S.hp -= .04 * dt; S.hp = Math.max(0, S.hp);
+  P.scale.setScalar(.8 + S.grow * .4); P.rotation.z = S.w < .15 ? Math.min(.5, (.15 - S.w) * 4) : P.rotation.z * .95;
+  bubbles.visible = ps > .1; if (bubbles.visible) { const o = new THREE.Object3D(); for (let i = 0; i < 30; i++) { const u = (t * .5 + i / 30) % 1; o.position.set(PX + Math.sin(i * 2.3) * .4, .5 + u * 1.2 + (i % 4) * .1, Math.cos(i * 1.7) * .3); o.scale.setScalar(ps * (1 - u)); o.updateMatrix(); bubbles.setMatrixAt(i, o.matrix); } bubbles.instanceMatrix.needsUpdate = true; }
+  const ev = ph.d === 1 && ph.isDay ? 'calor' : ph.cloudy ? 'nuvol' : !ph.isDay ? 'nit' : 'dia';
+  if (ev !== S.ev) { S.ev = ev; R.say({ calor: "🔥 <b>Onada de calor!</b> Amb els estomes oberts la planta perd molta aigua per <b>transpiració</b>.", nuvol: "☁ Passen núvols: poca llum, poca fotosíntesi.", nit: "🌙 <b>Nit.</b> Sense llum no hi ha fotosíntesi, però la planta <b>continua respirant</b> i gasta glucosa.", dia: "☀ Es fa de dia: llum per a la <b>fotosíntesi</b>." }[ev]); }
+  if (S.hp <= 0 || S.t >= DAY * 3) return sEnd(); sHud(ph); });
+function sEnd() { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; scene.background.copy(bg0); retry(R, S_STEP);
+  const st = S.hp <= 0 ? 0 : S.grow >= .9 && S.hp > .6 ? 3 : S.grow >= .6 ? 2 : 1;
+  S_STEP.st.finish(`${stars(st)} · creixement ${Math.round(S.grow * 100)} % · salut ${Math.round(S.hp * 100)}<br>${S.hp <= 0 ? "<b style=\"color:var(--rd)\">La planta s'ha mort.</b> " : ''}La planta necessita <b>aigua</b>, <b>CO₂</b> (estomes oberts) i <b>llum</b> per fer la fotosíntesi. Però amb estomes oberts també <b>perd aigua</b>: quan fa molta calor, convé tancar-los. I de nit gasta glucosa <b>respirant</b>.`, 'Següent →'); }
+function simStep() { const step = { t: "Repte 2 · <b>Mantén viva la planta 3 dies</b> i fes-la créixer. Tens <b>6 regs</b> i pots obrir o tancar els <b>estomes</b>.", cam: { t: V(.2, .45, 0), r: 3.6, dir: V(0, .3, 1) },
+  enter: () => { sReset(); wDrop.visible = cDrop.visible = false; }, leave: () => { S.on = false; SH.hide(); bubbles.visible = false; light = 1; co2 = 1; water = 1; sunS.intensity = 0; scene.background.copy(bg0); P.scale.setScalar(1); P.rotation.z = 0; setOpen(.6); },
+  custom: (R, St) => { step.st = St; S_STEP = step; sReset(); const chips = document.getElementById('chips');
+    const draw = () => { chips.innerHTML = S.on ? `<button class="ch" id="sw">💧 Rega (${S.tank})</button><button class="ch" id="so">${S.open ? '🔓 Estomes oberts' : '🔒 Estomes tancats'}</button>` : '<button class="ch" id="sgo" style="border-color:var(--am)">▶ Comença</button>';
+      const g = document.getElementById('sgo'); if (g) g.onclick = () => { S.on = true; SH.show(); draw(); };
+      const w = document.getElementById('sw'); if (w) w.onclick = () => { if (S.tank <= 0) return R.say("No queda aigua a la regadora."); if (S.w > .85) return R.say("La terra ja és ben molla: regar més ara seria malbaratar aigua."); S.tank--; S.w = Math.min(1, S.w + .4); draw(); };
+      const o = document.getElementById('so'); if (o) o.onclick = () => { S.open = !S.open; draw(); }; };
+    R.say("Mira les barres: 💧 aigua, 🍬 glucosa i 🌱 creixement."); draw(); } };
+  return step; }
+R.S = S;
+R.onReset(() => { S.on = false; SH.hide(); bubbles.visible = false; });
 R.fes = [
   { t: "Repte 1: la planta s'ha quedat sense aigua ni CO₂. Arrossega la gota a les arrels i el CO₂ a l'estoma.", cam: { t: V(.3, .3, .3), r: 3.6, dir: V(0, .3, 1) }, enter: () => { water = 0; co2 = 0; wDrop.visible = true; cDrop.visible = true; },
     drag: { items: ['aigua', 'co2'], y: 0, lift: .2, r: .7, to: k => k === 'aigua' ? RT.userData.anchor : ST,
       wrong: (R, k) => k === 'aigua' && R.near(R.objs.aigua, ST, .8) ? "L'aigua entra per les arrels, no per la fulla." : k === 'co2' && R.near(R.objs.co2, RT.userData.anchor, .8) ? "El CO₂ és un gas de l'aire: entra per les fulles." : null,
       onDrop: async (R, k, ob) => { await tween(400, s => ob.scale.setScalar(1 - s)); ob.visible = false; ob.scale.setScalar(1); if (k === 'aigua') { water = 1; R.ok("Aigua a les arrels: la <b>saba bruta</b> puja pel xilema."); } else { co2 = 1; R.ok("CO₂ a l'estoma: ja pot fer la fotosíntesi."); } },
       ok: "<b>✓ Ara la planta té aigua, CO₂ i llum:</b> fa la fotosíntesi i la <b>saba elaborada</b> (taronja) baixa per repartir la glucosa." } },
-  { t: "Repte 2: fa molta calor i l'aire és sec. Tanca els estomes i mira què passa.", cam: CAM_L, slider: { min: 0, max: 100, step: 1, val: 60, fmt: v => v > 70 ? 'molt oberts' : v > 30 ? 'oberts' : v > 5 ? 'gairebé tancats' : 'tancats', on: (R, v) => { setOpen(v / 100); co2 = Math.min(1, v / 50); }, goal: v => v <= 5, ok: "<b>Estomes tancats:</b> la planta perd menys aigua, però tampoc no hi entra CO₂ i fa <b>menys fotosíntesi</b>." } },
+  simStep(),
   { t: "Repte 3: el camí del carboni, des de l'aire fins a la fusta d'un arbre.", order: { items: ['Entra per l\'estoma', 'Fotosíntesi al cloroplast', 'Glucosa a la saba elaborada', 'Forma la fusta'] } },
-  { t: "Repte 4: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Si untem amb vaselina el revers de les fulles, què passarà?", o: ['Es taparan els estomes i gairebé no intercanviarà gasos', 'Farà més fotosíntesi', 'No passarà res'], a: 'Es taparan els estomes i gairebé no intercanviarà gasos', e: "La majoria d'estomes són al revers." },
     { q: "Un amic diu: «Les plantes fan oxigen, així que no respiren». Què li respons?", o: ['Sí que respiren, però de dia fan més oxigen del que gasten', 'Té raó', 'Només respiren de dia'], a: 'Sí que respiren, però de dia fan més oxigen del que gasten', e: "Respiren sempre; la fotosíntesi només amb llum." },
   ] },
