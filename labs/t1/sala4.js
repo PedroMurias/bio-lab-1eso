@@ -1,6 +1,7 @@
 import { room, V, THREE, tray } from '../../lib/room.js';
 import { planet, sun, moon, starfield, orbit, PLANETS } from '../../lib/space.js';
 import { glowTex } from '../../lib/bio3d.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const INFO = {
   terra: { n: 'La Terra', d: "El nostre planeta. La Lluna és a 384.000 km: la llum hi arriba en poc més d'1 segon.", col: '#4a8ad0', r: 2 },
@@ -90,12 +91,48 @@ R.mira = [
   { tap: 'andromeda', zoom: false, t: "I la nostra galàxia és una entre milers de milions. Toca la galàxia veïna.", ...hop(4), ok: `<b>Andròmeda.</b> ${INFO.andromeda.d}` },
   { t: "Terra → sistema solar → galàxia → <b>Univers</b>.", d: "L'Univers és tot el que existeix. Té uns 13.800 milions d'anys.", ...hop(4), btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: ordena de més petit a més gran.", ...hop(0), order: { items: ['La Terra', 'El sistema solar', 'La Via Làctia', "L'Univers"], onStep: async (R, i) => { await go([0, 1, 3, 4][i], 900); } } },
-  { t: "Repte 2: arrossega cada astre: és <b>dins</b> o <b>fora</b> del sistema solar?", cam: { t: V(0, -.3, .3), r: 3.6, dir: V(0, .8, 1), pz: 1.6 }, enter: () => showSort(true), leave: () => showSort(false), sort: {
+/* ── CONTRARELLOTGE: QUIN ÉS MÉS GRAN / MÉS LLUNY? ── */
+const DUEL = [
+  ['gran', ['🌍 La Terra', '🌕 La Lluna'], 0, "La Terra és unes 4 vegades més ampla que la Lluna."],
+  ['gran', ['☀ El Sol', '🪐 Júpiter'], 0, "Al Sol hi cabrien uns 1.000 Júpiters."],
+  ['gran', ['🌀 La Via Làctia', '☀ El sistema solar'], 0, "El sistema solar és un puntet dins la Via Làctia."],
+  ['gran', ['🔴 Mart', '🌍 La Terra'], 1, "Mart és la meitat d'ample que la Terra."],
+  ['lluny', ['☀ El Sol', '🌕 La Lluna'], 0, "La Lluna és a 1 segon llum; el Sol, a 8 minuts llum."],
+  ['lluny', ['⭐ Pròxima Centauri', '🔵 Neptú'], 0, "Neptú és a 4 hores llum; Pròxima Centauri, a 4 anys llum."],
+  ['lluny', ['🌀 Andròmeda', '⭐ Pròxima Centauri'], 0, "Andròmeda és una altra galàxia: a 2,5 milions d'anys llum."],
+  ['gran', ['⭐ Betelgeuse', '☀ El Sol'], 0, "Betelgeuse és una supergegant vermella: si fos al lloc del Sol, arribaria més enllà de Mart."],
+  ['lluny', ['🔴 Mart', '🪐 Saturn'], 1, "Saturn és molt més lluny: la llum hi tarda més d'una hora."],
+  ['gran', ['🌀 Una galàxia', '✨ Una estrella'], 0, "Una galàxia té milers de milions d'estrelles."],
+  ['lluny', ['🛰 L\'Estació Espacial', '🌕 La Lluna'], 1, "L'Estació Espacial és a només 400 km; la Lluna, a 384.000 km."],
+  ['gran', ['🪐 Júpiter', '🌍 La Terra'], 0, "A Júpiter hi cabrien 1.300 Terres."],
+  ['lluny', ['☀ El Sol', '⭐ Sírius'], 1, "Sírius és a 8,6 anys llum; el Sol, a 8 minuts llum."],
+  ['gran', ['☄ Un cometa', '🌕 La Lluna'], 1, "El nucli d'un cometa fa uns pocs quilòmetres."],
+];
+const DH2 = hud();
+const DU = { on: false, i: 0, order: [], ok: 0, streak: 0, best: 0, t: 0, lim: 4.5, lock: false };
+let DU_STEP = null;
+function duHud() { DH2.set(`<span>${DU.i + 1}/${DU.order.length}</span><span>✓ ${DU.ok}</span><span>Ratxa ${DU.streak}${DU.streak >= 3 ? ' 🔥' : ''}</span><span style="color:${DU.t < 1.5 ? '#ff7a6a' : '#e8fff9'}">⏱ ${Math.max(0, DU.t).toFixed(1)}</span>`); }
+function duNext() { if (DU.i >= DU.order.length) return duEnd(); const [q, o] = DU.order[DU.i]; DU.t = DU.lim; DU.lock = false; const chips = document.getElementById('chips');
+  R.say(`<span style="font-size:20px">Quin és més <b style="color:var(--am)">${q === 'gran' ? 'GRAN' : 'LLUNY de la Terra'}</b>?</span>`);
+  chips.innerHTML = o.map((x, j) => `<button class="ch" data-du="${j}" style="font-size:18px;min-width:150px;padding:14px 16px">${x}</button>`).join(''); chips.querySelectorAll('[data-du]').forEach(b => b.onclick = () => duAns(+b.dataset.du)); duHud(); }
+function duAns(j) { if (DU.lock || !DU.on) return; DU.lock = true; const [q, o, a, f] = DU.order[DU.i]; const ok = j === a;
+  if (ok) { DU.ok++; DU.streak++; DU.best = Math.max(DU.best, DU.streak); DU.lim = Math.max(2.6, DU.lim - .15); } else DU.streak = 0;
+  R.say(`${ok ? '<b style="color:var(--gr)">✓</b>' : j < 0 ? '<b style="color:var(--rd)">⏱ Temps!</b>' : '<b style="color:var(--rd)">✗</b>'} <b>${o[a]}</b>. ${f}`); document.getElementById('chips').innerHTML = ''; DU.i++; setTimeout(duNext, 1700); }
+R.on(dt => { if (!DU.on || DU.lock) return; DU.t -= dt; if (DU.t <= 0) duAns(-1); else duHud(); });
+function duEnd() { DU.on = false; DH2.hide(); retry(R, DU_STEP); const n = DU.order.length; const st = DU.ok >= n - 1 ? 3 : DU.ok >= n * .7 ? 2 : DU.ok >= n * .4 ? 1 : 0;
+  DU_STEP.st.finish(`${stars(st)} · ${DU.ok}/${n} encerts · millor ratxa ${DU.best}<br>A l'Univers les mides i les distàncies són <b>enormes</b>: per això les mesurem amb la <b>velocitat de la llum</b> (anys llum).`, 'Següent →'); }
+function duelStep() { const step = { t: "Repte 1 · <b>Contrarellotge còsmic!</b> Tria el més gran o el més llunyà abans que s'acabi el temps. Com més encertes, més de pressa!", ...hop(3),
+  leave: () => { DU.on = false; DH2.hide(); lvlTag.style.visibility = ''; },
+  custom: (R, St) => { step.st = St; DU_STEP = step; lvlTag.style.visibility = 'hidden'; const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="dugo" style="border-color:var(--am)">▶ Comença</button>';
+    document.getElementById('dugo').onclick = () => { Object.assign(DU, { on: true, i: 0, ok: 0, streak: 0, best: 0, lim: 4.5, order: [...DUEL].sort(() => Math.random() - .5).map(d => { if (Math.random() < .5) return d; return [d[0], [d[1][1], d[1][0]], 1 - d[2], d[3]]; }) }); DH2.show(); duNext(); }; } };
+  return step; }
+R.DU = DU; R.duAns = duAns;
+R.fes = [ duelStep(),
+  { t: "Repte 2: ordena de més petit a més gran.", ...hop(0), order: { items: ['La Terra', 'El sistema solar', 'La Via Làctia', "L'Univers"], onStep: async (R, i) => { await go([0, 1, 3, 4][i], 900); } } },
+  { t: "Repte 3: arrossega cada astre: és <b>dins</b> o <b>fora</b> del sistema solar?", cam: { t: V(0, -.3, .3), r: 3.6, dir: V(0, .8, 1), pz: 1.6 }, enter: () => showSort(true), leave: () => showSort(false), sort: {
     y: -.3, items: [{ k: 'cLluna', ans: 'dins', why: 'La Lluna gira al voltant de la Terra: és del sistema solar.' }, { k: 'cMart', ans: 'dins', why: 'Mart és un planeta del sistema solar.' }, { k: 'cCometa', ans: 'dins', why: 'Els cometes giren al voltant del Sol.' }, { k: 'cProx', ans: 'fora', why: 'És una altra estrella, a 4,2 anys llum.' }, { k: 'cAndr', ans: 'fora', why: 'És una altra galàxia!' }, { k: 'cSirius', ans: 'fora', why: 'Sírius és una altra estrella.' }],
     bins: BINS, place: (b, n) => R.wpos(b.obj).add(V((n - 1) * .7, .3, 0)) } },
-  { t: "Repte 3: distàncies.", ...hop(2), choice: [
+  { t: "Últim repte: distàncies.", ...hop(2), choice: [
     { q: "Què és un any llum?", o: ['La distància que recorre la llum en un any', 'El temps que tarda la Terra a fer una volta al Sol', 'Un any amb molts dies de sol'], a: 'La distància que recorre la llum en un any', e: "És una unitat de <b>distància</b>, no de temps." },
     { q: "Si Pròxima Centauri explotés avui, quan ho veuríem?", o: ["D'aquí a uns 4 anys", 'Ara mateix', "D'aquí a 8 minuts"], a: "D'aquí a uns 4 anys", e: "La seva llum tarda 4,2 anys a arribar-nos: quan mirem el cel, veiem el passat." },
   ] },
