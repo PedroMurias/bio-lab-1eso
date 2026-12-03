@@ -1,7 +1,7 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js?v=8';
 import { grain, glowTex } from '../../lib/bio3d.js';
 import { frog, tadpole, lizard, eggs, am } from '../../lib/animals.js';
-import { realify } from '../../lib/real.js';
+import { realify, loadScene, crop } from '../../lib/real.js';
 import { rock } from '../../lib/geo.js';
 import { insect } from '../../lib/animals.js';
 import { organic } from '../../lib/bio3d.js';
@@ -24,9 +24,17 @@ scene.fog = new THREE.Fog(0x0d1612, 12, 26);
 const grassT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#4a6a2a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${50 + Math.random() * 50},${80 + Math.random() * 60},${30 + Math.random() * 30},.5)`; g.fillRect(Math.random() * w, Math.random() * h, 1, 3 + Math.random() * 4); } });
 const ground = mesh(null, new THREE.CylinderGeometry(3.6, 3.8, .3, 72), { map: grassT, roughness: 1, bumpMap: grassT, bumpScale: 2 }); ground.position.y = -.15;
 const pond = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x2a5a4a, roughness: .05, clearcoat: 1, transparent: true, opacity: .85 })); pond.position.set(-1, .01, .2); W.add(pond);
+// escenari real: bassa amb arbres (Sketchfab, CC BY, Nicholas-3D)
+loadScene('bassa.glb').then(D => {
+  crop(D, v => v.x < 27); crop(D, v => v.x < -6, ['Bark', 'Leaves']); const S = 4.3 / 25.7; D.scale.setScalar(S); D.rotation.y = -Math.PI / 2; D.position.set(-.85, .04 - .7 * S, .2);
+  D.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = o.material.name !== 'material'; if (o.material.name === 'material_3') o.visible = false; o.material.envMapIntensity = .7; } });
+  W.add(D); ground.visible = false;
+  pond.geometry.dispose(); pond.geometry = new THREE.CircleGeometry(2.8, 64).rotateX(-Math.PI / 2); pond.position.set(-.9, -.1, .2);
+  pond.material.color.set(0x23413a); pond.material.opacity = .92;
+});
 // nenúfar + granota
 const pad = new THREE.Mesh(new THREE.CircleGeometry(.4, 32, .3, Math.PI * 1.85).rotateX(-Math.PI / 2), am(0x3a8a3a, { side: THREE.DoubleSide })); pad.position.set(-1.2, .02, -.1); W.add(pad);
-const FR = frog({ s: 1.3 }); FR.position.set(-1.2, .02, -.1); FR.rotation.y = .5; W.add(FR); R.part('granota', FR);
+const FR = frog({ s: 1.3 }); FR.position.set(-1.2, .02, -.1); FR.rotation.y = .5; W.add(FR); R.part('granota', FR); realify(FR, 'granota');
 const SPAWN = eggs({ n: 30, r: .035, col: 0x2a2a1a, spread: .2 }); SPAWN.position.set(-.5, .0, .7); W.add(SPAWN); SPAWN.children.forEach(e => { const j = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: .9, roughness: .05, transparent: true, opacity: .4 })); j.position.copy(e.position); SPAWN.add(j); }); R.part('ousG', SPAWN);
 const TADS = []; for (let i = 0; i < 4; i++) { const t = tadpole({ s: 1.4 }); t.position.set(-1.6 + i * .3, .0, .5 + (i % 2) * .3); W.add(t); TADS.push(t); } R.part('capgros', TADS[0]); TADS.forEach(t => t.traverse(m => { if (m.isMesh) m.userData.part = 'capgros'; }));
 // roca amb sargantana i ous
@@ -39,7 +47,7 @@ const sunL = new THREE.PointLight(0xffe0a0, 0, 6, 1.2); sunL.position.copy(sunG.
 let temp = 25, lzT = 0;
 // metamorfosi (un individu)
 const MET = new THREE.Group(); MET.position.set(-.6, .02, .3); W.add(MET); MET.visible = false;
-const mE = eggs({ n: 1, r: .05, col: 0x2a2a1a }); const mT = tadpole({ s: 2 }); const mF = frog({ s: .9 }); [mE, mT, mF].forEach(o => MET.add(o));
+const mE = eggs({ n: 1, r: .05, col: 0x2a2a1a }); const mT = tadpole({ s: 2 }); const mF = frog({ s: .9 }); realify(mF, 'granota'); [mE, mT, mF].forEach(o => MET.add(o));
 const legs = new THREE.Group(); mT.add(legs); for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.008, .006, .08, 6), am(0x2a2a1a)); l.position.set(-.06, .05, s * .05); l.rotation.x = s * .9; legs.add(l); }
 const fTail = new THREE.Mesh(new THREE.ConeGeometry(.05, .3, 8).rotateZ(Math.PI / 2), am(0x4a8a3a)); fTail.position.set(-.35, .15, 0); mF.add(fTail);
 function morph(d) { const s = d < 6 ? 0 : d < 40 ? 1 : 2; mE.visible = s === 0; mT.visible = s === 1; mF.visible = s === 2; legs.visible = d > 22; legs.scale.setScalar(Math.min(1, (d - 22) / 10)); mT.scale.setScalar(.6 + Math.min(1, (d - 6) / 30) * .8); fTail.scale.setScalar(Math.max(.01, 1 - (d - 40) / 15)); fTail.visible = d < 55; mF.scale.setScalar(.5 + Math.min(1, (d - 40) / 30) * .5); return s === 0 ? 'Ou' : d < 22 ? 'Capgròs (brànquies i cua)' : d < 40 ? 'Capgròs amb potes' : d < 55 ? 'Granoteta amb cua' : 'Granota (pulmons)'; }

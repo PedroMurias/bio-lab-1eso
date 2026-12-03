@@ -50,7 +50,7 @@ const BOX = new THREE.Group(); BOX.position.set(DX, 0, 0); W.add(BOX);
 const bBase = new THREE.Mesh(new THREE.BoxGeometry(1.2, .55, .8), boxM); bBase.position.y = .275; bBase.castShadow = true; BOX.add(bBase);
 const LID = new THREE.Group(); LID.position.set(0, .55, -.4); BOX.add(LID); const lid = new THREE.Mesh(new THREE.BoxGeometry(1.26, .06, .86), boxM); lid.position.set(0, .03, .4); LID.add(lid);
 { const h = new THREE.Mesh(new THREE.CircleGeometry(.07, 16), new THREE.MeshBasicMaterial({ color: 0x100a06 })); h.position.set(.3, .3, .401); BOX.add(h); const h2 = h.clone(); h2.position.x = -.3; BOX.add(h2); }
-const SAM = { gat: () => rl(mammal({ s: .9 }), 'gat'), sargantana: () => rl(lizard({ s: .9 }), 'sargantana'), cargol: () => snail({ s: 1.1 }), granota: () => frog({ s: .9 }) };
+const SAM = { gat: () => rl(mammal({ s: .9 }), 'gat'), sargantana: () => rl(lizard({ s: .9 }), 'sargantana'), cargol: () => snail({ s: 1.1 }), granota: () => rl(frog({ s: .9 }), 'granota') };
 const SOBJ = {}; for (const k in SAM) { const o = SAM[k](); o.position.set(DX, .58, 0); o.visible = false; W.add(o); SOBJ[k] = o; }
 const MVx = microView();
 const XR = {
