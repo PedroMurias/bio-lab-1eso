@@ -307,26 +307,44 @@ const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.7, 8), new THR
 ped.position.y = 0.35; scene.add(ped);
 const pedRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.03, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2fd3c0).multiplyScalar(3) }));
 pedRing.rotation.x = Math.PI / 2; pedRing.position.y = 0.7; scene.add(pedRing);
-const tMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x5ff5d9).multiplyScalar(1.6), transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
-const tips = [];
+// arbre realista: escorça, branques afuades i milers de fulles
+const barkMap = cvTex(256, 512, (g, w, h) => { g.fillStyle = '#4a3b2e'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const x = rnd() * w; g.strokeStyle = rnd() > .5 ? 'rgba(20,14,10,.55)' : 'rgba(120,100,80,.25)'; g.lineWidth = 1 + rnd() * 4; g.beginPath(); g.moveTo(x, 0); let y = 0, xx = x; while (y < h) { y += 10 + rnd() * 30; xx += (rnd() - .5) * 10; g.lineTo(xx, y); } g.stroke(); }
+  speck(g, w, h, 3000, .4, ['#2a2018', '#6b5a48', '#3d4a32']); }, { rep: [2, 1] });
+const tMat = new THREE.MeshStandardMaterial({ map: barkMap, bumpMap: barkMap, bumpScale: 2.5, roughness: .95, color: 0xb0a090 });
+const tips = [], twigs = [];
+function limb(p0, p1, r0, r1) { const L = p0.distanceTo(p1), geo = new THREE.CylinderGeometry(r1, r0, L, 10, 3); geo.translate(0, L / 2, 0); const m = new THREE.Mesh(geo, tMat); m.position.copy(p0); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); m.castShadow = true; tree.add(m);
+  const j = new THREE.Mesh(new THREE.SphereGeometry(r1, 10, 8), tMat); j.position.copy(p1); tree.add(j); }
 function branch(p0, dir, len, rad, depth) {
-  const p1 = p0.clone().add(dir.clone().multiplyScalar(len));
-  const mid = p0.clone().lerp(p1, 0.5).add(new THREE.Vector3((Math.random() - .5) * .3 * len, 0, (Math.random() - .5) * .3 * len));
-  tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0, mid, p1]), 8, rad, 6), tMat));
+  const bend = new THREE.Vector3((rnd() - .5) * .25, .05, (rnd() - .5) * .25), d1 = dir.clone().add(bend).normalize();
+  const pm = p0.clone().add(dir.clone().multiplyScalar(len * .5)), p1 = pm.clone().add(d1.clone().multiplyScalar(len * .5)), r1 = rad * .68;
+  limb(p0, pm, rad, rad * .84); limb(pm, p1, rad * .84, r1);
+  if (depth <= 2) twigs.push([pm, p1]);
   if (depth === 0) { tips.push(p1); return; }
-  const n = depth === 5 ? 3 : depth > 2 ? 2 : 3;
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + Math.random() * 1.2, sp = 0.75 + Math.random() * 0.45;
-    const nd = dir.clone().add(new THREE.Vector3(Math.cos(a) * sp, 0.15, Math.sin(a) * sp)).normalize();
-    branch(p1, nd, len * 0.72, rad * 0.62, depth - 1);
-  }
+  const n = depth >= 5 ? 3 : 2 + (rnd() > .55 ? 1 : 0);
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + rnd() * 1.4, sp = .55 + rnd() * .5;
+    const nd = d1.clone().multiplyScalar(1.1).add(new THREE.Vector3(Math.cos(a) * sp, .05, Math.sin(a) * sp)).normalize();
+    branch(p1, nd, len * (.7 + rnd() * .12), r1, depth - 1); }
 }
-branch(new THREE.Vector3(0, 0.7, 0), new THREE.Vector3(0, 1, 0), 1.25, 0.16, 5);
-// arrels
-for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.0, 0), new THREE.Vector3(Math.cos(a) * .6, .78, Math.sin(a) * .6), new THREE.Vector3(Math.cos(a) * 1.1, .72, Math.sin(a) * 1.1)]), 8, 0.05, 6), tMat)); }
-const lp = []; tips.forEach(p => { for (let k = 0; k < 8; k++) lp.push(p.x + (Math.random() - .5) * .9, p.y + (Math.random() - .5) * .7, p.z + (Math.random() - .5) * .9); });
-const leaves = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)), new THREE.PointsMaterial({ color: new THREE.Color(0x8dffd8).multiplyScalar(1.1), size: 0.06, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false }));
-tree.add(leaves);
+branch(new THREE.Vector3(0, 0.7, 0), new THREE.Vector3(0, 1, 0), 1.15, 0.2, 6);
+// arrels que surten de la terra del test
+for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + rnd() * .3; limb(new THREE.Vector3(Math.cos(a) * .9, .7, Math.sin(a) * .9), new THREE.Vector3(Math.cos(a) * .12, 1.0, Math.sin(a) * .12), .025, .09); }
+const soil = new THREE.Mesh(new THREE.CylinderGeometry(1.28, 1.28, .04, 48), new THREE.MeshStandardMaterial({ map: cvTex(512, 512, (g, w, h) => { g.fillStyle = '#2e241b'; g.fillRect(0, 0, w, h); speck(g, w, h, 12000, .8, ['#1a140f', '#4a3a2a', '#5a6a3a', '#3a2e22']); }), roughness: 1 }));
+soil.position.y = .71; scene.add(soil);
+// fulles: InstancedMesh amb textura de fulla (vores, nervi) i variació de color
+const leafTex = cvTex(128, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 4); g.bezierCurveTo(w * 1.05, h * .3, w * .85, h * .75, w / 2, h - 4); g.bezierCurveTo(w * .15, h * .75, -w * .05, h * .3, w / 2, 4); g.closePath();
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#6f9a45'); gr.addColorStop(1, '#3e6a2a'); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(210,230,160,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, 8); g.lineTo(w / 2, h - 8); g.stroke();
+  g.lineWidth = 1.5; for (let k = 1; k < 7; k++) { const y = h * k / 8; g.beginPath(); g.moveTo(w / 2, y); g.lineTo(w * .2, y - 18); g.moveTo(w / 2, y); g.lineTo(w * .8, y - 18); g.stroke(); } });
+const leafGeo = new THREE.PlaneGeometry(.11, .2); leafGeo.translate(0, .1, 0);
+const nL = twigs.length * 26, leaves = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ map: leafTex, alphaTest: .5, side: THREE.DoubleSide, roughness: .7 }), nL);
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E3 = new THREE.Euler(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3(), C3 = new THREE.Color(); let li = 0;
+twigs.forEach(([a, b]) => { for (let k = 0; k < 26; k++) { P3.copy(a).lerp(b, rnd()).add(new THREE.Vector3((rnd() - .5) * .45, (rnd() - .3) * .35, (rnd() - .5) * .45));
+  E3.set(rnd() * Math.PI, rnd() * Math.PI * 2, rnd() * Math.PI); Q.setFromEuler(E3); const sc = .7 + rnd() * .6; S3.set(sc, sc, sc); M4.compose(P3, Q, S3); leaves.setMatrixAt(li, M4);
+  C3.setHSL(.24 + rnd() * .08, .45 + rnd() * .2, .38 + rnd() * .22); leaves.setColorAt(li, C3); li++; } });
+leaves.castShadow = true; tree.add(leaves);
+// llum zenital sobre l'arbre perquè es vegi el volum (sense brillantor de neó)
+const tl = new THREE.SpotLight(0xfff2e0, 40, 12, .55, .6, 1.2); tl.position.set(0, H - .2, 0); tl.target.position.set(0, 2, 0); scene.add(tl, tl.target);
+const tl2 = new THREE.PointLight(0x9fe8ff, 6, 6); tl2.position.set(2.5, 2.5, 3); scene.add(tl2);
 // fils de llum del terra cap a cada porta
 const threads = [];
 UNITATS.forEach(t => {
@@ -365,7 +383,7 @@ bench(-6.2, 4.2, .5); bench(6.2, 4.2, -.5);
 // ---------- postprocessat ----------
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.82);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.45, 0.88);
 composer.addPass(bloom); composer.addPass(new OutputPass());
 
 // ---------- controls: mirar i caminar ----------
@@ -422,9 +440,7 @@ function loop() {
     camera.position.y = 1.65;
   }
   camera.rotation.order = 'YXZ'; camera.rotation.y = -yaw; camera.rotation.x = pitch;
-  tree.rotation.y = t * 0.08;
-  tMat.opacity = 0.65 + Math.sin(t * 1.5) * 0.1;
-  leaves.material.size = 0.055 + Math.sin(t * 2) * 0.01;
+  tree.rotation.y = t * 0.03;
   doors.forEach(d => { const on = hovered === d.t; d.gl.material.color.copy(d.glowCol).multiplyScalar(on ? 1.8 : 1); });
   composer.render();
   requestAnimationFrame(loop);
