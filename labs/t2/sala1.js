@@ -27,7 +27,31 @@ E.children.slice(1).forEach(c => { c.geometry = new THREE.SphereGeometry(c.geome
 W.add(E); R.part('superficie', E); E.userData.anchor = new THREE.Object3D(); E.userData.anchor.position.set(-1.4, 1.2, -.8); E.add(E.userData.anchor);
 // cares del tall: dos semicercles amb anells de colors (plans x=0 i z=0)
 const LM = {};
-LAY.forEach(([k, n, r0, r1, col]) => { LM[k] = new THREE.MeshPhysicalMaterial({ color: col, roughness: k === 'nextern' ? .25 : .8, bumpMap: grain, bumpScale: k === 'nextern' ? .3 : 2, emissive: new THREE.Color(col), emissiveIntensity: k === 'escorca' ? 0 : k === 'mantell' ? .15 : .45, side: THREE.DoubleSide, clearcoat: k === 'nextern' ? .8 : 0 }); });
+// Cada capa amb un material procedural (soroll 3D en coordenades del món): roca estratificada, mantell en convecció, ferro fos en moviment, nucli sòlid incandescent
+const LT = { value: 0 }; R.on((dt, t) => { LT.value = t; });
+const GLSL_NOISE = `
+float h3(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ float a = .5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * n3(p); p *= 2.03; a *= .5; } return s; }`;
+const KIND = { escorca: 0, mantell: 1, nextern: 2, nintern: 3 };
+LAY.forEach(([k, n, r0, r1, col]) => {
+  const m = new THREE.MeshPhysicalMaterial({ color: col, roughness: k === 'nextern' ? .3 : k === 'nintern' ? .35 : .85, metalness: k === 'nintern' ? .4 : 0, bumpMap: grain, bumpScale: k === 'escorca' ? 3 : 1, emissive: 0xffffff, side: THREE.DoubleSide, clearcoat: k === 'nextern' ? .6 : 0 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { uT: LT, uK: { value: KIND[k] }, uR0: { value: r0 * RE }, uR1: { value: r1 * RE } });
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform float uT, uK, uR0, uR1;' + GLSL_NOISE)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 P = vWP; float r = length(P); float d = clamp((uR1 - r) / max(uR1 - uR0, .001), 0., 1.); vec3 C; vec3 Em = vec3(0.);
+        if (uK < .5) { float st = fbm(vec3(P.x * 3., r * 60., P.z * 3.)); float g = fbm(P * 14.); C = mix(vec3(.36,.30,.25), vec3(.58,.52,.44), st) * (.75 + .5 * g); if (d < .35) C = mix(C, vec3(.25,.27,.29), .5); }
+        else if (uK < 1.5) { vec3 q = P * 1.6; vec3 w = vec3(fbm(q + vec3(0., uT * .02, 0.)), fbm(q + 4.1), fbm(q - 2.7)); float f = fbm(q + 2.2 * w); vec3 hot = vec3(.85,.22,.06), cool = vec3(.30,.08,.04);
+          C = mix(cool, hot, smoothstep(.25, .85, f * .7 + d * .55)); C *= .7; Em = C * (.05 + .35 * d * d) * smoothstep(.35, .9, f); }
+        else if (uK < 2.5) { vec3 q = P * 2.4; float f = fbm(q + vec3(uT * .12, -uT * .08, uT * .05) + fbm(q * 1.7 - uT * .1)); C = mix(vec3(.95,.32,.04), vec3(1.,.72,.2), smoothstep(.4, .85, f)); Em = C * (.25 + .35 * f); C *= .6; }
+        else { float f = fbm(P * 9.); float cr = smoothstep(.62, .7, n3(P * 22.)); C = mix(vec3(1.,.93,.7), vec3(1.,1.,.92), f) - cr * .12; Em = vec3(1.,.86,.55) * (.75 + .3 * (1. - r / max(uR1, .001))) * (.85 + .3 * f); C *= .6; }
+        diffuseColor.rgb = C;`)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = Em;');
+  };
+  LM[k] = m; });
 const anchors = {};
 for (const face of [0, 1]) {
   LAY.forEach(([k, n, r0, r1]) => { const geo = r0 === 0 ? new THREE.CircleGeometry(r1 * RE, 64, -Math.PI / 2, Math.PI) : new THREE.RingGeometry(r0 * RE, r1 * RE, 64, 1, -Math.PI / 2, Math.PI); const m = new THREE.Mesh(geo, LM[k]); m.userData.part = k; m.receiveShadow = true;
