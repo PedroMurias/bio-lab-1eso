@@ -1,5 +1,6 @@
 import { room, V, THREE, canvasTex } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
+import { retry, stars } from '../../lib/games.js';
 
 const INFO = {
   telescopi: { n: 'Telescopi', d: "Fa que els astres llunyans es vegin més grans i brillants. <b>Tele</b> = lluny, <b>scopi</b> = mirar. Galileu el va apuntar al cel el 1609 i va descobrir les llunes de Júpiter.", col: '#8ab0d0' },
@@ -17,7 +18,7 @@ const R = room({
   how: ['El material del laboratori i el mètode científic.', 'Fes un experiment amb una llanterna.', 'Tres preguntes per guanyar el segell.', 'Mode lliure: tot el material.'],
   bg: 0x0c1418, info: INFO, view: { t: V(0, .5, 0), r: 4.2, dir: V(0, .55, 1) },
 });
-const { W, scene, mesh, M } = R;
+const { W, scene, mesh, M, tween } = R;
 scene.fog = new THREE.Fog(0x0c1418, 14, 30);
 // taula
 const wood = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#2e3a3c'; g.fillRect(0, 0, w, h); for (let k = 0; k < 400; k++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .03})`; g.fillRect(Math.random() * w, Math.random() * h, 40 + Math.random() * 80, 1); } });
@@ -69,16 +70,46 @@ R.mira = [
   { tap: 'termometre', cam: CAM_EX, zoom: false, t: "Què mesuraran? Toca el termòmetre.", ok: `<b>Termòmetre.</b> Mesura la temperatura de la cartolina. Ara fa ${temp.toFixed(0)} °C.` },
   { t: "Observació → pregunta → <b>hipòtesi</b> → experiment → conclusió.", d: "Una <b>hipòtesi</b> és una possible explicació que es pot comprovar amb experiments.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: ordena els passos del mètode científic.", order: { items: ['Observar un fenomen', 'Fer-se una pregunta', 'Proposar una hipòtesi', 'Fer un experiment', 'Treure conclusions'] } },
-  { t: "Repte 2: encén la llanterna i canvia l'angle. Busca quin angle escalfa més la cartolina.", cam: CAM_EX, enter: () => { heat = true; setAngle(20); temp = 22; }, slider: { min: 10, max: 90, step: 1, val: 20, fmt: v => `${v}°`,
-    on: (R, v) => { setAngle(v); R.say(v < 45 ? 'La llum arriba molt inclinada: la taca s\'estén i escalfa poc.' : v < 80 ? 'Més dreta... la temperatura puja.' : ''); }, goal: v => v >= 88, ok: "<b>✓ A 90° (perpendicular)</b> la llum es concentra en una taca petita i escalfa més. Per això a l'estiu, amb el Sol alt, fa més calor!" } },
-  { t: "Repte 3: analitza l'experiment.", cam: CAM_EX, choice: [
-    { q: "Quina variable canvien la Lucía i el Pau a propòsit?", o: ["L'angle amb què arriba la llum", 'La temperatura', 'El color de la cartolina'], a: "L'angle amb què arriba la llum", e: "És la variable <b>independent</b>." },
-    { q: "Què mesuren per veure l'efecte?", o: ['La temperatura de la cartolina', "L'angle de la llanterna", 'La mida de la llanterna'], a: 'La temperatura de la cartolina', e: "És la variable <b>dependent</b>." },
-    { q: "Per què fan servir sempre la mateixa llanterna, cartolina i distància?", o: ['Perquè només canviï una variable i es puguin comparar', 'Perquè no en tenen d\'altres', 'Perquè és més ràpid'], a: 'Perquè només canviï una variable i es puguin comparar', e: "Si canvien moltes coses alhora, no saben quina ha causat l'efecte." },
-  ] },
-  { t: "Repte 4: astronomia o astrologia?", choice: [
+/* ── DISSENYA L'EXPERIMENT ── */
+const DX = 11;
+const dTop = mesh(null, new THREE.BoxGeometry(4.6, .12, 2.6), { map: wood, roughness: .5, clearcoat: .4 }); dTop.position.set(DX, -.06, 0);
+const DVAR = { angle: [['90', 'Raigs drets (90°)'], ['30', 'Raigs inclinats (30°)']], color: [['negre', 'Cartolina negra'], ['blanc', 'Cartolina blanca']], dist: [['a prop', 'Llanterna a prop'], ['lluny', 'Llanterna lluny']] };
+const DVN = { angle: 'Angle', color: 'Color', dist: 'Distància' };
+const ST2 = ['A', 'B'].map((L, i) => { const g = new THREE.Group(); g.position.set(DX + (i ? 1.1 : -1.1), 0, 0); W.add(g);
+  const cd = new THREE.Mesh(new THREE.BoxGeometry(1.1, .02, .9), M(null, { color: 0x151515, roughness: .9 })); cd.position.y = .05; cd.receiveShadow = true; g.add(cd);
+  const armG = new THREE.Group(); armG.position.y = .06; g.add(armG); const lp = new THREE.Group(); armG.add(lp);
+  const bd = new THREE.Mesh(new THREE.CylinderGeometry(.08, .1, .4, 20), M(null, { color: 0xf0b030, roughness: .35, clearcoat: .6 })); lp.add(bd);
+  const sp = new THREE.SpotLight(0xfff2c8, 0, 4, .3, .4, 1); lp.add(sp); const tg = new THREE.Object3D(); armG.add(tg); sp.target = tg;
+  const bm = new THREE.Mesh(new THREE.ConeGeometry(.3, 1, 24, 1, true).translate(0, -.5, 0), new THREE.MeshBasicMaterial({ color: 0xfff2c8, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); lp.add(bm);
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(.3, .3), new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, g2 => { g2.fillStyle = '#fff'; g2.fillRect(0, 0, 64, 64); g2.fillStyle = '#123'; g2.font = 'bold 48px sans-serif'; g2.textAlign = 'center'; g2.fillText(L, 32, 50); }) })); lab.rotation.x = -Math.PI / 2; lab.position.set(0, .07, .62); g.add(lab);
+  return { L, g, cd, armG, lp, sp, bm, cfg: { angle: '90', color: 'negre', dist: 'a prop' }, T: 22 }; });
+function dShow(S) { const a = +S.cfg.angle, h = S.cfg.dist === 'a prop' ? .9 : 1.7; S.armG.rotation.z = (90 - a) * Math.PI / 180; S.lp.position.y = h; S.bm.scale.set(1, h, 1); S.bm.position.y = 0; S.cd.material.color.set(S.cfg.color === 'negre' ? 0x151515 : 0xf2f2ee); }
+const dTemp = c => 22 + 12 * Math.sin(+c.angle * Math.PI / 180) * (c.color === 'negre' ? 1 : .4) * (c.dist === 'a prop' ? 1 : .45);
+const DMIS = [
+  { v: 'angle', t: "Hipòtesi 1 · «Com més <b>drets</b> arriben els raigs de llum, <b>més escalfen</b>.» Dissenya un experiment just per comprovar-la.", res: "Els raigs drets concentren la llum en menys superfície i escalfen més. Per això fa més calor a l'<b>estiu</b>, quan el Sol és més alt." },
+  { v: 'color', t: "Hipòtesi 2 · «Les superfícies <b>fosques</b> s'escalfen més que les <b>clares</b>.» Comprova-ho.", res: "Les superfícies fosques <b>absorbeixen</b> més llum; les clares la <b>reflecteixen</b>. Per això el gel i la neu ajuden a mantenir la Terra freda." },
+  { v: 'dist', t: "Hipòtesi 3 · «Si la llanterna és <b>més lluny</b>, escalfa <b>menys</b>.» Comprova-ho.", res: "Com més lluny, menys llum arriba a cada tros de cartolina. (Però compte: les estacions <b>no</b> es deuen a la distància al Sol!)" },
+];
+const DS2 = { sel: 0, tries: 0, ran: false };
+function dReset() { DS2.sel = 0; DS2.ran = false; ST2.forEach(S => { S.cfg = { angle: '90', color: 'negre', dist: 'a prop' }; S.sp.intensity = 0; S.bm.material.opacity = 0; dShow(S); }); R.untag(true); }
+function dFair(M) { const [a, b] = ST2.map(S => S.cfg); return a[M.v] !== b[M.v] && Object.keys(DVAR).every(k => k === M.v || a[k] === b[k]); }
+function expStep2(mi) { const M = DMIS[mi]; const step = { t: M.t, cam: { t: V(DX, -.6, .3), r: 3.4, dir: V(0, .6, 1) },
+  enter: () => { dReset(); DS2.tries = 0; }, leave: () => dReset(),
+  custom: (R, St) => { dReset(); DS2.tries = 0; const chips = document.getElementById('chips');
+    const draw = () => { const S = ST2[DS2.sel]; chips.innerHTML = DS2.ran ? '<button class="ch" id="dre">↻ Canvia el muntatge</button>' : ST2.map((x, i) => `<button class="ch sm" data-st="${i}" style="${i === DS2.sel ? 'background:var(--te);color:#04100e' : ''}">Muntatge ${x.L}</button>`).join('') + '<div style="width:100%;height:2px"></div>' + Object.keys(DVAR).map(v => DVAR[v].map(([k, n]) => `<button class="ch sm ${S.cfg[v] === k ? 'pick' : ''}" data-v="${v}" data-k="${k}">${n}</button>`).join('')).join('<span style="width:6px"></span>') + '<div style="width:100%;height:2px"></div><button class="ch" id="drun" style="border-color:var(--am)">💡 Encén 5 minuts</button>';
+      chips.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { DS2.sel = +b.dataset.st; draw(); });
+      chips.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { S.cfg[b.dataset.v] = b.dataset.k; dShow(S); draw(); });
+      const r = document.getElementById('drun'); if (r) r.onclick = run; const re = document.getElementById('dre'); if (re) re.onclick = () => { DS2.ran = false; ST2.forEach(S => { S.sp.intensity = 0; S.bm.material.opacity = 0; }); R.untag(true); draw(); R.say(M.t); }; };
+    const run = async () => { DS2.ran = true; DS2.tries++; draw(); ST2.forEach(S => { S.sp.intensity = 30; S.bm.material.opacity = .08; }); const T = ST2.map(S => R.tag('22 °C', '#ffc65c', S.cd, .35));
+      await tween(2000, k => ST2.forEach((S, i) => T[i].e.innerHTML = `${S.L}: ${(22 + (dTemp(S.cfg) - 22) * k).toFixed(1)} °C`));
+      const sum = ST2.map(S => `${S.L}: ${dTemp(S.cfg).toFixed(1)} °C`).join(' · ');
+      if (dFair(M)) { const st = DS2.tries === 1 ? 3 : DS2.tries === 2 ? 2 : 1; retry(R, step); St.finish(`${stars(st)} · ${sum}<br><b style="color:var(--gr)">Experiment just!</b> Només has canviat <b>${DVN[M.v].toLowerCase()}</b> (la <b>variable</b>); la resta era igual. ${M.res}`, mi < 2 ? 'Hipòtesi següent →' : 'Següent →'); }
+      else { const diff = Object.keys(DVAR).filter(k => ST2[0].cfg[k] !== ST2[1].cfg[k]); R.say(`${sum}<br><b style="color:var(--rd)">Així no ho pots saber.</b> ${diff.length === 0 ? 'Els dos muntatges són iguals: no has canviat res!' : diff.includes(M.v) ? `Has canviat ${diff.length} coses alhora (${diff.map(k => DVN[k].toLowerCase()).join(', ')}): no saps quina ha causat la diferència.` : `Has canviat ${diff.map(k => DVN[k].toLowerCase()).join(', ')}, però la hipòtesi parla de <b>${DVN[M.v].toLowerCase()}</b>.`}`); } };
+    R.say("Prepara els dos muntatges (A i B). En un experiment just només es canvia <b>una cosa</b>."); draw(); } };
+  return step; }
+R.fes = [ expStep2(0), expStep2(1), expStep2(2),
+  { t: "Repte 4: ordena els passos del mètode científic.", order: { items: ['Observar un fenomen', 'Fer-se una pregunta', 'Proposar una hipòtesi', 'Fer un experiment', 'Treure conclusions'] } },
+  { t: "Últim repte: astronomia o astrologia?", choice: [
     { q: "«Mart té dues llunes: Fobos i Deimos.»", o: ['Astronomia', 'Astrologia'], a: 'Astronomia', shuffle: false, e: "Es pot comprovar amb un telescopi." },
     { q: "«Els nascuts sota el signe d'Àries són valents.»", o: ['Astronomia', 'Astrologia'], a: 'Astrologia', shuffle: false, e: "No es pot comprovar amb experiments: no té base científica." },
     { q: "«La pròxima lluna plena serà d'aquí a 29,5 dies.»", o: ['Astronomia', 'Astrologia'], a: 'Astronomia', shuffle: false, e: "Es pot predir i comprovar." },
