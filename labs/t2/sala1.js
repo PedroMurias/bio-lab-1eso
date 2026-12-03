@@ -1,6 +1,7 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { grain } from '../../lib/bio3d.js';
 import { planet, starfield } from '../../lib/space.js';
+import { hud, retry, stars } from '../../lib/games.js';
 
 const RE = 2;
 const LAY = [
@@ -59,11 +60,39 @@ R.mira = [
   { tap: 'nintern', zoom: false, t: "Toca el centre.", ok: `<b>Nucli intern.</b> ${LAY[3][5]}` },
   { t: "Escorça → mantell → <b>nucli</b> (extern i intern).", d: "Les capes es diferencien pels <b>materials</b> que les formen: com més endins, més <b>denses</b> i més calentes.", btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: baixa la sonda fins al <b>nucli intern</b>.", cam: { t: V(.6, 0, .6), r: 2.6, dir: V(.9, .45, 1) }, enter: () => { probe.visible = true; pTag = R.tag('', '#ffc65c', probe, .3); setDepth(0); }, leave: () => { probe.visible = false; pTag = null; },
-    slider: { min: 0, max: 6371, step: 10, val: 0, fmt: v => `${Math.round(v).toLocaleString('ca')} km`, on: (R, v) => setDepth(v), goal: v => v > 5160, ok: "<b>✓ Al centre de la Terra!</b> Més de 5.000 °C. Fixa't que el mantell ha estat el tram més llarg." } },
+/* ── JOC: PILOTA LA SONDA PERFORADORA ── */
+const DH = hud();
+const DR = { on: false, km: 0, v: 0, down: 0, heat: 0, cool: 6, got: {}, t: 0, broken: false };
+const TEMPK = km => km < 100 ? 15 + km * .3 : km < 2900 ? 500 + (km - 100) / 2800 * 3200 : km < 5150 ? 4000 + (km - 2900) / 2250 * 1000 : 5000 + (km - 5150) / 1221 * 400;
+const SAMP = { escorca: ['🪨 Granit i basalt', 'roca sòlida i lleugera'], mantell: ['🔴 Peridotita', 'roca molt calenta que flueix a poc a poc'], nextern: ['🟠 Ferro i níquel líquids', 'metall fos'], nintern: ['🟡 Ferro i níquel sòlids', 'metall sòlid per la pressió enorme'] };
+function drReset() { Object.assign(DR, { on: false, km: 0, v: 0, down: 0, heat: 0, cool: 6, got: {}, t: 150, broken: false }); probe.visible = true; probe.scale.setScalar(1.7); pTag = null; setDepth(0); }
+function drHud() { const L = layerAt(DR.km); const bar = `<span style="display:inline-block;width:70px;height:9px;border-radius:5px;background:#203034;vertical-align:middle"><span style="display:block;height:100%;width:${Math.round(DR.heat * 100)}%;background:${DR.heat > .75 ? '#ff4a3a' : '#ffa040'};border-radius:5px"></span></span>`;
+  DH.set(`<span>${Math.round(DR.km).toLocaleString('ca')} km</span><span style="color:${L[4]}">${L[1]}</span><span>🌡 ${Math.round(TEMPK(DR.km) / 50) * 50} °C</span><span>Escalfament ${bar}</span><span>Mostres ${Object.keys(DR.got).length}/4</span>`); }
+R.on((dt, t) => { if (!DR.on) return; dt = Math.min(dt, .05); DR.t -= dt;
+  DR.v += (DR.down * 1.0 - DR.v * 1.2) * dt; const sp = DR.v * (DR.v > 0 ? (DR.km < 70 ? 220 : 900) : 900); DR.km = Math.max(0, Math.min(6371, DR.km + sp * dt)); if (DR.km === 0 && DR.v < 0) DR.v = 0;
+  setDepth(DR.km); probe.rotation.y += DR.v * dt * 20;
+  DR.heat = Math.max(0, DR.heat + dt * (Math.abs(DR.v) > .1 ? TEMPK(DR.km) / 5400 * .24 : -.02));
+  if (DR.heat >= 1) { DR.broken = true; R.say("💥 <b>La sonda s'ha sobreescalfat i s'ha espatllat!</b> Com més endins, més calor: cal refredar-la a temps."); return drEnd(); }
+  if (DR.t <= 0) return drEnd(); drHud(); });
+function sample() { if (!DR.on) return; if (Math.abs(DR.v) > .15) return R.say("Atura la sonda per prendre la mostra."); const L = layerAt(DR.km); const k = L[0];
+  if (DR.got[k]) return R.say(`Ja tens mostra de ${L[1].toLowerCase()}. Busca una altra capa!`); DR.got[k] = true; R.say(`🧪 <b>Mostra de ${L[1].toLowerCase()}:</b> ${SAMP[k][0]} — ${SAMP[k][1]}.`); drHud(); if (Object.keys(DR.got).length === 4) setTimeout(drEnd, 900); }
+let DR_STEP = null;
+function drEnd() { if (!DR.on && !DR.broken) return; DR.on = false; DH.hide(); retry(R, DR_STEP); const n = Object.keys(DR.got).length; const st = n === 4 ? (DR.cool >= 2 ? 3 : 2) : n >= 2 ? 1 : 0;
+  DR_STEP.st.finish(`${stars(st)} · ${n}/4 mostres${DR.broken ? ' · sonda espatllada' : ''}<br>Has comprovat que com més endins, més <b>calor</b> i més <b>densos</b> els materials: roques lleugeres a l'escorça, roca calenta al mantell i <b>ferro i níquel</b> al nucli. (En realitat, el forat més profund només fa 12 km!)`, 'Següent →'); }
+const holdB = (id, d, u) => { const b = document.getElementById(id); if (!b) return; b.style.touchAction = 'none'; b.onpointerdown = e => { e.preventDefault(); d(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = u; };
+function drillStep() { const step = { t: "Repte 1 · <b>Pilota la sonda perforadora</b> fins al centre de la Terra i porta <b>una mostra de cada capa</b>. Vigila que no s'escalfi massa!", cam: { t: V(.6, -.3, .6), r: 3, dir: V(.9, .45, 1) },
+  enter: () => drReset(), leave: () => { DR.on = false; DH.hide(); probe.visible = false; },
+  custom: (R, St) => { step.st = St; DR_STEP = step; drReset(); const chips = document.getElementById('chips'); chips.innerHTML = '<button class="ch" id="drgo" style="border-color:var(--am)">▶ Engega la sonda</button>';
+    const draw = () => { chips.innerHTML = `<button class="ch" id="drD">▼ Perfora</button><button class="ch" id="drU">▲ Puja</button><button class="ch" id="drC">❄ Refreda (${DR.cool})</button><button class="ch" id="drS" style="border-color:var(--am)">🧪 Pren mostra</button>`;
+      holdB('drD', () => DR.down = 1, () => DR.down = 0); holdB('drU', () => DR.down = -1, () => DR.down = 0);
+      document.getElementById('drC').onclick = () => { if (DR.cool <= 0) return R.say("No queda refrigerant."); DR.cool--; DR.heat = Math.max(0, DR.heat - .55); draw(); }; document.getElementById('drS').onclick = sample; };
+    document.getElementById('drgo').onclick = () => { DR.on = true; DH.show(); drHud(); R.say("Mantén premut <b>Perfora</b>. L'escorça és dura i costa més de perforar."); draw(); }; } };
+  return step; }
+R.DR = DR; R.sample = sample;
+R.onReset(() => { DR.on = false; DH.hide(); });
+R.fes = [ drillStep(),
   { t: "Repte 2: toca les capes de fora cap a dins.", order: { items: ['Escorça', 'Mantell', 'Nucli extern', 'Nucli intern'], onStep: (R, i) => { const k = LAY[i][0]; R.label(LAY[i][1], R.objs[k]); } } },
-  { t: "Repte 3: pensa-hi.", choice: [
+  { t: "Últim repte: pensa-hi.", choice: [
     { q: "Quina capa és la més gruixuda?", o: ['El mantell', "L'escorça", 'El nucli intern'], a: 'El mantell', e: "Uns 2.900 km de gruix." },
     { q: "Quina capa és líquida?", o: ['El nucli extern', 'El nucli intern', "L'escorça"], a: 'El nucli extern', e: "Ferro i níquel fosos. El nucli intern, tot i ser més calent, és sòlid per la pressió enorme." },
     { q: "Què passa amb la temperatura a mesura que baixem?", o: ['Augmenta', 'Disminueix', 'Es manté igual'], a: 'Augmenta', e: "A les mines profundes ja fa molta calor; al centre, més de 5.000 °C." },
