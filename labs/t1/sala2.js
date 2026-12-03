@@ -1,5 +1,6 @@
 import { room, V, THREE } from '../../lib/room.js';
 import { planet, sun, starfield, orbit } from '../../lib/space.js';
+import { stars } from '../../lib/games.js';
 
 const INFO = {
   terra: { n: 'La Terra', d: "Gira sobre si mateixa una volta cada 24 hores: és el moviment de <b>rotació</b>. La meitat que mira al Sol té <b>dia</b>; l'altra, <b>nit</b>.", col: '#4a8ad0', r: 3.2 },
@@ -73,12 +74,32 @@ R.mira = [
   { cam: CAM_Y, t: "Ara mirem-ho de lluny: la Terra fa una volta al Sol cada any.", enter: yearMode, custom: (R, S) => R.btn('▶ Passa un any', async () => { auto = 'year'; await R.wait(7600); auto = null; S.finish("Fixa't en l'eix: sempre apunta cap al mateix lloc. Al juny, el nord s'<b>inclina cap al Sol</b> (estiu); al desembre, en sentit contrari (hivern).", 'Següent'); }) },
   { t: "<b>Rotació</b> (24 h) → dia i nit. <b>Translació</b> (365 dies) + <b>eix inclinat</b> → estacions.", d: "A l'estiu els raigs arriben més drets i escalfen més, i els dies són més llargs.", cam: CAM_Y, enter: yearMode, btn: 'Anem als reptes →' },
 ];
-R.fes = [
-  { t: "Repte 1: gira la Terra fins que a Barcelona sigui <b>plena nit</b>.", enter: () => { setMode('dia'); setHour(12); showTag(); }, slider: { min: 0, max: 24, step: .1, val: 12, fmt: v => `${String(Math.floor(v)).padStart(2, '0')}:${String(Math.round((v % 1) * 60)).padStart(2, '0')}`,
+/* ── PREDIU I COMPROVA ── */
+async function spinTo(h1, ms) { const h0 = hour; await tween(ms, k => setHour(h0 + (h1 - h0) * k)); hour = h1; }
+async function monthTo(m1, ms) { const m0 = month; await tween(ms, k => setMonth(m0 + (m1 - m0) * k)); month = m1; }
+const PD = [
+  { q: "A Barcelona és <b>migdia</b>. Si la Terra gira <b>6 hores</b> més, què veurem?", o: ['La posta de sol (vespre)', 'Mitjanit', 'La sortida del sol'], a: 'La posta de sol (vespre)', cam: null,
+    set: () => { setMode('dia'); setHour(12); showTag(); }, run: () => spinTo(18, 2500), e: "La Terra gira de <b>oest a est</b>: Barcelona es va allunyant de la llum fins que el Sol es pon. 24 h fan una volta: 6 h són un quart de volta." },
+  { q: "Al <b>juliol</b> és estiu a Barcelona. I a <b>Austràlia</b> (hemisferi sud), quina estació és?", o: ['Hivern', 'Estiu', 'Primavera'], a: 'Hivern', cam: 'Y',
+    set: () => { setMode('any'); setMonth(1); showTag(); }, run: () => monthTo(6.5, 2500), e: "Al juliol l'hemisferi <b>nord</b> està inclinat cap al Sol (estiu) i el <b>sud</b>, en contra (hivern). Les estacions són <b>al revés</b> als dos hemisferis." },
+  { q: "Si l'eix de la Terra <b>no estigués inclinat</b>, hi hauria estacions?", o: ['No, tot l\'any seria igual', 'Sí, igual que ara', 'Només hi hauria estiu'], a: 'No, tot l\'any seria igual', cam: 'Y',
+    set: () => { setMode('any'); setMonth(0); pivot.rotation.z = -TILT; showTag(); }, run: async () => { await tween(800, k => pivot.rotation.z = -TILT * (1 - k)); await monthTo(11.9, 3000); }, after: () => { pivot.rotation.z = -TILT; },
+    e: "Sense inclinació, els raigs arribarien <b>sempre igual</b> a cada lloc i els dies durarien sempre 12 h: <b>no hi hauria estacions</b>. La causa de les estacions és la <b>inclinació de l'eix</b>." },
+  { q: "Al <b>desembre</b> fa fred a Barcelona. És perquè la Terra és <b>més lluny</b> del Sol?", o: ['No: és per la inclinació dels raigs', 'Sí: al desembre és més lluny', 'Sí: el Sol escalfa menys al desembre'], a: 'No: és per la inclinació dels raigs', cam: 'Y',
+    set: () => { setMode('any'); setMonth(6); showTag(); }, run: () => monthTo(11.85, 2500), e: "Al desembre la Terra és fins i tot una mica <b>més a prop</b> del Sol! Fa fred perquè l'hemisferi nord està inclinat <b>en contra</b>: els raigs hi arriben <b>inclinats</b> i els dies són <b>curts</b>." },
+];
+function pdStep(i) { const P = PD[i]; const step = { t: `Repte ${i + 1} · <b>Prediu i comprova.</b> ${P.q}`, cam: P.cam === 'Y' ? { t: V(0, -2.3, 0), r: 8, dir: V(0, .55, 1), pz: 1.5 } : { t: V(-.8, -.9, 0), r: 3.6, dir: V(.35, .25, 1) }, enter: () => { auto = null; P.set(); }, leave: () => { P.after?.(); auto = null; },
+  custom: (R, St) => { P.set(); const chips = document.getElementById('chips'); R.say('Primer <b>prediu</b>: què creus que passarà?');
+    chips.innerHTML = P.o.map(o => `<button class="ch" data-o="${o}">${o}</button>`).join('');
+    chips.querySelectorAll('[data-o]').forEach(b => b.onclick = async () => { const ok = b.dataset.o === P.a; chips.innerHTML = ''; R.say(`La teva predicció: <b>${b.dataset.o}</b>. Mirem-ho al model...`); await P.run(); P.after?.();
+      St.finish(`${stars(ok ? 3 : 1)}<br>${ok ? '<b style="color:var(--gr)">Encertat!</b>' : `<b style="color:var(--am)">Era: ${P.a.toLowerCase()}.</b>`} ${P.e}`, 'Següent →'); }); } };
+  return step; }
+R.fes = [ pdStep(0), pdStep(1), pdStep(2), pdStep(3),
+  { t: "Repte 5: gira la Terra fins que a Barcelona sigui <b>plena nit</b>.", enter: () => { setMode('dia'); setHour(12); showTag(); }, slider: { min: 0, max: 24, step: .1, val: 12, fmt: v => `${String(Math.floor(v)).padStart(2, '0')}:${String(Math.round((v % 1) * 60)).padStart(2, '0')}`,
     on: (R, v) => setHour(v), goal: () => isDay() < -.55, ok: "<b>✓ Nit a Barcelona!</b> Barcelona mira cap a l'altre costat del Sol. Mentrestant, a l'altra banda del món, és de dia." } },
-  { t: "Repte 2: porta la Terra al moment de l'any en què és <b>estiu</b> a l'hemisferi nord.", cam: CAM_Y, enter: () => { setMode('any'); setMonth(0); showTag(); }, slider: { min: 0, max: 11.9, step: .1, val: 0, fmt: v => MES[Math.floor(v)],
+  { t: "Repte 6: porta la Terra al moment de l'any en què és <b>estiu</b> a l'hemisferi nord.", cam: CAM_Y, enter: () => { setMode('any'); setMonth(0); showTag(); }, slider: { min: 0, max: 11.9, step: .1, val: 0, fmt: v => MES[Math.floor(v)],
     on: (R, v) => setMonth(v), goal: v => v >= 5.6 && v <= 7.4, ok: "<b>✓ Juny-juliol:</b> el pol nord s'inclina cap al Sol. Els raigs arriben més perpendiculars i els dies són més llargs." } },
-  { t: "Repte 3: raona-ho.", cam: CAM_Y, enter: yearMode, choice: [
+  { t: "Últim repte: raona-ho.", cam: CAM_Y, enter: yearMode, choice: [
     { q: "Què passaria si l'eix de la Terra no estigués gens inclinat?", o: ['Pràcticament no hi hauria estacions', 'No hi hauria dia i nit', 'Faria més calor tot l\'any'], a: 'Pràcticament no hi hauria estacions', e: "Les estacions es deuen a la inclinació de l'eix." },
     { q: "Per què diem que un any té 365 dies?", o: ['És el temps que tarda la Terra a fer una volta al Sol', 'És el temps que tarda la Terra a girar sobre si mateixa', 'És el temps d\'una volta de la Lluna'], a: 'És el temps que tarda la Terra a fer una volta al Sol', e: "La translació dura 365 dies i 6 hores (per això hi ha anys de traspàs)." },
     { q: "Quan és estiu a Barcelona, què és a Austràlia (hemisferi sud)?", o: ['Hivern', 'També estiu', 'Primavera'], a: 'Hivern', e: "Mentre un hemisferi s'inclina cap al Sol, l'altre se n'allunya." },
