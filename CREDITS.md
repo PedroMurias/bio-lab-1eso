@@ -26,3 +26,7 @@ Pendent: afegir el nom de l'autor de cada model (és a la seva pàgina de Sketch
 - `abella.glb` — «Bee» de Pilot, CC BY 4.0 — https://sketchfab.com/3d-models/bee-5e5fb95c31d14d4082d20836465e2bfc
 - `escarabat.glb` — «Realistic Dung Beetle 3D Model» d'Itisnarayan, CC BY 4.0 — https://sketchfab.com/3d-models/realistic-dung-beetle-3d-model-35847e17706e442ba2c3f3ba95b2b2dc
 Tots simplificats (fins a ~60.000 triangles) i amb textures a 1024 px.
+
+## Textures de taules i terra
+- `assets/tex/hardwood2_*.jpg` — repositori three.js (examples/textures), llicència MIT.
+- `assets/tex/grass.jpg` — «Dark grass», OpenGameArt (via three.js examples/textures/terrain).

@@ -1,4 +1,4 @@
-import { room, V, THREE, tray } from '../../lib/room.js?v=9';
+import { room, V, THREE, tray } from '../../lib/room.js?v=11';
 import { planet, sun, moon, starfield, orbit, PLANETS } from '../../lib/space.js';
 import { glowTex } from '../../lib/bio3d.js';
 import { hud, retry, stars } from '../../lib/games.js';
