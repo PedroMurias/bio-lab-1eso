@@ -695,7 +695,7 @@ function reset() {
   controls.minAzimuthAngle = -AZ; controls.maxAzimuthAngle = AZ;
   if (ST.S.shiftX) { ST.S.shiftX = 0; ST.layout(); }
 }
-function goPhase(p) {
+function goPhase(p) { if (p === 2 && !(done.has(0) && done.has(1))) { let g = document.getElementById('gateMsg'); if (!g) { g = document.createElement('div'); g.id = 'gateMsg'; g.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;padding:12px 20px;border-radius:14px;background:rgba(7,22,26,.95);border:1px solid #2fd3c0;color:#e6f6f3;font-size:16px;max-width:92vw;text-align:center'; document.body.appendChild(g); } g.textContent = done.has(0) ? 'Primer completa Experimenta: després podràs fer Avalua.' : 'Primer completa Explora i Experimenta: després podràs fer Avalua.'; g.style.display = 'block'; clearTimeout(g._t); g._t = setTimeout(() => g.style.display = 'none', 3600); return; } 
   $('cover').classList.add('off'); reset();
   if (p === 0) {
     card.style.display = ''; setPhase(0);

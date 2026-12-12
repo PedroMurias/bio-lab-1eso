@@ -55,12 +55,12 @@ table.tb{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:14px}t
 </style>
 </head>
 <body>
-<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T1 · La Terra a l'Univers</a><div class="ttl pn"><b>Jocs</b><small>Banc de preguntes d'Explora</small></div></div>
+<div class="topbar"><a class="btn" href="index.html" style="text-decoration:none">← T1 · La Terra a l'Univers</a><div class="ttl pn"><b>Jocs</b><small>Banc de preguntes d'Explora</small></div><div class="sp"></div><a class="btn" href="https://pedromurias.github.io/Ludoteca-de-Pedro/" style="text-decoration:none">← Ludoteca</a></div>
 <div class="page">
   <div id="list">
     <div class="k">T1 · La Terra a l'Univers</div>
     <h1>Jocs</h1>
-    <p style="color:var(--mu);margin:0">Supera 3 estacions amb un 70 % o més per guanyar el segell Jocs.</p>
+    <p style="color:var(--mu);margin:0">Supera estacions de <b>3 categories diferents</b> amb un 70 % o més per guanyar el segell Jocs. <span id="jprog"></span></p>
     <div id="ests"></div>
   </div>
   <div id="play">
@@ -75,13 +75,18 @@ import { get, estacioFeta } from '../../lib/bio.js';
 const D = await (await fetch('../../data/t1.json')).json();
 const NOM = { Conceptes: 'Conceptes', Vocabulari: 'Vocabulari', Classificacio: 'Classificació', Processos: 'Processos', Experiments: 'Experiments', Dades: 'Dades', Salut: 'Salut i pensament crític', Problemes: 'Problemes', Repte: 'Repte' };
 
+// Ítems reals d'una estació: una pregunta de tipus «passos» en conté diversos.
+// La llista anuncia aquest nombre i el joc el fa servir, perquè coincideixin sempre.
+function stepsOf(e) { const steps = []; e.preguntes.forEach(q => { if (q.tipus === 'passos') q.items.forEach((it, k) => steps.push({ ...it, ctx: q, k })); else steps.push(q); }); return steps; }
 function list() {
   $('play').style.display = 'none'; $('list').style.display = 'block';
   const best = get('t1_jocs', {}); let html = '', last = '';
+  const cats = new Set(D.estacions.filter((e, i) => best[i] >= 70).map(e => e.competencia));
+  $('jprog').textContent = cats.size ? `Ja tens ${Math.min(cats.size, 3)} de 3 categories superades.` : '';
   D.estacions.forEach((e, i) => {
     if (e.competencia !== last) { if (last) html += '</div>'; html += `<div class="grp">${NOM[e.competencia] || e.competencia}</div><div class="ests">`; last = e.competencia; }
     const b = best[i];
-    html += `<button class="est ${b >= 70 ? 'ok' : ''}" data-i="${i}"><span class="lv">${'★'.repeat(e.nivell)}${'☆'.repeat(3 - e.nivell)}</span><b>${e.nom}</b><small>${e.preguntes.length} preguntes</small>${b != null ? `<span class="pc">Millor resultat: ${b} %</span>` : ''}</button>`;
+    html += `<button class="est ${b >= 70 ? 'ok' : ''}" data-i="${i}"><span class="lv">${'★'.repeat(e.nivell)}${'☆'.repeat(3 - e.nivell)}</span><b>${e.nom}</b><small>${stepsOf(e).length} preguntes</small>${b != null ? `<span class="pc">Millor resultat: ${b} %</span>` : ''}</button>`;
   });
   $('ests').innerHTML = html + '</div>';
   $('ests').querySelectorAll('.est').forEach(b => b.onclick = () => start(+b.dataset.i));
@@ -89,9 +94,7 @@ function list() {
 
 let S;
 function start(i) {
-  const e = D.estacions[i];
-  const steps = [];
-  e.preguntes.forEach(q => { if (q.tipus === 'passos') q.items.forEach((it, k) => steps.push({ ...it, ctx: q, k })); else steps.push(q); });
+  const steps = stepsOf(D.estacions[i]);
   S = { i, steps, pos: 0, pts: 0 };
   $('list').style.display = 'none'; $('play').style.display = 'block'; scrollTo(0, 0); show();
 }
@@ -118,9 +121,9 @@ function done(ok, q, extra = '') {
 function next() { S.answered = false; S.pos++; if (S.pos < S.steps.length) show(); else end(); }
 function end() {
   const pct = Math.round(S.pts / S.steps.length * 100);
-  const r = estacioFeta('t1', S.i, pct);
+  const r = estacioFeta('t1', S.i, pct, D.estacions.map(e => e.competencia));
   $('prog').style.width = '100%'; $('cnt').textContent = '';
-  $('card').innerHTML = `<div class="end"><div class="k">${D.estacions[S.i].nom}</div><div class="big">${pct} %</div><p style="font-size:18px">${S.pts} de ${S.steps.length} encerts. ${pct >= 70 ? 'Estació superada!' : 'Necessites un 70 % per superar-la.'}</p><p style="color:var(--mu)">${r.n} de 3 estacions superades per al segell.</p><div class="act" style="justify-content:center"><button class="btn" id="rep">Torna-ho a provar</button><button class="btn pri" id="bk">Altres estacions</button></div></div>`;
+  $('card').innerHTML = `<div class="end"><div class="k">${D.estacions[S.i].nom}</div><div class="big">${pct} %</div><p style="font-size:18px">${S.pts} de ${S.steps.length} encerts. ${pct >= 70 ? 'Estació superada!' : 'Necessites un 70 % per superar-la.'}</p><p style="color:var(--mu)">${Math.min(r.n, 3)} de 3 categories diferents superades per al segell (${r.total} estacions superades en total).</p><div class="act" style="justify-content:center"><button class="btn" id="rep">Torna-ho a provar</button><button class="btn pri" id="bk">Altres estacions</button></div></div>`;
   if (r.nou) toast('Has guanyat el segell <b>Jocs</b> del T1!', 4000);
   $('rep').onclick = () => start(S.i); $('bk').onclick = list;
 }

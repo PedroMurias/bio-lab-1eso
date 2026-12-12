@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:
 #hdr{position:fixed;top:14px;left:14px;z-index:5;padding:10px 16px}
 #hdr b{font-size:18px;letter-spacing:.04em}#hdr b span{color:var(--te)}
 #hdr small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
-#hb{position:fixed;top:14px;right:14px;z-index:5;display:flex;gap:8px}
+#hb{position:fixed;top:14px;right:14px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:96vw}
 button{font-family:inherit}
 .btn{border:1px solid var(--bd);background:var(--pa);color:var(--tx);border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:500}
 .btn:hover{border-color:var(--te);color:var(--te)}
@@ -57,7 +57,7 @@ body.clean .hide{opacity:0!important;pointer-events:none!important}.hide{transit
 <body>
 <canvas id="c"></canvas>
 <div id="hdr" class="pn hide"><b>Bio·Lab <span>1r ESO</span></b><small id="who">Laboratori central</small></div>
-<div id="hb"><button class="btn" id="eye"></button><button class="btn hide" id="bCarnet">Carnet<span class="lg"> de científic</span></button><button class="btn hide" id="bSortir">Sortir</button></div>
+<div id="hb"><a class="btn hide" href="https://pedromurias.github.io/Ludoteca-de-Pedro/" style="text-decoration:none">← Ludoteca</a><button class="btn" id="eye"></button><button class="btn hide" id="bCarnet">Carnet<span class="lg"> de científic</span></button><button class="btn hide" id="bSortir">Canvia d'alumne</button></div>
 <div id="tip" class="pn"></div>
 <div id="help" class="pn hide">Arrossega per mirar · WASD o fletxes per caminar · Clica una porta per entrar</div>
 <div id="bar" class="pn hide"></div>
@@ -74,6 +74,7 @@ body.clean .hide{opacity:0!important;pointer-events:none!important}.hide{transit
     <div class="err" id="err"></div>
     <button class="go" id="bEntrar">Entrar</button>
     <button class="gu" id="bConv">Jugar com a convidat</button>
+    <button class="gu" id="bEsborra" style="color:var(--rd)">Comença de zero: esborra el progrés d'aquest navegador</button>
     <div class="nt">Prototip: el compte d'Explora encara no està connectat; el progrés es guarda en aquest navegador.</div>
   </div>
 </div>
@@ -93,7 +94,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { UNITATS, PASSOS, usuari, setUsuari, teSegell, totalSegells } from './lib/bio.js';
+import { UNITATS, PASSOS, usuari, setUsuari, esborraProgres, teSegell, totalSegells } from './lib/bio.js';
 import { eyeToggle } from './lib/ui.js';
 eyeToggle(document.getElementById('eye'));
 
@@ -102,11 +103,22 @@ const COL = { planeta: 0x4aa8ff, vida: 0x3ddc97 };
 
 // ---------- entrada ----------
 function entra(u) {
+  // Ordinadors compartits: si entra un altre alumne (o un convidat nou) i hi ha
+  // progrés guardat, s'ofereix començar net en lloc d'heretar els segells.
+  const prev = usuari();
+  if (prev && (prev.nom !== u.nom || u.convidat) && confirm('Hi ha progrés guardat en aquest navegador. Vols esborrar-lo i començar de zero?')) {
+    esborraProgres(); setUsuari(u); location.reload(); return;
+  }
   setUsuari(u); $('ov').style.display = 'none';
   $('who').textContent = `${u.nom} · ${totalSegells()} de 24 segells`;
 }
 const u0 = usuari();
-if (u0) { $('iNom').value = u0.nom || ''; $('iCog').value = u0.cognom || ''; }
+if (u0) {
+  // Ja hi ha sessió (convidat o alumne): en tornar a la portada no es repeteix el modal.
+  $('iNom').value = u0.nom || ''; $('iCog').value = u0.cognom || '';
+  $('ov').style.display = 'none';
+  $('who').textContent = `${u0.nom} · ${totalSegells()} de 24 segells`;
+}
 $('bEntrar').onclick = () => {
   const nom = $('iNom').value.trim(), cognom = $('iCog').value.trim(), pw = $('iPw').value;
   if (!nom || !cognom || !pw) { $('err').textContent = 'Omple el nom, el cognom i la contrasenya.'; return; }
@@ -115,7 +127,8 @@ $('bEntrar').onclick = () => {
 ['iNom', 'iCog', 'iPw'].forEach(i => $(i).addEventListener('input', () => $('err').textContent = ''));
 $('iPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('bEntrar').click(); });
 $('bConv').onclick = () => entra({ nom: 'Convidat', convidat: true });
-$('bSortir').onclick = () => { $('ov').style.display = 'flex'; };
+$('bSortir').onclick = () => { $('iPw').value = ''; $('err').textContent = ''; $('ov').style.display = 'flex'; };
+$('bEsborra').onclick = () => { if (confirm('Segur que vols esborrar tot el progrés guardat en aquest navegador? El següent alumne començarà net.')) { esborraProgres(); location.reload(); } };
 
 // ---------- carnet ----------
 function carnet() {
@@ -448,7 +461,6 @@ function loop() {
 loop();
 window.hub = { camera, set: (y, p) => { yaw = y; pitch = p; } };
 addEventListener('resize', () => { const k = innerWidth < 800 ? .35 : .5; refl.getRenderTarget().setSize(innerWidth * k, innerHeight * k); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 85 : 68; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
-if (u0) $('who').textContent = `${u0.nom} · ${totalSegells()} de 24 segells`;
 </script>
 </body>
 </html>
