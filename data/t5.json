@@ -165,25 +165,25 @@
      "text": "L'any 1928, el metge escocès Alexander Fleming estudiava bacteris al seu laboratori de Londres. Abans de marxar de vacances, va deixar unes plaques amb colònies de bacteris sobre la taula. Quan va tornar, va veure que en una placa hi havia crescut una floridura i que, al seu voltant, els bacteris havien desaparegut. En lloc de llençar-la, es va preguntar què havia passat. Va descobrir que aquell fong, del gènere Penicillium, fabricava una substància que matava molts bacteris i la va anomenar penicil·lina. Durant uns quants anys va ser molt difícil obtenir-ne en quantitat, però als anys quaranta altres científics van aconseguir produir-la a gran escala, i ha salvat milions de vides. Avui sabem que els antibiòtics són eficaços contra els bacteris, però no contra els virus. A més, si se'n fa un mal ús, alguns bacteris es tornen resistents i els medicaments deixen de funcionar.",
      "items": [
       {
-       "enunciat": "Què va observar Fleming en tornar de vacances?",
+       "enunciat": "A la placa de Fleming, al voltant de la floridura no hi havia bacteris. Què indicava això?",
        "opcions": [
-        "Que al voltant d'una floridura els bacteris havien desaparegut",
-        "Que els bacteris s'havien multiplicat per tota la placa",
-        "Que la floridura s'havia menjat les plaques de vidre"
+        "Que la floridura fabricava alguna substància que matava els bacteris o els impedia créixer",
+        "Que els bacteris havien fugit de la placa",
+        "Que la placa s'havia refredat massa durant les vacances"
        ],
-       "correcta": "Que al voltant d'una floridura els bacteris havien desaparegut",
-       "explicacio": "El text diu: «al seu voltant, els bacteris havien desaparegut».",
+       "correcta": "Que la floridura fabricava alguna substància que matava els bacteris o els impedia créixer",
+       "explicacio": "Aquella substància era la penicil·lina: el fong Penicillium la fabricava i, al seu voltant, els bacteris havien desaparegut.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quin tipus d'ésser viu és el Penicillium?",
+       "enunciat": "Un alumne diu: «La penicil·lina la fabriquen els bacteris». Què li corregiria el text?",
        "opcions": [
-        "Un fong",
-        "Un bacteri",
-        "Un protozou"
+        "Que la fabrica un fong, el Penicillium, no un bacteri",
+        "Que la fabrica un virus",
+        "Que la fabrica un protozou"
        ],
-       "correcta": "Un fong",
-       "explicacio": "El text diu que la floridura era un fong del gènere Penicillium.",
+       "correcta": "Que la fabrica un fong, el Penicillium, no un bacteri",
+       "explicacio": "La floridura que va créixer a la placa era un fong del gènere Penicillium; els bacteris eren els que desapareixien al seu voltant.",
        "tipus": "test"
       },
       {
@@ -198,14 +198,14 @@
        "tipus": "test"
       },
       {
-       "enunciat": "Segons el text, què pot passar si es fa mal ús dels antibiòtics?",
+       "enunciat": "Una persona pren un antibiòtic per a un refredat i, a més, no acaba el tractament. Per què és una mala idea, segons el text?",
        "opcions": [
-        "Que alguns bacteris es tornin resistents",
-        "Que els virus es facin més petits",
-        "Que la penicil·lina es converteixi en un fong"
+        "Perquè els antibiòtics no serveixen contra els virus i el mal ús fa que alguns bacteris es tornin resistents",
+        "Perquè els virus es fan més petits amb els antibiòtics",
+        "Perquè la penicil·lina es pot convertir en un fong"
        ],
-       "correcta": "Que alguns bacteris es tornin resistents",
-       "explicacio": "El text diu: «alguns bacteris es tornen resistents i els medicaments deixen de funcionar».",
+       "correcta": "Perquè els antibiòtics no serveixen contra els virus i el mal ús fa que alguns bacteris es tornin resistents",
+       "explicacio": "El refredat el causa un virus, contra el qual l'antibiòtic no és eficaç; i si se'n fa un mal ús, alguns bacteris es tornen resistents i els medicaments deixen de funcionar.",
        "tipus": "test"
       }
      ],

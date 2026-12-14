@@ -70,36 +70,36 @@
      "text": "Una finestra a un món invisible L'any 1665, el científic anglès Robert Hooke va mirar una làmina molt fina de suro amb un microscopi compost, de dues lents. Hi va veure moltes cavitats petites, com les cel·les d'una bresca, i les va anomenar cells («cel·les»), d'on ve la paraula cèl·lula. En realitat, eren les parets de cèl·lules mortes: el suro és l'escorça de la surera i les seves cèl·lules ja no tenen contingut. Pocs anys després, el comerciant neerlandès Antonie van Leeuwenhoek, que polia les seves pròpies lents, va observar gotes d'aigua de bassa i la placa de les seves dents. Hi va descobrir uns «animalons» que es movien: eren microorganismes, com ara protozous i bacteris. Durant el segle XIX, diversos científics van arribar a una conclusió que avui anomenem teoria cel·lular: tots els éssers vius estan formats per cèl·lules, la cèl·lula és la unitat més petita amb vida i tota cèl·lula prové d'una altra cèl·lula.",
      "items": [
       {
-       "enunciat": "Què va observar realment Robert Hooke en el suro?",
+       "enunciat": "Hooke va anomenar «cel·les» el que veia al microscopi. Per què això no vol dir que veiés cèl·lules vives?",
        "opcions": [
-        "Parets de cèl·lules mortes",
-        "Bacteris que es movien",
-        "Cèl·lules vives amb nucli"
+        "Perquè només en quedaven les parets: les cèl·lules del suro eren mortes i sense contingut",
+        "Perquè les cèl·lules vives no tenen parets",
+        "Perquè el seu microscopi no enfocava bé"
        ],
-       "correcta": "Parets de cèl·lules mortes",
-       "explicacio": "El text diu que eren parets de cèl·lules mortes, sense contingut.",
+       "correcta": "Perquè només en quedaven les parets: les cèl·lules del suro eren mortes i sense contingut",
+       "explicacio": "El suro és escorça i les seves cèl·lules ja no tenen contingut: Hooke en veia només les parets, com les cel·les d'una bresca.",
        "tipus": "test"
       },
       {
-       "enunciat": "Què eren els «animalons» de Leeuwenhoek?",
+       "enunciat": "Leeuwenhoek va veure uns «animalons» que es movien en una gota d'aigua de bassa. Què eren en realitat?",
        "opcions": [
-        "Microorganismes, com protozous i bacteris",
-        "Insectes petits de la bassa",
-        "Trossets de suro"
+        "Microorganismes, com ara protozous i bacteris",
+        "Insectes petits caiguts a la bassa",
+        "Trossets de suro arrossegats per l'aigua"
        ],
-       "correcta": "Microorganismes, com protozous i bacteris",
-       "explicacio": "El text explica que eren microorganismes, com ara protozous i bacteris.",
+       "correcta": "Microorganismes, com ara protozous i bacteris",
+       "explicacio": "Eren éssers vius microscòpics que es movien: microorganismes com protozous i bacteris, invisibles a ull nu.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quina idea forma part de la teoria cel·lular?",
+       "enunciat": "Una cèl·lula de la pell es divideix i en surten dues de noves. Quin principi de la teoria cel·lular ho explica?",
        "opcions": [
         "Tota cèl·lula prové d'una altra cèl·lula",
         "Només els animals tenen cèl·lules",
-        "Les cèl·lules es formen a partir del suro"
+        "Les cèl·lules es formen a partir de matèria morta, com el suro"
        ],
        "correcta": "Tota cèl·lula prové d'una altra cèl·lula",
-       "explicacio": "És un dels tres principis de la teoria cel·lular que cita el text.",
+       "explicacio": "És un dels tres principis de la teoria cel·lular que cita el text: tota cèl·lula prové d'una altra cèl·lula.",
        "tipus": "test"
       }
      ],
@@ -1957,14 +1957,14 @@
        "tipus": "test"
       },
       {
-       "enunciat": "Què fan realment les plantes de nit?",
+       "enunciat": "Segons l'explicació de la biòloga, dormir amb una planta a l'habitació és perillós?",
        "opcions": [
-        "Respiren: consumeixen una mica d'oxigen i alliberen una mica de CO₂",
-        "Alliberen gasos tòxics",
-        "Fan més fotosíntesi que de dia"
+        "No: de nit la planta només respira i desprèn molt menys CO₂ que la persona que hi dorm",
+        "Sí: de nit les plantes es tornen tòxiques",
+        "Sí: la planta roba tot l'oxigen de l'habitació"
        ],
-       "correcta": "Respiren: consumeixen una mica d'oxigen i alliberen una mica de CO₂",
-       "explicacio": "Sense llum no fan la fotosíntesi, però continuen respirant com tots els éssers vius.",
+       "correcta": "No: de nit la planta només respira i desprèn molt menys CO₂ que la persona que hi dorm",
+       "explicacio": "Sense llum, les plantes no fan la fotosíntesi, però continuen respirant; i una planta d'interior desprèn molt menys diòxid de carboni que la persona que dorm a la mateixa habitació.",
        "tipus": "test"
       },
       {

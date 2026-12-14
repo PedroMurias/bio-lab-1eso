@@ -13,27 +13,25 @@
      "text": "La Nora ha trobat a la platja l'esquelet d'un peix: una tira llarga de peces petites, unides com les baules d'una cadena, i un cap ple d'ossets. Aquella tira és la columna vertebral, i cada peça és una vèrtebra. La columna vertebral és el tret que dona nom als vertebrats: peixos, amfibis, rèptils, ocells i mamífers. Els vertebrats tenen un esquelet intern, que creix amb l'animal i li fa de suport. Pot ser d'os o de cartílag, un material més flexible: el dels taurons, per exemple, és de cartílag. Dins de la columna hi ha la medul·la espinal, i el crani protegeix l'encèfal. Gràcies a aquest sistema nerviós tan desenvolupat, molts vertebrats tenen uns sentits molt fins i un comportament complex. El cos se sol dividir en cap, tronc i extremitats, que poden ser aletes, potes o ales. En canvi, els animals sense columna, com el pop o la gamba, són invertebrats.",
      "items": [
       {
-       "enunciat": "Com es diu cada peça de la columna vertebral?",
+       "enunciat": "Cada peça petita de la columna es diu vèrtebra. Per què aquests animals es diuen «vertebrats»?",
        "opcions": [
-        "Vèrtebra",
-        "Costella",
-        "Cartílag",
-        "Medul·la"
+        "Perquè tenen una columna formada per vèrtebres",
+        "Perquè tots tenen ales",
+        "Perquè tots viuen a prop del mar"
        ],
-       "correcta": "Vèrtebra",
-       "explicacio": "El text diu que cada peça de la columna és una vèrtebra.",
+       "correcta": "Perquè tenen una columna formada per vèrtebres",
+       "explicacio": "La columna vertebral, feta de vèrtebres, és el tret que dona nom als vertebrats: peixos, amfibis, rèptils, ocells i mamífers.",
        "tipus": "test"
       },
       {
-       "enunciat": "Segons el text, què protegeix el crani?",
+       "enunciat": "Un peix rep un cop fort al cap, però el seu cervell no es fa mal. Quina estructura l'ha protegit, segons el text?",
        "opcions": [
-        "L'encèfal",
+        "El crani",
         "La medul·la espinal",
-        "El cor",
-        "Els pulmons"
+        "Les costelles"
        ],
-       "correcta": "L'encèfal",
-       "explicacio": "El text diu: «el crani protegeix l'encèfal».",
+       "correcta": "El crani",
+       "explicacio": "El text diu que el crani protegeix l'encèfal (el cervell); la medul·la espinal, en canvi, va dins de la columna.",
        "tipus": "test"
       },
       {

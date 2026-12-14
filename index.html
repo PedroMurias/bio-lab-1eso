@@ -41,8 +41,9 @@ button{font-family:inherit}
 #cm .box{width:min(560px,94vw);padding:22px 24px}
 #cm h2{margin:0 0 4px;font-size:20px}#cm .sub{color:var(--mu);font-size:13px;margin-bottom:14px}
 #cm .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
-#cm .sg{display:flex;gap:6px}#cm .sg i{width:22px;height:22px;border-radius:6px;border:1px solid var(--bd);display:inline-block}
-#cm .sg i.on{background:var(--gr);border-color:var(--gr)}
+#cm .sg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#cm .sgc{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+#cm .sgc.on{background:rgba(61,220,151,.16);border-color:var(--gr);color:var(--gr)}
 #cm .lg{font-size:12px;color:var(--mu);margin-top:10px}
 #toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:30;padding:10px 18px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:1}
@@ -83,6 +84,10 @@ body.clean .hide{opacity:0!important;pointer-events:none!important}.hide{transit
   <h2 id="cmT">Carnet de científic</h2><div class="sub" id="cmS"></div>
   <div id="cmL"></div>
   <div class="lg">Cada tema té 3 segells: Esquemes · Jocs · Lab 3D</div>
+  <div style="margin-top:14px;border-top:1px solid var(--bd);padding-top:12px">
+    <button class="btn" id="cmCsv">📥 Descarrega el resum (CSV)</button>
+    <div class="lg" style="margin-top:8px">Per al mestre o la mestra: un fitxer amb els segells i les millors marques d'aquest alumne, tal com estan guardats en aquest dispositiu. Es genera a l'instant, sense cap compte ni connexió.</div>
+  </div>
   <div style="text-align:right;margin-top:12px"><button class="btn" id="cmX">Tancar</button></div>
 </div></div>
 
@@ -94,7 +99,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { UNITATS, PASSOS, usuari, setUsuari, esborraProgres, teSegell, totalSegells } from './lib/bio.js';
+import { UNITATS, PASSOS, usuari, setUsuari, esborraProgres, teSegell, totalSegells, get } from './lib/bio.js';
 import { eyeToggle } from './lib/ui.js';
 eyeToggle(document.getElementById('eye'));
 
@@ -135,9 +140,32 @@ function carnet() {
   const u = usuari() || { nom: 'Convidat' };
   $('cmT').textContent = `Carnet de científic · ${u.nom}`;
   $('cmS').textContent = `${totalSegells()} de 24 segells`;
-  $('cmL').innerHTML = UNITATS.map(t => `<div class="row"><span>T${t.n} · ${t.nom}${t.fet ? '' : ' <span style="color:var(--mu)">(pròximament)</span>'}</span><span class="sg">${PASSOS.map(p => `<i title="${p.nom}" class="${teSegell(t.id, p.id) ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
+  $('cmL').innerHTML = UNITATS.map(t => `<div class="row"><span>T${t.n} · ${t.nom}${t.fet ? '' : ' <span style="color:var(--mu)">(pròximament)</span>'}</span><span class="sg">${PASSOS.map(p => { const on = teSegell(t.id, p.id); return `<span class="sgc ${on ? 'on' : ''}">${on ? '✓ ' : ''}${p.nom}${on ? '' : ' · pendent'}</span>`; }).join('')}</span></div>`).join('');
   $('cm').classList.add('on');
 }
+// Resum exportable per al mestre: CSV amb els segells i les millors marques
+// guardats en AQUEST dispositiu (localStorage). Sense comptes ni servidor:
+// es genera al navegador i es descarrega com a fitxer.
+function resumCSV() {
+  const u = usuari() || { nom: 'Convidat' };
+  const alumne = [u.nom, u.cognom].filter(Boolean).join(' ');
+  const avui = new Date().toISOString().slice(0, 10);
+  const q = v => { v = String(v ?? ''); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const L = [['alumne', 'data', 'tema', 'titol', 'segell_esquemes', 'segell_jocs', 'segell_lab3d', 'estacions_superades_de_12', 'millor_resultat_jocs_percent', 'sales_superades'].join(';')];
+  for (const t of UNITATS) {
+    const vals = Object.values(get(t.id + '_jocs', {})).filter(x => typeof x === 'number');
+    const sup = vals.filter(x => x >= 70).length;
+    const best = vals.length ? Math.max(...vals) : '';
+    const sales = Object.values(get(t.id + '_reptes', {})).filter(Boolean).length;
+    L.push([alumne, avui, 'T' + t.n, t.nom, teSegell(t.id, 'esq') ? 'Sí' : 'No', teSegell(t.id, 'jocs') ? 'Sí' : 'No', teSegell(t.id, 'lab') ? 'Sí' : 'No', sup, best, sales].map(q).join(';'));
+  }
+  L.push([alumne, avui, 'TOTAL', `${totalSegells()} de 24 segells`, '', '', '', '', '', ''].map(q).join(';'));
+  const blob = new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `resum-biolab-${(u.nom || 'alumne').toLowerCase().replace(/\s+/g, '-')}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('cmCsv').onclick = resumCSV;
 $('bCarnet').onclick = carnet; $('cmX').onclick = () => $('cm').classList.remove('on');
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }

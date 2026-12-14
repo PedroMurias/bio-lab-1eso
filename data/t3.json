@@ -190,19 +190,18 @@
        "tipus": "test"
       },
       {
-       "enunciat": "En quina capa és l'Estació Espacial Internacional, segons el text?",
+       "enunciat": "Un globus sonda rebenta abans dels 40 km d'altura. Podria arribar fins a l'Estació Espacial Internacional?",
        "opcions": [
-        "La termosfera",
-        "L'estratosfera",
-        "La mesosfera",
-        "L'exosfera"
+        "No: l'Estació és a la termosfera, molt més amunt, després de la mesosfera",
+        "Sí: als 40 km ja s'hi arriba bé",
+        "Sí: l'Estació és a l'estratosfera, com la capa d'ozó"
        ],
-       "correcta": "La termosfera",
-       "explicacio": "El text situa l'Estació Espacial Internacional a la termosfera.",
+       "correcta": "No: l'Estació és a la termosfera, molt més amunt, després de la mesosfera",
+       "explicacio": "Segons el text, després de l'estratosfera ve la mesosfera i més amunt la termosfera, on hi ha l'Estació Espacial: molt més enllà dels 40 km del globus.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quina és la capa més freda?",
+       "enunciat": "En una capa de l'atmosfera es cremen la majoria de meteoroides i és la més freda de totes. De quina capa parlem?",
        "opcions": [
         "La mesosfera",
         "La troposfera",
@@ -210,7 +209,7 @@
         "La termosfera"
        ],
        "correcta": "La mesosfera",
-       "explicacio": "El text diu: «la mesosfera, la capa més freda».",
+       "explicacio": "El text diu que la mesosfera és la capa més freda i que allà es cremen la majoria de meteoroides: les dues pistes apunten a la mateixa capa.",
        "tipus": "test"
       }
      ],

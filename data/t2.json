@@ -121,39 +121,36 @@
      "text": "Un viatge impossible al centre de la Terra Si poguéssim excavar un túnel fins al centre de la Terra, hauríem de travessar uns 6.370 km de roques i metalls. Però el forat més profund que s'ha fet mai, a la península de Kola (Rússia), només arriba a uns 12 km: ni tan sols travessa l'escorça continental! Aleshores, com sabem com és la Terra per dins? Els geòlegs fan servir mètodes indirectes. El més important és l'estudi de les ones sísmiques que generen els terratrèmols: viatgen per l'interior del planeta i canvien de velocitat i de direcció quan passen d'un material a un altre. Algunes d'aquestes ones no poden travessar els líquids, i així es va descobrir que el nucli extern és líquid. També s'estudien els meteorits, que es van formar alhora que la Terra, i les roques que pugen a la superfície amb els volcans. Amb totes aquestes pistes s'ha construït el model de capes: escorça, mantell, nucli extern i nucli intern.",
      "items": [
       {
-       "enunciat": "Fins a quina profunditat arriba, aproximadament, el forat més profund que s'ha excavat?",
+       "enunciat": "Un company diu: «Per saber com és el mantell, només cal excavar més profund». Què li pots respondre amb les dades del text?",
        "opcions": [
-        "Uns 12 km",
-        "Uns 120 km",
-        "Uns 1.200 km",
-        "Uns 6.370 km"
+        "Que el forat més profund només fa uns 12 km i ni tan sols travessa l'escorça: el centre és a uns 6.370 km",
+        "Que té raó: amb uns quants quilòmetres més s'arriba al mantell",
+        "Que el mantell ja s'ha pogut mostrejar amb pous molt profunds"
        ],
-       "correcta": "Uns 12 km",
-       "explicacio": "El text diu que el forat de Kola només arriba a uns 12 km.",
+       "correcta": "Que el forat més profund només fa uns 12 km i ni tan sols travessa l'escorça: el centre és a uns 6.370 km",
+       "explicacio": "12 km davant de 6.370 km és una part ínfima del camí, i l'escorça continental ni tan sols s'ha travessat excavant.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quin és el mètode indirecte més important per conèixer l'interior de la Terra?",
+       "enunciat": "Un terratrèmol genera ones que, en viatjar per l'interior, canvien de velocitat i de direcció. Què indica aquest canvi?",
        "opcions": [
-        "L'estudi de les ones sísmiques",
-        "Excavar túnels fins al mantell",
-        "Prendre mostres del nucli amb sondes",
-        "Mesurar la temperatura de l'aire"
+        "Que les ones han passat d'un material a un altre",
+        "Que el terratrèmol s'ha aturat de cop",
+        "Que l'interior de la Terra és buit"
        ],
-       "correcta": "L'estudi de les ones sísmiques",
-       "explicacio": "Les ones dels terratrèmols canvien de velocitat i direcció en passar d'un material a un altre.",
+       "correcta": "Que les ones han passat d'un material a un altre",
+       "explicacio": "Segons el text, les ones sísmiques canvien de velocitat i de direcció quan passen d'un material a un altre; per això són el mètode indirecte més important per conèixer l'interior.",
        "tipus": "test"
       },
       {
-       "enunciat": "Com es va descobrir que el nucli extern és líquid?",
+       "enunciat": "Algunes ones sísmiques arriben a una certa profunditat i no aconsegueixen travessar una capa de l'interior. Quina conclusió se'n pot treure?",
        "opcions": [
-        "Perquè algunes ones sísmiques no el poden travessar",
-        "Perquè en surt lava pels volcans",
-        "Perquè un pou hi va arribar",
-        "Perquè els meteorits són líquids"
+        "Que aquella capa és líquida, perquè aquestes ones no poden travessar els líquids",
+        "Que aquella capa és buida, com una cova gegant",
+        "Que les ones han sortit del planeta cap a l'espai"
        ],
-       "correcta": "Perquè algunes ones sísmiques no el poden travessar",
-       "explicacio": "Algunes ones no travessen els líquids i no passen a través del nucli extern.",
+       "correcta": "Que aquella capa és líquida, perquè aquestes ones no poden travessar els líquids",
+       "explicacio": "Així es va descobrir que el nucli extern és líquid: algunes ones no el poden travessar perquè no passen pels líquids.",
        "tipus": "test"
       }
      ],
