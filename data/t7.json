@@ -97,36 +97,36 @@
      "text": "Si poguessis reunir totes les espècies d'animals del planeta en una gran sala, gairebé no hi veuries gossos, ocells ni peixos. De cada cent espècies, unes noranta-cinc serien invertebrats: animals sense columna vertebral. N'hi hauria de totes les mides, des d'àcars més petits que un gra de sal fins a calamars gegants de molts metres de llarg. Algunes espècies, com les esponges, viuen enganxades a les roques tota la vida. D'altres, com les libèl·lules, volen a gran velocitat. Molts invertebrats es protegeixen amb una closca o amb un esquelet extern, però d'altres, com el llimac o el pop, tenen el cos tou. Encara que siguin petits, són imprescindibles: pol·linitzen flors, descomponen fulles mortes, airegen el sòl i serveixen d'aliment a molts altres animals. Sense ells, els ecosistemes s'ensorrarien. Per això, la propera vegada que vegis un cuc o un escarabat, pensa que formen part de la gran majoria.",
      "items": [
       {
-       "enunciat": "Segons el text, quina proporció d'espècies animals són invertebrats?",
+       "enunciat": "Si reunissis 100 espècies d'animals diferents, quantes és probable que tinguessin columna vertebral?",
        "opcions": [
-        "Unes 95 de cada 100",
-        "Unes 50 de cada 100",
-        "Unes 5 de cada 100"
+        "Unes 5: la gran majoria, unes 95, serien invertebrats",
+        "Unes 50, la meitat",
+        "Unes 95: gairebé totes"
        ],
-       "correcta": "Unes 95 de cada 100",
-       "explicacio": "El text diu: «De cada cent espècies, unes noranta-cinc serien invertebrats».",
+       "correcta": "Unes 5: la gran majoria, unes 95, serien invertebrats",
+       "explicacio": "El text diu que de cada cent espècies, unes noranta-cinc serien invertebrats; per tant, només unes cinc tindrien columna vertebral.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quin exemple d'invertebrat que no es desplaça dona el text?",
+       "enunciat": "Una investigadora busca un invertebrat que passi tota la vida enganxat al mateix lloc. Quin exemple del text li serviria?",
        "opcions": [
-        "Les esponges",
-        "Les libèl·lules",
-        "Els calamars"
+        "Les esponges, que viuen enganxades a les roques tota la vida",
+        "Les libèl·lules, que volen a gran velocitat",
+        "Els calamars gegants, que neden molts metres"
        ],
-       "correcta": "Les esponges",
-       "explicacio": "El text diu que les esponges viuen enganxades a les roques tota la vida.",
+       "correcta": "Les esponges, que viuen enganxades a les roques tota la vida",
+       "explicacio": "El text posa les esponges com a exemple d'invertebrats que viuen enganxats a les roques tota la vida, sense desplaçar-se.",
        "tipus": "test"
       },
       {
-       "enunciat": "Quin d'aquests animals del text té el cos tou?",
+       "enunciat": "Quin animal del text no té ni closca ni esquelet extern que el protegeixi?",
        "opcions": [
-        "El pop",
-        "L'escarabat",
-        "La libèl·lula"
+        "El pop, que té el cos tou",
+        "L'escarabat, que es protegeix amb un esquelet extern",
+        "La libèl·lula, que té ales i pot volar"
        ],
-       "correcta": "El pop",
-       "explicacio": "El text esmenta el llimac i el pop com a invertebrats de cos tou.",
+       "correcta": "El pop, que té el cos tou",
+       "explicacio": "El text esmenta el llimac i el pop com a invertebrats de cos tou; molts altres es protegeixen amb una closca o un esquelet extern.",
        "tipus": "test"
       },
       {
@@ -2145,14 +2145,14 @@
        "tipus": "test"
       },
       {
-       "enunciat": "Quins cultius no necessiten abelles per pol·linitzar-se, segons la professora?",
+       "enunciat": "Una pagesa planta blat i li diuen que sense abelles no collirà res. Què li respondria la professora?",
        "opcions": [
-        "El blat, l'arròs i el blat de moro",
-        "Totes les fruites",
-        "Cap cultiu"
+        "Que el blat no necessita insectes: es pol·linitza pel vent o amb el seu propi pol·len",
+        "Que té raó: totes les plantes necessiten abelles",
+        "Que sense abelles la humanitat s'acabarà en quatre anys"
        ],
-       "correcta": "El blat, l'arròs i el blat de moro",
-       "explicacio": "Aquests cereals no depenen dels insectes: es pol·linitzen pel vent o amb el seu propi pol·len.",
+       "correcta": "Que el blat no necessita insectes: es pol·linitza pel vent o amb el seu propi pol·len",
+       "explicacio": "Segons la professora, el blat, l'arròs i el blat de moro no necessiten insectes per pol·linitzar-se, a diferència de molts altres cultius.",
        "tipus": "test"
       },
       {
@@ -2167,14 +2167,14 @@
        "tipus": "test"
       },
       {
-       "enunciat": "Quines causes del declivi dels pol·linitzadors esmenta la professora?",
+       "enunciat": "Un ajuntament vol ajudar els pol·linitzadors. Quina mesura ataca una de les causes que esmenta la professora?",
        "opcions": [
-        "Pesticides, pèrdua d'hàbitats i canvi climàtic",
-        "Els ratpenats i els ocells",
-        "El vent i la pluja"
+        "Reduir els pesticides i conservar els hàbitats dels pol·linitzadors",
+        "Plantar només blat, arròs i blat de moro",
+        "Perseguir les mosques i les papallones, que també pol·linitzen"
        ],
-       "correcta": "Pesticides, pèrdua d'hàbitats i canvi climàtic",
-       "explicacio": "La resposta de la professora enumera aquestes tres causes.",
+       "correcta": "Reduir els pesticides i conservar els hàbitats dels pol·linitzadors",
+       "explicacio": "La professora esmenta els pesticides, la pèrdua d'hàbitats i el canvi climàtic com a causes del declivi de moltes poblacions de pol·linitzadors.",
        "tipus": "test"
       },
       {

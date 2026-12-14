@@ -13,14 +13,14 @@
      "text": "El gener de 1610, Galileu Galilei va apuntar cap al cel un telescopi que ell mateix havia millorat. Prop de Júpiter hi va veure quatre puntets de llum que canviaven de lloc cada nit. Durant setmanes ho va apuntar tot en una llibreta i, finalment, va arribar a una conclusió atrevida: aquells puntets eren satèl·lits que giraven al voltant de Júpiter. Era una prova que no tot gira al voltant de la Terra, com es creia des de l'antiguitat. Galileu també va descobrir que la Lluna té muntanyes i cràters, i que Venus presenta fases, com la Lluna. Aquestes observacions donaven suport a la idea de Copèrnic: la Terra i els altres planetes giren al voltant del Sol. Galileu no es va conformar amb el que deien els llibres antics: va observar, va mesurar i va comparar. Per això se'l considera un dels pares de la ciència moderna. Avui, aquells quatre satèl·lits s'anomenen satèl·lits galileans en honor seu.",
      "items": [
       {
-       "enunciat": "Què va observar Galileu prop de Júpiter?",
+       "enunciat": "Galileu va veure que els quatre puntets canviaven de lloc cada nit. Què en podia deduir?",
        "opcions": [
-        "Quatre puntets de llum que canviaven de lloc",
-        "Un anell de gel i pols",
-        "Una lluna amb fases com la nostra"
+        "Que giraven al voltant de Júpiter, i no de la Terra",
+        "Que eren estrelles fixes molt llunyanes",
+        "Que Júpiter girava al voltant de la Terra"
        ],
-       "correcta": "Quatre puntets de llum que canviaven de lloc",
-       "explicacio": "El text diu que hi va veure quatre puntets de llum que canviaven de lloc cada nit.",
+       "correcta": "Que giraven al voltant de Júpiter, i no de la Terra",
+       "explicacio": "Si canviaven de lloc cada nit al voltant de Júpiter, no podien ser estrelles fixes: eren satèl·lits que l'acompanyaven.",
        "tipus": "test"
       },
       {
@@ -46,14 +46,14 @@
        "tipus": "test"
       },
       {
-       "enunciat": "Quina idea defensava Copèrnic?",
+       "enunciat": "Per què les observacions de Galileu donaven suport a la idea de Copèrnic i no a la idea antiga?",
        "opcions": [
-        "Que la Terra i els planetes giren al voltant del Sol",
-        "Que el Sol gira al voltant de la Terra",
-        "Que Júpiter és el centre de l'Univers"
+        "Perquè mostraven astres que no giraven al voltant de la Terra, com es creia abans",
+        "Perquè Copèrnic havia construït el telescopi de Galileu",
+        "Perquè demostraven que Júpiter és el centre de l'Univers"
        ],
-       "correcta": "Que la Terra i els planetes giren al voltant del Sol",
-       "explicacio": "El text diu que la idea de Copèrnic situa el Sol al centre i els planetes al voltant.",
+       "correcta": "Perquè mostraven astres que no giraven al voltant de la Terra, com es creia abans",
+       "explicacio": "La idea antiga deia que tot gira al voltant de la Terra; uns satèl·lits girant al voltant de Júpiter ho contradeien i encaixaven amb Copèrnic: la Terra i els planetes giren al voltant del Sol.",
        "tipus": "test"
       }
      ],

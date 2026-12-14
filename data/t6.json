@@ -93,27 +93,25 @@
      "text": "Una alzina al pati. Al pati de l'institut hi ha una alzina que té més de cent anys. Sembla que no faci res, però treballa sense parar. Les seves arrels, enterrades a uns quants metres de fondària, absorbeixen aigua i sals minerals del sòl. Aquesta barreja puja pel tronc fins a les fulles, que són petites, dures i verdes tot l'any. A les fulles, gràcies a la llum del sol, l'alzina fabrica sucres a partir de l'aigua i del diòxid de carboni de l'aire, i allibera oxigen. Amb aquests sucres creix, fa glans i tanca les ferides de l'escorça. A l'estiu, la seva ombra fa baixar la temperatura del pati, i a les branques hi viuen ocells i insectes. Quan en Pau i la Fàtima la miren, no hi veuen una cosa quieta: hi veuen una fàbrica viva que funciona amb llum.",
      "items": [
       {
-       "enunciat": "Què absorbeixen les arrels de l'alzina, segons el text?",
+       "enunciat": "A l'estiu el pati està molt sec, però l'alzina continua verda. Què li permet aconseguir l'aigua que necessita?",
        "opcions": [
-        "Aigua i sals minerals",
-        "Sucres i oxigen",
-        "Diòxid de carboni i llum",
-        "Terra i glans"
+        "Les arrels, enterrades a uns quants metres de fondària, on poden absorbir aigua i sals minerals del sòl",
+        "Les fulles, que recullen l'aigua de l'aire",
+        "Les glans, que guarden aigua per a tot l'estiu"
        ],
-       "correcta": "Aigua i sals minerals",
-       "explicacio": "El text diu que les arrels absorbeixen aigua i sals minerals del sòl.",
+       "correcta": "Les arrels, enterrades a uns quants metres de fondària, on poden absorbir aigua i sals minerals del sòl",
+       "explicacio": "Segons el text, les arrels són a uns quants metres de fondària i absorbeixen aigua i sals minerals del sòl; aquesta barreja puja pel tronc fins a les fulles.",
        "tipus": "test"
       },
       {
-       "enunciat": "Què necessita l'alzina per fabricar sucres a les fulles?",
+       "enunciat": "L'alzina passa uns quants dies seguits amb el cel molt ennuvolat. Què passarà amb la fabricació de sucres?",
        "opcions": [
-        "Llum, aigua i diòxid de carboni",
-        "Oxigen, sals minerals i ombra",
-        "Glans, aigua i oxigen",
-        "Només aigua i terra"
+        "En fabricarà menys, perquè per fer-los necessita la llum del sol",
+        "En fabricarà més, perquè no farà tanta calor",
+        "En fabricarà igual: la llum no hi té res a veure"
        ],
-       "correcta": "Llum, aigua i diòxid de carboni",
-       "explicacio": "Segons el text, amb la llum fa sucres a partir d'aigua i diòxid de carboni.",
+       "correcta": "En fabricarà menys, perquè per fer-los necessita la llum del sol",
+       "explicacio": "Segons el text, a les fulles l'alzina fabrica sucres gràcies a la llum del sol, a partir de l'aigua i del diòxid de carboni: amb menys llum, en fabrica menys.",
        "tipus": "test"
       },
       {
